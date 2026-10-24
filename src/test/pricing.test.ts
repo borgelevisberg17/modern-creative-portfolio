@@ -10,6 +10,6 @@ describe("estimate", () => {
     expect(estimate("system", "pme", ["ia"])).toBe(13750);
   });
   it("support months add 290 each", () => {
-    expect(estimate("web", "micro", [], 3)).toBe(1800 + 870);
+    expect(estimate("web", "micro", [], 3)).toBe(2650) // 2670 rounded to nearest 50;
   });
 });
