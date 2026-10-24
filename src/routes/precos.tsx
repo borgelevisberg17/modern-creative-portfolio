@@ -37,7 +37,7 @@ function Precos() {
             {p.highlight && <span className="absolute right-6 top-6 rounded-full bg-brand px-3 py-1 font-mono text-xs">Mais escolhido</span>}
             <h3 className="text-2xl font-semibold">{p.name}</h3>
             <p className="mt-2 text-sm text-muted-foreground">{p.desc}</p>
-            <p className="mt-8 font-display text-4xl text-gradient">{p.price === "Personalizado" ? p.price : `US$ ${p.price}`}</p>
+            <p className="mt-8 font-display text-3xl text-gradient sm:text-4xl">{p.price === "Personalizado" ? "Sob medida" : `US$ ${p.price}`}</p>
             <p className="text-xs text-muted-foreground">{p.price === "Personalizado" ? "Proposta dedicada" : "por mês"}</p>
             <ul className="my-8 space-y-3">
               {p.features.map((f) => <li key={f} className="flex gap-2 text-sm"><Check className="mt-0.5 h-4 w-4 shrink-0 text-cyan" />{f}</li>)}
