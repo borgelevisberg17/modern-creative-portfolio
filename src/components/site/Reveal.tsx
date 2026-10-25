@@ -1,6 +1,6 @@
-import type { HTMLMotionProps } from "framer-motion";
+import type { HTMLAttributes } from "react";
 
-export function Reveal({ delay: _delay, y: _y, children, className, id }: HTMLMotionProps<"div"> & { delay?: number; y?: number }) {
+export function Reveal({ delay: _delay, y: _y, children, className, id }: HTMLAttributes<HTMLDivElement> & { delay?: number; y?: number }) {
   return <div className={className} id={id}>{children}</div>;
 }
 export function SectionTitle({ eyebrow, title, outline, desc }: { eyebrow: string; title: string; outline?: string; desc?: string }) {
