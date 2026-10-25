@@ -78,3 +78,21 @@ export const values = [
 ];
 
 export const sectors = ["Micro, pequenas e médias empresas", "Empreendedores e independentes", "Instituições públicas e privadas", "Escolas e universidades", "Comércio e serviços", "Hotelaria e imobiliário", "Organizações em modernização", "Particulares"];
+
+
+export const company = {
+  name: "Cachilúvia Soluções",
+  email: "suporte@cachiluvia.com",
+  phone: "936 370 703",
+  phoneHref: "tel:+244936370703",
+  whatsappHref: "https://wa.me/244936370703",
+  location: "Luanda, Angola",
+  description: "Somos uma empresa angolana de tecnologia, gestão e serviços. Apoiamos empresas e instituições na criação de soluções digitais, na organização do negócio e na capacitação das suas equipas.",
+};
+
+export const landingServices = [
+  { title: "Tecnologia e soluções digitais", description: "Criamos websites, aplicações e sistemas para simplificar o trabalho da sua empresa.", ids: ["software", "saas", "web", "design", "ia", "vibe"] },
+  { title: "Suporte e equipamentos", description: "Cuidamos dos equipamentos, das redes e da segurança dos seus sistemas.", ids: ["cloud", "seguranca", "infra", "assistencia", "comercio"] },
+  { title: "Gestão e consultoria", description: "Ajudamos a organizar processos, acompanhar as finanças e tomar decisões com mais clareza.", ids: ["consultoria", "gestao", "financas"] },
+  { title: "Formação e comunicação", description: "Capacitamos a sua equipa e trabalhamos a identidade e a presença digital da sua marca.", ids: ["formacao", "marketing"] },
+];

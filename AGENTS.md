@@ -12,4 +12,6 @@
 ## Project rules
 - Site content (services, prices, projects, cases) lives in src/lib/site-data.ts; pages read from it so copy/prices change in one place.
 - Quote simulator math lives in src/lib/pricing.ts with tests in src/test/pricing.test.ts; keep UI free of pricing logic.
-- Animations use framer-motion via src/components/site/Reveal.tsx; shared header/footer in src/components/site/Layout.tsx mounted in __root.
+- The public experience is one landing page with section-anchor navigation; legacy page URLs redirect to its relevant sections to preserve old links.
+- Shared header/footer live in src/components/site/Layout.tsx mounted in __root; content stays visible without scroll-triggered animation to avoid reveal and scroll failures.
+- Contact actions use company details from site-data.ts and open email, telephone or WhatsApp directly; do not show a received-message confirmation without actual delivery.
