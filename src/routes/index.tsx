@@ -121,15 +121,22 @@ function Home() {
               Ferramentas certas para criar produtos digitais sólidos.
             </h2>
           </div>
-          <div className="technology-wordmarks" aria-label="Principais tecnologias">
-            {technologies.slice(0, 8).map((technology) => (
-              <span key={technology}>{technology}</span>
-            ))}
-          </div>
-          <div className="technology-cloud" aria-label="Tecnologias usadas pela Cachilúvia">
-            {technologies.slice(8).map((technology) => (
-              <span key={technology}>{technology}</span>
-            ))}
+          <div className="technology-marquee" aria-label="Todas as tecnologias e ferramentas utilizadas">
+            <div className="technology-marquee-track">
+              {[0, 1].map((copy) => (
+                <div
+                  className="technology-marquee-group"
+                  key={copy}
+                  aria-hidden={copy === 1 ? "true" : undefined}
+                >
+                  {technologies.map((technology) => (
+                    <span className="technology-marquee-item" key={technology}>
+                      {technology}
+                    </span>
+                  ))}
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -141,31 +148,30 @@ function Home() {
             title="Soluções digitais feitas para funcionar no mundo real."
             link={{ to: "/portfolio", label: "Ver todo o portfólio" }}
           />
-          <div id="products-title" className="products-grid mt-10">
-            {projects.slice(0, 3).map((project, index) => (
-              <Link
-                key={project.slug}
-                to="/portfolio/$slug"
-                params={{ slug: project.slug }}
-                className={`product-card product-card-${index + 1} group`}
-              >
-                <img
-                  src={project.img}
-                  alt={`Interface do ${project.name}`}
-                  loading="lazy"
-                  width={1440}
-                  height={1024}
-                />
-                <div className="product-card-overlay">
-                  <p>{project.tag}</p>
-                  <h3>{project.name}</h3>
-                  <span>
-                    Ver projeto <ArrowUpRight aria-hidden="true" />
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
+        </div>
+        <div id="products-title" className="projects-panorama" aria-label="Projetos em destaque">
+          {projects.slice(0, 4).map((project, index) => (
+            <Link
+              key={project.slug}
+              to="/portfolio/$slug"
+              params={{ slug: project.slug }}
+              className={`project-panel project-panel-${index + 1} group`}
+            >
+              <img
+                src={project.img}
+                alt={`Interface do ${project.name}`}
+                loading="lazy"
+                width={1440}
+                height={1024}
+              />
+              <div className="project-panel-overlay">
+                <p>{project.tag}</p>
+                <h3>{project.name}</h3>
+                <span>Ver projeto <ArrowUpRight aria-hidden="true" /></span>
+              </div>
+            </Link>
+          ))}
+        </div>
         </div>
       </section>
 
