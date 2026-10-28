@@ -1,13 +1,14 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { ArrowUpRight, Code2, Monitor, BriefcaseBusiness, GraduationCap, Mail, Phone, MapPin, MessageCircle } from "lucide-react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowUpRight, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { company, images, landingServices, services, projects } from "@/lib/site-data";
+import { SectionHead, CtaBand } from "@/components/site/Sections";
+import { company, images, landingServices, services, projects, cases, values, steps } from "@/lib/site-data";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
     { title: "Cachilúvia Soluções — Tecnologia, Gestão e Serviços em Angola" },
-    { name: "description", content: "Conheça a Cachilúvia Soluções: software, websites, suporte técnico, gestão, consultoria e formação em Angola. Fale connosco." },
-    { property: "og:title", content: "Cachilúvia Soluções — Tecnologia, Gestão e Serviços" },
+    { name: "description", content: "Parceiro de tecnologia e gestão para empresas em Angola: software, websites, suporte técnico, consultoria e formação." },
+    { property: "og:title", content: "Cachilúvia Soluções — O seu parceiro de tecnologia e gestão" },
     { property: "og:description", content: "Soluções digitais, apoio à gestão e formação para empresas e instituições em Angola." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
@@ -15,59 +16,80 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
-const icons = [Code2, Monitor, BriefcaseBusiness, GraduationCap];
+const groupImages = [images.kwanza, images.infra, images.retail, images.training];
 
 function Home() {
   return <>
-    <section className="relative isolate overflow-hidden">
-      <img src={images.training} alt="" width={1440} height={1024} fetchPriority="high" className="absolute inset-0 -z-20 h-full w-full object-cover object-center" />
-      <div className="absolute inset-0 -z-10 bg-hero-overlay" />
-      <div className="mx-auto max-w-6xl px-5 py-16 sm:py-24">
-        <p className="text-sm font-medium text-hero-muted">Tecnologia · Gestão · Serviços</p>
-        <h1 className="mt-5 max-w-3xl text-4xl font-extrabold leading-tight text-hero-foreground sm:text-6xl">Cachilúvia Soluções</h1>
-        <p className="mt-6 max-w-xl text-lg leading-relaxed text-hero-muted">Criamos soluções digitais, organizamos o seu negócio e apoiamos a sua equipa — em Angola.</p>
+    <section className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 sm:py-24 lg:grid-cols-[1.1fr_1fr]">
+      <div>
+        <p className="text-sm font-semibold text-primary">Tecnologia · Gestão · Serviços</p>
+        <h1 className="mt-5 text-4xl font-extrabold leading-[1.08] sm:text-6xl">O seu parceiro de tecnologia e gestão em Angola.</h1>
+        <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">{company.description}</p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Button asChild size="lg"><a href="#contacto">Falar connosco<ArrowUpRight /></a></Button>
-          <Button asChild variant="secondary" size="lg"><a href="#servicos">Conhecer os serviços</a></Button>
+          <Button asChild size="lg"><Link to="/contacto">Vamos conversar<ArrowUpRight /></Link></Button>
+          <Button asChild size="lg" variant="outline"><Link to="/portfolio">Ver o nosso trabalho</Link></Button>
+        </div>
+      </div>
+      <img src={images.kwanza} alt="Painel do sistema KwanzaFiscal" width={1440} height={1024} fetchPriority="high" className="aspect-[4/3] w-full rounded-xl border object-cover" />
+    </section>
+
+    <section className="border-y bg-surface">
+      <div className="mx-auto max-w-6xl px-5 py-16 sm:py-20">
+        <SectionHead eyebrow="Os nossos serviços" title="Tudo o que a sua empresa precisa, num só parceiro." link={{ to: "/servicos", label: "Todos os serviços" }} />
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {landingServices.map((g, i) => <Link key={g.title} to="/servicos" hash={`grupo-${i}`} className="group overflow-hidden rounded-xl border bg-card transition-colors hover:border-primary">
+            <img src={groupImages[i]} alt="" loading="lazy" width={600} height={400} className="aspect-[3/2] w-full object-cover" />
+            <div className="p-5"><h3 className="font-bold">{g.title}</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">{g.description}</p>
+              <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary">Saber mais<ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" /></span></div>
+          </Link>)}
         </div>
       </div>
     </section>
 
-    <section id="sobre" className="mx-auto grid max-w-6xl gap-5 px-5 py-14 md:grid-cols-[1fr_1.4fr] md:gap-16 sm:py-20">
-      <div><p className="text-sm font-semibold text-primary">A empresa</p><h2 className="mt-3 text-3xl font-bold leading-tight">Um parceiro para o seu negócio.</h2></div>
-      <div><p className="text-base leading-relaxed text-muted-foreground sm:text-lg">{company.description}</p><p className="mt-4 leading-relaxed text-muted-foreground">Trabalhamos à medida das suas necessidades, desde o diagnóstico e a proposta até à implementação e ao acompanhamento.</p></div>
+    <section className="mx-auto max-w-6xl px-5 py-16 sm:py-20">
+      <SectionHead eyebrow="Áreas de foco" title="Onde fazemos a diferença." />
+      <div className="mt-10 grid gap-8 md:grid-cols-2">
+        {[{ t: "Software e sistemas empresariais", d: "Facturação, stock, gestão escolar e reservas — sistemas pensados para o contexto angolano.", img: images.retail },
+          { t: "IA e automação de processos", d: "Assistentes digitais, automação de tarefas e painéis de indicadores para decidir melhor.", img: images.escola }].map(f =>
+          <article key={f.t} className="rounded-xl border p-6"><img src={f.img} alt="" loading="lazy" width={900} height={540} className="aspect-[5/3] w-full rounded-lg object-cover" /><h3 className="mt-6 text-2xl font-bold">{f.t}</h3><p className="mt-3 leading-relaxed text-muted-foreground">{f.d}</p></article>)}
+      </div>
     </section>
 
-    <section id="servicos" className="border-y bg-surface">
-      <div className="mx-auto max-w-6xl px-5 py-14 sm:py-20">
-        <p className="text-sm font-semibold text-primary">O que fazemos</p><h2 className="mt-3 text-3xl font-bold sm:text-4xl">Serviços para o dia-a-dia da sua empresa.</h2>
-        <div className="mt-10 grid gap-x-12 gap-y-10 md:grid-cols-2">
-          {landingServices.map((group, i) => { const Icon = icons[i]; return <article key={group.title} className="border-t pt-6">
-            {Icon && <Icon className="h-7 w-7 text-primary" strokeWidth={1.5} />}
-            <h3 className="mt-4 text-xl font-bold">{group.title}</h3><p className="mt-3 max-w-md leading-relaxed text-muted-foreground">{group.description}</p>
-            <ul className="mt-5 grid gap-2 text-sm text-muted-foreground">{group.ids.map(id => {const service = services.find(s => s.id === id); return service ? <li key={id} className="flex gap-2"><span aria-hidden="true" className="text-primary">—</span>{service.title}</li> : null;})}</ul>
-          </article>; })}
+    <section className="border-y bg-surface">
+      <div className="mx-auto max-w-6xl px-5 py-16 sm:py-20">
+        <SectionHead eyebrow="Casos de sucesso" title="Resultados concretos para os nossos clientes." link={{ to: "/portfolio", label: "Ver mais trabalho" }} />
+        <div className="mt-10 grid gap-6 md:grid-cols-2">
+          {projects.slice(0, 4).map(p => <Link key={p.slug} to="/portfolio/$slug" params={{ slug: p.slug }} className="group overflow-hidden rounded-xl border bg-card">
+            <img src={p.img} alt={`Interface do ${p.name}`} loading="lazy" width={1440} height={1024} className="aspect-[2/1] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
+            <div className="p-6"><p className="text-xs font-semibold text-primary">{p.tag}</p><h3 className="mt-2 text-xl font-bold group-hover:text-primary">{p.name}</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.desc}</p></div>
+          </Link>)}
         </div>
       </div>
     </section>
 
-    <section id="solucoes" className="mx-auto max-w-6xl px-5 py-14 sm:py-20">
-      <div className="max-w-2xl"><p className="text-sm font-semibold text-primary">Soluções digitais</p><h2 className="mt-3 text-3xl font-bold sm:text-4xl">Ferramentas que simplificam o trabalho.</h2><p className="mt-4 leading-relaxed text-muted-foreground">Da facturação à gestão de bibliotecas, desenvolvemos sistemas para necessidades concretas.</p></div>
-      <div className="mt-10 grid gap-8 sm:grid-cols-2">{projects.slice(0,2).map(p => <article key={p.slug}>
-        <img src={p.img} alt={`Exemplo de interface do ${p.name}`} loading="lazy" width={1440} height={1024} className="aspect-[3/2] w-full rounded-lg border object-cover" />
-        <h3 className="mt-5 text-xl font-bold">{p.name}</h3><p className="mt-2 leading-relaxed text-muted-foreground">{p.desc}</p>
-      </article>)}</div>
-    </section>
-
-    <section id="contacto" className="border-t bg-surface">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-2 sm:py-20">
-        <div><p className="text-sm font-semibold text-primary">Contacto</p><h2 className="mt-3 text-3xl font-bold sm:text-4xl">Vamos conversar?</h2><p className="mt-4 max-w-md leading-relaxed text-muted-foreground">Conte-nos o que a sua empresa precisa. Encontramos consigo a solução mais adequada.</p><Button asChild size="lg" className="mt-7"><a href={company.whatsappHref} target="_blank" rel="noreferrer"><MessageCircle />Contactar por WhatsApp</a></Button></div>
-        <address className="flex flex-col justify-center gap-6 not-italic">
-          <a href={`mailto:${company.email}`} className="flex items-start gap-4"><Mail className="mt-1 h-5 w-5 shrink-0 text-primary" /><div><p className="text-xs text-muted-foreground">E-mail</p><p className="mt-1 break-all font-semibold hover:text-primary">{company.email}</p></div></a>
-          <a href={company.phoneHref} className="flex items-start gap-4"><Phone className="mt-1 h-5 w-5 shrink-0 text-primary" /><div><p className="text-xs text-muted-foreground">Telefone</p><p className="mt-1 font-semibold hover:text-primary">+244 {company.phone}</p></div></a>
-          <div className="flex items-start gap-4"><MapPin className="mt-1 h-5 w-5 shrink-0 text-primary" /><div><p className="text-xs text-muted-foreground">Localização</p><p className="mt-1 font-semibold">{company.location}</p></div></div>
-        </address>
+    <section className="mx-auto max-w-6xl px-5 py-16 sm:py-20">
+      <SectionHead eyebrow="As nossas capacidades" title="Tudo para digitalizar, organizar e crescer." link={{ to: "/servicos", label: "Como trabalhamos" }} />
+      <div className="mt-10 grid gap-px overflow-hidden rounded-xl border bg-border sm:grid-cols-2 lg:grid-cols-4">
+        {services.map(s => <div key={s.id} className="bg-card p-5"><p className="text-xs font-semibold text-muted-foreground">{s.n}</p><h3 className="mt-2 font-bold">{s.title}</h3></div>)}
       </div>
     </section>
+
+    <section className="border-y bg-surface">
+      <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 sm:py-20 lg:grid-cols-2">
+        <div><SectionHead eyebrow="Porquê a Cachilúvia?" title="Um parceiro próximo, do diagnóstico ao acompanhamento." />
+          <ul className="mt-8 grid gap-4">{values.map(([t, d]) => <li key={t} className="flex gap-3"><Check className="mt-1 h-5 w-5 shrink-0 text-primary" /><p><span className="font-semibold">{t}.</span> <span className="text-muted-foreground">{d}</span></p></li>)}</ul></div>
+        <div className="grid gap-4">{cases.map(c => <article key={c.client} className="rounded-xl border bg-card p-6">
+          <p className="text-xs font-semibold text-primary">{c.sector}</p><h3 className="mt-1 font-bold">{c.client}</h3>
+          <div className="mt-4 flex gap-8">{c.metrics.map(([v, l]) => <div key={l}><p className="text-2xl font-extrabold text-primary">{v}</p><p className="text-xs text-muted-foreground">{l}</p></div>)}</div>
+        </article>)}</div>
+      </div>
+    </section>
+
+    <section className="mx-auto max-w-6xl px-5 py-16 sm:py-20">
+      <SectionHead eyebrow="Processo" title="Como trabalhamos." />
+      <ol className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{steps.map(([t, d], i) => <li key={t} className="border-t pt-5"><p className="text-sm font-semibold text-primary">0{i + 1}</p><h3 className="mt-2 font-bold">{t}</h3><p className="mt-2 text-sm text-muted-foreground">{d}</p></li>)}</ol>
+    </section>
+
+    <CtaBand />
   </>;
 }
