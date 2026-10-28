@@ -1855,3 +1855,86 @@
     animation-play-state: running;
   }
 }
+
+
+/* Final tuning: slow technology ticker; featured projects remain a static panorama. */
+.technology-marquee-track {
+  animation-duration: 120s !important;
+}
+@media (max-width: 760px) {
+  .technology-marquee-track {
+    animation-duration: 100s !important;
+  }
+}
+
+/* No project carousel, auto-motion, or horizontal scrolling. */
+.projects-panorama {
+  display: block !important;
+  overflow: hidden !important;
+  min-height: 0;
+  mask-image: none;
+}
+.projects-panorama-track {
+  display: block !important;
+  width: 100% !important;
+  animation: none !important;
+  transform: none !important;
+  will-change: auto;
+}
+.projects-panorama-group {
+  display: flex !important;
+  width: 100% !important;
+  flex-wrap: nowrap;
+}
+.projects-panorama-group + .projects-panorama-group {
+  display: none !important;
+}
+.project-panel {
+  min-width: 0 !important;
+  height: clamp(300px, 48vw, 580px);
+  flex: 1 1 0 !important;
+  scroll-snap-align: none;
+}
+.project-panel-1 { flex-grow: 0.65 !important; }
+.project-panel-2 { flex-grow: 1.35 !important; }
+.project-panel-3 { flex-grow: 1.35 !important; }
+.project-panel-4 { flex-grow: 0.65 !important; }
+
+@media (max-width: 760px) {
+  .projects-panorama {
+    overflow: hidden !important;
+    margin-top: 1.5rem;
+  }
+  .projects-panorama-group {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .project-panel {
+    width: 100%;
+    height: clamp(190px, 58vw, 300px);
+    min-width: 0 !important;
+    flex: initial !important;
+  }
+  .project-panel-1,
+  .project-panel-2,
+  .project-panel-3,
+  .project-panel-4 {
+    flex-grow: 0 !important;
+  }
+  .project-panel-overlay {
+    right: .7rem;
+    bottom: .8rem;
+    left: .7rem;
+  }
+  .project-panel-overlay h3 {
+    font-size: clamp(.95rem, 4vw, 1.25rem);
+  }
+  .project-panel-overlay p {
+    font-size: .58rem;
+  }
+  .project-panel-overlay > span {
+    margin-top: .5rem;
+    font-size: .75rem;
+  }
+}
