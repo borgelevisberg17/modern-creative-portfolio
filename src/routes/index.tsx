@@ -150,27 +150,38 @@ function Home() {
           />
         </div>
         <div id="products-title" className="projects-panorama" aria-label="Projetos em destaque">
-          {projects.slice(0, 4).map((project, index) => (
-            <Link
-              key={project.slug}
-              to="/portfolio/$slug"
-              params={{ slug: project.slug }}
-              className={`project-panel project-panel-${index + 1} group`}
-            >
-              <img
-                src={project.img}
-                alt={`Interface do ${project.name}`}
-                loading="lazy"
-                width={1440}
-                height={1024}
-              />
-              <div className="project-panel-overlay">
-                <p>{project.tag}</p>
-                <h3>{project.name}</h3>
-                <span>Ver projeto <ArrowUpRight aria-hidden="true" /></span>
+          <div className="projects-panorama-track">
+            {[0, 1].map((copy) => (
+              <div
+                className="projects-panorama-group"
+                key={copy}
+                aria-hidden={copy === 1 ? "true" : undefined}
+              >
+                {projects.slice(0, 4).map((project, index) => (
+                  <Link
+                    key={project.slug}
+                    to="/portfolio/$slug"
+                    params={{ slug: project.slug }}
+                    className={`project-panel project-panel-${index + 1} group`}
+                    tabIndex={copy === 1 ? -1 : undefined}
+                  >
+                    <img
+                      src={project.img}
+                      alt={copy === 1 ? "" : `Interface do ${project.name}`}
+                      loading="lazy"
+                      width={1440}
+                      height={1024}
+                    />
+                    <div className="project-panel-overlay">
+                      <p>{project.tag}</p>
+                      <h3>{project.name}</h3>
+                      <span>Ver projeto <ArrowUpRight aria-hidden="true" /></span>
+                    </div>
+                  </Link>
+                ))}
               </div>
-            </Link>
-          ))}
+            ))}
+          </div>
         </div>
       </section>
 
