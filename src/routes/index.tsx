@@ -9,7 +9,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { SectionHead, CtaBand } from "@/components/site/Sections";
-import { company, images, services, projects, cases, values, steps } from "@/lib/site-data";
+import { company, services, projects, cases, values, steps, technologies } from "@/lib/site-data";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -113,80 +113,36 @@ function Home() {
         </div>
       </section>
 
-      <section className="border-y bg-surface">
-        <div className="mx-auto max-w-6xl px-5 py-16 sm:py-20">
-          <SectionHead
-            eyebrow="Os nossos serviços"
-            title="Tudo o que a sua empresa precisa, num só parceiro."
-            link={{ to: "/servicos", label: "Todos os serviços" }}
-          />
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {featuredServices.map(({ title, icon: Icon }, index) => (
-              <Link
-                key={title}
-                to="/servicos"
-                hash={`grupo-${index}`}
-                className="group rounded-xl border bg-card p-6 transition-colors hover:border-primary"
-              >
-                <Icon aria-hidden="true" className="h-8 w-8 text-primary" />
-                <h3 className="mt-5 font-bold">{title}</h3>
-                <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary">
-                  Saber mais
-                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                </span>
-              </Link>
+      <section className="technology-band" aria-labelledby="technology-title">
+        <div className="mx-auto max-w-6xl px-5 py-12 sm:py-16">
+          <div className="technology-band-heading">
+            <p className="eyebrow-label">Stack de confiança</p>
+            <h2 id="technology-title">
+              Tecnologias que usamos para transformar ideias em produto.
+            </h2>
+          </div>
+          <div className="technology-cloud" aria-label="Tecnologias usadas pela Cachilúvia">
+            {technologies.map((technology) => (
+              <span key={technology}>{technology}</span>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-5 py-16 sm:py-20">
-        <SectionHead eyebrow="Áreas de foco" title="Onde fazemos a diferença." />
-        <div className="mt-10 grid gap-8 md:grid-cols-2">
-          {[
-            {
-              title: "Software e sistemas empresariais",
-              description:
-                "Facturação, stock, gestão escolar e reservas — sistemas pensados para o contexto angolano.",
-              image: images.retail,
-            },
-            {
-              title: "IA e automação de processos",
-              description:
-                "Assistentes digitais, automação de tarefas e painéis de indicadores para decidir melhor.",
-              image: images.escola,
-            },
-          ].map((item) => (
-            <article key={item.title} className="rounded-xl border p-6">
-              <img
-                src={item.image}
-                alt=""
-                loading="lazy"
-                width={900}
-                height={540}
-                className="aspect-[5/3] w-full rounded-lg object-cover"
-              />
-              <h3 className="mt-6 text-2xl font-bold">{item.title}</h3>
-              <p className="mt-3 leading-relaxed text-muted-foreground">{item.description}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="border-y bg-surface">
-        <div className="mx-auto max-w-6xl px-5 py-16 sm:py-20">
+      <section className="products-section" aria-labelledby="products-title">
+        <div className="mx-auto max-w-6xl px-5 py-16 sm:py-24">
           <SectionHead
-            eyebrow="Casos de sucesso"
-            title="Resultados concretos para os nossos clientes."
-            link={{ to: "/portfolio", label: "Ver mais trabalho" }}
+            eyebrow="Produtos e projectos"
+            title="Soluções digitais feitas para funcionar no mundo real."
+            link={{ to: "/portfolio", label: "Ver todo o portfólio" }}
           />
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
-            {projects.slice(0, 4).map((project) => (
+          <div id="products-title" className="products-grid mt-10">
+            {projects.slice(0, 4).map((project, index) => (
               <Link
                 key={project.slug}
                 to="/portfolio/$slug"
                 params={{ slug: project.slug }}
-                className="group overflow-hidden rounded-xl border bg-card"
+                className={`product-card product-card-${index + 1} group`}
               >
                 <img
                   src={project.img}
@@ -194,17 +150,41 @@ function Home() {
                   loading="lazy"
                   width={1440}
                   height={1024}
-                  className="aspect-[2/1] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                 />
-                <div className="p-6">
-                  <p className="text-xs font-semibold text-primary">{project.tag}</p>
-                  <h3 className="mt-2 text-xl font-bold group-hover:text-primary">
-                    {project.name}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                    {project.desc}
-                  </p>
+                <div className="product-card-overlay">
+                  <p>{project.tag}</p>
+                  <h3>{project.name}</h3>
+                  <span>
+                    Ver projecto <ArrowUpRight aria-hidden="true" />
+                  </span>
                 </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="services-section" aria-labelledby="services-title">
+        <div className="mx-auto max-w-6xl px-5 py-16 sm:py-24">
+          <SectionHead
+            eyebrow="Serviços"
+            title="Da estratégia à execução, criamos sistemas que movem o negócio."
+            link={{ to: "/servicos", label: "Explorar serviços" }}
+          />
+          <div id="services-title" className="services-editorial-grid mt-12">
+            {featuredServices.map(({ title, icon: Icon }, index) => (
+              <Link
+                key={title}
+                to="/servicos"
+                hash={`grupo-${index}`}
+                className="service-editorial-card group"
+              >
+                <span className="service-editorial-number">0{index + 1}</span>
+                <Icon aria-hidden="true" className="service-editorial-icon" />
+                <h3>{title}</h3>
+                <span className="service-editorial-link">
+                  Saber mais <ArrowUpRight aria-hidden="true" />
+                </span>
               </Link>
             ))}
           </div>

@@ -119,15 +119,27 @@ export function FloatingWhatsApp() {
 export function Footer() {
   return (
     <>
-      <footer className="border-t bg-background">
-        <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:grid-cols-3">
+      <footer className="site-footer">
+        <div className="site-footer-cta mx-auto max-w-6xl px-5">
+          <div>
+            <p className="eyebrow-label">Pronto para avançar?</p>
+            <h2>Vamos transformar a próxima ideia num resultado concreto.</h2>
+          </div>
+          <a
+            href={company.calendlyHref}
+            target="_blank"
+            rel="noreferrer"
+            className="site-footer-cta-button"
+          >
+            Book a Call <ArrowUpRight aria-hidden="true" />
+          </a>
+        </div>
+        <div className="site-footer-content mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:grid-cols-3">
           <div>
             <Link to="/" aria-label="Cachilúvia Soluções — Início">
-              <Logo className="h-auto w-56" />
+              <Logo className="site-footer-logo h-auto w-56" />
             </Link>
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
-              {company.description}
-            </p>
+            <p className="mt-4 max-w-xs text-sm leading-relaxed">{company.description}</p>
           </div>
           <div>
             <p className="text-sm font-semibold">Navegação</p>
@@ -143,7 +155,7 @@ export function Footer() {
           </div>
           <div>
             <p className="text-sm font-semibold">Contacto</p>
-            <ul className="mt-4 grid gap-2 text-sm text-muted-foreground">
+            <ul className="mt-4 grid gap-2 text-sm">
               <li>
                 <a href={company.phoneHref} className={footerLinkClass}>
                   +244 {company.phone}
@@ -158,9 +170,10 @@ export function Footer() {
             </ul>
           </div>
         </div>
-        <div className="border-t">
-          <p className="mx-auto max-w-6xl px-5 py-6 text-xs text-muted-foreground">
+        <div className="site-footer-bottom">
+          <p className="mx-auto flex max-w-6xl justify-between gap-4 px-5 py-6 text-xs">
             © {new Date().getFullYear()} {company.name} · Gestão &amp; Negócios, Lda.
+            <span>Luanda · Angola</span>
           </p>
         </div>
       </footer>

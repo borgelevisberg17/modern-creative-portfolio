@@ -8,6 +8,31 @@ import infra from "@/assets/infra.jpg";
 
 export const images = { kwanza, ipc, escola, hotel, retail, training, infra };
 
+export const technologies = [
+  "C# / .NET",
+  ".NET MAUI",
+  "Blazor",
+  "TypeScript",
+  "JavaScript",
+  "Python",
+  "Node.js",
+  "Express.js",
+  "Flask",
+  "PHP",
+  "React",
+  "SQLite",
+  "MySQL",
+  "Firebase",
+  "Supabase",
+  "Git / GitHub",
+  "Linux",
+  "Docker",
+  "Telegram API",
+  "Discord API",
+  "Gemini API",
+  "OpenAI API",
+];
+
 export type Service = {
   id: string;
   n: string;
