@@ -117,64 +117,104 @@ export function FloatingWhatsApp() {
 }
 
 export function Footer() {
+  const footerServices = [
+    "Software & Aplicações",
+    "Websites & Landing Pages",
+    "IA, Automação & Dados",
+    "Cloud & Alojamento",
+  ];
+  const footerFocus = ["Tecnologia", "Gestão", "Cibersegurança", "Formação"];
+  const footerResources = ["Portfólio", "Sobre Nós", "Como trabalhamos", "Contacto"];
+
   return (
     <>
-      <footer className="site-footer">
-        <div className="site-footer-cta mx-auto max-w-6xl px-5">
-          <div>
-            <p className="eyebrow-label">Pronto para avançar?</p>
-            <h2>Vamos transformar a próxima ideia num resultado concreto.</h2>
+      <footer className="site-footer site-footer-reference">
+        <div className="site-footer-reference-inner mx-auto max-w-6xl px-5">
+          <div className="site-footer-talk">
+            <h2>Let&apos;s talk!</h2>
+            <a
+              href={company.calendlyHref}
+              target="_blank"
+              rel="noreferrer"
+              className="site-footer-talk-button"
+            >
+              Contact us <ArrowUpRight aria-hidden="true" />
+            </a>
           </div>
-          <a
-            href={company.calendlyHref}
-            target="_blank"
-            rel="noreferrer"
-            className="site-footer-cta-button"
-          >
-            Book a Call <ArrowUpRight aria-hidden="true" />
-          </a>
-        </div>
-        <div className="site-footer-content mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:grid-cols-3">
-          <div>
-            <Link to="/" aria-label="Cachilúvia Soluções — Início">
-              <Logo className="site-footer-logo h-auto w-56" />
-            </Link>
-            <p className="mt-4 max-w-xs text-sm leading-relaxed">{company.description}</p>
-          </div>
-          <div>
-            <p className="text-sm font-semibold">Navegação</p>
-            <ul className="mt-4 grid gap-2">
-              {nav.map((item) => (
-                <li key={item.to}>
-                  <Link to={item.to} className={footerLinkClass}>
-                    {item.label}
-                  </Link>
-                </li>
+          <div className="site-footer-columns">
+            <div>
+              <h3>Company</h3>
+              <Link to="/sobre" className={footerLinkClass}>
+                About
+              </Link>
+              <Link to="/portfolio" className={footerLinkClass}>
+                Work
+              </Link>
+              <Link to="/sobre#valores" className={footerLinkClass}>
+                Values
+              </Link>
+              <Link to="/contacto" className={footerLinkClass}>
+                Contact
+              </Link>
+            </div>
+            <div>
+              <h3>Services</h3>
+              {footerServices.map((item) => (
+                <Link key={item} to="/servicos" className={footerLinkClass}>
+                  {item}
+                </Link>
               ))}
-            </ul>
-          </div>
-          <div>
-            <p className="text-sm font-semibold">Contacto</p>
-            <ul className="mt-4 grid gap-2 text-sm">
-              <li>
-                <a href={company.phoneHref} className={footerLinkClass}>
-                  +244 {company.phone}
-                </a>
-              </li>
-              <li>
-                <a href={`mailto:${company.email}`} className={footerLinkClass}>
-                  {company.email}
-                </a>
-              </li>
-              <li>{company.location}</li>
-            </ul>
+            </div>
+            <div>
+              <h3>Focus</h3>
+              {footerFocus.map((item) => (
+                <Link key={item} to="/servicos" className={footerLinkClass}>
+                  {item}
+                </Link>
+              ))}
+            </div>
+            <div>
+              <h3>Resources</h3>
+              {footerResources.map((item) => (
+                <Link
+                  key={item}
+                  to={
+                    item === "Portfólio"
+                      ? "/portfolio"
+                      : item === "Sobre Nós"
+                        ? "/sobre"
+                        : item === "Contacto"
+                          ? "/contacto"
+                          : "/servicos"
+                  }
+                  className={footerLinkClass}
+                >
+                  {item}
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
-        <div className="site-footer-bottom">
-          <p className="mx-auto flex max-w-6xl justify-between gap-4 px-5 py-6 text-xs">
-            © {new Date().getFullYear()} {company.name} · Gestão &amp; Negócios, Lda.
-            <span>Luanda · Angola</span>
-          </p>
+        <div className="site-footer-reference-bottom mx-auto max-w-6xl px-5">
+          <span>{company.name} © 2026</span>
+          <a href={`mailto:${company.email}`} className={footerLinkClass}>
+            Privacy &amp; contact
+          </a>
+          <span>{company.location}</span>
+          <a href={company.phoneHref} className={footerLinkClass}>
+            +244 {company.phone}
+          </a>
+          <div className="site-footer-socials" aria-label="Contactos rápidos">
+            <a href={company.whatsappHref} target="_blank" rel="noreferrer" aria-label="WhatsApp">
+              WA
+            </a>
+            <a href={`mailto:${company.email}`} aria-label="Email">
+              @
+            </a>
+            <a href={company.calendlyHref} target="_blank" rel="noreferrer" aria-label="Calendly">
+              ↗
+            </a>
+          </div>
         </div>
       </footer>
       <FloatingWhatsApp />
