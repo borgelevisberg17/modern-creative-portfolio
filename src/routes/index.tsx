@@ -116,13 +116,18 @@ function Home() {
       <section className="technology-band" aria-labelledby="technology-title">
         <div className="mx-auto max-w-6xl px-5 py-12 sm:py-16">
           <div className="technology-band-heading">
-            <p className="eyebrow-label">Stack de confiança</p>
+            <p className="eyebrow-label">Tecnologias que usamos</p>
             <h2 id="technology-title">
-              Tecnologias que usamos para transformar ideias em produto.
+              Ferramentas certas para criar produtos digitais sólidos.
             </h2>
           </div>
+          <div className="technology-wordmarks" aria-hidden="true">
+            {technologies.slice(0, 8).map((technology) => (
+              <span key={technology}>{technology}</span>
+            ))}
+          </div>
           <div className="technology-cloud" aria-label="Tecnologias usadas pela Cachilúvia">
-            {technologies.map((technology) => (
+            {technologies.slice(8).map((technology) => (
               <span key={technology}>{technology}</span>
             ))}
           </div>
@@ -132,12 +137,12 @@ function Home() {
       <section className="products-section" aria-labelledby="products-title">
         <div className="mx-auto max-w-6xl px-5 py-16 sm:py-24">
           <SectionHead
-            eyebrow="Produtos e projectos"
+            eyebrow="Produtos e projetos"
             title="Soluções digitais feitas para funcionar no mundo real."
             link={{ to: "/portfolio", label: "Ver todo o portfólio" }}
           />
           <div id="products-title" className="products-grid mt-10">
-            {projects.slice(0, 4).map((project, index) => (
+            {projects.slice(0, 3).map((project, index) => (
               <Link
                 key={project.slug}
                 to="/portfolio/$slug"
@@ -155,7 +160,7 @@ function Home() {
                   <p>{project.tag}</p>
                   <h3>{project.name}</h3>
                   <span>
-                    Ver projecto <ArrowUpRight aria-hidden="true" />
+                    Ver projeto <ArrowUpRight aria-hidden="true" />
                   </span>
                 </div>
               </Link>
