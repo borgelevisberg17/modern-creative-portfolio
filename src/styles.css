@@ -1454,3 +1454,130 @@
     flex-direction: column;
   }
 }
+
+
+/* Responsive refinements: viewport-aware hero, technology wordmarks and footer socials. */
+@media (min-width: 941px) {
+  .reference-hero {
+    min-height: calc(100svh - 88px);
+    min-height: calc(100dvh - 88px);
+  }
+  .reference-hero-copy {
+    padding-top: clamp(112px, 17svh, 190px);
+    padding-bottom: clamp(24px, 4svh, 42px);
+  }
+  .reference-portrait {
+    max-height: calc(100dvh - 96px);
+  }
+}
+@media (min-width: 561px) and (max-width: 940px) {
+  .reference-hero {
+    min-height: max(760px, calc(100svh - 88px));
+    min-height: max(760px, calc(100dvh - 88px));
+  }
+  .reference-hero-copy {
+    padding-top: clamp(118px, 16svh, 152px);
+    padding-bottom: 32px;
+  }
+  .reference-portrait {
+    max-height: 66svh;
+    object-fit: contain;
+  }
+}
+.technology-wordmarks {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  margin-top: 2.5rem;
+  padding-block: 1.4rem;
+  border-block: 1px solid #dce5f0;
+}
+.technology-wordmarks span {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  color: #68768b;
+  font-size: clamp(.9rem, 1.6vw, 1.35rem);
+  font-weight: 800;
+  letter-spacing: -.045em;
+  text-align: center;
+  overflow-wrap: anywhere;
+  transition: color 180ms ease, transform 180ms ease;
+}
+.technology-wordmarks span:nth-child(3n + 1) {
+  font-weight: 700;
+  letter-spacing: -.06em;
+}
+.technology-wordmarks span:hover {
+  color: #1457b7;
+  transform: translateY(-2px);
+}
+.technology-band > div,
+.products-section > div {
+  position: relative;
+  z-index: 1;
+}
+.site-footer-socials {
+  flex-wrap: wrap;
+  gap: .55rem;
+}
+.site-footer-socials a {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+}
+.site-footer-socials a svg {
+  display: block;
+  width: 19px;
+  height: 19px;
+  fill: currentColor;
+  stroke: none;
+}
+.site-footer-socials a[aria-label="Instagram"] svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+.site-footer-socials a[aria-label="Instagram"] .social-icon-fill {
+  fill: currentColor;
+  stroke: none;
+}
+.site-footer-socials a:focus-visible {
+  outline: 3px solid #1476de;
+  outline-offset: 3px;
+}
+@media (max-width: 900px) {
+  .site-footer-reference-bottom {
+    align-items: center;
+  }
+}
+@media (max-width: 560px) {
+  .reference-hero {
+    min-height: 920px;
+  }
+  .reference-hero-copy {
+    padding-top: 126px;
+  }
+  .technology-wordmarks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .6rem 1rem;
+    margin-top: 1.5rem;
+    padding-block: 1rem;
+  }
+  .technology-wordmarks span {
+    min-height: 38px;
+    font-size: .95rem;
+  }
+  .site-footer-socials {
+    width: 100%;
+    gap: .65rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .technology-wordmarks span {
+    transition: none;
+  }
+}
