@@ -1784,3 +1784,77 @@
     transition: none;
   }
 }
+
+
+/* Reliable seamless looping tracks: duplicated groups have identical widths. */
+.technology-marquee {
+  display: block;
+  isolation: isolate;
+}
+.technology-marquee-track {
+  display: flex;
+  flex-wrap: nowrap;
+  width: max-content;
+  animation: technology-marquee-loop 48s linear infinite;
+  transform: translate3d(0, 0, 0);
+}
+.technology-marquee-group {
+  width: max-content;
+}
+@keyframes technology-marquee-loop {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+/* Projects run as a continuous carousel; each repeated group is a seamless copy. */
+.projects-panorama {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  scroll-snap-type: none;
+  scrollbar-width: none;
+  mask-image: linear-gradient(90deg, transparent, #000 2%, #000 98%, transparent);
+}
+.projects-panorama::-webkit-scrollbar {
+  display: none;
+}
+.projects-panorama-track {
+  display: flex;
+  flex-wrap: nowrap;
+  width: max-content;
+  animation: projects-panorama-loop 42s linear infinite;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+}
+.projects-panorama-group {
+  display: flex;
+  flex: 0 0 auto;
+  width: max-content;
+}
+.projects-panorama:hover .projects-panorama-track,
+.projects-panorama:focus-within .projects-panorama-track {
+  animation-play-state: paused;
+}
+@keyframes projects-panorama-loop {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+@media (max-width: 760px) {
+  .projects-panorama-track {
+    animation-duration: 34s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .technology-marquee-track,
+  .projects-panorama-track {
+    animation: none;
+    transform: none;
+  }
+  .projects-panorama {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+  .projects-panorama-group {
+    scroll-snap-align: start;
+  }
+}
