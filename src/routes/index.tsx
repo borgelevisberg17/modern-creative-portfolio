@@ -121,7 +121,7 @@ function Home() {
               Ferramentas certas para criar produtos digitais sólidos.
             </h2>
           </div>
-          <div className="technology-wordmarks" aria-hidden="true">
+          <div className="technology-wordmarks" aria-label="Principais tecnologias">
             {technologies.slice(0, 8).map((technology) => (
               <span key={technology}>{technology}</span>
             ))}
