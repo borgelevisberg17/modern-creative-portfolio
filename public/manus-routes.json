@@ -1,0 +1,1 @@
+{"routes":[{"path":"/","title":"Início"},{"path":"/servicos","title":"Serviços"},{"path":"/portfolio","title":"Projetos"},{"path":"/portfolio/:slug","title":"Projeto"},{"path":"/sobre","title":"Sobre Nós"},{"path":"/contacto","title":"Contacto"},{"path":"/precos","title":"Preços"}]}
