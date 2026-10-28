@@ -172,7 +172,6 @@ function Home() {
             </Link>
           ))}
         </div>
-        </div>
       </section>
 
       <section className="services-section" aria-labelledby="services-title">
