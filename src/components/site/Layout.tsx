@@ -1,5 +1,6 @@
+import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { company } from "@/lib/site-data";
 
 const nav = [
@@ -25,17 +26,75 @@ export function Logo({ className = "" }: { className?: string }) {
 const footerLinkClass = "site-footer-link";
 
 export function Header() {
+  const [open, setOpen] = useState(false);
+
   return (
     <header className="reference-header">
       <div className="reference-header-inner">
         <Link to="/" aria-label="Cachilúvia Soluções — Início" className="reference-brand">
           <Logo className="reference-logo" />
         </Link>
-        <Link to="/contacto" className="reference-header-cta">
-          <span>Book a Call</span>
-          <ArrowUpRight aria-hidden="true" />
-        </Link>
+
+        <nav aria-label="Navegação principal" className="reference-nav">
+          {nav.map((item) => (
+            <Link
+              key={item.to}
+              to={item.to}
+              className="reference-nav-link"
+              activeProps={{ className: "reference-nav-link is-active" }}
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="reference-header-actions">
+          <a
+            href={company.calendlyHref}
+            className="reference-header-cta"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <span>Book a Call</span>
+            <ArrowUpRight aria-hidden="true" />
+          </a>
+        </div>
+
+        <button
+          type="button"
+          className="reference-menu-button"
+          onClick={() => setOpen((value) => !value)}
+          aria-label={open ? "Fechar menu" : "Abrir menu"}
+          aria-expanded={open}
+          aria-controls="mobile-nav"
+        >
+          {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+        </button>
       </div>
+
+      {open && (
+        <nav id="mobile-nav" aria-label="Navegação móvel" className="reference-mobile-nav">
+          {nav.map((item) => (
+            <Link
+              key={item.to}
+              to={item.to}
+              onClick={() => setOpen(false)}
+              className="reference-mobile-link"
+            >
+              {item.label}
+            </Link>
+          ))}
+          <a
+            href={company.calendlyHref}
+            onClick={() => setOpen(false)}
+            className="reference-mobile-cta"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Book a Call <ArrowUpRight aria-hidden="true" />
+          </a>
+        </nav>
+      )}
     </header>
   );
 }

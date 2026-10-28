@@ -61,7 +61,7 @@ function Home() {
 
         <img
           className="reference-portrait"
-          src="/cachiluvia-hero-cutout.png"
+          src="/cachiluvia-hero-cutout-natural.png"
           alt="Equipa Cachilúvia Soluções: profissionais de tecnologia e gestão"
           width={1400}
           height={1123}
@@ -89,9 +89,14 @@ function Home() {
             <span>IDEIAS QUE SE TORNAM RESULTADOS</span>
           </p>
           <div className="reference-hero-actions">
-            <Link to="/contacto" className="reference-primary-button">
+            <a
+              href={company.calendlyHref}
+              className="reference-primary-button"
+              target="_blank"
+              rel="noreferrer"
+            >
               Book a Call <ArrowRight aria-hidden="true" />
-            </Link>
+            </a>
             <Link to="/portfolio" className="reference-secondary-button">
               Ver projetos
             </Link>
