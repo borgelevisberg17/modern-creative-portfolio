@@ -1845,16 +1845,13 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .technology-marquee-track,
+  /* Keep the requested infinite carousels active, but move them more slowly. */
+  .technology-marquee-track {
+    animation-duration: 90s;
+    animation-play-state: running;
+  }
   .projects-panorama-track {
-    animation: none;
-    transform: none;
-  }
-  .projects-panorama {
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-  }
-  .projects-panorama-group {
-    scroll-snap-align: start;
+    animation-duration: 75s;
+    animation-play-state: running;
   }
 }
