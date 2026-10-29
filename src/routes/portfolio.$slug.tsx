@@ -1,5 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { ProductCard, BrowserFrame, brandVars } from "@/components/site/ProductCard";
 import { CtaBand } from "@/components/site/Sections";
 import { projects, company } from "@/lib/site-data";
 
@@ -15,7 +16,7 @@ export const Route = createFileRoute("/portfolio/$slug")({
     return { meta: [
       { title }, { name: "description", content: p?.desc ?? "Projecto da Cachilúvia Soluções." },
       { property: "og:title", content: title }, { property: "og:description", content: p?.desc ?? "Projecto da Cachilúvia Soluções." },
-      { property: "og:type", content: "article" }, { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:type", content: "article" }, ...(p ? [{ property: "og:image", content: p.img }, { name: "twitter:image", content: p.img }] : []), { name: "twitter:card", content: "summary_large_image" },
     ] };
   },
   notFoundComponent: () => (
@@ -33,37 +34,48 @@ function Project() {
   const demoHref = p.demoHref ?? `${company.whatsappHref}?text=${encodeURIComponent(`Olá, gostaria de saber mais sobre o projecto ${p.name}.`)}`;
 
   return <>
-    {/* ─── 1. Apresentação ─── */}
-    <section className="mx-auto max-w-6xl px-5 py-12 sm:py-16">
-      <Link to="/portfolio" className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
-        <ArrowLeft className="h-4 w-4" />
-        Portfólio
-      </Link>
-      <p className="mt-10 text-xs font-semibold uppercase tracking-widest text-primary">{p.tag}</p>
-      <h1 className="mt-3 text-4xl font-extrabold leading-[1.05] sm:text-6xl" style={{ letterSpacing: "-0.05em" }}>{p.name}</h1>
-      {p.problem && (
-        <div className="mt-6 project-problem-block">
-          <p className="project-problem-label">O desafio</p>
-          <p className="project-problem-text">{p.problem}</p>
+    {/* ─── 1. Apresentação com cores da marca ─── */}
+    <section className="product-hero" style={brandVars(p)}>
+      <div className="mx-auto max-w-6xl px-5 pt-10 sm:pt-14">
+        <Link to="/portfolio" className="inline-flex items-center gap-1.5 text-sm font-medium product-hero-muted hover:opacity-100">
+          <ArrowLeft className="h-4 w-4" /> Portfólio
+        </Link>
+        <p className="mt-10 text-xs font-semibold uppercase tracking-widest product-hero-muted">{p.tag}</p>
+        <h1 className="mt-3 max-w-4xl text-4xl font-extrabold leading-[1.05] sm:text-6xl" style={{ letterSpacing: "-0.05em" }}>{p.name}</h1>
+        <p className="mt-6 max-w-2xl text-lg leading-relaxed product-hero-muted">{p.desc}</p>
+        <div className="mt-6 flex flex-wrap gap-2">
+          {p.services.map(s => <span key={s} className="product-hero-chip">{s}</span>)}
         </div>
-      )}
-      <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">{p.desc}</p>
-      <div className="mt-6 flex flex-wrap gap-2">
-        {p.stack.map(s => (
-          <span key={s} className="rounded-full border border-primary/20 bg-primary/5 px-3 py-1 text-xs font-semibold text-primary">{s}</span>
-        ))}
+        <div className="mt-8 flex flex-wrap gap-3">
+          {p.liveUrl && (
+            <a href={p.liveUrl} target="_blank" rel="noreferrer" className="product-hero-cta">
+              Visitar site <ArrowUpRight className="h-4 w-4" />
+            </a>
+          )}
+          <a href={demoHref} target="_blank" rel="noreferrer" className="product-hero-cta product-hero-cta-ghost">
+            Pedir demonstração
+          </a>
+        </div>
+        <div className="mt-12 sm:mt-16">
+          <BrowserFrame project={p} eager />
+        </div>
       </div>
     </section>
 
-    {/* ─── 2. Imagem principal ─── */}
-    <section className="mx-auto max-w-6xl px-5 pb-12">
-      <img
-        src={p.img}
-        alt={`Interface do ${p.name}`}
-        width={1440}
-        height={1024}
-        className="aspect-[16/9] w-full rounded-2xl border object-cover shadow-lg"
-      />
+    {/* ─── 2. Ficha e desafio ─── */}
+    <section className="mx-auto max-w-6xl px-5 py-16">
+      <dl className="product-facts border-b pb-10">
+        <div><dt>Cliente</dt><dd>{p.client}</dd></div>
+        <div><dt>Ano</dt><dd>{p.year}</dd></div>
+        <div><dt>Serviços</dt><dd>{p.services.join(", ")}</dd></div>
+        <div><dt>Tecnologia</dt><dd>{p.stack.join(", ")}</dd></div>
+      </dl>
+      {p.problem && (
+        <div className="mt-10 grid gap-6 md:grid-cols-[1fr_2fr]">
+          <p className="eyebrow-decorated">O desafio</p>
+          <p className="text-2xl font-semibold leading-snug">{p.problem}</p>
+        </div>
+      )}
     </section>
 
     {/* ─── 3. Funcionalidades e benefícios ─── */}
@@ -83,17 +95,6 @@ function Project() {
         </div>
       </section>
     )}
-
-    {/* ─── 4. Stack tecnológica ─── */}
-    <section className="mx-auto max-w-6xl px-5 py-16">
-      <p className="eyebrow-decorated">Tecnologias</p>
-      <h2 className="mt-5 text-2xl font-bold leading-tight">Stack utilizada.</h2>
-      <div className="mt-8 flex flex-wrap gap-3">
-        {p.stack.map(s => (
-          <span key={s} className="rounded-xl border border-primary/20 bg-primary/5 px-4 py-2 text-sm font-semibold text-primary">{s}</span>
-        ))}
-      </div>
-    </section>
 
     {/* ─── 5. CTA demonstração ─── */}
     <section className="px-5 pb-16">
@@ -130,26 +131,8 @@ function Project() {
         <div className="mx-auto max-w-6xl px-5 py-16">
           <p className="eyebrow-decorated">Portfólio</p>
           <h2 className="mt-5 text-2xl font-bold">Outros projectos.</h2>
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
-            {others.map(o => (
-              <Link
-                key={o.slug}
-                to="/portfolio/$slug"
-                params={{ slug: o.slug }}
-                className="portfolio-card group overflow-hidden rounded-xl border bg-card"
-              >
-                <div className="portfolio-card-image-wrap">
-                  <img src={o.img} alt="" loading="lazy" width={1440} height={1024} />
-                </div>
-                <div className="p-5 flex items-center justify-between">
-                  <div>
-                    <p className="text-xs font-semibold text-primary">{o.tag}</p>
-                    <h3 className="mt-1 font-bold group-hover:text-primary transition-colors">{o.name}</h3>
-                  </div>
-                  <ArrowUpRight className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors flex-shrink-0" />
-                </div>
-              </Link>
-            ))}
+          <div className="mt-8 product-grid">
+            {others.map(o => <ProductCard key={o.slug} project={o} />)}
           </div>
         </div>
       </section>
