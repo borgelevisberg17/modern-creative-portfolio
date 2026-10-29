@@ -1,3 +1,10 @@
+import shotKwanza from "@/assets/shot-kwanzafiscal.jpg.asset.json";
+import shotVendora from "@/assets/shot-vendora.jpg.asset.json";
+import shotAequitas from "@/assets/shot-aequitas.jpg.asset.json";
+import shotCasi from "@/assets/shot-casicamacupa.jpg.asset.json";
+import shotIpc from "@/assets/shot-ipcbook.jpg.asset.json";
+import shotKutala from "@/assets/shot-kutala.jpg.asset.json";
+import shotNanda from "@/assets/shot-nandadezincourt.jpg.asset.json";
 import kwanza from "@/assets/project-kwanzafiscal.jpg";
 import ipc from "@/assets/project-ipcbooks.jpg";
 import escola from "@/assets/project-escola.jpg";
@@ -351,99 +358,133 @@ export type Project = {
   slug: string;
   name: string;
   tag: string;
+  client: string;
+  year: string;
   img: string;
+  /** Brand colours of the product, used for its showcase panel. */
+  brand: { bg: string; fg: string; accent: string };
   desc: string;
   stack: string[];
+  services: string[];
   problem?: string;
   benefits?: string[];
+  liveUrl?: string;
   demoHref?: string;
 };
+
+const wa = (t: string) => `https://wa.me/244936370703?text=${encodeURIComponent(t)}`;
 
 export const projects: Project[] = [
   {
     slug: "kwanzafiscal",
     name: "KwanzaFiscal",
-    tag: "Produto próprio · SaaS",
-    img: kwanza,
-    desc: "Plataforma de gestão empresarial com facturação, vendas, tesouraria e fluxo de caixa pensada para o contexto angolano.",
+    tag: "Produto próprio · SaaS de facturação",
+    client: "Produto Cachilúvia",
+    year: "2026",
+    img: shotKwanza.url,
+    brand: { bg: "#0b1f4d", fg: "#ffffff", accent: "#60b4ff" },
+    desc: "Facturação, POS, stock, tesouraria e relatórios ligados numa única plataforma feita para a realidade fiscal das empresas angolanas.",
     stack: ["React", "Node", "PostgreSQL", "Cloud"],
-    problem: "Gestão empresarial feita em folhas de cálculo, sem visibilidade financeira nem controlo de tesouraria.",
-    benefits: [
-      "Facturação digital integrada",
-      "Controlo de tesouraria em tempo real",
-      "Dashboard de indicadores financeiros",
-      "Suporte multi-empresa",
-      "Relatórios automáticos exportáveis",
-    ],
-    demoHref: "https://wa.me/244936370703?text=Ol%C3%A1%2C+gostaria+de+ver+uma+demonstra%C3%A7%C3%A3o+do+KwanzaFiscal.",
+    services: ["Produto SaaS", "UX/UI", "Desenvolvimento"],
+    problem: "Empresas a gerir vendas, facturas e caixa em ferramentas soltas, sem visão consolidada nem conformidade AGT.",
+    benefits: ["Facturação certificada e AGT", "POS de balcão e sala", "Stock e tesouraria em tempo real", "Multi-empresa", "Relatórios exportáveis"],
+    liveUrl: "https://kwanzafiscal.com",
+    demoHref: wa("Olá, gostaria de ver uma demonstração do KwanzaFiscal."),
   },
   {
-    slug: "ipcbooks",
-    name: "IPCBooks",
-    tag: "Produto próprio · Offline-first",
-    img: ipc,
-    desc: "Sistema de gestão de biblioteca com armazenamento local e funcionamento offline para livros e utilizadores.",
-    stack: ["PWA", "IndexedDB", "Sync"],
-    problem: "Gestão de biblioteca 100% manual, sem sistema, sem histórico fiável de empréstimos.",
-    benefits: [
-      "Catálogo digital de livros e recursos",
-      "Pesquisa rápida por título, autor ou categoria",
-      "Funcionamento offline sem dependência de internet",
-      "Histórico completo de empréstimos",
-      "Relatórios de utilização da biblioteca",
-    ],
-    demoHref: "https://wa.me/244936370703?text=Ol%C3%A1%2C+gostaria+de+ver+uma+demonstra%C3%A7%C3%A3o+do+IPCBooks.",
+    slug: "vendora",
+    name: "Vendora",
+    tag: "Produto próprio · Vendas com IA",
+    client: "Produto Cachilúvia",
+    year: "2026",
+    img: shotVendora.url,
+    brand: { bg: "#1f2a26", fg: "#f4efe6", accent: "#e8743b" },
+    desc: "Sistema de venda com agentes de IA que coordenam marketing, vendas e análise em Facebook, Instagram, WhatsApp e site, sobre uma base de dados partilhada.",
+    stack: ["IA", "Agentes", "WhatsApp API", "PostgreSQL"],
+    services: ["Inteligência artificial", "Produto SaaS", "UX/UI"],
+    problem: "Pequenos negócios a vender em vários canais ao mesmo tempo, sem tempo para responder, publicar e acompanhar encomendas.",
+    benefits: ["Orquestrador de IA com agentes especializados", "Canais ligados: Facebook, Instagram, WhatsApp e site", "Encomendas e clientes numa base única", "Regras e permissões controladas", "Métricas de vendas em tempo real"],
+    demoHref: wa("Olá, gostaria de ver uma demonstração do Vendora."),
   },
   {
-    slug: "escola",
-    name: "Gestão Escolar",
-    tag: "Educação",
-    img: escola,
-    desc: "Registo de estudantes, pagamentos de propinas, gestão académica e calendário para instituições de ensino.",
-    stack: ["Web", "Mobile", "Pagamentos"],
-    problem: "Cobranças de propinas manuais, registos em papel e falta de comunicação com encarregados.",
-    benefits: [
-      "Registo e gestão de estudantes",
-      "Cobranças de propinas automatizadas",
-      "Portal do encarregado de educação",
-      "Calendário académico integrado",
-      "Relatórios financeiros e académicos",
-    ],
-    demoHref: "https://wa.me/244936370703?text=Ol%C3%A1%2C+gostaria+de+saber+mais+sobre+o+Sistema+de+Gest%C3%A3o+Escolar.",
+    slug: "aequitas",
+    name: "Aequitas",
+    tag: "Produto próprio · Gestão financeira",
+    client: "Produto Cachilúvia",
+    year: "2026",
+    img: shotAequitas.url,
+    brand: { bg: "#14110d", fg: "#ffffff", accent: "#e0a54a" },
+    desc: "Controlo financeiro, tesouraria e contabilidade com funcionamento offline e multi-moeda — uma posição clara para cada decisão.",
+    stack: ["PWA", "Offline-first", "Multi-moeda"],
+    services: ["Produto SaaS", "UX/UI", "Desenvolvimento"],
+    problem: "Gestores sem uma visão fiável da posição financeira, sobretudo quando a internet falha.",
+    benefits: ["Tesouraria e contabilidade integradas", "100% funcional offline", "Multi-moeda (AKZ, USD, EUR)", "Planos ilimitados de contas", "Relatórios para decisão"],
+    liveUrl: "https://aequitas.cachiluvia.com",
+    demoHref: wa("Olá, gostaria de saber mais sobre o Aequitas."),
   },
   {
-    slug: "hotel",
-    name: "Reservas & Alojamento",
-    tag: "Hotelaria e imobiliário",
-    img: hotel,
-    desc: "Gestão de reservas, quartos, imóveis, arrendamentos, clientes e pagamentos num único painel.",
-    stack: ["SaaS", "Calendário", "Relatórios"],
-    problem: "Reservas geridas por telefone e caderno, sem visibilidade sobre disponibilidade ou pagamentos.",
-    benefits: [
-      "Painel de reservas e disponibilidade em tempo real",
-      "Gestão de quartos, imóveis e arrendamentos",
-      "Histórico de clientes e pagamentos",
-      "Calendário visual integrado",
-      "Relatórios de ocupação e receita",
-    ],
-    demoHref: "https://wa.me/244936370703?text=Ol%C3%A1%2C+gostaria+de+saber+mais+sobre+o+sistema+de+Reservas+e+Alojamento.",
+    slug: "sigav-casi-camacupa",
+    name: "SIGAV — CASI Camacupa",
+    tag: "Sector público · Acção social",
+    client: "Centro de Acção Social Integrado de Camacupa",
+    year: "2025",
+    img: shotCasi.url,
+    brand: { bg: "#f3ede4", fg: "#2a1d12", accent: "#ea6a1a" },
+    desc: "Sistema Integrado de Gestão e Assistência ao Vulnerável para o CASI de Camacupa, no Bié: registo de beneficiários, apoios e relatórios.",
+    stack: ["React", "Vercel", "Base de dados"],
+    services: ["Sistema à medida", "UX/UI", "Formação"],
+    problem: "Registos de beneficiários e apoios em papel, sem histórico nem relatórios para a direcção.",
+    benefits: ["Cadastro de beneficiários vulneráveis", "Registo de apoios e atendimentos", "Acesso restrito por perfil", "Relatórios para a administração", "Histórico pesquisável"],
+    liveUrl: "https://casicamacupa.vercel.app",
+    demoHref: wa("Olá, gostaria de saber mais sobre o SIGAV."),
   },
   {
-    slug: "retail",
-    name: "POS & Stock",
-    tag: "Comércio",
-    img: retail,
-    desc: "Ponto de venda, gestão de stock, clientes e fornecedores para lojas e retalho.",
-    stack: ["POS", "Inventário", "Facturação"],
-    problem: "Vendas registadas manualmente, stock sem controlo e roturas frequentes.",
-    benefits: [
-      "Ponto de venda rápido e intuitivo",
-      "Controlo de stock com alertas automáticos",
-      "Gestão de clientes e fornecedores",
-      "Facturação e emissão de recibos",
-      "Relatórios de vendas e inventário",
-    ],
-    demoHref: "https://wa.me/244936370703?text=Ol%C3%A1%2C+gostaria+de+saber+mais+sobre+o+sistema+POS+%26+Stock.",
+    slug: "ipcbook",
+    name: "IPCbook",
+    tag: "Educação · App de biblioteca",
+    client: "Instituto Politécnico",
+    year: "2025",
+    img: shotIpc.url,
+    brand: { bg: "#23222e", fg: "#ffffff", accent: "#f47b20" },
+    desc: "App moderna de biblioteca escolar: os estudantes encontram, reservam e gerem livros de forma simples, no telemóvel.",
+    stack: ["Mobile", "PWA", "Sync"],
+    services: ["App móvel", "Landing page", "UX/UI"],
+    problem: "Biblioteca gerida à mão, sem catálogo digital nem controlo de empréstimos.",
+    benefits: ["Catálogo com +5000 livros", "Reserva pelo telemóvel", "Funciona offline", "Histórico de empréstimos", "Avaliação 4.9/5 dos utilizadores"],
+    liveUrl: "https://ipcbook-landing-page.vercel.app",
+    demoHref: wa("Olá, gostaria de ver uma demonstração do IPCbook."),
+  },
+  {
+    slug: "kutala",
+    name: "Kutala Business Corporation",
+    tag: "Identidade digital · Website",
+    client: "Kutala Business Corporation",
+    year: "2026",
+    img: shotKutala.url,
+    brand: { bg: "#13284d", fg: "#ffffff", accent: "#e3b23c" },
+    desc: "Design e website do ecossistema empresarial Kutala: serviços, moda, catálogo e encomendas numa presença digital moderna.",
+    stack: ["Web design", "Netlify", "WhatsApp"],
+    services: ["Design", "Website", "Branding"],
+    problem: "Grupo com várias áreas de negócio sem uma presença digital que as apresentasse de forma unificada.",
+    benefits: ["Identidade visual premium", "Catálogo e encomendas", "Contacto directo por WhatsApp", "Totalmente responsivo", "Secções por área de negócio"],
+    liveUrl: "https://kutala.netlify.app",
+    demoHref: wa("Olá, gostaria de um website como o da Kutala."),
+  },
+  {
+    slug: "fernanda-dezincourt",
+    name: "Fernanda Dezincourt",
+    tag: "Marca pessoal · Website",
+    client: "Fernanda Dezincourt, professora",
+    year: "2025",
+    img: shotNanda.url,
+    brand: { bg: "#2f5a3c", fg: "#ffffff", accent: "#f2c230" },
+    desc: "Website de marca pessoal para uma professora de português para estrangeiros, com agendamento de aulas e CV.",
+    stack: ["Web design", "Netlify"],
+    services: ["Website", "Marca pessoal", "UX/UI"],
+    problem: "Profissional independente sem um canal próprio para mostrar experiência e captar alunos.",
+    benefits: ["Agendamento de aulas por WhatsApp", "Download do CV", "Secções de formação e experiência", "Design elegante e responsivo"],
+    liveUrl: "https://nandadezincourt.netlify.app",
+    demoHref: wa("Olá, gostaria de um website de marca pessoal."),
   },
 ];
 
