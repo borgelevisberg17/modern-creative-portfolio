@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { company } from "@/lib/site-data";
@@ -27,9 +27,17 @@ const footerLinkClass = "site-footer-link";
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handler = () => setScrolled(window.scrollY > 20);
+    window.addEventListener("scroll", handler, { passive: true });
+    handler();
+    return () => window.removeEventListener("scroll", handler);
+  }, []);
 
   return (
-    <header className="reference-header">
+    <header className={`reference-header${scrolled ? " reference-header-scrolled" : ""}`}>
       <div className="reference-header-inner">
         <Link to="/" aria-label="Cachilúvia Soluções — Início" className="reference-brand">
           <Logo className="reference-logo" />
@@ -55,7 +63,7 @@ export function Header() {
             target="_blank"
             rel="noreferrer"
           >
-            <span>Book a Call</span>
+            <span>Marcar Reunião</span>
             <ArrowUpRight aria-hidden="true" />
           </a>
         </div>
@@ -91,7 +99,7 @@ export function Header() {
             target="_blank"
             rel="noreferrer"
           >
-            Book a Call <ArrowUpRight aria-hidden="true" />
+            Marcar Reunião <ArrowUpRight aria-hidden="true" />
           </a>
         </nav>
       )}
@@ -144,33 +152,21 @@ export function Footer() {
           <div className="site-footer-columns">
             <div>
               <h3>Empresa</h3>
-              <Link to="/sobre" className={footerLinkClass}>
-                Sobre nós
-              </Link>
-              <Link to="/portfolio" className={footerLinkClass}>
-                Projetos
-              </Link>
-              <Link to="/sobre#valores" className={footerLinkClass}>
-                Valores
-              </Link>
-              <Link to="/contacto" className={footerLinkClass}>
-                Contacto
-              </Link>
+              <Link to="/sobre" className={footerLinkClass}>Sobre nós</Link>
+              <Link to="/portfolio" className={footerLinkClass}>Projetos</Link>
+              <Link to="/sobre#valores" className={footerLinkClass}>Valores</Link>
+              <Link to="/contacto" className={footerLinkClass}>Contacto</Link>
             </div>
             <div>
               <h3>Serviços</h3>
               {footerServices.map((item) => (
-                <Link key={item} to="/servicos" className={footerLinkClass}>
-                  {item}
-                </Link>
+                <Link key={item} to="/servicos" className={footerLinkClass}>{item}</Link>
               ))}
             </div>
             <div>
               <h3>Áreas de foco</h3>
               {footerFocus.map((item) => (
-                <Link key={item} to="/servicos" className={footerLinkClass}>
-                  {item}
-                </Link>
+                <Link key={item} to="/servicos" className={footerLinkClass}>{item}</Link>
               ))}
             </div>
             <div>
@@ -181,7 +177,7 @@ export function Footer() {
                   to={
                     item === "Portfólio"
                       ? "/portfolio"
-                    : item === "Sobre nós"
+                      : item === "Sobre nós"
                         ? "/sobre"
                         : item === "Contacto"
                           ? "/contacto"
@@ -205,20 +201,14 @@ export function Footer() {
             +244 {company.phone}
           </a>
           <div className="site-footer-socials" aria-label="Contactos rápidos">
-            <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+            <a href="https://www.linkedin.com/company/cachiluvia" target="_blank" rel="noreferrer" aria-label="LinkedIn">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 8.5H3V21h3.5V8.5ZM4.75 3A2.05 2.05 0 1 0 4.75 7.1 2.05 2.05 0 0 0 4.75 3ZM21 13.84C21 10.08 18.99 8.33 16.3 8.33c-2.2 0-3.18 1.2-3.73 2.04V8.5H9.08V21h3.49v-6.19c0-1.63.31-3.2 2.32-3.2 1.98 0 2 1.86 2 3.3V21H21v-7.16Z" /></svg>
             </a>
-            <a href="https://www.facebook.com/" target="_blank" rel="noreferrer" aria-label="Facebook">
+            <a href="https://www.facebook.com/cachiluvia" target="_blank" rel="noreferrer" aria-label="Facebook">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.87.24-1.46 1.5-1.46h1.7V3.96c-.3-.04-1.32-.13-2.5-.13-2.47 0-4.16 1.5-4.16 4.25V10H7.25v3h2.79v8h3.46Z" /></svg>
             </a>
-            <a href="https://www.instagram.com/" target="_blank" rel="noreferrer" aria-label="Instagram">
+            <a href="https://www.instagram.com/cachiluvia" target="_blank" rel="noreferrer" aria-label="Instagram">
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" className="social-icon-fill" /></svg>
-            </a>
-            <a href="https://www.youtube.com/" target="_blank" rel="noreferrer" aria-label="YouTube">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.12C19.55 3.55 12 3.55 12 3.55s-7.55 0-9.4.53A3 3 0 0 0 .5 6.2 31.2 31.2 0 0 0 0 12a31.2 31.2 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.12c1.85.53 9.4.53 9.4.53s7.55 0 9.4-.53a3 3 0 0 0 2.1-2.12A31.2 31.2 0 0 0 24 12a31.2 31.2 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z" /></svg>
-            </a>
-            <a href="https://www.tiktok.com/" target="_blank" rel="noreferrer" aria-label="TikTok">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.7 3h3.05c.2 1.12.84 2.14 1.78 2.82.82.62 1.82.98 2.87 1.01v3.1a8.14 8.14 0 0 1-4.64-1.44v6.56A5.95 5.95 0 1 1 12.8 9.1v3.22a2.86 2.86 0 1 0 2.9 2.73V3Z" /></svg>
             </a>
           </div>
         </div>

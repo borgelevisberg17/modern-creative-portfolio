@@ -42,6 +42,7 @@ const featuredServices = [
 function Home() {
   return (
     <>
+      {/* ─── Hero ─── */}
       <section className="reference-hero" aria-labelledby="hero-title">
         <svg className="reference-circuit" viewBox="0 0 360 390" fill="none" aria-hidden="true">
           <g stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="12">
@@ -95,7 +96,7 @@ function Home() {
               target="_blank"
               rel="noreferrer"
             >
-              Book a Call <ArrowRight aria-hidden="true" />
+              Marcar Reunião <ArrowRight aria-hidden="true" />
             </a>
             <Link to="/portfolio" className="reference-secondary-button">
               Ver projetos
@@ -113,6 +114,7 @@ function Home() {
         </div>
       </section>
 
+      {/* ─── Tecnologias ─── */}
       <section className="technology-band" aria-labelledby="technology-title">
         <div className="mx-auto max-w-6xl px-5 py-12 sm:py-16">
           <div className="technology-band-heading">
@@ -141,6 +143,7 @@ function Home() {
         </div>
       </section>
 
+      {/* ─── Projetos em destaque ─── */}
       <section className="products-section" aria-labelledby="products-title">
         <div className="mx-auto max-w-6xl px-5 py-16 sm:py-24">
           <SectionHead
@@ -185,6 +188,7 @@ function Home() {
         </div>
       </section>
 
+      {/* ─── Serviços editoriais ─── */}
       <section className="services-section" aria-labelledby="services-title">
         <div className="mx-auto max-w-6xl px-5 py-16 sm:py-24">
           <SectionHead
@@ -212,6 +216,7 @@ function Home() {
         </div>
       </section>
 
+      {/* ─── Capacidades ─── */}
       <section className="mx-auto max-w-6xl px-5 py-16 sm:py-20">
         <SectionHead
           eyebrow="As nossas capacidades"
@@ -220,14 +225,15 @@ function Home() {
         />
         <div className="mt-10 grid gap-px overflow-hidden rounded-xl border bg-border sm:grid-cols-2 lg:grid-cols-4">
           {services.map((service) => (
-            <div key={service.id} className="bg-card p-5">
+            <div key={service.id} className="bg-card p-5 transition-colors hover:bg-surface">
               <p className="text-xs font-semibold text-muted-foreground">{service.n}</p>
-              <h3 className="mt-2 font-bold">{service.title}</h3>
+              <h3 className="mt-2 font-bold text-foreground">{service.title}</h3>
             </div>
           ))}
         </div>
       </section>
 
+      {/* ─── Valores + Casos de sucesso ─── */}
       <section className="border-y bg-surface">
         <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 sm:py-20 lg:grid-cols-2">
           <div>
@@ -249,13 +255,13 @@ function Home() {
           </div>
           <div className="grid gap-4">
             {cases.map((item) => (
-              <article key={item.client} className="rounded-xl border bg-card p-6">
-                <p className="text-xs font-semibold text-primary">{item.sector}</p>
-                <h3 className="mt-1 font-bold">{item.client}</h3>
+              <article key={item.client} className="case-card">
+                <p className="text-xs font-semibold uppercase tracking-wide text-primary">{item.sector}</p>
+                <h3 className="mt-1 font-bold text-foreground">{item.client}</h3>
                 <div className="mt-4 flex gap-8">
                   {item.metrics.map(([value, label]) => (
                     <div key={label}>
-                      <p className="text-2xl font-extrabold text-primary">{value}</p>
+                      <p className="case-metric-value">{value}</p>
                       <p className="text-xs text-muted-foreground">{label}</p>
                     </div>
                   ))}
@@ -266,15 +272,16 @@ function Home() {
         </div>
       </section>
 
+      {/* ─── Processo ─── */}
       <section className="mx-auto max-w-6xl px-5 py-16 sm:py-20">
         <SectionHead eyebrow="Processo" title="Como trabalhamos." />
         <ol className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {steps.map(([title, description], index) => (
-            <li key={title} className="border-t pt-5">
-              <p className="text-sm font-semibold text-primary">
+            <li key={title} className="steps-item">
+              <p className="steps-number">
                 {String(index + 1).padStart(2, "0")}
               </p>
-              <h3 className="mt-2 font-bold">{title}</h3>
+              <h3 className="mt-2 font-bold text-foreground">{title}</h3>
               <p className="mt-2 text-sm text-muted-foreground">{description}</p>
             </li>
           ))}

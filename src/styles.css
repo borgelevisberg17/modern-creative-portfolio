@@ -1938,3 +1938,441 @@
     font-size: .75rem;
   }
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   CACHILÚVIA — REDESIGN DE IDENTIDADE VISUAL
+   Classes novas que complementam o sistema existente.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Eyebrow decorado ─────────────────────────────────────────── */
+.eyebrow-decorated {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: #0e6bd7;
+}
+.eyebrow-decorated::before {
+  content: '';
+  display: block;
+  width: 32px;
+  height: 2px;
+  flex-shrink: 0;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #0d61dc 0%, #0dbfce 100%);
+}
+
+/* ── Page Header interior ─────────────────────────────────────── */
+.page-header-section {
+  background: linear-gradient(135deg, #f3f7fe 0%, #eef3fa 60%, #e8f2ff 100%);
+  border-bottom: 1px solid #d0dff0;
+}
+.page-header-title {
+  max-width: 44rem;
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 1.05;
+  color: #101d40;
+}
+.page-header-desc {
+  max-width: 36rem;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: #52627f;
+}
+
+/* ── CTA Band com gradiente ───────────────────────────────────── */
+.cta-band {
+  background: linear-gradient(108deg, #0f3fa0 0%, #124eb6 50%, #0f76e9 100%);
+  position: relative;
+  overflow: hidden;
+}
+.cta-band-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.5rem;
+  border-radius: 0.65rem;
+  background: #13c2cf;
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 180ms ease, transform 180ms ease;
+}
+.cta-band-button:hover {
+  background: #0fb3bf;
+  transform: translateY(-2px);
+}
+
+/* ── Header scroll-aware ──────────────────────────────────────── */
+.reference-header-scrolled {
+  background: rgb(238 243 250 / 92%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 1px 0 #d0dff0, 0 4px 16px rgb(16 29 64 / 6%);
+}
+
+/* ── Service cards (página /servicos) ─────────────────────────── */
+.service-card {
+  position: relative;
+  border-radius: 1rem;
+  border: 1px solid #d0dff0;
+  background: #fff;
+  padding: 1.5rem;
+  transition: border-color 250ms ease, box-shadow 250ms ease, transform 250ms ease;
+}
+.service-card:hover {
+  border-color: #124eb6;
+  box-shadow: 0 12px 32px rgb(18 78 182 / 10%);
+  transform: translateY(-4px);
+}
+.service-card-number {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #b8cde8;
+  letter-spacing: 0.1em;
+}
+.service-card-price {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #101d40;
+  letter-spacing: -0.03em;
+}
+.service-card-price-unit {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: #52627f;
+}
+.service-group-header {
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid #dce5f0;
+  margin-bottom: 2rem;
+}
+.service-group-category {
+  display: inline-flex;
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #e0ecff, #d4f5f9);
+  color: #0e4db3;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.service-group-desc {
+  max-width: 36rem;
+  font-size: 1rem;
+  color: #52627f;
+  line-height: 1.6;
+}
+
+/* ── Planos de preço ──────────────────────────────────────────── */
+.plan-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+  border: 1px solid #d0dff0;
+  padding: 2rem;
+  background: #fff;
+}
+.plan-card-featured {
+  background: linear-gradient(135deg, #124eb6, #0f76e9);
+  border-color: transparent;
+  color: #fff;
+}
+.plan-badge {
+  position: absolute;
+  top: 1rem;
+  right: -2.5rem;
+  transform: rotate(45deg);
+  background: #13c2cf;
+  color: #fff;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.25rem 3.5rem;
+}
+
+/* ── Steps (processo) ─────────────────────────────────────────── */
+.steps-item {
+  border-top: 2px solid #dce5f0;
+  padding-top: 1.25rem;
+  transition: border-color 200ms ease;
+}
+.steps-item:hover {
+  border-color: #124eb6;
+}
+.steps-number {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #0d76d6;
+  letter-spacing: 0.08em;
+}
+
+/* ── Value cards (página /sobre) ──────────────────────────────── */
+.value-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-radius: 0.75rem;
+  border: 1px solid #e8f0fb;
+  background: #fafcff;
+  transition: border-color 200ms ease, background 200ms ease;
+}
+.value-card:hover {
+  border-color: #b5d0f5;
+  background: #f0f6ff;
+}
+.value-icon-wrap {
+  width: 40px;
+  height: 40px;
+  border-radius: 0.5rem;
+  background: linear-gradient(135deg, #e4eeff, #d4f5f9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.value-icon-wrap svg {
+  width: 20px;
+  height: 20px;
+  color: #124eb6;
+}
+
+/* ── Sector pills ─────────────────────────────────────────────── */
+.sector-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.85rem 1rem;
+  border-radius: 0.6rem;
+  border: 1px solid #d0dff0;
+  background: #fff;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #1d2d4a;
+  transition: border-color 200ms ease, background 200ms ease;
+}
+.sector-pill:hover {
+  border-color: #13c2cf;
+  background: #f0fbfd;
+}
+.sector-pill-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 0.4rem;
+  background: linear-gradient(135deg, #e0ecff, #d4f5f9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.sector-pill-icon svg {
+  width: 15px;
+  height: 15px;
+  color: #0d76d6;
+}
+
+/* ── Portfolio cards ──────────────────────────────────────────── */
+.portfolio-featured-card {
+  position: relative;
+  display: block;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  aspect-ratio: 21 / 9;
+  background: #10224a;
+  text-decoration: none;
+}
+.portfolio-featured-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 650ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.portfolio-featured-card:hover img {
+  transform: scale(1.03);
+}
+.portfolio-featured-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 35%, rgb(5 16 43 / 82%));
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  color: #fff;
+  text-decoration: none;
+}
+.portfolio-card-tag {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 75%);
+  margin: 0 0 0.5rem;
+}
+.portfolio-featured-title {
+  margin: 0;
+  font-size: clamp(1.5rem, 3.5vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1.05;
+}
+.portfolio-featured-desc {
+  margin: 0.6rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: rgb(255 255 255 / 75%);
+  max-width: 36rem;
+}
+.portfolio-featured-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #fff;
+}
+.portfolio-card {
+  display: block;
+  overflow: hidden;
+  border-radius: 1rem;
+  border: 1px solid #d0dff0;
+  background: #fff;
+  text-decoration: none;
+  transition: border-color 250ms ease, box-shadow 250ms ease;
+}
+.portfolio-card:hover {
+  border-color: #124eb6;
+  box-shadow: 0 12px 32px rgb(18 78 182 / 10%);
+}
+.portfolio-card-image-wrap {
+  aspect-ratio: 2 / 1;
+  overflow: hidden;
+}
+.portfolio-card-image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.portfolio-card:hover .portfolio-card-image-wrap img {
+  transform: scale(1.03);
+}
+
+/* ── Case study cards ─────────────────────────────────────────── */
+.case-card {
+  border-radius: 1rem;
+  border: 1px solid #d0dff0;
+  background: #fff;
+  padding: 1.5rem;
+  transition: border-color 200ms, box-shadow 200ms;
+}
+.case-card:hover {
+  border-color: #b5d0f5;
+  box-shadow: 0 8px 24px rgb(18 78 182 / 8%);
+}
+.case-metric-value {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  background: linear-gradient(100deg, #0965df 0%, #12c2ce 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ── Contact cards ────────────────────────────────────────────── */
+.contact-card {
+  display: flex;
+  flex-direction: column;
+  padding: 2rem;
+  border-radius: 1rem;
+  border: 1px solid #d0dff0;
+  background: #fff;
+  text-decoration: none;
+  transition: border-color 250ms ease, box-shadow 250ms ease, transform 250ms ease;
+}
+a.contact-card:hover {
+  border-color: #124eb6;
+  box-shadow: 0 12px 32px rgb(18 78 182 / 12%);
+  transform: translateY(-4px);
+}
+.contact-icon-wrap {
+  width: 52px;
+  height: 52px;
+  border-radius: 0.75rem;
+  background: linear-gradient(135deg, #e4eeff, #d4f5f9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.contact-icon-wrap svg {
+  width: 24px;
+  height: 24px;
+  color: #124eb6;
+}
+.contact-icon-wrap-highlight {
+  background: linear-gradient(135deg, #d4f8e8, #b8f0d0);
+}
+.contact-icon-wrap-highlight svg {
+  color: #15803d;
+}
+.contact-cta-section {
+  background: linear-gradient(108deg, #0f3fa0 0%, #124eb6 50%, #0f76e9 100%);
+  border-radius: 1.25rem;
+  padding: clamp(2.5rem, 5vw, 4rem) clamp(1.5rem, 4vw, 3rem);
+  text-align: center;
+  color: #fff;
+}
+.contact-cta-title {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1.05;
+  color: #fff;
+}
+.whatsapp-button-large {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 2rem;
+  background: #25d366;
+  color: #fff;
+  border-radius: 0.75rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-decoration: none;
+  margin-top: 1.75rem;
+  transition: background 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+.whatsapp-button-large:hover {
+  background: #1ebe5d;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgb(17 92 52 / 28%);
+}
+
+/* ── Responsive adjustments ───────────────────────────────────── */
+@media (max-width: 640px) {
+  .portfolio-featured-card {
+    aspect-ratio: 4 / 3;
+  }
+  .portfolio-featured-desc {
+    display: none;
+  }
+  .plan-badge {
+    font-size: 0.55rem;
+  }
+}

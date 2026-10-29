@@ -1,6 +1,5 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { company } from "@/lib/site-data";
 
 export function PageHeader({
@@ -13,15 +12,11 @@ export function PageHeader({
   desc?: string;
 }) {
   return (
-    <section className="border-b bg-surface">
+    <section className="page-header-section">
       <div className="mx-auto max-w-6xl px-5 py-16 sm:py-24">
-        <p className="text-sm font-semibold text-primary">{eyebrow}</p>
-        <h1 className="mt-4 max-w-4xl text-4xl font-extrabold leading-[1.1] sm:text-6xl">
-          {title}
-        </h1>
-        {desc && (
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">{desc}</p>
-        )}
+        <p className="eyebrow-decorated">{eyebrow}</p>
+        <h1 className="page-header-title mt-5">{title}</h1>
+        {desc && <p className="page-header-desc mt-6">{desc}</p>}
       </div>
     </section>
   );
@@ -39,8 +34,8 @@ export function SectionHead({
   return (
     <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
       <div className="max-w-2xl">
-        {eyebrow && <p className="text-sm font-semibold text-primary">{eyebrow}</p>}
-        <h2 className="mt-3 text-3xl font-bold leading-tight sm:text-4xl">{title}</h2>
+        {eyebrow && <p className="eyebrow-decorated">{eyebrow}</p>}
+        <h2 className="mt-4 text-3xl font-bold leading-tight sm:text-4xl">{title}</h2>
       </div>
       {link && (
         <Link
@@ -61,16 +56,19 @@ export function CtaBand({
   title?: string;
 }) {
   return (
-    <section className="bg-primary">
+    <section className="cta-band">
       <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-5 py-16 sm:flex-row sm:items-center">
-        <h2 className="max-w-xl text-3xl font-bold leading-tight text-primary-foreground sm:text-4xl">
+        <h2 className="max-w-xl text-3xl font-bold leading-tight text-white sm:text-4xl">
           {title}
         </h2>
-        <Button asChild size="lg" variant="secondary">
-          <a href={company.calendlyHref} target="_blank" rel="noreferrer">
-            Book a Call <ArrowUpRight />
-          </a>
-        </Button>
+        <a
+          href={company.calendlyHref}
+          target="_blank"
+          rel="noreferrer"
+          className="cta-band-button"
+        >
+          Marcar Reunião <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+        </a>
       </div>
     </section>
   );
