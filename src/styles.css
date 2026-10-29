@@ -3133,3 +3133,115 @@ a.contact-card:hover {
 .sobre-hero-left .eyebrow-decorated::before {
   background: #38bdf8 !important;
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   REFINAMENTO V4 — Hierarquia de Botões & Proteção de Conteúdo
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ─── 1. Proteção Global de Conteúdo e Imagens ─── */
+html, body, *:not(input):not(textarea) {
+  -webkit-user-select: none !important;
+  -moz-user-select: none !important;
+  -ms-user-select: none !important;
+  user-select: none !important;
+}
+
+input, textarea {
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  -ms-user-select: text !important;
+  user-select: text !important;
+}
+
+img {
+  pointer-events: none !important;
+  -webkit-user-drag: none !important;
+  -khtml-user-drag: none !important;
+  -moz-user-drag: none !important;
+  -o-user-drag: none !important;
+  user-drag: none !important;
+}
+
+/* ─── 2. Hierarquia de Chamadas para Ação (CTAs) ─── */
+/* Ações Primárias (Azul Institucional #124eb6) */
+.reference-primary-button,
+.reference-header-cta,
+.btn-primary {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.625rem !important;
+  background: #124eb6 !important;
+  color: #ffffff !important;
+  border: 1.5px solid #0f3fa0 !important;
+  border-radius: 10px !important;
+  padding: 0.75rem 1.4rem !important;
+  font-size: 0.9375rem !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+  box-shadow: 0 4px 14px rgba(18, 78, 182, 0.22) !important;
+  transition: background 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease !important;
+}
+
+.reference-primary-button:hover,
+.reference-header-cta:hover,
+.btn-primary:hover {
+  background: #0f3fa0 !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 6px 18px rgba(18, 78, 182, 0.32) !important;
+}
+
+/* Ações Secundárias (Contorno #cbd8e9 / Azul) */
+.reference-secondary-button,
+.btn-secondary {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.5rem !important;
+  background: #ffffff !important;
+  color: #101d40 !important;
+  border: 1.5px solid #cbd8e9 !important;
+  border-radius: 10px !important;
+  padding: 0.75rem 1.4rem !important;
+  font-size: 0.9375rem !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.15s ease !important;
+}
+
+.reference-secondary-button:hover,
+.btn-secondary:hover {
+  background: #f8fafc !important;
+  border-color: #124eb6 !important;
+  color: #124eb6 !important;
+  transform: translateY(-1px) !important;
+}
+
+/* Destaques Pontuais Turquesa / Ciano */
+.badge-turquesa {
+  background: #e0f2fe !important;
+  color: #0369a1 !important;
+  border: 1px solid #bae6fd !important;
+}
+
+/* ─── 3. Refinamento de Cartões e Variedade Visual ─── */
+.case-card {
+  background: hsl(var(--card)) !important;
+  border: 1px solid hsl(var(--border)) !important;
+  border-radius: 14px !important;
+  padding: 1.4rem !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04) !important;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease !important;
+}
+
+.case-card:hover {
+  border-color: #93c5fd !important;
+  box-shadow: 0 8px 24px rgba(18, 78, 182, 0.08) !important;
+}
+
+.case-metric-value {
+  font-size: 1.6rem !important;
+  font-weight: 800 !important;
+  color: #124eb6 !important;
+  letter-spacing: -0.03em !important;
+}
