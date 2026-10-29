@@ -2921,3 +2921,215 @@ a.contact-card:hover {
   transform: translateY(-2px);
   box-shadow: 0 8px 24px rgba(37, 211, 102, 0.35);
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   REFINAMENTO V3 — Navbar Permanente, Hero Home & Heros Internos
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ─── 1. Navbar Permanente (Sem transparência, sem esperar rolar) ─── */
+.reference-header {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 50 !important;
+  height: 76px !important;
+  background: rgba(248, 250, 252, 0.96) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border-bottom: 1px solid #d0dff0 !important;
+  box-shadow: 0 1px 0 #d0dff0, 0 4px 16px rgb(16 29 64 / 4%) !important;
+  transition: none !important;
+}
+
+.reference-header-inner {
+  height: 100% !important;
+}
+
+@media (max-width: 940px) {
+  .reference-header {
+    height: 72px !important;
+  }
+}
+
+/* ─── 2. Hero Home — Título equilibrado & Enquadramento da fotografia ─── */
+.reference-hero {
+  min-height: calc(100svh - 76px) !important;
+  display: flex;
+  align-items: center;
+}
+
+.reference-hero-copy {
+  padding-top: clamp(1.5rem, 4vh, 3rem) !important;
+  padding-bottom: 2rem !important;
+  width: min(580px, 47vw) !important;
+}
+
+.reference-hero-title {
+  margin: 16px 0 0 !important;
+  font-size: clamp(28px, 2.75vw, 42px) !important;
+  line-height: 1.15 !important;
+  letter-spacing: -0.04em !important;
+}
+
+.reference-hero-description {
+  margin: 14px 0 0 !important;
+  font-size: 15.5px !important;
+  line-height: 1.6 !important;
+  max-width: 480px !important;
+}
+
+.reference-hero-actions {
+  margin-top: 24px !important;
+}
+
+.reference-service-strip {
+  margin-top: 32px !important;
+}
+
+.reference-portrait {
+  max-height: calc(100svh - 76px) !important;
+  bottom: 0 !important;
+}
+
+@media (max-width: 940px) {
+  .reference-hero {
+    min-height: auto !important;
+    display: block;
+  }
+  .reference-hero-copy {
+    width: min(620px, calc(100% - 48px)) !important;
+    padding-top: 2.5rem !important;
+    margin-left: 24px !important;
+  }
+  .reference-hero-title {
+    font-size: clamp(26px, 6vw, 36px) !important;
+  }
+}
+
+/* ─── 3. Padronização dos Heros Internos (Sobre, Serviços, Portfólio, Contacto) ─── */
+.internal-hero,
+.sobre-hero {
+  position: relative !important;
+  background: linear-gradient(135deg, #091e4a 0%, #1049ad 55%, #1868cd 100%) !important;
+  overflow: hidden !important;
+}
+
+.internal-hero-inner,
+.sobre-hero-inner {
+  display: grid !important;
+  grid-template-columns: 1.18fr 0.82fr !important;
+  gap: 3rem !important;
+  align-items: center !important;
+  padding-top: clamp(2.5rem, 5vw, 4rem) !important;
+  padding-bottom: clamp(3.5rem, 6vw, 5rem) !important;
+}
+
+@media (max-width: 880px) {
+  .internal-hero-inner,
+  .sobre-hero-inner {
+    grid-template-columns: 1fr !important;
+    padding-top: 2.25rem !important;
+    padding-bottom: 3.5rem !important;
+  }
+  .internal-hero-right,
+  .sobre-hero-right {
+    display: none !important;
+  }
+}
+
+.internal-hero-left,
+.sobre-hero-left {
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+.internal-hero-title,
+.sobre-hero-title {
+  margin-top: 1.15rem !important;
+  font-size: clamp(1.9rem, 3.6vw, 3.1rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.1 !important;
+  letter-spacing: -0.04em !important;
+  color: #ffffff !important;
+}
+
+.internal-hero-title-accent,
+.sobre-hero-title-accent {
+  background: linear-gradient(90deg, #7dd3fc, #38bdf8) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+}
+
+.internal-hero-desc,
+.sobre-hero-desc {
+  margin-top: 1.25rem !important;
+  font-size: 1.05rem !important;
+  line-height: 1.65 !important;
+  color: rgba(255, 255, 255, 0.85) !important;
+  max-width: 48ch !important;
+}
+
+.internal-hero-scroll-hint,
+.sobre-scroll-hint {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+  margin-top: 1.75rem !important;
+  font-size: 0.8125rem !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.08em !important;
+  color: rgba(255, 255, 255, 0.7) !important;
+  text-decoration: none !important;
+  transition: color 0.2s ease, transform 0.2s ease !important;
+}
+
+.internal-hero-scroll-hint:hover,
+.sobre-scroll-hint:hover {
+  color: #ffffff !important;
+  transform: translateY(2px) !important;
+}
+
+.internal-hero-right,
+.sobre-hero-right {
+  position: relative !important;
+  z-index: 2 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.internal-hero-svg,
+.sobre-geo-svg {
+  width: 100% !important;
+  max-width: 440px !important;
+  height: auto !important;
+  filter: drop-shadow(0 14px 36px rgba(0, 0, 0, 0.28)) !important;
+}
+
+.internal-hero-wave,
+.sobre-hero-wave {
+  position: absolute !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  line-height: 0 !important;
+  pointer-events: none !important;
+}
+
+.internal-hero-wave svg,
+.sobre-hero-wave svg {
+  display: block !important;
+  width: 100% !important;
+  height: 48px !important;
+}
+
+.internal-hero-left .eyebrow-decorated,
+.sobre-hero-left .eyebrow-decorated {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.internal-hero-left .eyebrow-decorated::before,
+.sobre-hero-left .eyebrow-decorated::before {
+  background: #38bdf8 !important;
+}

@@ -75,11 +75,9 @@ function Home() {
             <span>CACHILÚVIA SOLUÇÕES</span>
           </p>
           <h1 id="hero-title" className="reference-hero-title">
-            Transformamos desafios
+            Transformamos desafios empresariais
             <br />
-            empresariais em soluções
-            <br />
-            <span>digitais inteligentes.</span>
+            em soluções <span>digitais inteligentes.</span>
           </h1>
           <p className="reference-hero-description">
             Desenvolvimento de software, automação com IA, consultoria de gestão e cibersegurança — tudo numa parceria local, em Angola.

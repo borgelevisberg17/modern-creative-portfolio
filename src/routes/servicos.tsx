@@ -20,7 +20,7 @@ import {
   ChevronUp,
 } from "lucide-react";
 import { useState } from "react";
-import { PageHeader, CtaBand } from "@/components/site/Sections";
+import { CtaBand } from "@/components/site/Sections";
 import { landingServices, services, plans, steps, company } from "@/lib/site-data";
 
 export const Route = createFileRoute("/servicos")({
@@ -107,7 +107,104 @@ function FaqItem({ q, a }: { q: string; a: string }) {
 
 function Servicos() {
   return <>
-    <PageHeader eyebrow="Serviços" title="Soluções à medida de cada empresa." desc="Preços de referência em USD. Cada proposta é ajustada ao âmbito e às necessidades do seu negócio." />
+    {/* ─── Hero padronizado de Serviços ─── */}
+    <section className="internal-hero" aria-labelledby="servicos-title">
+      <div className="internal-hero-inner mx-auto max-w-6xl px-5">
+        <div className="internal-hero-left">
+          <p className="eyebrow-decorated">Serviços &amp; Soluções</p>
+          <h1 id="servicos-title" className="internal-hero-title">
+            Soluções à medida
+            <br />
+            do seu negócio.
+            <br />
+            <span className="internal-hero-title-accent">Estratégia e execução.</span>
+          </h1>
+          <p className="internal-hero-desc">
+            Preços de referência em USD. Software, plataformas SaaS, IA, cloud e consultoria de gestão desenhados para gerar resultados concretos para empresas em Angola.
+          </p>
+          <a href="#grupo-0" className="internal-hero-scroll-hint" aria-label="Explorar catálogo de serviços">
+            <ChevronDown aria-hidden="true" />
+            <span>Explorar catálogo de serviços</span>
+          </a>
+        </div>
+
+        {/* Composição gráfica SVG específica de Serviços/Arquitetura */}
+        <div className="internal-hero-right" aria-hidden="true">
+          <svg
+            viewBox="0 0 480 420"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            className="internal-hero-svg"
+          >
+            {/* Linhas de conexão de rede de fundo */}
+            <path d="M120 180 L240 110 L360 170 L240 250 Z" stroke="#38bdf8" strokeWidth="2" strokeDasharray="4 4" opacity="0.4" />
+            <path d="M240 250 L240 330" stroke="#38bdf8" strokeWidth="2" strokeDasharray="4 4" opacity="0.4" />
+            <path d="M120 180 L120 270 L240 330" stroke="#38bdf8" strokeWidth="2" strokeDasharray="4 4" opacity="0.3" />
+            <path d="M360 170 L360 260 L240 330" stroke="#38bdf8" strokeWidth="2" strokeDasharray="4 4" opacity="0.3" />
+
+            {/* Módulo Superior: Software & APIs */}
+            <g transform="translate(160, 40)">
+              <rect width="160" height="90" rx="12" fill="#0f2a5e" stroke="#1e40af" strokeWidth="1.5" />
+              <rect x="14" y="16" width="34" height="34" rx="8" fill="#124eb6" />
+              {/* Símbolo de código </> */}
+              <text x="31" y="38" textAnchor="middle" fill="#38bdf8" fontFamily="monospace" fontWeight="bold" fontSize="16">&lt;/&gt;</text>
+              <rect x="58" y="20" width="75" height="10" rx="3" fill="#ffffff" opacity="0.9" />
+              <rect x="58" y="36" width="55" height="7" rx="2" fill="#93c5fd" opacity="0.6" />
+              <rect x="14" y="60" width="132" height="14" rx="4" fill="#1e3a8a" opacity="0.6" />
+            </g>
+
+            {/* Módulo Esquerda: IA & Automação */}
+            <g transform="translate(40, 160)">
+              <rect width="170" height="96" rx="12" fill="#124eb6" stroke="#38bdf8" strokeWidth="1.5" />
+              <rect x="14" y="16" width="34" height="34" rx="8" fill="#0284c7" />
+              {/* Ícone chip IA */}
+              <circle cx="31" cy="33" r="6" fill="#38bdf8" />
+              <path d="M31 21 v4 M31 41 v4 M19 33 h4 M39 33 h4" stroke="#ffffff" strokeWidth="2" strokeLinecap="round" />
+              <rect x="58" y="22" width="85" height="10" rx="3" fill="#ffffff" opacity="0.95" />
+              <rect x="58" y="38" width="60" height="7" rx="2" fill="#bae6fd" opacity="0.7" />
+              <rect x="14" y="64" width="142" height="14" rx="4" fill="#0369a1" opacity="0.5" />
+            </g>
+
+            {/* Módulo Direita: Cibersegurança & Cloud */}
+            <g transform="translate(270, 150)">
+              <rect width="170" height="96" rx="12" fill="#0a2558" stroke="#0ea5e9" strokeWidth="1.5" />
+              <rect x="14" y="16" width="34" height="34" rx="8" fill="#0369a1" />
+              {/* Ícone escudo */}
+              <path d="M31 24 L22 28 v7 c0 6 9 10 9 10 s9 -4 9 -10 v-7 Z" fill="#38bdf8" />
+              <rect x="58" y="22" width="80" height="10" rx="3" fill="#ffffff" opacity="0.95" />
+              <rect x="58" y="38" width="50" height="7" rx="2" fill="#7dd3fc" opacity="0.7" />
+              <rect x="14" y="64" width="142" height="14" rx="4" fill="#082f49" opacity="0.6" />
+            </g>
+
+            {/* Módulo Inferior Central: Gestão & Finanças */}
+            <g transform="translate(155, 275)">
+              <rect width="180" height="85" rx="12" fill="#0369a1" stroke="#38bdf8" strokeWidth="1.5" />
+              <rect x="14" y="14" width="32" height="32" rx="8" fill="#0284c7" />
+              {/* Gráfico de barras financeiro */}
+              <rect x="20" y="32" width="4" height="8" rx="1" fill="#ffffff" />
+              <rect x="27" y="26" width="4" height="14" rx="1" fill="#ffffff" />
+              <rect x="34" y="20" width="4" height="20" rx="1" fill="#38bdf8" />
+              <rect x="56" y="18" width="90" height="10" rx="3" fill="#ffffff" opacity="0.95" />
+              <rect x="56" y="34" width="65" height="7" rx="2" fill="#e0f2fe" opacity="0.7" />
+              <rect x="14" y="56" width="152" height="14" rx="4" fill="#0c4a6e" opacity="0.5" />
+            </g>
+
+            {/* Pontos de conexão luminosos */}
+            <circle cx="240" cy="130" r="5" fill="#38bdf8" />
+            <circle cx="210" cy="210" r="5" fill="#38bdf8" />
+            <circle cx="270" cy="200" r="5" fill="#38bdf8" />
+            <circle cx="245" cy="275" r="5" fill="#38bdf8" />
+          </svg>
+        </div>
+      </div>
+
+      {/* Onda de transição para a secção de serviços */}
+      <div className="internal-hero-wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0,0 C360,60 1080,60 1440,0 L1440,60 L0,60 Z" fill="var(--color-surface, #f8fafc)" />
+        </svg>
+      </div>
+    </section>
 
     {landingServices.map((g, i) => (
       <section key={g.title} id={`grupo-${i}`} className={i % 2 ? "border-y bg-surface" : ""}>

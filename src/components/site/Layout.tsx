@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { company } from "@/lib/site-data";
@@ -27,17 +27,9 @@ const footerLinkClass = "site-footer-link";
 
 export function Header() {
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const handler = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", handler, { passive: true });
-    handler();
-    return () => window.removeEventListener("scroll", handler);
-  }, []);
 
   return (
-    <header className={`reference-header${scrolled ? " reference-header-scrolled" : ""}`}>
+    <header className="reference-header">
       <div className="reference-header-inner">
         <Link to="/" aria-label="Cachilúvia Soluções — Início" className="reference-brand">
           <Logo className="reference-logo" />

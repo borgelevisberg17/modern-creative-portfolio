@@ -41,32 +41,32 @@ function Sobre() {
   return (
     <>
       {/* ─── Hero institucional 2 colunas ─── */}
-      <section className="sobre-hero" aria-labelledby="sobre-title">
-        <div className="sobre-hero-inner mx-auto max-w-6xl px-5">
+      <section className="internal-hero sobre-hero" aria-labelledby="sobre-title">
+        <div className="internal-hero-inner sobre-hero-inner mx-auto max-w-6xl px-5">
           {/* Coluna esquerda */}
-          <div className="sobre-hero-left">
+          <div className="internal-hero-left sobre-hero-left">
             <p className="eyebrow-decorated">A empresa</p>
-            <h1 id="sobre-title" className="sobre-hero-title">
+            <h1 id="sobre-title" className="internal-hero-title sobre-hero-title">
               Conheça a Cachilúvia.
               <br />
               Tecnologia e gestão
               <br />
-              <span className="sobre-hero-title-accent">com visão.</span>
+              <span className="internal-hero-title-accent sobre-hero-title-accent">com visão.</span>
             </h1>
-            <p className="sobre-hero-desc">{company.description}</p>
-            <a href="#valores" className="sobre-scroll-hint" aria-label="Ir para os nossos valores">
+            <p className="internal-hero-desc sobre-hero-desc">{company.description}</p>
+            <a href="#valores" className="internal-hero-scroll-hint sobre-scroll-hint" aria-label="Ir para os nossos valores">
               <ChevronDown aria-hidden="true" />
               <span>Os nossos valores</span>
             </a>
           </div>
 
           {/* Coluna direita — composição geométrica SVG */}
-          <div className="sobre-hero-right" aria-hidden="true">
+          <div className="internal-hero-right sobre-hero-right" aria-hidden="true">
             <svg
               viewBox="0 0 480 420"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
-              className="sobre-geo-svg"
+              className="internal-hero-svg sobre-geo-svg"
             >
               {/* Rectângulo grande navy — fundo */}
               <rect x="120" y="60" width="240" height="280" rx="8" fill="#0f2a5e" opacity="0.9" transform="rotate(-8 120 60)" />
@@ -98,7 +98,7 @@ function Sobre() {
         </div>
 
         {/* Transição wave para a secção seguinte */}
-        <div className="sobre-hero-wave" aria-hidden="true">
+        <div className="internal-hero-wave sobre-hero-wave" aria-hidden="true">
           <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M0,0 C360,60 1080,60 1440,0 L1440,60 L0,60 Z" fill="var(--color-surface, #f8fafc)" />
           </svg>
