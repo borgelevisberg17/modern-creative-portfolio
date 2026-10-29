@@ -131,7 +131,7 @@ function Project() {
         <div className="mx-auto max-w-6xl px-5 py-16">
           <p className="eyebrow-decorated">Portfólio</p>
           <h2 className="mt-5 text-2xl font-bold">Outros projectos.</h2>
-          <div className="mt-8 product-grid">
+          <div className="mt-8 work-grid">
             {others.map(o => <ProductCard key={o.slug} project={o} />)}
           </div>
         </div>

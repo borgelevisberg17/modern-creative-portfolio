@@ -147,7 +147,7 @@ function Home() {
           />
         </div>
         <div id="products-title" className="mx-auto max-w-6xl px-5 pb-16 sm:pb-24">
-          <div className="product-grid">
+          <div className="work-grid">
             {projects.slice(0, 5).map((project, index) => (
               <ProductCard key={project.slug} project={project} large={index === 0} />
             ))}

@@ -145,7 +145,7 @@ function Portfolio() {
     </section>
 
     <section id="projectos-destaque" className="mx-auto max-w-6xl px-5 py-16">
-      <div className="product-grid">
+      <div className="work-grid">
         {projects.map((p, i) => (
           <ProductCard key={p.slug} project={p} large={i % 3 === 0} />
         ))}
