@@ -1,10 +1,10 @@
-import shotKwanza from "@/assets/shot-kwanzafiscal.jpg.asset.json";
-import shotVendora from "@/assets/shot-vendora.jpg.asset.json";
-import shotAequitas from "@/assets/shot-aequitas.jpg.asset.json";
-import shotCasi from "@/assets/shot-casicamacupa.jpg.asset.json";
-import shotIpc from "@/assets/shot-ipcbook.jpg.asset.json";
-import shotKutala from "@/assets/shot-kutala.jpg.asset.json";
-import shotNanda from "@/assets/shot-nandadezincourt.jpg.asset.json";
+import shotKwanza from "@/assets/shot-kwanzafiscal.jpg";
+import shotVendora from "@/assets/shot-vendora.jpg";
+import shotAequitas from "@/assets/shot-aequitas.jpg";
+import shotCasi from "@/assets/shot-casicamacupa.jpg";
+import shotIpc from "@/assets/shot-ipcbook.jpg";
+import shotKutala from "@/assets/shot-kutala.jpg";
+import shotNanda from "@/assets/shot-nandadezincourt.jpg";
 import kwanza from "@/assets/project-kwanzafiscal.jpg";
 import ipc from "@/assets/project-ipcbooks.jpg";
 import escola from "@/assets/project-escola.jpg";
@@ -381,7 +381,7 @@ export const projects: Project[] = [
     tag: "Produto próprio · SaaS de facturação",
     client: "Produto Cachilúvia",
     year: "2026",
-    img: shotKwanza.url,
+    img: shotKwanza,
     brand: { bg: "#0b1f4d", fg: "#ffffff", accent: "#60b4ff" },
     desc: "Facturação, POS, stock, tesouraria e relatórios ligados numa única plataforma feita para a realidade fiscal das empresas angolanas.",
     stack: ["React", "Node", "PostgreSQL", "Cloud"],
@@ -397,7 +397,7 @@ export const projects: Project[] = [
     tag: "Produto próprio · Vendas com IA",
     client: "Produto Cachilúvia",
     year: "2026",
-    img: shotVendora.url,
+    img: shotVendora,
     brand: { bg: "#1f2a26", fg: "#f4efe6", accent: "#e8743b" },
     desc: "Sistema de venda com agentes de IA que coordenam marketing, vendas e análise em Facebook, Instagram, WhatsApp e site, sobre uma base de dados partilhada.",
     stack: ["IA", "Agentes", "WhatsApp API", "PostgreSQL"],
@@ -412,7 +412,7 @@ export const projects: Project[] = [
     tag: "Produto próprio · Gestão financeira",
     client: "Produto Cachilúvia",
     year: "2026",
-    img: shotAequitas.url,
+    img: shotAequitas,
     brand: { bg: "#14110d", fg: "#ffffff", accent: "#e0a54a" },
     desc: "Controlo financeiro, tesouraria e contabilidade com funcionamento offline e multi-moeda — uma posição clara para cada decisão.",
     stack: ["PWA", "Offline-first", "Multi-moeda"],
@@ -428,7 +428,7 @@ export const projects: Project[] = [
     tag: "Sector público · Acção social",
     client: "Centro de Acção Social Integrado de Camacupa",
     year: "2025",
-    img: shotCasi.url,
+    img: shotCasi,
     brand: { bg: "#f3ede4", fg: "#2a1d12", accent: "#ea6a1a" },
     desc: "Sistema Integrado de Gestão e Assistência ao Vulnerável para o CASI de Camacupa, no Bié: registo de beneficiários, apoios e relatórios.",
     stack: ["React", "Vercel", "Base de dados"],
@@ -444,7 +444,7 @@ export const projects: Project[] = [
     tag: "Educação · App de biblioteca",
     client: "Instituto Politécnico",
     year: "2025",
-    img: shotIpc.url,
+    img: shotIpc,
     brand: { bg: "#23222e", fg: "#ffffff", accent: "#f47b20" },
     desc: "App moderna de biblioteca escolar: os estudantes encontram, reservam e gerem livros de forma simples, no telemóvel.",
     stack: ["Mobile", "PWA", "Sync"],
@@ -460,7 +460,7 @@ export const projects: Project[] = [
     tag: "Identidade digital · Website",
     client: "Kutala Business Corporation",
     year: "2026",
-    img: shotKutala.url,
+    img: shotKutala,
     brand: { bg: "#13284d", fg: "#ffffff", accent: "#e3b23c" },
     desc: "Design e website do ecossistema empresarial Kutala: serviços, moda, catálogo e encomendas numa presença digital moderna.",
     stack: ["Web design", "Netlify", "WhatsApp"],
@@ -476,7 +476,7 @@ export const projects: Project[] = [
     tag: "Marca pessoal · Website",
     client: "Fernanda Dezincourt, professora",
     year: "2025",
-    img: shotNanda.url,
+    img: shotNanda,
     brand: { bg: "#2f5a3c", fg: "#ffffff", accent: "#f2c230" },
     desc: "Website de marca pessoal para uma professora de português para estrangeiros, com agendamento de aulas e CV.",
     stack: ["Web design", "Netlify"],
