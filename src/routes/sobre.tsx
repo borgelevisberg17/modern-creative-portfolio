@@ -114,7 +114,7 @@ function Sobre() {
           </h2>
           <ul className="mt-8 grid gap-4">
             {values.map(([t, d], i) => {
-              const Icon = valueIcons[i % valueIcons.length];
+              const Icon = valueIcons[i % valueIcons.length]!;
               return (
                 <li key={t} className="value-card">
                   <div className="value-icon-wrap" aria-hidden="true">
@@ -150,7 +150,7 @@ function Sobre() {
           </h2>
           <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {sectors.map((s, i) => {
-              const Icon = sectorIcons[i % sectorIcons.length];
+              const Icon = sectorIcons[i % sectorIcons.length]!;
               return (
                 <div key={s} className="sector-pill">
                   <div className="sector-pill-icon" aria-hidden="true">
