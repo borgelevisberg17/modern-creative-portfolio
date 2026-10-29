@@ -2767,7 +2767,7 @@ a.contact-card:hover {
   align-items: center;
   gap: 0.625rem;
   padding: 0.8rem 1.6rem;
-  background: #25d366;
+  background: #124eb6;
   color: #ffffff;
   font-size: 0.9375rem;
   font-weight: 700;
@@ -2779,7 +2779,7 @@ a.contact-card:hover {
 }
 
 .contact-form-submit:hover {
-  background: #1ebe5d;
+  background: #0f3fa0;
   transform: translateY(-1px);
 }
 

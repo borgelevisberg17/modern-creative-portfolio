@@ -31,17 +31,23 @@ function ContactForm() {
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    const body = [
-      `Olá, o meu nome é ${name}.`,
+    const subject = encodeURIComponent(
+      `Contacto pelo Site: ${service ? service : "Pedido de Contacto"} — ${name || "Cliente"}`
+    );
+    const bodyLines = [
+      `Nome: ${name}`,
       email ? `E-mail: ${email}` : "",
       companyName ? `Empresa: ${companyName}` : "",
       service ? `Serviço pretendido: ${service}` : "",
-      message ? `\nMensagem:\n${message}` : "",
+      "",
+      "Mensagem:",
+      message || "(Sem mensagem adicional)",
     ]
-      .filter(Boolean)
+      .filter((line) => line !== undefined)
       .join("\n");
-    const url = `${company.whatsappHref}?text=${encodeURIComponent(body)}`;
-    window.open(url, "_blank", "noreferrer");
+
+    const mailtoUrl = `mailto:${company.email}?subject=${subject}&body=${encodeURIComponent(bodyLines)}`;
+    window.location.href = mailtoUrl;
   }
 
   return (
@@ -110,11 +116,11 @@ function ContactForm() {
         />
       </div>
       <button type="submit" className="contact-form-submit">
-        <Send className="h-4 w-4" aria-hidden="true" />
-        Enviar via WhatsApp
+        <Mail className="h-4 w-4" aria-hidden="true" />
+        Enviar por E-mail
       </button>
       <p className="contact-form-note">
-        Ao submeter, será redirecionado para o WhatsApp com a sua mensagem pré-preenchida.
+        Ao submeter, o seu cliente de e-mail será aberto com os dados preenchidos para ${company.email}.
       </p>
     </form>
   );
