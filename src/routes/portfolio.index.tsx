@@ -1,5 +1,6 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight, ChevronDown } from "lucide-react";
+import { createFileRoute } from "@tanstack/react-router";
+import { ChevronDown } from "lucide-react";
+import { ProductCard } from "@/components/site/ProductCard";
 import { CtaBand } from "@/components/site/Sections";
 import { projects, cases } from "@/lib/site-data";
 
@@ -8,7 +9,7 @@ export const Route = createFileRoute("/portfolio/")({
     { title: "Portfólio e casos de sucesso — Cachilúvia Soluções" },
     { name: "description", content: "Produtos próprios, sistemas desenvolvidos e casos de sucesso da Cachilúvia Soluções." },
     { property: "og:title", content: "Portfólio — Cachilúvia Soluções" },
-    { property: "og:description", content: "KwanzaFiscal, IPCBooks, gestão escolar, reservas e POS — veja o nosso trabalho." },
+    { property: "og:description", content: "KwanzaFiscal, Vendora, Aequitas, SIGAV, IPCbook, Kutala e mais — veja o nosso trabalho." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
   ] }),
@@ -16,8 +17,7 @@ export const Route = createFileRoute("/portfolio/")({
 });
 
 function Portfolio() {
-  const [featured, ...rest] = projects;
-  return <>
+    return <>
     {/* ─── Hero padronizado de Portfólio ─── */}
     <section className="internal-hero" aria-labelledby="portfolio-title">
       <div className="internal-hero-inner mx-auto max-w-6xl px-5">
@@ -31,7 +31,7 @@ function Portfolio() {
             <span className="internal-hero-title-accent">no mundo real.</span>
           </h1>
           <p className="internal-hero-desc">
-            Da facturação e finanças com o KwanzaFiscal à gestão escolar e bibliotecas offline. Conheça as plataformas que desenvolvemos e colocámos em produção para o mercado angolano.
+            Da facturação com o KwanzaFiscal às vendas com IA do Vendora, da acção social ao design de marcas. Conheça as plataformas que desenvolvemos e colocámos em produção para o mercado angolano.
           </p>
           <a href="#projectos-destaque" className="internal-hero-scroll-hint" aria-label="Ver projectos em destaque">
             <ChevronDown aria-hidden="true" />
@@ -145,58 +145,9 @@ function Portfolio() {
     </section>
 
     <section id="projectos-destaque" className="mx-auto max-w-6xl px-5 py-16">
-      {/* Projecto principal em destaque */}
-      <Link
-        to="/portfolio/$slug"
-        params={{ slug: featured.slug }}
-        className="portfolio-featured-card group"
-      >
-        <img
-          src={featured.img}
-          alt={`Interface do ${featured.name}`}
-          loading="lazy"
-          width={1440}
-          height={1024}
-        />
-        <div className="portfolio-featured-overlay">
-          <p className="portfolio-card-tag">{featured.tag}</p>
-          <h2 className="portfolio-featured-title">{featured.name}</h2>
-          <p className="portfolio-featured-desc">{featured.desc}</p>
-          <span className="portfolio-featured-link">
-            Ver projecto <ArrowUpRight aria-hidden="true" />
-          </span>
-        </div>
-      </Link>
-
-      {/* Restantes em grid 2 colunas */}
-      <div className="mt-6 grid gap-6 md:grid-cols-2">
-        {rest.map(p => (
-          <Link
-            key={p.slug}
-            to="/portfolio/$slug"
-            params={{ slug: p.slug }}
-            className="portfolio-card group overflow-hidden rounded-xl border bg-card"
-          >
-            <div className="portfolio-card-image-wrap">
-              <img
-                src={p.img}
-                alt={`Interface do ${p.name}`}
-                loading="lazy"
-                width={1440}
-                height={1024}
-              />
-            </div>
-            <div className="p-6">
-              <p className="text-xs font-semibold text-primary">{p.tag}</p>
-              <h2 className="mt-2 text-xl font-bold leading-tight group-hover:text-primary transition-colors">{p.name}</h2>
-              <p className="mt-2 text-sm text-muted-foreground">{p.desc}</p>
-              <div className="mt-4 flex flex-wrap gap-2">
-                {p.stack.map(s => (
-                  <span key={s} className="rounded-full border px-2.5 py-0.5 text-xs font-medium text-muted-foreground">{s}</span>
-                ))}
-              </div>
-            </div>
-          </Link>
+      <div className="product-grid">
+        {projects.map((p, i) => (
+          <ProductCard key={p.slug} project={p} large={i % 3 === 0} />
         ))}
       </div>
     </section>
