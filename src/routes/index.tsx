@@ -4,8 +4,8 @@ import {
   ArrowUpRight,
   BarChart3,
   Check,
-  Cloud,
   Code2,
+  Cpu,
   ShieldCheck,
 } from "lucide-react";
 import { SectionHead, CtaBand } from "@/components/site/Sections";
@@ -23,7 +23,7 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "Cachilúvia Soluções — Tecnologia, Gestão e Inovação" },
       {
         property: "og:description",
-        content: "Ideias que se tornam resultados. Tecnologia e gestão para o seu futuro.",
+        content: "Transformamos desafios empresariais em soluções digitais inteligentes.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -33,10 +33,10 @@ export const Route = createFileRoute("/")({
 });
 
 const featuredServices = [
-  { title: "Desenvolvimento de Software", icon: Code2 },
+  { title: "Software", icon: Code2 },
+  { title: "IA & Automação", icon: Cpu },
+  { title: "Consultoria", icon: BarChart3 },
   { title: "Cibersegurança", icon: ShieldCheck },
-  { title: "Cloud & Infraestrutura", icon: Cloud },
-  { title: "Consultoria e Gestão", icon: BarChart3 },
 ];
 
 function Home() {
@@ -75,19 +75,14 @@ function Home() {
             <span>CACHILÚVIA SOLUÇÕES</span>
           </p>
           <h1 id="hero-title" className="reference-hero-title">
-            Tecnologia,
+            Transformamos desafios
             <br />
-            Gestão e Inovação
+            empresariais em soluções
             <br />
-            <span>para o seu futuro.</span>
+            <span>digitais inteligentes.</span>
           </h1>
           <p className="reference-hero-description">
-            Somos a Cachilúvia Soluções - Gestão &amp; Negócios, Lda. Desenvolvemos soluções
-            inteligentes em informática, gestão, programação, finanças e cibersegurança.
-          </p>
-          <p className="reference-promise">
-            <span aria-hidden="true" />
-            <span>IDEIAS QUE SE TORNAM RESULTADOS</span>
+            Desenvolvimento de software, automação com IA, consultoria de gestão e cibersegurança — tudo numa parceria local, em Angola.
           </p>
           <div className="reference-hero-actions">
             <a

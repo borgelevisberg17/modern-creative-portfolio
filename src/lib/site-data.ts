@@ -347,7 +347,19 @@ export const plans = [
   },
 ];
 
-export const projects = [
+export type Project = {
+  slug: string;
+  name: string;
+  tag: string;
+  img: string;
+  desc: string;
+  stack: string[];
+  problem?: string;
+  benefits?: string[];
+  demoHref?: string;
+};
+
+export const projects: Project[] = [
   {
     slug: "kwanzafiscal",
     name: "KwanzaFiscal",
@@ -355,6 +367,15 @@ export const projects = [
     img: kwanza,
     desc: "Plataforma de gestão empresarial com facturação, vendas, tesouraria e fluxo de caixa pensada para o contexto angolano.",
     stack: ["React", "Node", "PostgreSQL", "Cloud"],
+    problem: "Gestão empresarial feita em folhas de cálculo, sem visibilidade financeira nem controlo de tesouraria.",
+    benefits: [
+      "Facturação digital integrada",
+      "Controlo de tesouraria em tempo real",
+      "Dashboard de indicadores financeiros",
+      "Suporte multi-empresa",
+      "Relatórios automáticos exportáveis",
+    ],
+    demoHref: "https://wa.me/244936370703?text=Ol%C3%A1%2C+gostaria+de+ver+uma+demonstra%C3%A7%C3%A3o+do+KwanzaFiscal.",
   },
   {
     slug: "ipcbooks",
@@ -363,6 +384,15 @@ export const projects = [
     img: ipc,
     desc: "Sistema de gestão de biblioteca com armazenamento local e funcionamento offline para livros e utilizadores.",
     stack: ["PWA", "IndexedDB", "Sync"],
+    problem: "Gestão de biblioteca 100% manual, sem sistema, sem histórico fiável de empréstimos.",
+    benefits: [
+      "Catálogo digital de livros e recursos",
+      "Pesquisa rápida por título, autor ou categoria",
+      "Funcionamento offline sem dependência de internet",
+      "Histórico completo de empréstimos",
+      "Relatórios de utilização da biblioteca",
+    ],
+    demoHref: "https://wa.me/244936370703?text=Ol%C3%A1%2C+gostaria+de+ver+uma+demonstra%C3%A7%C3%A3o+do+IPCBooks.",
   },
   {
     slug: "escola",
@@ -371,6 +401,15 @@ export const projects = [
     img: escola,
     desc: "Registo de estudantes, pagamentos de propinas, gestão académica e calendário para instituições de ensino.",
     stack: ["Web", "Mobile", "Pagamentos"],
+    problem: "Cobranças de propinas manuais, registos em papel e falta de comunicação com encarregados.",
+    benefits: [
+      "Registo e gestão de estudantes",
+      "Cobranças de propinas automatizadas",
+      "Portal do encarregado de educação",
+      "Calendário académico integrado",
+      "Relatórios financeiros e académicos",
+    ],
+    demoHref: "https://wa.me/244936370703?text=Ol%C3%A1%2C+gostaria+de+saber+mais+sobre+o+Sistema+de+Gest%C3%A3o+Escolar.",
   },
   {
     slug: "hotel",
@@ -379,6 +418,15 @@ export const projects = [
     img: hotel,
     desc: "Gestão de reservas, quartos, imóveis, arrendamentos, clientes e pagamentos num único painel.",
     stack: ["SaaS", "Calendário", "Relatórios"],
+    problem: "Reservas geridas por telefone e caderno, sem visibilidade sobre disponibilidade ou pagamentos.",
+    benefits: [
+      "Painel de reservas e disponibilidade em tempo real",
+      "Gestão de quartos, imóveis e arrendamentos",
+      "Histórico de clientes e pagamentos",
+      "Calendário visual integrado",
+      "Relatórios de ocupação e receita",
+    ],
+    demoHref: "https://wa.me/244936370703?text=Ol%C3%A1%2C+gostaria+de+saber+mais+sobre+o+sistema+de+Reservas+e+Alojamento.",
   },
   {
     slug: "retail",
@@ -387,6 +435,15 @@ export const projects = [
     img: retail,
     desc: "Ponto de venda, gestão de stock, clientes e fornecedores para lojas e retalho.",
     stack: ["POS", "Inventário", "Facturação"],
+    problem: "Vendas registadas manualmente, stock sem controlo e roturas frequentes.",
+    benefits: [
+      "Ponto de venda rápido e intuitivo",
+      "Controlo de stock com alertas automáticos",
+      "Gestão de clientes e fornecedores",
+      "Facturação e emissão de recibos",
+      "Relatórios de vendas e inventário",
+    ],
+    demoHref: "https://wa.me/244936370703?text=Ol%C3%A1%2C+gostaria+de+saber+mais+sobre+o+sistema+POS+%26+Stock.",
   },
 ];
 
@@ -460,7 +517,9 @@ export const company = {
   phoneHref: "tel:+244936370703",
   whatsappHref: "https://wa.me/244936370703",
   calendlyHref: "https://calendly.com/borgelevisberg",
-  location: "Luanda, Angola",
+  location: "Camacupa, Bié — Angola",
+  address: "Rua Nacional 250, enfrente do CASI, Camacupa",
+  hours: "Seg–Sex, 8h30–17h30",
   description:
     "Somos uma empresa angolana de tecnologia, gestão e serviços. Apoiamos empresas e instituições na criação de soluções digitais, na organização do negócio e na capacitação das suas equipas.",
 };
