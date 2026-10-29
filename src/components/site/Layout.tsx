@@ -146,7 +146,7 @@ export function Footer() {
               <h3>Empresa</h3>
               <Link to="/sobre" className={footerLinkClass}>Sobre nós</Link>
               <Link to="/portfolio" className={footerLinkClass}>Projetos</Link>
-              <Link to="/sobre#valores" className={footerLinkClass}>Valores</Link>
+              <Link to="/sobre" hash="valores" className={footerLinkClass}>Valores</Link>
               <Link to="/contacto" className={footerLinkClass}>Contacto</Link>
             </div>
             <div>

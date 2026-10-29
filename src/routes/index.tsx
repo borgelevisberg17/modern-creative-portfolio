@@ -9,6 +9,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { SectionHead, CtaBand } from "@/components/site/Sections";
+import { ProductCard } from "@/components/site/ProductCard";
 import { company, services, projects, cases, values, steps, technologies } from "@/lib/site-data";
 
 export const Route = createFileRoute("/")({
