@@ -30,8 +30,9 @@ export const Route = createFileRoute("/servicos")({
     { property: "og:title", content: "Serviços e preços — Cachilúvia Soluções" },
     { property: "og:description", content: "Conheça todos os serviços da Cachilúvia Soluções e os preços de referência." },
     { property: "og:type", content: "website" },
+    { property: "og:url", content: "https://cachiluvia.com/servicos" },
     { name: "twitter:card", content: "summary_large_image" },
-  ] }),
+  ], links: [{ rel: "canonical", href: "https://cachiluvia.com/servicos" }] }),
   component: Servicos,
 });
 

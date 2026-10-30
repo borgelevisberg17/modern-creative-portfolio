@@ -13,11 +13,14 @@ export const Route = createFileRoute("/portfolio/$slug")({
   head: ({ loaderData }) => {
     const p = loaderData?.project;
     const title = p ? `${p.name} — Portfólio Cachilúvia Soluções` : "Projecto — Cachilúvia Soluções";
+    const url = `https://cachiluvia.com/portfolio/${p?.slug ?? ""}`;
+    const img = p ? `https://cachiluvia.com${p.img}` : undefined;
     return { meta: [
       { title }, { name: "description", content: p?.desc ?? "Projecto da Cachilúvia Soluções." },
       { property: "og:title", content: title }, { property: "og:description", content: p?.desc ?? "Projecto da Cachilúvia Soluções." },
-      { property: "og:type", content: "article" }, ...(p ? [{ property: "og:image", content: p.img }, { name: "twitter:image", content: p.img }] : []), { name: "twitter:card", content: "summary_large_image" },
-    ] };
+      { property: "og:type", content: "article" }, { property: "og:url", content: url },
+      ...(img ? [{ property: "og:image", content: img }, { name: "twitter:image", content: img }] : []), { name: "twitter:card", content: "summary_large_image" },
+    ], links: [{ rel: "canonical", href: url }] };
   },
   notFoundComponent: () => (
     <div className="mx-auto max-w-6xl px-5 py-24">

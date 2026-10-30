@@ -11,8 +11,9 @@ export const Route = createFileRoute("/portfolio/")({
     { property: "og:title", content: "Portfólio — Cachilúvia Soluções" },
     { property: "og:description", content: "KwanzaFiscal, Vendora, Aequitas, SIGAV, IPCbook, Kutala e mais — veja o nosso trabalho." },
     { property: "og:type", content: "website" },
+    { property: "og:url", content: "https://cachiluvia.com/portfolio" },
     { name: "twitter:card", content: "summary_large_image" },
-  ] }),
+  ], links: [{ rel: "canonical", href: "https://cachiluvia.com/portfolio" }] }),
   component: Portfolio,
 });
 

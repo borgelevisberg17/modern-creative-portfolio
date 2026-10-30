@@ -28,8 +28,10 @@ export const Route = createFileRoute("/sobre")({
       { property: "og:title", content: "A empresa — Cachilúvia Soluções" },
       { property: "og:description", content: "Valores, sectores de actuação e forma de trabalhar da Cachilúvia Soluções." },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://cachiluvia.com/sobre" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://cachiluvia.com/sobre" }],
   }),
   component: Sobre,
 });
