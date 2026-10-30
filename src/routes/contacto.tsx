@@ -10,8 +10,9 @@ export const Route = createFileRoute("/contacto")({
     { property: "og:title", content: "Contacto — Cachilúvia Soluções" },
     { property: "og:description", content: "Conte-nos o que a sua empresa precisa. Respondemos por WhatsApp, telefone ou e-mail." },
     { property: "og:type", content: "website" },
+    { property: "og:url", content: "https://cachiluvia.com/contacto" },
     { name: "twitter:card", content: "summary_large_image" },
-  ] }),
+  ], links: [{ rel: "canonical", href: "https://cachiluvia.com/contacto" }] }),
   component: Contacto,
 });
 

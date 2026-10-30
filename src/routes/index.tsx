@@ -27,8 +27,12 @@ export const Route = createFileRoute("/")({
         content: "Transformamos desafios empresariais em soluções digitais inteligentes.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://cachiluvia.com/" },
+      { property: "og:image", content: "https://cachiluvia.com/og-cover.jpg" },
+      { name: "twitter:image", content: "https://cachiluvia.com/og-cover.jpg" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://cachiluvia.com/" }],
   }),
   component: Home,
 });
