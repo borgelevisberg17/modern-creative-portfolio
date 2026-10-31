@@ -13,7 +13,15 @@ export function brandVars(p: Project): CSSProperties {
 }
 
 export function BrowserFrame({ project, eager }: { project: Project; eager?: boolean }) {
-  const host = project.liveUrl ? new URL(project.liveUrl).host : `${project.slug}.app`;
+  if (!project.img || !project.imageSourceUrl) {
+    return (
+      <div className="browser-frame flex aspect-[16/10] w-full flex-col items-center justify-center gap-3 bg-card p-6 text-center text-foreground">
+        <span className="text-2xl font-bold">{project.name}</span>
+        <p className="text-sm text-muted-foreground">Captura real ainda não disponível</p>
+      </div>
+    );
+  }
+  const host = new URL(project.imageSourceUrl).host;
   return (
     <div className="browser-frame">
       <div className="browser-frame-bar" aria-hidden="true">
@@ -22,10 +30,10 @@ export function BrowserFrame({ project, eager }: { project: Project; eager?: boo
       </div>
       <img
         src={project.img}
-        alt={`Página do ${project.name}`}
+        alt={`Captura real do site ${project.name} — ${host}`}
         loading={eager ? "eager" : "lazy"}
-        width={1440}
-        height={900}
+        width={1920}
+        height={1080}
       />
     </div>
   );

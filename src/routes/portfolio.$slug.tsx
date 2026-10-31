@@ -14,7 +14,9 @@ export const Route = createFileRoute("/portfolio/$slug")({
     const p = loaderData?.project;
     const title = p ? `${p.name} — Portfólio Cachilúvia Soluções` : "Projecto — Cachilúvia Soluções";
     const url = `https://cachiluvia.com/portfolio/${p?.slug ?? ""}`;
-    const img = p ? `https://cachiluvia.com${p.img}` : undefined;
+    const img = p?.img
+      ? (p.img.startsWith("https://") ? p.img : `https://cachiluvia.com${p.img}`)
+      : undefined;
     return { meta: [
       { title }, { name: "description", content: p?.desc ?? "Projecto da Cachilúvia Soluções." },
       { property: "og:title", content: title }, { property: "og:description", content: p?.desc ?? "Projecto da Cachilúvia Soluções." },

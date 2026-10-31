@@ -11,6 +11,7 @@
 
 ## Project rules
 - Site content (services, prices, projects, cases) lives in src/lib/site-data.ts; pages read from it so copy/prices change in one place.
+- Project screenshots use asset pointers and retain their verified public source URL in site data; unavailable screenshots render an honest fallback rather than a substitute or invented domain.
 - Quote simulator math lives in src/lib/pricing.ts with tests in src/test/pricing.test.ts; keep UI free of pricing logic.
 - Site uses separate pages (/, /servicos, /portfolio, /portfolio/$slug, /sobre, /contacto) with Neuron-style sections; /precos redirects to /servicos to keep old links.
 - Shared header/footer live in src/components/site/Layout.tsx mounted in __root; content stays visible without scroll-triggered animation to avoid reveal and scroll failures.

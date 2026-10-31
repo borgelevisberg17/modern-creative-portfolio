@@ -3268,7 +3268,7 @@ img {
 .browser-frame-bar { display: flex; align-items: center; gap: .35rem; padding: .55rem .8rem; background: var(--muted); }
 .browser-frame-bar span { width: .55rem; height: .55rem; border-radius: 50%; background: var(--border); }
 .browser-frame-bar em { margin-left: .6rem; font-style: normal; font-size: .7rem; color: var(--muted-foreground); background: var(--background); padding: .1rem .7rem; border-radius: 999px; }
-.browser-frame img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.browser-frame img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; object-position: top; }
 .work-card-meta { display: flex; justify-content: space-between; gap: 1rem; align-items: flex-start; }
 .work-card-tag { font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--primary); }
 .work-card-title { margin-top: .3rem; font-size: 1.5rem; font-weight: 800; letter-spacing: -0.03em; }
