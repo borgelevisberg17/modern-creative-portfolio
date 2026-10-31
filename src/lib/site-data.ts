@@ -596,3 +596,114 @@ export const landingServices = [
     ids: ["formacao", "marketing"],
   },
 ];
+
+export type ProjectChapter = {
+  label: string;
+  title: string;
+  body: string;
+  points: string[];
+};
+export type ProjectStory = {
+  promise: string;
+  audience: string;
+  approach: string;
+  chapters: ProjectChapter[];
+  flowTitle: string;
+  flow: { title: string; detail: string }[];
+  outcomes: { title: string; detail: string }[];
+};
+
+/** Editorial case studies describe capabilities, not unverified research or results. */
+export const projectStories: Record<string, ProjectStory> = {
+  kwanzafiscal: {
+    promise: "Da venda à decisão, uma operação ligada.",
+    audience: "Comércio, restauração e empresas de serviços em Angola.",
+    approach: "A proposta do KwanzaFiscal é reunir as tarefas que acompanham uma venda: emitir documentos, acompanhar os artigos e conhecer a posição de caixa. Em vez de apresentar módulos isolados, o produto coloca a operação comercial no centro da experiência.",
+    chapters: [
+      { label: "Operação comercial", title: "Uma venda não termina no recibo.", body: "Facturação e ponto de venda fazem parte do mesmo trabalho. A ligação com stock e tesouraria permite acompanhar o que foi vendido e o que essa venda representa para o negócio, sem perder o contexto entre tarefas.", points: ["Facturação e POS", "Gestão de artigos e stock", "Acompanhamento de tesouraria"] },
+      { label: "Visibilidade", title: "Ver o negócio para além do balcão.", body: "Relatórios e gestão multi-empresa apoiam quem precisa de acompanhar diferentes operações. A informação deixa de estar limitada ao momento da venda e passa a servir a leitura do negócio.", points: ["Visão por empresa", "Relatórios exportáveis", "Dados comerciais reunidos"] },
+      { label: "Contexto local", title: "Uma presença pensada para empresas angolanas.", body: "A apresentação do produto liga a linguagem comercial às necessidades de facturação em Angola. Uma demonstração permite avaliar os documentos, configurações e requisitos fiscais aplicáveis à actividade de cada empresa.", points: ["Facturação para o mercado angolano", "Apresentação clara dos módulos", "Avaliação dos requisitos em demonstração"] },
+    ],
+    flowTitle: "O percurso de uma operação comercial.",
+    flow: [{ title: "Venda", detail: "Artigos e atendimento no POS." }, { title: "Documento", detail: "Registo e emissão de facturação." }, { title: "Operação", detail: "Stock e movimentos de tesouraria." }, { title: "Decisão", detail: "Relatórios para acompanhar o negócio." }],
+    outcomes: [{ title: "Menos informação dispersa", detail: "Facturação, stock e tesouraria no mesmo contexto." }, { title: "Operação acompanhada", detail: "Do atendimento à leitura dos relatórios." }, { title: "Adequação ao negócio", detail: "Módulos a avaliar com a realidade de cada empresa." }],
+  },
+  vendora: {
+    promise: "Vários canais. Uma operação de vendas.",
+    audience: "Negócios que vendem pelo Facebook, Instagram, WhatsApp e website.",
+    approach: "O Vendora propõe uma operação coordenada por IA, em vez de tarefas desligadas em cada canal. Um orquestrador distribui o trabalho por agentes especializados, com regras e permissões a delimitar as acções.",
+    chapters: [
+      { label: "Coordenação", title: "Um orquestrador, três especialidades.", body: "Marketing, vendas e análise têm responsabilidades diferentes. O desenho do Vendora separa essas especialidades e liga-as através de um orquestrador, para que a operação partilhe contexto sem confundir quem faz o quê.", points: ["Agente de marketing", "Agente de vendas", "Agente de análise"] },
+      { label: "Canais", title: "A conversa muda de canal. O contexto não deve desaparecer.", body: "Facebook, Instagram, WhatsApp e website fazem parte da mesma proposta comercial. Uma base partilhada de clientes e encomendas sustenta o acompanhamento entre canais.", points: ["Contexto comercial partilhado", "Clientes e encomendas reunidos", "Coordenação entre canais"] },
+      { label: "Controlo", title: "Automação com limites definidos.", body: "A autonomia dos agentes precisa de estar enquadrada por regras. O painel administrativo, as permissões e os indicadores fazem parte da proposta para acompanhar a actividade, em vez de entregar a operação a uma caixa negra.", points: ["Regras para as acções", "Permissões controladas", "Indicadores para acompanhamento"] },
+    ],
+    flowTitle: "A estrutura funcional do Vendora.",
+    flow: [{ title: "Painel administrativo", detail: "Define regras e permissões." }, { title: "Orquestrador de IA", detail: "Coordena marketing, vendas e análise." }, { title: "Canais comerciais", detail: "Facebook, Instagram, WhatsApp e site." }, { title: "Base partilhada", detail: "Mantém clientes e encomendas no mesmo contexto." }],
+    outcomes: [{ title: "Coordenação", detail: "Especialistas de IA com responsabilidades distintas." }, { title: "Continuidade", detail: "Uma base de informação para vários canais." }, { title: "Supervisão", detail: "Regras e permissões no centro da automação." }],
+  },
+  aequitas: {
+    promise: "Clareza financeira, mesmo sem ligação.",
+    audience: "Gestores que acompanham tesouraria e contabilidade em diferentes moedas.",
+    approach: "O Aequitas reúne controlo financeiro, tesouraria e contabilidade numa proposta orientada à continuidade. O funcionamento offline e o suporte multi-moeda respondem a dois obstáculos concretos: ligação instável e operações em moedas diferentes.",
+    chapters: [
+      { label: "Continuidade", title: "A ligação à internet não deve ditar o ritmo do trabalho.", body: "A abordagem offline-first coloca a continuidade no centro do produto. O objectivo é permitir que o acompanhamento financeiro continue a fazer sentido quando a conectividade deixa de ser fiável.", points: ["Funcionamento offline", "Experiência PWA", "Continuidade do acompanhamento financeiro"] },
+      { label: "Organização", title: "Contas e moedas, sem perder a visão de conjunto.", body: "O suporte a AKZ, USD e EUR e a organização por planos de contas permitem enquadrar movimentos em realidades financeiras distintas. A experiência procura manter a leitura compreensível para quem decide.", points: ["Suporte multi-moeda", "Organização por planos de contas", "Tesouraria e contabilidade"] },
+      { label: "Decisão", title: "Uma posição financeira que se consegue ler.", body: "Registar movimentos é apenas uma parte do trabalho. A proposta liga a organização financeira a relatórios que ajudam a compreender a posição do negócio e a preparar decisões com mais contexto.", points: ["Controlo financeiro", "Relatórios para decisão", "Leitura da posição de tesouraria"] },
+    ],
+    flowTitle: "Da organização financeira à leitura do negócio.",
+    flow: [{ title: "Organizar", detail: "Contas e moedas do negócio." }, { title: "Registar", detail: "Movimentos financeiros e de tesouraria." }, { title: "Acompanhar", detail: "Continuidade também offline." }, { title: "Interpretar", detail: "Relatórios para apoiar decisões." }],
+    outcomes: [{ title: "Continuidade", detail: "Uma proposta que não depende sempre de ligação." }, { title: "Contexto multi-moeda", detail: "AKZ, USD e EUR na organização financeira." }, { title: "Informação legível", detail: "Tesouraria e contabilidade para apoiar a gestão." }],
+  },
+  "sigav-casi-camacupa": {
+    promise: "Cada atendimento faz parte de uma história.",
+    audience: "Equipas de acção social do CASI de Camacupa, no Bié.",
+    approach: "O SIGAV organiza informação sobre beneficiários, atendimentos e apoios num contexto institucional. A prioridade é dar continuidade aos registos, respeitando o acesso restrito à informação de pessoas em situação de vulnerabilidade.",
+    chapters: [
+      { label: "Beneficiários", title: "Um registo que acompanha a pessoa.", body: "O cadastro e o histórico pesquisável permitem enquadrar cada atendimento na informação já existente. A proposta substitui a dispersão de registos por um acompanhamento organizado.", points: ["Cadastro de beneficiários", "Histórico pesquisável", "Contexto para os atendimentos"] },
+      { label: "Acompanhamento", title: "Ligar os apoios ao atendimento que os originou.", body: "Registar apoios e atendimentos ajuda a conservar a memória do trabalho realizado. Para a equipa, essa organização oferece um contexto comum para acompanhar situações ao longo do tempo.", points: ["Registo de atendimentos", "Acompanhamento de apoios", "Continuidade da informação"] },
+      { label: "Responsabilidade", title: "Informação institucional com acesso restrito.", body: "A página pública dá acesso à entrada do sistema, não aos registos dos beneficiários. A gestão por perfil e os relatórios para a administração enquadram o uso da informação no trabalho da instituição.", points: ["Acesso por perfil", "Relatórios para a administração", "Registos de beneficiários não expostos publicamente"] },
+    ],
+    flowTitle: "O percurso do acompanhamento social.",
+    flow: [{ title: "Cadastro", detail: "Organização da informação do beneficiário." }, { title: "Atendimento", detail: "Registo da situação acompanhada." }, { title: "Apoio", detail: "Memória das intervenções realizadas." }, { title: "Relatório", detail: "Informação para a administração." }],
+    outcomes: [{ title: "Memória institucional", detail: "Histórico organizado por beneficiário." }, { title: "Acompanhamento", detail: "Atendimentos e apoios no mesmo contexto." }, { title: "Acesso responsável", detail: "Informação enquadrada por perfis de utilização." }],
+  },
+  ipcbook: {
+    promise: "A biblioteca mais próxima dos estudantes.",
+    audience: "Estudantes e equipas de bibliotecas escolares.",
+    approach: "O IPCbook aproxima o catálogo da rotina dos estudantes. Encontrar um livro, reservá-lo e acompanhar os empréstimos passam a fazer parte de uma experiência digital acessível pelo telemóvel.",
+    chapters: [
+      { label: "Descoberta", title: "O primeiro passo é encontrar o livro certo.", body: "Um catálogo digital permite explorar a biblioteca antes de chegar ao balcão. A apresentação do IPCbook coloca a descoberta dos livros no centro da proposta, com uma linguagem próxima do contexto escolar.", points: ["Catálogo digital", "Descoberta pelo telemóvel", "Biblioteca escolar acessível"] },
+      { label: "Reserva", title: "Da pesquisa ao próximo empréstimo.", body: "A reserva pelo telemóvel encurta o percurso entre encontrar um título e planear a sua utilização. O histórico de empréstimos mantém esse percurso ligado à actividade do estudante.", points: ["Reserva de livros", "Histórico de empréstimos", "Experiência orientada ao estudante"] },
+      { label: "Acesso", title: "Uma experiência que acompanha a rotina escolar.", body: "A proposta mobile e o funcionamento offline ajudam a aproximar a biblioteca de contextos com conectividade irregular. A página de apresentação permite conhecer a experiência antes de pedir uma demonstração.", points: ["Experiência móvel", "Funcionamento offline", "Apresentação pública do produto"] },
+    ],
+    flowTitle: "Do catálogo à leitura.",
+    flow: [{ title: "Explorar", detail: "Encontrar títulos no catálogo." }, { title: "Reservar", detail: "Escolher o próximo livro no telemóvel." }, { title: "Consultar", detail: "Acompanhar os empréstimos." }, { title: "Ler", detail: "Trazer a biblioteca para a rotina escolar." }],
+    outcomes: [{ title: "Proximidade", detail: "Catálogo disponível para os estudantes." }, { title: "Percurso simples", detail: "Pesquisa e reserva na mesma experiência." }, { title: "Continuidade", detail: "Histórico para acompanhar os empréstimos." }],
+  },
+  kutala: {
+    promise: "Várias áreas de negócio. Uma identidade.",
+    audience: "Clientes e parceiros da Kutala Business Corporation.",
+    approach: "O website da Kutala apresenta um ecossistema empresarial sem fragmentar a marca. Serviços, moda e catálogo convivem numa presença digital que liga a descoberta da empresa ao contacto comercial.",
+    chapters: [
+      { label: "Identidade", title: "Apresentar o grupo antes de apresentar a oferta.", body: "Uma linguagem visual consistente ajuda a reconhecer a Kutala entre diferentes áreas de actividade. A organização da página cria uma leitura comum para serviços e produtos, sem tratar cada área como uma empresa desligada.", points: ["Identidade visual consistente", "Áreas de negócio organizadas", "Apresentação institucional"] },
+      { label: "Oferta", title: "Dar espaço ao que o cliente procura.", body: "As secções por área de negócio e o catálogo permitem explorar a oferta com contexto. A pessoa pode conhecer a empresa e depois aproximar-se do serviço ou produto que lhe interessa.", points: ["Secções por área", "Catálogo de produtos", "Percurso de descoberta da oferta"] },
+      { label: "Contacto", title: "Da descoberta à conversa comercial.", body: "O contacto por WhatsApp liga o website ao canal de atendimento. A proposta mantém o caminho para encomendas e pedidos visível, também na consulta pelo telemóvel.", points: ["Contacto directo por WhatsApp", "Encomendas e pedidos", "Consulta em diferentes ecrãs"] },
+    ],
+    flowTitle: "Um percurso comercial sem fragmentar a marca.",
+    flow: [{ title: "Conhecer", detail: "Identidade e apresentação do grupo." }, { title: "Explorar", detail: "Áreas de negócio e serviços." }, { title: "Escolher", detail: "Catálogo e oferta comercial." }, { title: "Conversar", detail: "Contacto e pedidos por WhatsApp." }],
+    outcomes: [{ title: "Coerência", detail: "Uma marca para diferentes áreas de actividade." }, { title: "Oferta legível", detail: "Serviços e catálogo com espaço próprio." }, { title: "Contacto próximo", detail: "Um percurso directo para o atendimento." }],
+  },
+  "fernanda-dezincourt": {
+    promise: "A experiência de uma professora, com voz própria.",
+    audience: "Pessoas que procuram aprender português como língua estrangeira.",
+    approach: "O website de Fernanda Dezincourt combina marca pessoal, percurso profissional e contacto. A experiência ajuda o potencial aluno a conhecer a professora antes de iniciar a conversa sobre as aulas.",
+    chapters: [
+      { label: "Marca pessoal", title: "Conhecer a pessoa antes de marcar a aula.", body: "A apresentação dá protagonismo à professora e à sua actividade. Em vez de uma oferta impessoal, o website cria um contexto para reconhecer quem vai acompanhar a aprendizagem.", points: ["Apresentação da professora", "Ensino de português para estrangeiros", "Identidade pessoal consistente"] },
+      { label: "Credibilidade", title: "Um percurso profissional que pode ser consultado.", body: "As secções de formação e experiência e a possibilidade de consultar o CV dão contexto à escolha. A informação profissional apoia a confiança sem depender apenas de uma chamada comercial.", points: ["Formação e experiência", "CV para consulta", "Contexto profissional acessível"] },
+      { label: "Aulas", title: "Transformar interesse numa conversa.", body: "O agendamento por WhatsApp aproxima o potencial aluno do contacto directo. O website mantém a apresentação e a acção ligadas, com uma experiência adequada à consulta pelo telemóvel.", points: ["Contacto directo", "Agendamento por WhatsApp", "Consulta em diferentes ecrãs"] },
+    ],
+    flowTitle: "Da primeira visita ao contacto para uma aula.",
+    flow: [{ title: "Conhecer", detail: "Apresentação pessoal e actividade." }, { title: "Explorar", detail: "Formação e experiência profissional." }, { title: "Consultar", detail: "Mais contexto através do CV." }, { title: "Contactar", detail: "Conversar sobre aulas pelo WhatsApp." }],
+    outcomes: [{ title: "Presença própria", detail: "Um espaço digital para a marca pessoal." }, { title: "Confiança com contexto", detail: "Percurso profissional antes do contacto." }, { title: "Acção directa", detail: "Uma ligação clara ao agendamento." }],
+  },
+};
