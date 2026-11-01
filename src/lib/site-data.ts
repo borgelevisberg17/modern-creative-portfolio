@@ -1,3 +1,11 @@
+import caseKwanzaOverview from "@/assets/case-kwanza-01-overview.jpg.asset.json";
+import caseKwanzaModules from "@/assets/case-kwanza-02-modules.jpg.asset.json";
+import caseIpcHero from "@/assets/case-ipcbook-01-hero.jpg.asset.json";
+import caseIpcFeatures from "@/assets/case-ipcbook-02-features.jpg.asset.json";
+import caseKutalaIntro from "@/assets/case-kutala-01-intro.jpg.asset.json";
+import caseKutalaServices from "@/assets/case-kutala-02-services.jpg.asset.json";
+import caseNandaBio from "@/assets/case-fernanda-01-bio.jpg.asset.json";
+import caseNandaServices from "@/assets/case-fernanda-02-services.jpg.asset.json";
 import shotKwanza from "@/assets/verified-kwanzafiscal.jpg.asset.json";
 import shotAequitas from "@/assets/verified-aequitas.jpg.asset.json";
 import shotCasi from "@/assets/verified-casicamacupa.jpg.asset.json";
@@ -602,6 +610,7 @@ export type ProjectChapter = {
   title: string;
   body: string;
   points: string[];
+  image?: { src: string; sourceUrl: string; caption: string };
 };
 export type ProjectStory = {
   promise: string;
@@ -620,8 +629,8 @@ export const projectStories: Record<string, ProjectStory> = {
     audience: "Comércio, restauração e empresas de serviços em Angola.",
     approach: "A proposta do KwanzaFiscal é reunir as tarefas que acompanham uma venda: emitir documentos, acompanhar os artigos e conhecer a posição de caixa. Em vez de apresentar módulos isolados, o produto coloca a operação comercial no centro da experiência.",
     chapters: [
-      { label: "Operação comercial", title: "Uma venda não termina no recibo.", body: "Facturação e ponto de venda fazem parte do mesmo trabalho. A ligação com stock e tesouraria permite acompanhar o que foi vendido e o que essa venda representa para o negócio, sem perder o contexto entre tarefas.", points: ["Facturação e POS", "Gestão de artigos e stock", "Acompanhamento de tesouraria"] },
-      { label: "Visibilidade", title: "Ver o negócio para além do balcão.", body: "Relatórios e gestão multi-empresa apoiam quem precisa de acompanhar diferentes operações. A informação deixa de estar limitada ao momento da venda e passa a servir a leitura do negócio.", points: ["Visão por empresa", "Relatórios exportáveis", "Dados comerciais reunidos"] },
+      { label: "Operação comercial", title: "Uma venda não termina no recibo.", image: { src: caseKwanzaOverview.url, sourceUrl: "https://kwanzafiscal.com", caption: "Apresentação pública do KwanzaFiscal e pré-visualização da operação comercial." }, body: "Facturação e ponto de venda fazem parte do mesmo trabalho. A ligação com stock e tesouraria permite acompanhar o que foi vendido e o que essa venda representa para o negócio, sem perder o contexto entre tarefas.", points: ["Facturação e POS", "Gestão de artigos e stock", "Acompanhamento de tesouraria"] },
+      { label: "Visibilidade", title: "Ver o negócio para além do balcão.", image: { src: caseKwanzaModules.url, sourceUrl: "https://kwanzafiscal.com", caption: "Módulos apresentados no website: facturação, POS, stock e tesouraria." }, body: "Relatórios e gestão multi-empresa apoiam quem precisa de acompanhar diferentes operações. A informação deixa de estar limitada ao momento da venda e passa a servir a leitura do negócio.", points: ["Visão por empresa", "Relatórios exportáveis", "Dados comerciais reunidos"] },
       { label: "Contexto local", title: "Uma presença pensada para empresas angolanas.", body: "A apresentação do produto liga a linguagem comercial às necessidades de facturação em Angola. Uma demonstração permite avaliar os documentos, configurações e requisitos fiscais aplicáveis à actividade de cada empresa.", points: ["Facturação para o mercado angolano", "Apresentação clara dos módulos", "Avaliação dos requisitos em demonstração"] },
     ],
     flowTitle: "O percurso de uma operação comercial.",
@@ -672,8 +681,8 @@ export const projectStories: Record<string, ProjectStory> = {
     audience: "Estudantes e equipas de bibliotecas escolares.",
     approach: "O IPCbook aproxima o catálogo da rotina dos estudantes. Encontrar um livro, reservá-lo e acompanhar os empréstimos passam a fazer parte de uma experiência digital acessível pelo telemóvel.",
     chapters: [
-      { label: "Descoberta", title: "O primeiro passo é encontrar o livro certo.", body: "Um catálogo digital permite explorar a biblioteca antes de chegar ao balcão. A apresentação do IPCbook coloca a descoberta dos livros no centro da proposta, com uma linguagem próxima do contexto escolar.", points: ["Catálogo digital", "Descoberta pelo telemóvel", "Biblioteca escolar acessível"] },
-      { label: "Reserva", title: "Da pesquisa ao próximo empréstimo.", body: "A reserva pelo telemóvel encurta o percurso entre encontrar um título e planear a sua utilização. O histórico de empréstimos mantém esse percurso ligado à actividade do estudante.", points: ["Reserva de livros", "Histórico de empréstimos", "Experiência orientada ao estudante"] },
+      { label: "Descoberta", title: "O primeiro passo é encontrar o livro certo.", image: { src: caseIpcHero.url, sourceUrl: "https://ipcbook-landing-page.vercel.app", caption: "Apresentação pública do IPCbook com a pré-visualização móvel do produto." }, body: "Um catálogo digital permite explorar a biblioteca antes de chegar ao balcão. A apresentação do IPCbook coloca a descoberta dos livros no centro da proposta, com uma linguagem próxima do contexto escolar.", points: ["Catálogo digital", "Descoberta pelo telemóvel", "Biblioteca escolar acessível"] },
+      { label: "Reserva", title: "Da pesquisa ao próximo empréstimo.", image: { src: caseIpcFeatures.url, sourceUrl: "https://ipcbook-landing-page.vercel.app", caption: "Recursos anunciados pelo IPCbook: pesquisa, QR e acompanhamento da biblioteca." }, body: "A reserva pelo telemóvel encurta o percurso entre encontrar um título e planear a sua utilização. O histórico de empréstimos mantém esse percurso ligado à actividade do estudante.", points: ["Reserva de livros", "Histórico de empréstimos", "Experiência orientada ao estudante"] },
       { label: "Acesso", title: "Uma experiência que acompanha a rotina escolar.", body: "A proposta mobile e o funcionamento offline ajudam a aproximar a biblioteca de contextos com conectividade irregular. A página de apresentação permite conhecer a experiência antes de pedir uma demonstração.", points: ["Experiência móvel", "Funcionamento offline", "Apresentação pública do produto"] },
     ],
     flowTitle: "Do catálogo à leitura.",
@@ -685,8 +694,8 @@ export const projectStories: Record<string, ProjectStory> = {
     audience: "Clientes e parceiros da Kutala Business Corporation.",
     approach: "O website da Kutala apresenta um ecossistema empresarial sem fragmentar a marca. Serviços, moda e catálogo convivem numa presença digital que liga a descoberta da empresa ao contacto comercial.",
     chapters: [
-      { label: "Identidade", title: "Apresentar o grupo antes de apresentar a oferta.", body: "Uma linguagem visual consistente ajuda a reconhecer a Kutala entre diferentes áreas de actividade. A organização da página cria uma leitura comum para serviços e produtos, sem tratar cada área como uma empresa desligada.", points: ["Identidade visual consistente", "Áreas de negócio organizadas", "Apresentação institucional"] },
-      { label: "Oferta", title: "Dar espaço ao que o cliente procura.", body: "As secções por área de negócio e o catálogo permitem explorar a oferta com contexto. A pessoa pode conhecer a empresa e depois aproximar-se do serviço ou produto que lhe interessa.", points: ["Secções por área", "Catálogo de produtos", "Percurso de descoberta da oferta"] },
+      { label: "Identidade", title: "Apresentar o grupo antes de apresentar a oferta.", image: { src: caseKutalaIntro.url, sourceUrl: "https://kutala.netlify.app", caption: "Apresentação institucional da Kutala no seu website." }, body: "Uma linguagem visual consistente ajuda a reconhecer a Kutala entre diferentes áreas de actividade. A organização da página cria uma leitura comum para serviços e produtos, sem tratar cada área como uma empresa desligada.", points: ["Identidade visual consistente", "Áreas de negócio organizadas", "Apresentação institucional"] },
+      { label: "Oferta", title: "Dar espaço ao que o cliente procura.", image: { src: caseKutalaServices.url, sourceUrl: "https://kutala.netlify.app", caption: "Áreas de actividade e serviços apresentados pela Kutala." }, body: "As secções por área de negócio e o catálogo permitem explorar a oferta com contexto. A pessoa pode conhecer a empresa e depois aproximar-se do serviço ou produto que lhe interessa.", points: ["Secções por área", "Catálogo de produtos", "Percurso de descoberta da oferta"] },
       { label: "Contacto", title: "Da descoberta à conversa comercial.", body: "O contacto por WhatsApp liga o website ao canal de atendimento. A proposta mantém o caminho para encomendas e pedidos visível, também na consulta pelo telemóvel.", points: ["Contacto directo por WhatsApp", "Encomendas e pedidos", "Consulta em diferentes ecrãs"] },
     ],
     flowTitle: "Um percurso comercial sem fragmentar a marca.",
@@ -699,8 +708,8 @@ export const projectStories: Record<string, ProjectStory> = {
     approach: "O website de Fernanda Dezincourt combina marca pessoal, percurso profissional e contacto. A experiência ajuda o potencial aluno a conhecer a professora antes de iniciar a conversa sobre as aulas.",
     chapters: [
       { label: "Marca pessoal", title: "Conhecer a pessoa antes de marcar a aula.", body: "A apresentação dá protagonismo à professora e à sua actividade. Em vez de uma oferta impessoal, o website cria um contexto para reconhecer quem vai acompanhar a aprendizagem.", points: ["Apresentação da professora", "Ensino de português para estrangeiros", "Identidade pessoal consistente"] },
-      { label: "Credibilidade", title: "Um percurso profissional que pode ser consultado.", body: "As secções de formação e experiência e a possibilidade de consultar o CV dão contexto à escolha. A informação profissional apoia a confiança sem depender apenas de uma chamada comercial.", points: ["Formação e experiência", "CV para consulta", "Contexto profissional acessível"] },
-      { label: "Aulas", title: "Transformar interesse numa conversa.", body: "O agendamento por WhatsApp aproxima o potencial aluno do contacto directo. O website mantém a apresentação e a acção ligadas, com uma experiência adequada à consulta pelo telemóvel.", points: ["Contacto directo", "Agendamento por WhatsApp", "Consulta em diferentes ecrãs"] },
+      { label: "Credibilidade", title: "Um percurso profissional que pode ser consultado.", image: { src: caseNandaBio.url, sourceUrl: "https://nandadezincourt.netlify.app", caption: "Apresentação da professora e do seu percurso profissional." }, body: "As secções de formação e experiência e a possibilidade de consultar o CV dão contexto à escolha. A informação profissional apoia a confiança sem depender apenas de uma chamada comercial.", points: ["Formação e experiência", "CV para consulta", "Contexto profissional acessível"] },
+      { label: "Aulas", title: "Transformar interesse numa conversa.", image: { src: caseNandaServices.url, sourceUrl: "https://nandadezincourt.netlify.app", caption: "Oferta de aulas e ligação ao agendamento no website de Fernanda Dezincourt." }, body: "O agendamento por WhatsApp aproxima o potencial aluno do contacto directo. O website mantém a apresentação e a acção ligadas, com uma experiência adequada à consulta pelo telemóvel.", points: ["Contacto directo", "Agendamento por WhatsApp", "Consulta em diferentes ecrãs"] },
     ],
     flowTitle: "Da primeira visita ao contacto para uma aula.",
     flow: [{ title: "Conhecer", detail: "Apresentação pessoal e actividade." }, { title: "Explorar", detail: "Formação e experiência profissional." }, { title: "Consultar", detail: "Mais contexto através do CV." }, { title: "Contactar", detail: "Conversar sobre aulas pelo WhatsApp." }],

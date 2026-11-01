@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { projects } from "@/lib/site-data";
+import { projects, projectStories } from "@/lib/site-data";
 
 describe("Verified project screenshots", () => {
   const sources = [
@@ -20,5 +20,23 @@ describe("Verified project screenshots", () => {
     expect(project).toBeDefined();
     expect(project?.img).toBeUndefined();
     expect(project?.imageSourceUrl).toBeUndefined();
+  });
+  it.each([
+    ["kwanzafiscal", "https://kwanzafiscal.com"],
+    ["ipcbook", "https://ipcbook-landing-page.vercel.app"],
+    ["kutala", "https://kutala.netlify.app"],
+    ["fernanda-dezincourt", "https://nandadezincourt.netlify.app"],
+  ])("retains the verified source of supplementary %s captures", (slug, url) => {
+    const images = projectStories[slug]?.chapters.flatMap(chapter => chapter.image ? [chapter.image] : []) ?? [];
+    expect(images).toHaveLength(2);
+    for (const image of images) {
+      expect(image.sourceUrl).toBe(url);
+      expect(image.src).toMatch(/^\/__l5e\/assets-v1\/.+\/case-.+\.jpg$/);
+    }
+  });
+  it("does not invent screenshots for products without public detail screens", () => {
+    for (const slug of ["vendora", "aequitas", "sigav-casi-camacupa"]) {
+      expect(projectStories[slug]?.chapters.filter(chapter => chapter.image)).toEqual([]);
+    }
   });
 });
