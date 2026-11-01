@@ -7,12 +7,12 @@ export function StoryImage({ image }: { image: NonNullable<ProjectChapter["image
   return <figure className="case-image">
     <Dialog>
       <DialogTrigger asChild>
-        <Button variant="ghost" className="case-image-trigger" aria-label={`Agrandir : ${image.caption}`}>
+        <Button variant="ghost" className="case-image-trigger" aria-label={`Ampliar: ${image.caption}`}>
           <img src={image.src} alt={image.caption} loading="lazy" width={1440} height={1000} />
           <span className="case-image-expand"><Expand aria-hidden="true" /></span>
         </Button>
       </DialogTrigger>
-      <DialogContent className="case-lightbox">
+      <DialogContent className="case-lightbox" aria-describedby={undefined}>
         <DialogTitle>{image.caption}</DialogTitle>
         <img src={image.src} alt={image.caption} />
         <a href={image.sourceUrl} target="_blank" rel="noreferrer" className="text-sm text-primary underline">Ver página de origem</a>

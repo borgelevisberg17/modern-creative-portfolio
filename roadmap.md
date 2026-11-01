@@ -5,4 +5,4 @@
 - [x] Restructure into pages and sections inspired by Neuron.- [x] Review Google/AI search presence, fix issues, suggest realistic terms.
 - [x] Visually inspect all seven project images and replace six with verified public-site captures.
 - [ ] Replace Vendora's unverified image with a real capture — blocked by missing verified website or supplied screenshot.
-- [ ] Expand all project details into persuasive, project-specific case studies with verified imagery and smooth section transitions.
+- [x] Expand all seven project details into project-specific case studies with explanatory flows, eight verified supplementary captures, image enlargement and restrained section navigation; verify desktop/mobile pages and screenshot provenance tests.
