@@ -602,6 +602,7 @@ export type ProjectChapter = {
   title: string;
   body: string;
   points: string[];
+  image?: { src: string; sourceUrl: string; caption: string };
 };
 export type ProjectStory = {
   promise: string;
