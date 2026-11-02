@@ -706,3 +706,127 @@ export const projectStories: Record<string, ProjectStory> = {
     outcomes: [{ title: "Presença própria", detail: "Um espaço digital para a marca pessoal." }, { title: "Confiança com contexto", detail: "Percurso profissional antes do contacto." }, { title: "Acção directa", detail: "Uma ligação clara ao agendamento." }],
   },
 };
+
+/** Como cada serviço funciona: público, etapas, entregáveis, prazo e o que influencia o preço. */
+export type ServiceDetail = {
+  idealFor: string[];
+  steps: [string, string][];
+  deliverables: string[];
+  timeline: string;
+  priceFactors: string[];
+};
+
+export const serviceDetails: Record<string, ServiceDetail> = {
+  software: {
+    idealFor: ["Empresas com processos manuais em Excel ou papel", "Negócios que precisam de stock, vendas e facturação integrados", "Instituições com sistemas antigos a modernizar"],
+    steps: [["Levantamento", "Reunimos com a equipa para mapear processos, utilizadores e relatórios necessários."], ["Protótipo", "Desenhamos os ecrãs principais e validamos consigo antes de programar."], ["Desenvolvimento", "Construímos em ciclos curtos, com demonstrações a cada duas semanas."], ["Testes e formação", "Testamos com dados reais e formamos os utilizadores."], ["Lançamento e suporte", "Colocamos em produção e acompanhamos os primeiros meses."]],
+    deliverables: ["Sistema web e/ou app pronto a usar", "Painel de administração e permissões", "Manual de utilização", "Código-fonte e documentação técnica", "30 dias de garantia correctiva"],
+    timeline: "6 a 16 semanas",
+    priceFactors: ["Número de módulos e perfis de utilizador", "Integrações (AGT, bancos, Multicaixa, ERPs)", "App mobile adicional", "Migração de dados existentes"],
+  },
+  saas: {
+    idealFor: ["Empreendedores que querem vender software por subscrição", "Empresas que querem transformar um processo interno em produto"],
+    steps: [["Modelo de negócio", "Definimos planos, preços e o que cada cliente pode fazer."], ["Arquitectura", "Desenhamos a estrutura multi-empresa, segura e escalável."], ["MVP", "Lançamos uma primeira versão vendável com as funções essenciais."], ["Pagamentos e onboarding", "Integramos cobranças e o registo automático de clientes."], ["Evolução", "Medimos o uso e priorizamos as próximas funcionalidades."]],
+    deliverables: ["Plataforma multi-empresa online", "Gestão de planos e subscrições", "Painel do dono da plataforma", "Infra-estrutura cloud configurada"],
+    timeline: "3 a 6 meses",
+    priceFactors: ["Complexidade das regras de negócio", "Métodos de pagamento", "Número de integrações", "Requisitos de escala e disponibilidade"],
+  },
+  web: {
+    idealFor: ["Pequenos negócios sem presença online", "Empresas com site antigo ou lento", "Campanhas e lançamentos de produto"],
+    steps: [["Briefing", "Recolhemos objectivos, textos, imagens e referências da sua marca."], ["Estrutura e design", "Propomos páginas e visual; ajusta até ficar como quer."], ["Construção", "Desenvolvemos o site rápido, adaptado a telemóvel e com WhatsApp."], ["SEO e publicação", "Configuramos domínio, SSL, Google e publicamos."]],
+    deliverables: ["Site responsivo publicado", "Botão de WhatsApp e formulário de contacto", "SEO inicial e Google Search Console", "Formação para editar conteúdos"],
+    timeline: "1 a 4 semanas",
+    priceFactors: ["Número de páginas", "Painel para editar conteúdos", "Loja online ou pagamentos", "Produção de textos e fotografias"],
+  },
+  design: {
+    idealFor: ["Startups a preparar um produto digital", "Empresas com sistemas difíceis de usar"],
+    steps: [["Pesquisa", "Entrevistamos utilizadores e analisamos o produto actual."], ["Wireframes", "Organizamos a informação e os fluxos principais."], ["Design visual", "Criamos o visual final alinhado à marca."], ["Protótipo e testes", "Testamos um protótipo clicável com utilizadores reais."]],
+    deliverables: ["Ficheiros de design (Figma)", "Protótipo interactivo", "Design system com componentes", "Relatório de usabilidade"],
+    timeline: "2 a 6 semanas",
+    priceFactors: ["Número de ecrãs", "Web, mobile ou ambos", "Testes com utilizadores", "Criação de identidade visual"],
+  },
+  ia: {
+    idealFor: ["Equipas com tarefas repetitivas (atendimento, relatórios, triagem)", "Empresas com dados dispersos que precisam de indicadores"],
+    steps: [["Diagnóstico", "Identificamos os processos onde a automação poupa mais tempo."], ["Prova de conceito", "Testamos a solução com uma amostra dos seus dados."], ["Implementação", "Integramos o assistente ou automação nos seus canais e sistemas."], ["Monitorização", "Acompanhamos resultados e afinamos as respostas."]],
+    deliverables: ["Assistente ou automação em funcionamento", "Painel de indicadores (BI)", "Regras e limites de uso documentados", "Formação da equipa"],
+    timeline: "3 a 8 semanas",
+    priceFactors: ["Volume de mensagens ou dados", "Canais (WhatsApp, site, e-mail)", "Integração com sistemas existentes", "Custos mensais do modelo de IA"],
+  },
+  vibe: {
+    idealFor: ["Quem quer validar uma ideia rapidamente", "Empresas que precisam de uma ferramenta interna em poucos dias"],
+    steps: [["Ideia em uma reunião", "Definimos o problema e as 3 a 5 funções essenciais."], ["Construção acelerada com IA", "Geramos e revemos a aplicação em dias, não meses."], ["Validação", "Testa com clientes reais e recolhemos feedback."], ["Próximos passos", "Decidimos se evolui para um produto completo."]],
+    deliverables: ["MVP funcional publicado", "Base de dados e login", "Revisão técnica e de segurança", "Plano de evolução"],
+    timeline: "1 a 3 semanas",
+    priceFactors: ["Número de funcionalidades", "Integrações externas", "Necessidade de app mobile"],
+  },
+  cloud: {
+    idealFor: ["Empresas com servidores locais instáveis", "Sistemas que precisam de backups e disponibilidade"],
+    steps: [["Avaliação", "Analisamos o que corre hoje e onde."], ["Migração", "Movemos sistemas e dados para a cloud sem parar o negócio."], ["Gestão mensal", "Monitorizamos, actualizamos e fazemos backups."]],
+    deliverables: ["Alojamento configurado e seguro", "Backups automáticos", "Monitorização e alertas", "Relatório mensal"],
+    timeline: "Activação em 3 a 10 dias; serviço mensal",
+    priceFactors: ["Recursos de servidor necessários", "Frequência de backups", "Horário de suporte"],
+  },
+  seguranca: {
+    idealFor: ["Empresas que guardam dados de clientes", "Organizações que sofreram incidentes ou auditorias"],
+    steps: [["Âmbito", "Definimos sistemas, redes e aplicações a analisar."], ["Análise", "Testamos vulnerabilidades e configurações."], ["Relatório", "Explicamos os riscos por prioridade, em linguagem clara."], ["Correcção", "Apoiamos a resolução e verificamos de novo."]],
+    deliverables: ["Relatório de vulnerabilidades", "Plano de correcção priorizado", "Sessão de sensibilização da equipa"],
+    timeline: "1 a 3 semanas",
+    priceFactors: ["Número de sistemas e utilizadores", "Testes de intrusão", "Política de segurança documentada"],
+  },
+  infra: {
+    idealFor: ["Escritórios com rede lenta ou instável", "Novas instalações que precisam de rede e equipamentos"],
+    steps: [["Visita técnica", "Avaliamos o espaço, equipamentos e necessidades."], ["Proposta", "Indicamos equipamentos e custos."], ["Instalação", "Montamos rede, Wi-Fi, servidores e câmaras."], ["Manutenção mensal", "Prevenimos falhas e resolvemos avarias."]],
+    deliverables: ["Rede documentada e etiquetada", "Equipamentos configurados", "Plano de manutenção preventiva"],
+    timeline: "Instalação em 1 a 3 semanas; serviço mensal",
+    priceFactors: ["Número de postos e locais", "Equipamentos a adquirir", "Tempo de resposta acordado"],
+  },
+  consultoria: {
+    idealFor: ["Empresas a planear investimentos em tecnologia", "Gestores que precisam de uma segunda opinião técnica"],
+    steps: [["Conversa inicial", "Percebemos a decisão que precisa de tomar."], ["Análise", "Estudamos opções, custos e riscos."], ["Recomendação", "Entregamos um parecer claro e accionável."]],
+    deliverables: ["Parecer escrito", "Roteiro de implementação", "Estimativa de custos"],
+    timeline: "Por hora, conforme necessidade",
+    priceFactors: ["Número de horas", "Deslocações", "Profundidade do estudo"],
+  },
+  gestao: {
+    idealFor: ["PMEs em crescimento sem processos definidos", "Empresas que querem melhorar resultados"],
+    steps: [["Diagnóstico", "Analisamos organização, processos e indicadores."], ["Plano", "Definimos metas, responsáveis e prazos."], ["Acompanhamento mensal", "Reunimos regularmente para medir e corrigir."]],
+    deliverables: ["Diagnóstico organizacional", "Plano de acção", "Painel de indicadores mensal"],
+    timeline: "Mínimo de 3 meses recomendado",
+    priceFactors: ["Dimensão da empresa", "Número de áreas acompanhadas", "Frequência das reuniões"],
+  },
+  financas: {
+    idealFor: ["Empresas sem controlo de tesouraria", "Negócios que precisam de relatórios para bancos ou sócios"],
+    steps: [["Organização", "Estruturamos contas, categorias e documentos."], ["Controlo mensal", "Acompanhamos receitas, despesas e tesouraria."], ["Relatório", "Entregamos indicadores e recomendações."]],
+    deliverables: ["Mapa de tesouraria", "Relatório financeiro mensal", "Orçamento anual"],
+    timeline: "Serviço mensal",
+    priceFactors: ["Volume de movimentos", "Número de empresas ou contas", "Relatórios adicionais"],
+  },
+  formacao: {
+    idealFor: ["Equipas que vão usar um novo sistema", "Empresas que querem desenvolver competências digitais"],
+    steps: [["Necessidades", "Avaliamos o nível da equipa e objectivos."], ["Programa", "Adaptamos conteúdos à realidade da empresa."], ["Formação", "Sessões práticas, presenciais ou online."], ["Avaliação", "Medimos a aprendizagem e emitimos certificados."]],
+    deliverables: ["Programa e materiais", "Certificados de participação", "Relatório de avaliação"],
+    timeline: "1 dia a 4 semanas",
+    priceFactors: ["Número de participantes", "Duração e local", "Materiais personalizados"],
+  },
+  marketing: {
+    idealFor: ["Marcas novas ou a renovar a imagem", "Negócios que querem vender mais nas redes sociais"],
+    steps: [["Estratégia", "Definimos público, mensagem e canais."], ["Identidade e conteúdos", "Criamos visual, publicações e campanhas."], ["Campanhas", "Publicamos e gerimos anúncios com orçamento controlado."], ["Resultados", "Relatório com alcance, contactos e próximos passos."]],
+    deliverables: ["Identidade visual ou guia de marca", "Calendário de conteúdos", "Campanhas configuradas", "Relatório de resultados"],
+    timeline: "2 a 6 semanas para arrancar",
+    priceFactors: ["Número de redes e publicações", "Orçamento de anúncios (à parte)", "Produção de fotografia e vídeo"],
+  },
+  assistencia: {
+    idealFor: ["Escritórios com avarias em computadores ou impressoras", "Pequenas empresas sem técnico interno"],
+    steps: [["Pedido", "Contacta-nos por WhatsApp ou telefone."], ["Diagnóstico", "Resolvemos remotamente ou deslocamo-nos."], ["Reparação", "Informamos o custo antes de substituir peças."]],
+    deliverables: ["Equipamento reparado e testado", "Relatório da intervenção"],
+    timeline: "Resposta em 24 horas úteis",
+    priceFactors: ["Horas de trabalho", "Peças substituídas", "Deslocação"],
+  },
+  comercio: {
+    idealFor: ["Empresas que precisam de equipamentos ou licenças", "Projectos que combinam fornecimento e instalação"],
+    steps: [["Pedido", "Envia a lista do que precisa."], ["Cotação", "Comparamos fornecedores e apresentamos proposta."], ["Entrega", "Entregamos e, se necessário, instalamos."]],
+    deliverables: ["Cotação detalhada", "Factura e garantia", "Instalação opcional"],
+    timeline: "Conforme disponibilidade de stock",
+    priceFactors: ["Marcas e quantidades", "Importação", "Instalação"],
+  },
+};
