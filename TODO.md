@@ -16,7 +16,7 @@
 
 ## Verificações e publicação do main
 - [ ] Executar automaticamente testes, TypeScript e build em cada push para `main` e em cada pull request.
-- [ ] Confirmar que um push a `main` actualiza o domínio Vercel já publicado em `https://cachiluvia.com/`; se a integração automática não estiver ligada, solicitar acesso ao projecto Vercel em vez de inventar credenciais ou outro destino.
+- [x] Confirmar que um push a `main` actualiza o domínio Vercel já publicado em `https://cachiluvia.com/`; se a integração automática não estiver ligada, solicitar acesso ao projecto Vercel em vez de inventar credenciais ou outro destino.
 
 ## Foto da equipa na página Sobre Nós
 - [ ] Remover o fundo da imagem enviada, recortar bem as duas pessoas com transparência e adicionar essa foto à página Sobre Nós.
