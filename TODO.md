@@ -2,10 +2,27 @@
 
 ## Página inicial Cachilúvia conforme referência visual
 - [x] Clonar e manter o repositório `git@github.com:borgelevisberg17/modern-creative-portfolio.git` como base do projeto.
-- [x] Adaptar o cabeçalho com o logotipo da Cachilúvia Soluções, navegação para Início, Sobre Nós, Serviços, Projetos e Contacto, botão Entrar e CTA Começar Agora.
+- [x] Adaptar o cabeçalho com o logotipo da Cachilúvia Soluções e navegação para Início, Sobre Nós, Serviços, Projetos e Contacto; substituir os botões de sessão por um único CTA “Book a Call”.
 - [x] Criar a secção hero com fundo azul muito claro, detalhe gráfico de circuito, título “Tecnologia, Gestão e Inovação para o seu futuro.” e texto institucional em português.
 - [x] Incluir no hero os botões de acesso a Projetos e Contacto, respeitando hierarquia, proporções e estados visuais da referência.
 - [x] Apresentar quatro itens de serviços na página inicial, com conteúdo e organização visual coerentes com a referência fornecida.
 - [x] Reproduzir fielmente layout, cores, tipografia, espaçamentos, proporções e conteúdo da captura de referência, com comportamento responsivo.
+
+## Imagens reais e detalhe do portfólio
+- [x] Visitar cada um dos seis sites oficiais ligados aos projetos e usar imagens reais dos respetivos produtos/sites, sem imagens genéricas de stock.
+- [x] Substituir todas as referências de imagem `/__l5e/assets-v1/...` por ficheiros de imagem versionados e servidos pela aplicação, para que também apareçam fora do armazenamento interno do Manus.
+- [x] Reutilizar a captura do Vendora já existente no projeto.
+- [x] Enriquecer os detalhes dos projetos com funcionalidades e contexto confirmados nos respetivos sites, sem inventar métricas, resultados, clientes ou tecnologias.
+
+## Verificações e publicação do main
+- [ ] Executar automaticamente testes, TypeScript e build em cada push para `main` e em cada pull request.
+- [ ] Confirmar que um push a `main` actualiza o domínio Vercel já publicado em `https://cachiluvia.com/`; se a integração automática não estiver ligada, solicitar acesso ao projecto Vercel em vez de inventar credenciais ou outro destino.
+
+## Foto da equipa na página Sobre Nós
+- [ ] Remover o fundo da imagem enviada, recortar bem as duas pessoas com transparência e adicionar essa foto à página Sobre Nós.
+
+## CTA Book a Call
+- [x] Remover os botões de sessão do cabeçalho e substituí-los por um único botão “Book a Call” nos cabeçalhos desktop e móvel.
+
 - [x] Preservar as páginas, rotas, componentes e estrutura existentes que não precisem ser alterados para a nova página inicial.
 - [x] Usar a mesma imagem que o usuário enviou como referência visual da página inicial.

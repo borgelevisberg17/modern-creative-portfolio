@@ -55,7 +55,7 @@ export function Header() {
             target="_blank"
             rel="noreferrer"
           >
-            <span>Marcar Reunião</span>
+            <span>Book a Call</span>
             <ArrowUpRight aria-hidden="true" />
           </a>
         </div>
@@ -84,15 +84,6 @@ export function Header() {
               {item.label}
             </Link>
           ))}
-          <a
-            href={company.calendlyHref}
-            onClick={() => setOpen(false)}
-            className="reference-mobile-cta"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Marcar Reunião <ArrowUpRight aria-hidden="true" />
-          </a>
         </nav>
       )}
     </header>

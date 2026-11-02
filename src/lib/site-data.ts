@@ -1,17 +1,5 @@
-import caseKwanzaOverview from "@/assets/case-kwanza-01-overview.jpg.asset.json";
-import caseKwanzaModules from "@/assets/case-kwanza-02-modules.jpg.asset.json";
-import caseIpcHero from "@/assets/case-ipcbook-01-hero.jpg.asset.json";
-import caseIpcFeatures from "@/assets/case-ipcbook-02-features.jpg.asset.json";
-import caseKutalaIntro from "@/assets/case-kutala-01-intro.jpg.asset.json";
-import caseKutalaServices from "@/assets/case-kutala-02-services.jpg.asset.json";
-import caseNandaBio from "@/assets/case-fernanda-01-bio.jpg.asset.json";
-import caseNandaServices from "@/assets/case-fernanda-02-services.jpg.asset.json";
-import shotKwanza from "@/assets/verified-kwanzafiscal.jpg.asset.json";
-import shotAequitas from "@/assets/verified-aequitas.jpg.asset.json";
-import shotCasi from "@/assets/verified-casicamacupa.jpg.asset.json";
-import shotIpc from "@/assets/verified-ipcbook.jpg.asset.json";
-import shotKutala from "@/assets/verified-kutala.jpg.asset.json";
-import shotNanda from "@/assets/verified-nandadezincourt.jpg.asset.json";
+const projectImage = (name: string) => `/project-images/${name}`;
+
 import kwanza from "@/assets/project-kwanzafiscal.jpg";
 import ipc from "@/assets/project-ipcbooks.jpg";
 import escola from "@/assets/project-escola.jpg";
@@ -368,8 +356,10 @@ export type Project = {
   client: string;
   year: string;
   img?: string;
-  /** Public page visually verified against this screenshot; absent when unverified. */
+  /** Official public page or source for the local project preview. */
   imageSourceUrl?: string;
+  /** Accessible description of the actual local screenshot or photograph. */
+  imageAlt?: string;
   /** Brand colours of the product, used for its showcase panel. */
   brand: { bg: string; fg: string; accent: string };
   desc: string;
@@ -390,14 +380,15 @@ export const projects: Project[] = [
     tag: "Produto próprio · SaaS de facturação",
     client: "Produto Cachilúvia",
     year: "2026",
-    img: shotKwanza.url,
-    imageSourceUrl: "https://kwanzafiscal.com",
+    img: projectImage("kwanzafiscal.jpg"),
+    imageSourceUrl: "https://kwanzafiscal.com/",
+    imageAlt: "Captura da página oficial do KwanzaFiscal.",
     brand: { bg: "#0b1f4d", fg: "#ffffff", accent: "#60b4ff" },
-    desc: "Facturação, POS, stock, tesouraria e relatórios ligados numa única plataforma feita para a realidade fiscal das empresas angolanas.",
+    desc: "Plataforma modular de facturação e gestão empresarial; o site apresenta módulos de POS, stock, tesouraria e relatórios para o mercado angolano.",
     stack: ["React", "Node", "PostgreSQL", "Cloud"],
     services: ["Produto SaaS", "UX/UI", "Desenvolvimento"],
-    problem: "Empresas a gerir vendas, facturas e caixa em ferramentas soltas, sem visão consolidada nem conformidade AGT.",
-    benefits: ["Facturação certificada e AGT", "POS de balcão e sala", "Stock e tesouraria em tempo real", "Multi-empresa", "Relatórios exportáveis"],
+    problem: "A proposta reúne facturação e operações de gestão que podem estar distribuídas por ferramentas diferentes.",
+    benefits: ["Documentos e séries de facturação", "POS e operações de venda", "Gestão de artigos e stock", "Módulos de compras e tesouraria", "SAF-T (AO); validação ou homologação externa não presumida"],
     liveUrl: "https://kwanzafiscal.com",
     demoHref: wa("Olá, gostaria de ver uma demonstração do KwanzaFiscal."),
   },
@@ -407,6 +398,8 @@ export const projects: Project[] = [
     tag: "Produto próprio · Vendas com IA",
     client: "Produto Cachilúvia",
     year: "2026",
+    img: projectImage("vendora.jpg"),
+    imageAlt: "Captura local existente da página do Vendora, preservada no projecto.",
     brand: { bg: "#1f2a26", fg: "#f4efe6", accent: "#e8743b" },
     desc: "Sistema de venda com agentes de IA que coordenam marketing, vendas e análise em Facebook, Instagram, WhatsApp e site, sobre uma base de dados partilhada.",
     stack: ["IA", "Agentes", "WhatsApp API", "PostgreSQL"],
@@ -421,14 +414,15 @@ export const projects: Project[] = [
     tag: "Produto próprio · Gestão financeira",
     client: "Produto Cachilúvia",
     year: "2026",
-    img: shotAequitas.url,
-    imageSourceUrl: "https://aequitas.cachiluvia.com",
+    img: projectImage("aequitas.jpg"),
+    imageSourceUrl: "https://aequitas.cachiluvia.com/auth",
+    imageAlt: "Captura da página pública de autenticação do Aequitas.",
     brand: { bg: "#14110d", fg: "#ffffff", accent: "#e0a54a" },
-    desc: "Controlo financeiro, tesouraria e contabilidade com funcionamento offline e multi-moeda — uma posição clara para cada decisão.",
+    desc: "Produto de gestão financeira, tesouraria e contabilidade; o site anuncia funcionamento offline e suporte multi-moeda.",
     stack: ["PWA", "Offline-first", "Multi-moeda"],
     services: ["Produto SaaS", "UX/UI", "Desenvolvimento"],
-    problem: "Gestores sem uma visão fiável da posição financeira, sobretudo quando a internet falha.",
-    benefits: ["Tesouraria e contabilidade integradas", "100% funcional offline", "Multi-moeda (AKZ, USD, EUR)", "Planos ilimitados de contas", "Relatórios para decisão"],
+    problem: "A página pública posiciona o Aequitas para gestão financeira, tesouraria e contabilidade; o painel operacional requer autenticação.",
+    benefits: ["Controlo financeiro e tesouraria", "Funcionamento offline anunciado", "Suporte multi-moeda anunciado", "Planos ilimitados anunciados", "Painel interno não verificável publicamente"],
     liveUrl: "https://aequitas.cachiluvia.com",
     demoHref: wa("Olá, gostaria de saber mais sobre o Aequitas."),
   },
@@ -438,14 +432,15 @@ export const projects: Project[] = [
     tag: "Sector público · Acção social",
     client: "Centro de Acção Social Integrado de Camacupa",
     year: "2025",
-    img: shotCasi.url,
-    imageSourceUrl: "https://casicamacupa.vercel.app",
+    img: projectImage("sigav-casi-camacupa.jpg"),
+    imageSourceUrl: "https://casicamacupa.vercel.app/login",
+    imageAlt: "Captura da página pública de autenticação do SIGAV.",
     brand: { bg: "#f3ede4", fg: "#2a1d12", accent: "#ea6a1a" },
-    desc: "Sistema Integrado de Gestão e Assistência ao Vulnerável para o CASI de Camacupa, no Bié: registo de beneficiários, apoios e relatórios.",
+    desc: "Sistema do CASI Camacupa. O site público apresenta o acesso autenticado de operadores e um acervo de legislação; os módulos internos não são públicos.",
     stack: ["React", "Vercel", "Base de dados"],
     services: ["Sistema à medida", "UX/UI", "Formação"],
-    problem: "Registos de beneficiários e apoios em papel, sem histórico nem relatórios para a direcção.",
-    benefits: ["Cadastro de beneficiários vulneráveis", "Registo de apoios e atendimentos", "Acesso restrito por perfil", "Relatórios para a administração", "Histórico pesquisável"],
+    problem: "A página pública disponibiliza um login de operador e um acervo legal, mantendo os módulos internos fora do acesso público.",
+    benefits: ["Autenticação de operadores", "Acervo público de legislação", "Sistema de gestão social descrito pela Cachilúvia", "Dados internos não expostos publicamente"],
     liveUrl: "https://casicamacupa.vercel.app",
     demoHref: wa("Olá, gostaria de saber mais sobre o SIGAV."),
   },
@@ -455,14 +450,15 @@ export const projects: Project[] = [
     tag: "Educação · App de biblioteca",
     client: "Instituto Politécnico",
     year: "2025",
-    img: shotIpc.url,
-    imageSourceUrl: "https://ipcbook-landing-page.vercel.app",
+    img: projectImage("ipcbook.jpg"),
+    imageSourceUrl: "https://ipcbook-landing-page.vercel.app/",
+    imageAlt: "Captura da página oficial de apresentação do IPCbook.",
     brand: { bg: "#23222e", fg: "#ffffff", accent: "#f47b20" },
-    desc: "App moderna de biblioteca escolar: os estudantes encontram, reservam e gerem livros de forma simples, no telemóvel.",
+    desc: "Aplicação de biblioteca escolar. O site apresenta pesquisa de livros, leitura de QR codes, lembretes de devolução, lista de desejos e acompanhamento de leitura.",
     stack: ["Mobile", "PWA", "Sync"],
     services: ["App móvel", "Landing page", "UX/UI"],
-    problem: "Biblioteca gerida à mão, sem catálogo digital nem controlo de empréstimos.",
-    benefits: ["Catálogo com +5000 livros", "Reserva pelo telemóvel", "Funciona offline", "Histórico de empréstimos", "Avaliação 4.9/5 dos utilizadores"],
+    problem: "A proposta do IPCbook concentra pesquisa, códigos QR e recursos de leitura numa aplicação para bibliotecas escolares.",
+    benefits: ["Pesquisa de livros", "Leitura de QR codes", "Lembretes", "Lista de desejos e recomendações", "Acompanhamento de leitura"],
     liveUrl: "https://ipcbook-landing-page.vercel.app",
     demoHref: wa("Olá, gostaria de ver uma demonstração do IPCbook."),
   },
@@ -472,14 +468,15 @@ export const projects: Project[] = [
     tag: "Identidade digital · Website",
     client: "Kutala Business Corporation",
     year: "2026",
-    img: shotKutala.url,
-    imageSourceUrl: "https://kutala.netlify.app",
+    img: projectImage("kutala.jpg"),
+    imageSourceUrl: "https://kutala.netlify.app/",
+    imageAlt: "Captura da homepage oficial da Kutala Business Corporation.",
     brand: { bg: "#13284d", fg: "#ffffff", accent: "#e3b23c" },
-    desc: "Design e website do ecossistema empresarial Kutala: serviços, moda, catálogo e encomendas numa presença digital moderna.",
+    desc: "Website do ecossistema Kutala, que apresenta vestuário, calçado, serviços digitais, importação e pedidos por WhatsApp.",
     stack: ["Web design", "Netlify", "WhatsApp"],
     services: ["Design", "Website", "Branding"],
-    problem: "Grupo com várias áreas de negócio sem uma presença digital que as apresentasse de forma unificada.",
-    benefits: ["Identidade visual premium", "Catálogo e encomendas", "Contacto directo por WhatsApp", "Totalmente responsivo", "Secções por área de negócio"],
+    problem: "A homepage reúne a apresentação empresarial, produtos, serviços e contactos comerciais numa presença pública.",
+    benefits: ["Vestuário e calçado anunciados", "Marketing digital", "Cartões virtuais e importação anunciados", "Pedidos por WhatsApp", "Contactos e localização publicados"],
     liveUrl: "https://kutala.netlify.app",
     demoHref: wa("Olá, gostaria de um website como o da Kutala."),
   },
@@ -489,8 +486,9 @@ export const projects: Project[] = [
     tag: "Marca pessoal · Website",
     client: "Fernanda Dezincourt, professora",
     year: "2025",
-    img: shotNanda.url,
-    imageSourceUrl: "https://nandadezincourt.netlify.app",
+    img: projectImage("fernanda-portrait.jpg"),
+    imageSourceUrl: "https://nandadezincourt.netlify.app/",
+    imageAlt: "Retrato de Fernanda Dezincourt publicado no website oficial.",
     brand: { bg: "#2f5a3c", fg: "#ffffff", accent: "#f2c230" },
     desc: "Website de marca pessoal para uma professora de português para estrangeiros, com agendamento de aulas e CV.",
     stack: ["Web design", "Netlify"],
@@ -499,39 +497,6 @@ export const projects: Project[] = [
     benefits: ["Agendamento de aulas por WhatsApp", "Download do CV", "Secções de formação e experiência", "Design elegante e responsivo"],
     liveUrl: "https://nandadezincourt.netlify.app",
     demoHref: wa("Olá, gostaria de um website de marca pessoal."),
-  },
-];
-
-export const cases = [
-  {
-    client: "Rede de lojas de retalho",
-    sector: "Comércio",
-    challenge: "Stock gerido em folhas de cálculo e roturas frequentes.",
-    solution: "Sistema POS + inventário centralizado com alertas automáticos.",
-    metrics: [
-      ["-38%", "roturas de stock"],
-      ["3x", "rapidez no fecho de caixa"],
-    ],
-  },
-  {
-    client: "Colégio privado",
-    sector: "Educação",
-    challenge: "Cobranças de propinas manuais e atrasos de informação.",
-    solution: "Plataforma escolar com pagamentos, notificações e portal do encarregado.",
-    metrics: [
-      ["+27%", "cobranças em dia"],
-      ["-60%", "tempo administrativo"],
-    ],
-  },
-  {
-    client: "PME de serviços",
-    sector: "Gestão",
-    challenge: "Falta de visibilidade sobre fluxo de caixa e tesouraria.",
-    solution: "KwanzaFiscal + consultoria financeira mensal e dashboards.",
-    metrics: [
-      ["100%", "facturação digital"],
-      ["15 dias", "para implementação"],
-    ],
   },
 ];
 
@@ -629,9 +594,34 @@ export const projectStories: Record<string, ProjectStory> = {
     audience: "Comércio, restauração e empresas de serviços em Angola.",
     approach: "A proposta do KwanzaFiscal é reunir as tarefas que acompanham uma venda: emitir documentos, acompanhar os artigos e conhecer a posição de caixa. Em vez de apresentar módulos isolados, o produto coloca a operação comercial no centro da experiência.",
     chapters: [
-      { label: "Operação comercial", title: "Uma venda não termina no recibo.", image: { src: caseKwanzaOverview.url, sourceUrl: "https://kwanzafiscal.com", caption: "Apresentação pública do KwanzaFiscal e pré-visualização da operação comercial." }, body: "Facturação e ponto de venda fazem parte do mesmo trabalho. A ligação com stock e tesouraria permite acompanhar o que foi vendido e o que essa venda representa para o negócio, sem perder o contexto entre tarefas.", points: ["Facturação e POS", "Gestão de artigos e stock", "Acompanhamento de tesouraria"] },
-      { label: "Visibilidade", title: "Ver o negócio para além do balcão.", image: { src: caseKwanzaModules.url, sourceUrl: "https://kwanzafiscal.com", caption: "Módulos apresentados no website: facturação, POS, stock e tesouraria." }, body: "Relatórios e gestão multi-empresa apoiam quem precisa de acompanhar diferentes operações. A informação deixa de estar limitada ao momento da venda e passa a servir a leitura do negócio.", points: ["Visão por empresa", "Relatórios exportáveis", "Dados comerciais reunidos"] },
-      { label: "Contexto local", title: "Uma presença pensada para empresas angolanas.", body: "A apresentação do produto liga a linguagem comercial às necessidades de facturação em Angola. Uma demonstração permite avaliar os documentos, configurações e requisitos fiscais aplicáveis à actividade de cada empresa.", points: ["Facturação para o mercado angolano", "Apresentação clara dos módulos", "Avaliação dos requisitos em demonstração"] },
+      {
+        label: "Operação comercial",
+        title: "Uma venda não termina no recibo.",
+        image: {
+          src: projectImage("kwanzafiscal-faturacao.jpg"),
+          sourceUrl: "https://www.kwanzafiscal.com/produtos/faturacao",
+          caption: "Página oficial de apresentação da facturação do KwanzaFiscal.",
+        },
+        body: "O site apresenta documentos e séries de facturação como parte de uma plataforma modular para operações comerciais em Angola.",
+        points: ["Documentos de facturação", "Séries sequenciais", "SAF-T (AO) anunciado pelo fornecedor"],
+      },
+      {
+        label: "Gestão de stock",
+        title: "Artigos, armazéns e movimentos no mesmo contexto.",
+        image: {
+          src: projectImage("kwanzafiscal-stock.jpg"),
+          sourceUrl: "https://www.kwanzafiscal.com/produtos/stock",
+          caption: "Página oficial de apresentação do módulo de stock.",
+        },
+        body: "A página de produto descreve artigos com variantes, lotes e validades, bem como a gestão de vários armazéns. A ligação com compras e vendas é apresentada como parte do fluxo do produto.",
+        points: ["Variantes e lotes", "Vários armazéns", "Movimentos ligados às operações comerciais"],
+      },
+      {
+        label: "Enquadramento local",
+        title: "Informação fiscal sem promessas de certificação.",
+        body: "O website descreve preparação técnica relacionada com SAF-T (AO). A apresentação não equivale a certificação, homologação ou confirmação de submissão perante a AGT; esses requisitos devem ser validados com as entidades competentes.",
+        points: ["Contexto fiscal angolano", "SAF-T (AO) descrito no site", "Validação externa não presumida"],
+      },
     ],
     flowTitle: "O percurso de uma operação comercial.",
     flow: [{ title: "Venda", detail: "Artigos e atendimento no POS." }, { title: "Documento", detail: "Registo e emissão de facturação." }, { title: "Operação", detail: "Stock e movimentos de tesouraria." }, { title: "Decisão", detail: "Relatórios para acompanhar o negócio." }],
@@ -651,52 +641,52 @@ export const projectStories: Record<string, ProjectStory> = {
     outcomes: [{ title: "Coordenação", detail: "Especialistas de IA com responsabilidades distintas." }, { title: "Continuidade", detail: "Uma base de informação para vários canais." }, { title: "Supervisão", detail: "Regras e permissões no centro da automação." }],
   },
   aequitas: {
-    promise: "Clareza financeira, mesmo sem ligação.",
+    promise: "Gestão financeira com continuidade anunciada pelo produto.",
     audience: "Gestores que acompanham tesouraria e contabilidade em diferentes moedas.",
-    approach: "O Aequitas reúne controlo financeiro, tesouraria e contabilidade numa proposta orientada à continuidade. O funcionamento offline e o suporte multi-moeda respondem a dois obstáculos concretos: ligação instável e operações em moedas diferentes.",
+    approach: "A página oficial apresenta controlo financeiro, tesouraria e contabilidade, anuncia funcionamento offline e suporte multi-moeda. A interface pública observável é de autenticação; os módulos internos não foram verificados sem credenciais.",
     chapters: [
-      { label: "Continuidade", title: "A ligação à internet não deve ditar o ritmo do trabalho.", body: "A abordagem offline-first coloca a continuidade no centro do produto. O objectivo é permitir que o acompanhamento financeiro continue a fazer sentido quando a conectividade deixa de ser fiável.", points: ["Funcionamento offline", "Experiência PWA", "Continuidade do acompanhamento financeiro"] },
-      { label: "Organização", title: "Contas e moedas, sem perder a visão de conjunto.", body: "O suporte a AKZ, USD e EUR e a organização por planos de contas permitem enquadrar movimentos em realidades financeiras distintas. A experiência procura manter a leitura compreensível para quem decide.", points: ["Suporte multi-moeda", "Organização por planos de contas", "Tesouraria e contabilidade"] },
-      { label: "Decisão", title: "Uma posição financeira que se consegue ler.", body: "Registar movimentos é apenas uma parte do trabalho. A proposta liga a organização financeira a relatórios que ajudam a compreender a posição do negócio e a preparar decisões com mais contexto.", points: ["Controlo financeiro", "Relatórios para decisão", "Leitura da posição de tesouraria"] },
+      { label: "Continuidade", title: "Funcionamento offline anunciado pelo produto.", body: "O site do Aequitas anuncia operação offline. Como a área pública disponível é a página de autenticação, esta funcionalidade não pôde ser testada no painel interno.", points: ["Funcionamento offline anunciado", "Página de acesso protegida", "Validação do painel requer credenciais"] },
+      { label: "Organização", title: "Suporte multi-moeda, segundo o site.", body: "A página apresenta suporte multi-moeda e planos ilimitados de contas. Não especifica publicamente todas as moedas suportadas, por isso esta ficha não enumera códigos que não estejam visíveis.", points: ["Suporte multi-moeda anunciado", "Planos ilimitados anunciados", "Sem lista pública completa de moedas"] },
+      { label: "Acesso", title: "Uma fronteira clara entre informação pública e privada.", body: "A página observável permite conhecer a proposta e chegar ao login. Os dados financeiros e os fluxos do painel não são expostos na área pública.", points: ["Página oficial consultável", "Autenticação para a área interna", "Dados privados não reproduzidos no portfólio"] },
     ],
-    flowTitle: "Da organização financeira à leitura do negócio.",
-    flow: [{ title: "Organizar", detail: "Contas e moedas do negócio." }, { title: "Registar", detail: "Movimentos financeiros e de tesouraria." }, { title: "Acompanhar", detail: "Continuidade também offline." }, { title: "Interpretar", detail: "Relatórios para apoiar decisões." }],
-    outcomes: [{ title: "Continuidade", detail: "Uma proposta que não depende sempre de ligação." }, { title: "Contexto multi-moeda", detail: "AKZ, USD e EUR na organização financeira." }, { title: "Informação legível", detail: "Tesouraria e contabilidade para apoiar a gestão." }],
+    flowTitle: "Conhecer a proposta pública do Aequitas.",
+    flow: [{ title: "Consultar", detail: "Gestão financeira, tesouraria e contabilidade." }, { title: "Conhecer", detail: "Funcionamento offline e multi-moeda anunciados." }, { title: "Autenticar", detail: "Acesso à interface interna." }],
+    outcomes: [{ title: "Escopo público", detail: "Proposta financeira e página de autenticação." }, { title: "Alegações atribuídas", detail: "Características descritas como anúncios do site." }, { title: "Sem dados simulados", detail: "Nenhum dashboard financeiro foi inventado." }],
   },
   "sigav-casi-camacupa": {
-    promise: "Cada atendimento faz parte de uma história.",
+    promise: "Acesso institucional e informação pública num só contexto.",
     audience: "Equipas de acção social do CASI de Camacupa, no Bié.",
-    approach: "O SIGAV organiza informação sobre beneficiários, atendimentos e apoios num contexto institucional. A prioridade é dar continuidade aos registos, respeitando o acesso restrito à informação de pessoas em situação de vulnerabilidade.",
+    approach: "O site confirma uma entrada autenticada para operadores e uma área pública de legislação. O portfólio da Cachilúvia descreve o SIGAV como sistema de gestão social; os registos e módulos internos exigem credenciais e não puderam ser verificados publicamente.",
     chapters: [
-      { label: "Beneficiários", title: "Um registo que acompanha a pessoa.", body: "O cadastro e o histórico pesquisável permitem enquadrar cada atendimento na informação já existente. A proposta substitui a dispersão de registos por um acompanhamento organizado.", points: ["Cadastro de beneficiários", "Histórico pesquisável", "Contexto para os atendimentos"] },
-      { label: "Acompanhamento", title: "Ligar os apoios ao atendimento que os originou.", body: "Registar apoios e atendimentos ajuda a conservar a memória do trabalho realizado. Para a equipa, essa organização oferece um contexto comum para acompanhar situações ao longo do tempo.", points: ["Registo de atendimentos", "Acompanhamento de apoios", "Continuidade da informação"] },
-      { label: "Responsabilidade", title: "Informação institucional com acesso restrito.", body: "A página pública dá acesso à entrada do sistema, não aos registos dos beneficiários. A gestão por perfil e os relatórios para a administração enquadram o uso da informação no trabalho da instituição.", points: ["Acesso por perfil", "Relatórios para a administração", "Registos de beneficiários não expostos publicamente"] },
+      { label: "Acesso", title: "Uma área de autenticação para operadores.", body: "A página de entrada apresenta o SIGAV como sistema de gestão de acção social e restringe o acesso operacional a utilizadores autorizados.", points: ["Página pública de autenticação", "Acesso operacional reservado", "Sem exposição de registos pessoais"] },
+      { label: "Informação legal", title: "Legislação consultável a partir do site.", image: { src: projectImage("sigav-leis.jpg"), sourceUrl: "https://casicamacupa.vercel.app/leis", caption: "Página pública de legislação do SIGAV." }, body: "A área pública disponibiliza um acervo de diplomas legais para consulta, separado dos módulos que requerem autenticação.", points: ["Acervo público de legislação", "Consulta de diplomas", "Área separada do acesso operacional"] },
+      { label: "Contexto local", title: "Uma plataforma ligada ao CASI Camacupa.", image: { src: projectImage("sigav-casi-building.jpg"), sourceUrl: "https://casicamacupa.vercel.app/", caption: "Fotografia institucional publicada no site do CASI Camacupa." }, body: "O site identifica o Centro de Acção Social Integrado de Camacupa, no Bié. As funções internas de acompanhamento social são descritas no portfólio da Cachilúvia, mas não são observáveis sem credenciais.", points: ["Identificação pública da instituição", "Contexto local: Camacupa, Bié", "Funções internas não presumidas"] },
     ],
-    flowTitle: "O percurso do acompanhamento social.",
-    flow: [{ title: "Cadastro", detail: "Organização da informação do beneficiário." }, { title: "Atendimento", detail: "Registo da situação acompanhada." }, { title: "Apoio", detail: "Memória das intervenções realizadas." }, { title: "Relatório", detail: "Informação para a administração." }],
-    outcomes: [{ title: "Memória institucional", detail: "Histórico organizado por beneficiário." }, { title: "Acompanhamento", detail: "Atendimentos e apoios no mesmo contexto." }, { title: "Acesso responsável", detail: "Informação enquadrada por perfis de utilização." }],
+    flowTitle: "Do acesso operacional à consulta pública.",
+    flow: [{ title: "Autenticar", detail: "Entrada reservada a operadores." }, { title: "Consultar", detail: "Acervo público de legislação." }, { title: "Acompanhar", detail: "Módulos internos requerem credenciais." }],
+    outcomes: [{ title: "Acesso separado", detail: "Autenticação para a área operacional." }, { title: "Informação pública", detail: "Legislação disponível para consulta." }, { title: "Escopo transparente", detail: "Dados internos não são apresentados como verificados." }],
   },
   ipcbook: {
     promise: "A biblioteca mais próxima dos estudantes.",
     audience: "Estudantes e equipas de bibliotecas escolares.",
-    approach: "O IPCbook aproxima o catálogo da rotina dos estudantes. Encontrar um livro, reservá-lo e acompanhar os empréstimos passam a fazer parte de uma experiência digital acessível pelo telemóvel.",
+    approach: "O site apresenta o IPCbook como uma aplicação de biblioteca escolar, com pesquisa, leitura de QR codes, lembretes, listas de desejos, recomendações e acompanhamento da leitura.",
     chapters: [
-      { label: "Descoberta", title: "O primeiro passo é encontrar o livro certo.", image: { src: caseIpcHero.url, sourceUrl: "https://ipcbook-landing-page.vercel.app", caption: "Apresentação pública do IPCbook com a pré-visualização móvel do produto." }, body: "Um catálogo digital permite explorar a biblioteca antes de chegar ao balcão. A apresentação do IPCbook coloca a descoberta dos livros no centro da proposta, com uma linguagem próxima do contexto escolar.", points: ["Catálogo digital", "Descoberta pelo telemóvel", "Biblioteca escolar acessível"] },
-      { label: "Reserva", title: "Da pesquisa ao próximo empréstimo.", image: { src: caseIpcFeatures.url, sourceUrl: "https://ipcbook-landing-page.vercel.app", caption: "Recursos anunciados pelo IPCbook: pesquisa, QR e acompanhamento da biblioteca." }, body: "A reserva pelo telemóvel encurta o percurso entre encontrar um título e planear a sua utilização. O histórico de empréstimos mantém esse percurso ligado à actividade do estudante.", points: ["Reserva de livros", "Histórico de empréstimos", "Experiência orientada ao estudante"] },
-      { label: "Acesso", title: "Uma experiência que acompanha a rotina escolar.", body: "A proposta mobile e o funcionamento offline ajudam a aproximar a biblioteca de contextos com conectividade irregular. A página de apresentação permite conhecer a experiência antes de pedir uma demonstração.", points: ["Experiência móvel", "Funcionamento offline", "Apresentação pública do produto"] },
+      { label: "Descoberta", title: "Encontrar o próximo livro para ler.", body: "A página oficial apresenta a pesquisa de livros e a utilização de códigos QR como parte da experiência móvel do IPCbook.", points: ["Pesquisa de livros", "Leitura de QR codes", "Experiência apresentada para dispositivos móveis"] },
+      { label: "Leitura", title: "Um catálogo visual no ecrã do estudante.", image: { src: projectImage("ipcbook-screen-2.png"), sourceUrl: "https://ipcbook-landing-page.vercel.app/", caption: "Captura da aplicação IPCbook publicada no site oficial." }, body: "A captura publicada mostra categorias de livros e títulos apresentados em formato digital, uma vista concreta da experiência que o site promove para bibliotecas escolares.", points: ["Categorias de livros", "Capas e títulos apresentados no app", "Captura fornecida pelo próprio projecto"] },
+      { label: "Continuidade", title: "Acompanhar hábitos de leitura.", body: "O site também anuncia lembretes, lista de desejos, recomendações e acompanhamento de leitura. Não foram acrescentadas métricas de utilizadores ou resultados que não estejam confirmados.", points: ["Lembretes", "Lista de desejos e recomendações", "Progresso de leitura"] },
     ],
     flowTitle: "Do catálogo à leitura.",
-    flow: [{ title: "Explorar", detail: "Encontrar títulos no catálogo." }, { title: "Reservar", detail: "Escolher o próximo livro no telemóvel." }, { title: "Consultar", detail: "Acompanhar os empréstimos." }, { title: "Ler", detail: "Trazer a biblioteca para a rotina escolar." }],
-    outcomes: [{ title: "Proximidade", detail: "Catálogo disponível para os estudantes." }, { title: "Percurso simples", detail: "Pesquisa e reserva na mesma experiência." }, { title: "Continuidade", detail: "Histórico para acompanhar os empréstimos." }],
+    flow: [{ title: "Descobrir", detail: "Pesquisar livros e ler códigos QR." }, { title: "Guardar", detail: "Organizar títulos numa lista de desejos." }, { title: "Ler", detail: "Acompanhar o percurso de leitura." }],
+    outcomes: [{ title: "Proximidade", detail: "Catálogo disponível para os estudantes." }, { title: "Percurso simples", detail: "Pesquisa, QR codes e leitura na mesma experiência móvel." }, { title: "Continuidade", detail: "Lembretes e acompanhamento de leitura apresentados pelo site." }],
   },
   kutala: {
     promise: "Várias áreas de negócio. Uma identidade.",
     audience: "Clientes e parceiros da Kutala Business Corporation.",
     approach: "O website da Kutala apresenta um ecossistema empresarial sem fragmentar a marca. Serviços, moda e catálogo convivem numa presença digital que liga a descoberta da empresa ao contacto comercial.",
     chapters: [
-      { label: "Identidade", title: "Apresentar o grupo antes de apresentar a oferta.", image: { src: caseKutalaIntro.url, sourceUrl: "https://kutala.netlify.app", caption: "Apresentação institucional da Kutala no seu website." }, body: "Uma linguagem visual consistente ajuda a reconhecer a Kutala entre diferentes áreas de actividade. A organização da página cria uma leitura comum para serviços e produtos, sem tratar cada área como uma empresa desligada.", points: ["Identidade visual consistente", "Áreas de negócio organizadas", "Apresentação institucional"] },
-      { label: "Oferta", title: "Dar espaço ao que o cliente procura.", image: { src: caseKutalaServices.url, sourceUrl: "https://kutala.netlify.app", caption: "Áreas de actividade e serviços apresentados pela Kutala." }, body: "As secções por área de negócio e o catálogo permitem explorar a oferta com contexto. A pessoa pode conhecer a empresa e depois aproximar-se do serviço ou produto que lhe interessa.", points: ["Secções por área", "Catálogo de produtos", "Percurso de descoberta da oferta"] },
-      { label: "Contacto", title: "Da descoberta à conversa comercial.", body: "O contacto por WhatsApp liga o website ao canal de atendimento. A proposta mantém o caminho para encomendas e pedidos visível, também na consulta pelo telemóvel.", points: ["Contacto directo por WhatsApp", "Encomendas e pedidos", "Consulta em diferentes ecrãs"] },
+      { label: "Identidade", title: "Apresentar o grupo e as suas áreas.", body: "A homepage apresenta a Kutala Business Corporation e reúne diferentes áreas de actividade numa única presença digital.", points: ["Apresentação da empresa", "Áreas de actividade organizadas", "Website público da Kutala"] },
+      { label: "Oferta", title: "Serviços e produtos com contexto.", body: "O site descreve vestuário e calçado, marketing digital, cartões virtuais e importação. Estas são categorias publicadas pela própria empresa, não resultados verificados independentemente.", points: ["Vestuário e calçado", "Serviços digitais anunciados", "Importação e catálogo apresentados no site"] },
+      { label: "Contacto", title: "Um caminho directo para pedidos.", body: "A página encaminha contactos e encomendas para o WhatsApp e publica informação de localização e contacto comercial.", points: ["Contacto por WhatsApp", "Pedidos comerciais", "Contactos publicados no site"] },
     ],
     flowTitle: "Um percurso comercial sem fragmentar a marca.",
     flow: [{ title: "Conhecer", detail: "Identidade e apresentação do grupo." }, { title: "Explorar", detail: "Áreas de negócio e serviços." }, { title: "Escolher", detail: "Catálogo e oferta comercial." }, { title: "Conversar", detail: "Contacto e pedidos por WhatsApp." }],
@@ -708,8 +698,8 @@ export const projectStories: Record<string, ProjectStory> = {
     approach: "O website de Fernanda Dezincourt combina marca pessoal, percurso profissional e contacto. A experiência ajuda o potencial aluno a conhecer a professora antes de iniciar a conversa sobre as aulas.",
     chapters: [
       { label: "Marca pessoal", title: "Conhecer a pessoa antes de marcar a aula.", body: "A apresentação dá protagonismo à professora e à sua actividade. Em vez de uma oferta impessoal, o website cria um contexto para reconhecer quem vai acompanhar a aprendizagem.", points: ["Apresentação da professora", "Ensino de português para estrangeiros", "Identidade pessoal consistente"] },
-      { label: "Credibilidade", title: "Um percurso profissional que pode ser consultado.", image: { src: caseNandaBio.url, sourceUrl: "https://nandadezincourt.netlify.app", caption: "Apresentação da professora e do seu percurso profissional." }, body: "As secções de formação e experiência e a possibilidade de consultar o CV dão contexto à escolha. A informação profissional apoia a confiança sem depender apenas de uma chamada comercial.", points: ["Formação e experiência", "CV para consulta", "Contexto profissional acessível"] },
-      { label: "Aulas", title: "Transformar interesse numa conversa.", image: { src: caseNandaServices.url, sourceUrl: "https://nandadezincourt.netlify.app", caption: "Oferta de aulas e ligação ao agendamento no website de Fernanda Dezincourt." }, body: "O agendamento por WhatsApp aproxima o potencial aluno do contacto directo. O website mantém a apresentação e a acção ligadas, com uma experiência adequada à consulta pelo telemóvel.", points: ["Contacto directo", "Agendamento por WhatsApp", "Consulta em diferentes ecrãs"] },
+      { label: "Credibilidade", title: "Um percurso profissional que pode ser consultado.", image: { src: projectImage("fernanda-profile.jpg"), sourceUrl: "https://nandadezincourt.netlify.app/", caption: "Fotografia de Fernanda publicada na secção Sobre do site oficial." }, body: "O website apresenta a professora e disponibiliza contexto sobre a sua formação e experiência, além da possibilidade de consultar o CV.", points: ["Formação e experiência", "CV para consulta", "Fotografia publicada na página"] },
+      { label: "Aulas", title: "Transformar interesse numa conversa.", image: { src: projectImage("fernanda-portrait.jpg"), sourceUrl: "https://nandadezincourt.netlify.app/", caption: "Retrato publicado na homepage de Fernanda Dezincourt." }, body: "A página liga a apresentação profissional à informação de contacto e ao agendamento por WhatsApp, para que o potencial aluno possa iniciar uma conversa sobre as aulas.", points: ["Contacto directo", "Agendamento por WhatsApp anunciado no site", "Apresentação da professora"] },
     ],
     flowTitle: "Da primeira visita ao contacto para uma aula.",
     flow: [{ title: "Conhecer", detail: "Apresentação pessoal e actividade." }, { title: "Explorar", detail: "Formação e experiência profissional." }, { title: "Consultar", detail: "Mais contexto através do CV." }, { title: "Contactar", detail: "Conversar sobre aulas pelo WhatsApp." }],

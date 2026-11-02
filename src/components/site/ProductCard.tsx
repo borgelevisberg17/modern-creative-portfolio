@@ -13,7 +13,7 @@ export function brandVars(p: Project): CSSProperties {
 }
 
 export function BrowserFrame({ project, eager }: { project: Project; eager?: boolean }) {
-  if (!project.img || !project.imageSourceUrl) {
+  if (!project.img) {
     return (
       <div className="browser-frame flex aspect-[16/10] w-full flex-col items-center justify-center gap-3 bg-card p-6 text-center text-foreground">
         <span className="text-2xl font-bold">{project.name}</span>
@@ -21,7 +21,7 @@ export function BrowserFrame({ project, eager }: { project: Project; eager?: boo
       </div>
     );
   }
-  const host = new URL(project.imageSourceUrl).host;
+  const host = project.imageSourceUrl ? new URL(project.imageSourceUrl).host : "Captura local";
   return (
     <div className="browser-frame">
       <div className="browser-frame-bar" aria-hidden="true">
@@ -30,7 +30,7 @@ export function BrowserFrame({ project, eager }: { project: Project; eager?: boo
       </div>
       <img
         src={project.img}
-        alt={`Captura real do site ${project.name} — ${host}`}
+        alt={project.imageAlt ?? `Captura real do site ${project.name} — ${host}`}
         loading={eager ? "eager" : "lazy"}
         width={1920}
         height={1080}

@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import { SectionHead, CtaBand } from "@/components/site/Sections";
 import { ProductCard } from "@/components/site/ProductCard";
-import { company, services, projects, cases, values, steps, technologies } from "@/lib/site-data";
+import { company, services, projects, values, steps, technologies } from "@/lib/site-data";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -224,21 +224,23 @@ function Home() {
               ))}
             </ul>
           </div>
-          <div className="grid gap-4">
-            {cases.map((item) => (
-              <article key={item.client} className="case-card">
-                <p className="text-xs font-semibold uppercase tracking-wide text-primary">{item.sector}</p>
-                <h3 className="mt-1 font-bold text-foreground">{item.client}</h3>
-                <div className="mt-4 flex gap-8">
-                  {item.metrics.map(([value, label]) => (
-                    <div key={label}>
-                      <p className="case-metric-value">{value}</p>
-                      <p className="text-xs text-muted-foreground">{label}</p>
-                    </div>
-                  ))}
-                </div>
-              </article>
-            ))}
+          <div className="flex flex-col justify-center rounded-2xl border bg-card p-6 sm:p-8">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">
+              Portfólio
+            </p>
+            <h3 className="mt-3 text-2xl font-bold text-foreground">
+              Conheça os projectos em detalhe.
+            </h3>
+            <p className="mt-3 max-w-md text-sm leading-6 text-muted-foreground">
+              Explore capturas reais, descrições documentadas e ligações às páginas oficiais dos produtos e sites.
+            </p>
+            <Link
+              to="/portfolio"
+              className="mt-6 inline-flex w-fit items-center gap-2 font-semibold text-primary"
+            >
+              Explorar todos os projectos{" "}
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </section>
