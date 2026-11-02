@@ -15,7 +15,8 @@ import { Route as PrecosRouteImport } from './routes/precos'
 import { Route as SobreRouteImport } from './routes/sobre'
 import { Route as PortfolioIndexRouteImport } from './routes/portfolio.index'
 import { Route as PortfolioSlugRouteImport } from './routes/portfolio.$slug'
-import { Route as ServicosIndexRouteImport } from './routes/servicos/index'
+import { Route as ServicosIndexRouteImport } from './routes/servicos.index'
+import { Route as ServicosIdRouteImport } from './routes/servicos.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -52,6 +53,11 @@ const ServicosIndexRoute = ServicosIndexRouteImport.update({
   path: '/servicos/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicosIdRoute = ServicosIdRouteImport.update({
+  id: '/servicos/$id',
+  path: '/servicos/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -59,6 +65,7 @@ export interface FileRoutesByFullPath {
   '/precos': typeof PrecosRoute
   '/sobre': typeof SobreRoute
   '/portfolio/$slug': typeof PortfolioSlugRoute
+  '/servicos/$id': typeof ServicosIdRoute
   '/portfolio/': typeof PortfolioIndexRoute
   '/servicos/': typeof ServicosIndexRoute
 }
@@ -68,6 +75,7 @@ export interface FileRoutesByTo {
   '/precos': typeof PrecosRoute
   '/sobre': typeof SobreRoute
   '/portfolio/$slug': typeof PortfolioSlugRoute
+  '/servicos/$id': typeof ServicosIdRoute
   '/portfolio': typeof PortfolioIndexRoute
   '/servicos': typeof ServicosIndexRoute
 }
@@ -78,6 +86,7 @@ export interface FileRoutesById {
   '/precos': typeof PrecosRoute
   '/sobre': typeof SobreRoute
   '/portfolio/$slug': typeof PortfolioSlugRoute
+  '/servicos/$id': typeof ServicosIdRoute
   '/portfolio/': typeof PortfolioIndexRoute
   '/servicos/': typeof ServicosIndexRoute
 }
@@ -89,6 +98,7 @@ export interface FileRouteTypes {
     | '/precos'
     | '/sobre'
     | '/portfolio/$slug'
+    | '/servicos/$id'
     | '/portfolio/'
     | '/servicos/'
   fileRoutesByTo: FileRoutesByTo
@@ -98,6 +108,7 @@ export interface FileRouteTypes {
     | '/precos'
     | '/sobre'
     | '/portfolio/$slug'
+    | '/servicos/$id'
     | '/portfolio'
     | '/servicos'
   id:
@@ -107,6 +118,7 @@ export interface FileRouteTypes {
     | '/precos'
     | '/sobre'
     | '/portfolio/$slug'
+    | '/servicos/$id'
     | '/portfolio/'
     | '/servicos/'
   fileRoutesById: FileRoutesById
@@ -117,6 +129,7 @@ export interface RootRouteChildren {
   PrecosRoute: typeof PrecosRoute
   SobreRoute: typeof SobreRoute
   PortfolioSlugRoute: typeof PortfolioSlugRoute
+  ServicosIdRoute: typeof ServicosIdRoute
   PortfolioIndexRoute: typeof PortfolioIndexRoute
   ServicosIndexRoute: typeof ServicosIndexRoute
 }
@@ -172,6 +185,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicosIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/servicos/$id': {
+      id: '/servicos/$id'
+      path: '/servicos/$id'
+      fullPath: '/servicos/$id'
+      preLoaderRoute: typeof ServicosIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -181,6 +201,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrecosRoute: PrecosRoute,
   SobreRoute: SobreRoute,
   PortfolioSlugRoute: PortfolioSlugRoute,
+  ServicosIdRoute: ServicosIdRoute,
   PortfolioIndexRoute: PortfolioIndexRoute,
   ServicosIndexRoute: ServicosIndexRoute,
 }
