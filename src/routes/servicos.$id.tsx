@@ -1,0 +1,157 @@
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { ArrowLeft, Check, Clock } from "lucide-react";
+import { CtaBand } from "@/components/site/Sections";
+import { company, serviceDetails, services } from "@/lib/site-data";
+
+export const Route = createFileRoute("/servicos/$id")({
+  loader: ({ params }) => {
+    const service = services.find((s) => s.id === params.id);
+    const detail = serviceDetails[params.id];
+    if (!service || !detail) throw notFound();
+    return { service, detail };
+  },
+  head: ({ loaderData, params }) => {
+    const title = loaderData
+      ? `${loaderData.service.title} — Como funciona | Cachilúvia Soluções`
+      : "Serviço — Cachilúvia Soluções";
+    const desc = loaderData
+      ? `${loaderData.service.short} Etapas, entregáveis, prazos e preço a partir de ${loaderData.service.price}${loaderData.service.unit ? " Kz" : ""}.`
+      : "Detalhes do serviço.";
+    return {
+      meta: [
+        { title },
+        { name: "description", content: desc },
+        { property: "og:title", content: title },
+        { property: "og:description", content: desc },
+        { property: "og:type", content: "website" },
+        { property: "og:url", content: `https://cachiluvia.com/servicos/${params.id}` },
+        { name: "twitter:card", content: "summary_large_image" },
+        ...(loaderData ? [] : [{ name: "robots", content: "noindex" }]),
+      ],
+      links: [{ rel: "canonical", href: `https://cachiluvia.com/servicos/${params.id}` }],
+    };
+  },
+  notFoundComponent: () => (
+    <section className="mx-auto max-w-3xl px-5 py-24">
+      <h1 className="text-3xl font-bold">Serviço não encontrado</h1>
+      <Link to="/servicos" className="mt-6 inline-block font-semibold text-primary hover:underline">
+        Ver todos os serviços
+      </Link>
+    </section>
+  ),
+  component: ServiceDetail,
+});
+
+function ServiceDetail() {
+  const { service: s, detail: d } = Route.useLoaderData();
+  const msg = encodeURIComponent(`Olá, gostaria de pedir um orçamento para o serviço: ${s.title}.`);
+  const others = services.filter((x) => x.category === s.category && x.id !== s.id).slice(0, 3);
+
+  return (
+    <>
+      <section className="page-header-section">
+        <div className="mx-auto max-w-6xl px-5 py-16 sm:py-20">
+          <Link to="/servicos" className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline">
+            <ArrowLeft className="h-4 w-4" /> Todos os serviços
+          </Link>
+          <p className="eyebrow-decorated mt-6">{s.category}</p>
+          <h1 className="page-header-title mt-5">{s.title}</h1>
+          <p className="page-header-desc mt-6">{s.short}</p>
+          <div className="mt-8 flex flex-wrap items-end gap-8">
+            <div>
+              <p className="text-xs text-muted-foreground">{s.unit ? "A partir de" : "Preço"}</p>
+              <p className="mt-1">
+                <span className="service-card-price">{s.unit ? `${s.price} Kz` : s.price}</span>
+                {s.unit && <span className="service-card-price-unit"> {s.unit}</span>}
+              </p>
+            </div>
+            <p className="flex items-center gap-2 text-sm text-muted-foreground">
+              <Clock className="h-4 w-4 text-primary" /> {d.timeline}
+            </p>
+            <a href={`${company.whatsappHref}?text=${msg}`} target="_blank" rel="noreferrer" className="cta-band-button">
+              Pedir orçamento
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:grid-cols-2">
+        <div>
+          <p className="eyebrow-decorated">Para quem é</p>
+          <ul className="mt-6 grid gap-3">
+            {d.idealFor.map((x) => (
+              <li key={x} className="flex gap-2"><Check className="mt-0.5 h-5 w-5 shrink-0 text-primary" />{x}</li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <p className="eyebrow-decorated">O que inclui</p>
+          <ul className="mt-6 grid gap-3">
+            {s.items.map((x) => (
+              <li key={x} className="flex gap-2 text-muted-foreground"><Check className="mt-0.5 h-5 w-5 shrink-0 text-primary" />{x}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="border-y bg-surface">
+        <div className="mx-auto max-w-6xl px-5 py-16">
+          <p className="eyebrow-decorated">Como funciona</p>
+          <h2 className="mt-5 text-3xl font-bold leading-tight sm:text-4xl">Passo a passo, do pedido à entrega.</h2>
+          <ol className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {d.steps.map(([t, desc], i) => (
+              <li key={t} className="steps-item">
+                <p className="steps-number">{String(i + 1).padStart(2, "0")}</p>
+                <h3 className="mt-2 font-bold text-foreground">{t}</h3>
+                <p className="mt-2 text-sm text-muted-foreground">{desc}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:grid-cols-2">
+        <div>
+          <p className="eyebrow-decorated">O que recebe</p>
+          <ul className="mt-6 grid gap-3">
+            {d.deliverables.map((x) => (
+              <li key={x} className="flex gap-2"><Check className="mt-0.5 h-5 w-5 shrink-0 text-primary" />{x}</li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <p className="eyebrow-decorated">O que influencia o preço</p>
+          <ul className="mt-6 grid gap-3">
+            {d.priceFactors.map((x) => (
+              <li key={x} className="flex gap-2 text-muted-foreground"><Check className="mt-0.5 h-5 w-5 shrink-0 text-primary" />{x}</li>
+            ))}
+          </ul>
+          <p className="mt-6 text-sm text-muted-foreground">
+            O valor "a partir de" corresponde ao âmbito mais simples. A proposta final é enviada após a reunião de levantamento, sem compromisso.
+          </p>
+        </div>
+      </section>
+
+      {others.length > 0 && (
+        <section className="border-t bg-surface">
+          <div className="mx-auto max-w-6xl px-5 py-16">
+            <p className="eyebrow-decorated">Serviços relacionados</p>
+            <div className="mt-8 grid gap-6 md:grid-cols-3">
+              {others.map((o) => (
+                <Link key={o.id} to="/servicos/$id" params={{ id: o.id }} className="service-card block">
+                  <h3 className="text-lg font-bold text-foreground">{o.title}</h3>
+                  <p className="mt-2 text-sm text-muted-foreground">{o.short}</p>
+                  <p className="mt-4 text-sm font-semibold text-primary">
+                    {o.unit ? `A partir de ${o.price} Kz` : o.price} →
+                  </p>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <CtaBand />
+    </>
+  );
+}
