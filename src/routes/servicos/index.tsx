@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   Check,
   Code2,
@@ -23,10 +23,10 @@ import { useState } from "react";
 import { CtaBand } from "@/components/site/Sections";
 import { landingServices, services, plans, steps, company } from "@/lib/site-data";
 
-export const Route = createFileRoute("/servicos")({
+export const Route = createFileRoute("/servicos/")({
   head: () => ({ meta: [
     { title: "Serviços e preços — Cachilúvia Soluções" },
-    { name: "description", content: "Software, websites, IA, cloud, suporte técnico, gestão, finanças e formação. Preços de referência em USD." },
+    { name: "description", content: "Software, websites, IA, cloud, suporte técnico, gestão, finanças e formação. Preços de referência em kwanzas (Kz), alinhados ao mercado angolano." },
     { property: "og:title", content: "Serviços e preços — Cachilúvia Soluções" },
     { property: "og:description", content: "Conheça todos os serviços da Cachilúvia Soluções e os preços de referência." },
     { property: "og:type", content: "website" },
@@ -72,7 +72,7 @@ const faqs = [
   },
   {
     q: "Em que moeda são os preços?",
-    a: "Os preços de referência estão em dólares americanos (USD). Podemos apresentar propostas em kwanzas (AOA) conforme acordado.",
+    a: "Os preços estão em kwanzas (Kz) e foram definidos com base nos valores praticados por empresas de tecnologia em Angola. Para clientes internacionais podemos apresentar a proposta em USD.",
   },
   {
     q: "Qual é a diferença entre o plano Start e o plano Growth?",
@@ -121,7 +121,7 @@ function Servicos() {
             <span className="internal-hero-title-accent">Estratégia e execução.</span>
           </h1>
           <p className="internal-hero-desc">
-            Preços de referência em USD. Software, plataformas SaaS, IA, cloud e consultoria de gestão desenhados para gerar resultados concretos para empresas em Angola.
+            Preços "a partir de" em kwanzas, alinhados ao mercado angolano. Software, plataformas SaaS, IA, cloud e consultoria de gestão desenhados para gerar resultados concretos para empresas em Angola.
           </p>
           <a href="#grupo-0" className="internal-hero-scroll-hint" aria-label="Explorar catálogo de serviços">
             <ChevronDown aria-hidden="true" />
@@ -239,7 +239,7 @@ function Servicos() {
                   <div className="mt-6 border-t pt-4">
                     <p className="text-xs text-muted-foreground">{s.unit ? "A partir de" : ""}</p>
                     <p className="mt-0.5">
-                      <span className="service-card-price">{s.unit ? `$${s.price}` : s.price}</span>
+                      <span className="service-card-price">{s.unit ? `${s.price} Kz` : s.price}</span>
                       {s.unit && <span className="service-card-price-unit"> {s.unit}</span>}
                     </p>
                     <a
@@ -250,6 +250,9 @@ function Servicos() {
                     >
                       Pedir orçamento →
                     </a>
+                    <Link to="/servicos/$id" params={{ id: s.id }} className="mt-3 block text-sm font-semibold text-primary hover:underline">
+                      Como funciona →
+                    </Link>
                   </div>
                 </article>
               );
@@ -274,7 +277,7 @@ function Servicos() {
             <h3 className="text-xl font-bold">{p.name}</h3>
             <p className={`mt-2 text-sm ${p.highlight ? "opacity-80" : "text-muted-foreground"}`}>{p.desc}</p>
             <p className="mt-5 text-3xl font-extrabold">
-              {/\d/.test(p.price) ? `$${p.price}` : p.price}
+              {/\d/.test(p.price) ? `${p.price} Kz` : p.price}
               <span className={`text-sm font-normal ${p.highlight ? "opacity-70" : "text-muted-foreground"}`}>
                 {/\d/.test(p.price) ? " /mês" : ""}
               </span>
