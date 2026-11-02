@@ -60,7 +60,7 @@ export const services: Service[] = [
       "Gestão de stock, vendas e facturação",
       "Modernização de sistemas existentes",
     ],
-    price: "8 500",
+    price: "1 500 000",
     unit: "por projecto",
   },
   {
@@ -76,7 +76,7 @@ export const services: Service[] = [
       "Painéis administrativos",
       "Escalabilidade cloud",
     ],
-    price: "18 000",
+    price: "4 500 000",
     unit: "por projecto",
   },
   {
@@ -92,7 +92,7 @@ export const services: Service[] = [
       "Integração com CRM e formulários",
       "Painel para editar conteúdos",
     ],
-    price: "1 800",
+    price: "180 000",
     unit: "por projecto",
   },
   {
@@ -108,7 +108,7 @@ export const services: Service[] = [
       "Animações e microinteracções",
       "Usabilidade e acessibilidade",
     ],
-    price: "2 900",
+    price: "350 000",
     unit: "por projecto",
   },
   {
@@ -124,7 +124,7 @@ export const services: Service[] = [
       "Tratamento e análise de dados",
       "Painéis de indicadores (BI)",
     ],
-    price: "4 500",
+    price: "900 000",
     unit: "por projecto",
   },
   {
@@ -140,7 +140,7 @@ export const services: Service[] = [
       "Testes, deploy e publicação",
       "Formação prática em Vibe Coding",
     ],
-    price: "2 500",
+    price: "450 000",
     unit: "por MVP",
   },
   {
@@ -156,7 +156,7 @@ export const services: Service[] = [
       "Monitorização e backups",
       "CI/CD e gestão de versões",
     ],
-    price: "290",
+    price: "25 000",
     unit: "por mês",
   },
   {
@@ -172,7 +172,7 @@ export const services: Service[] = [
       "Backups e recuperação",
       "Formação de sensibilização",
     ],
-    price: "3 500",
+    price: "600 000",
     unit: "por auditoria",
   },
   {
@@ -188,7 +188,7 @@ export const services: Service[] = [
       "Manutenção preventiva",
       "Helpdesk ao utilizador",
     ],
-    price: "450",
+    price: "85 000",
     unit: "por mês",
   },
   {
@@ -204,7 +204,7 @@ export const services: Service[] = [
       "Digitalização de processos",
       "Adopção de novas tecnologias",
     ],
-    price: "120",
+    price: "25 000",
     unit: "por hora",
   },
   {
@@ -220,7 +220,7 @@ export const services: Service[] = [
       "Relatórios de gestão",
       "Produtividade e eficiência",
     ],
-    price: "1 200",
+    price: "250 000",
     unit: "por mês",
   },
   {
@@ -236,7 +236,7 @@ export const services: Service[] = [
       "Orçamentos e mapas",
       "Controlo interno",
     ],
-    price: "650",
+    price: "120 000",
     unit: "por mês",
   },
   {
@@ -252,7 +252,7 @@ export const services: Service[] = [
       "Segurança informática",
       "IA e automação para equipas",
     ],
-    price: "390",
+    price: "45 000",
     unit: "por participante",
   },
   {
@@ -268,7 +268,7 @@ export const services: Service[] = [
       "Conteúdos para redes",
       "Posicionamento de marca",
     ],
-    price: "2 200",
+    price: "250 000",
     unit: "por projecto",
   },
   {
@@ -284,7 +284,7 @@ export const services: Service[] = [
       "Recuperação de funcionamento",
       "Apoio ao utilizador",
     ],
-    price: "45",
+    price: "10 000",
     unit: "por hora",
   },
   {
@@ -308,7 +308,7 @@ export const services: Service[] = [
 export const plans = [
   {
     name: "Start",
-    price: "990",
+    price: "95 000",
     desc: "Para empreendedores e pequenos negócios a dar o primeiro passo digital.",
     features: [
       "Website ou landing page",
@@ -321,7 +321,7 @@ export const plans = [
   },
   {
     name: "Growth",
-    price: "2 900",
+    price: "450 000",
     desc: "Para PMEs que querem automatizar, organizar e escalar operações.",
     features: [
       "Sistema de gestão à medida",
