@@ -11,6 +11,7 @@
 
 ## Project rules
 - Site content (services, prices, projects, cases) lives in src/lib/site-data.ts; pages read from it so copy/prices change in one place.
+- Service detail explanations, illustrative scenarios, preparation, scope notes and FAQs live in serviceGuides in site-data.ts; the shared detail page renders them without duplicating commercial content.
 - Project screenshots use asset pointers and retain their verified public source URL in site data; unavailable screenshots render an honest fallback rather than a substitute or invented domain.
 - Product detail narratives and chapter image provenance live in projectStories in site-data.ts; shared editorial views explain capabilities without claiming measured results or imitating private interfaces.
 - Quote simulator math lives in src/lib/pricing.ts with tests in src/test/pricing.test.ts; keep UI free of pricing logic.
