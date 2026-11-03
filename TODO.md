@@ -17,10 +17,10 @@
 
 ## Verificações e publicação do main
 - [ ] Executar automaticamente testes, TypeScript e build em cada push para `main` e em cada pull request.
-- [ ] Confirmar que o deploy Vercel publica a versão mais recente de `main` em `https://cachiluvia.com/`; após o commit `6cec485`, a página ainda referencia os retratos antigos e os novos screenshots devolvem 404.
+- [ ] Confirmar que o deploy Vercel publica a versão mais recente de `main` em `https://cachiluvia.com/`; na última verificação, a página ainda referenciava os retratos antigos e os novos screenshots devolviam 404.
 
 ## Foto da equipa na página Sobre Nós
-- [ ] Remover o fundo da imagem enviada, recortar bem as duas pessoas com transparência e adicionar essa foto à página Sobre Nós.
+- [x] Remover o fundo da imagem enviada, recortar bem as duas pessoas com transparência e adicionar essa foto à página Sobre Nós; reutilizar `cachiluvia-hero-cutout-natural.png` e preservar o enquadramento sem cortar os rostos.
 
 ## CTA Book a Call
 - [x] Remover os botões de sessão do cabeçalho e substituí-los por um único botão “Book a Call” nos cabeçalhos desktop e móvel.
