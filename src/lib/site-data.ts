@@ -486,9 +486,9 @@ export const projects: Project[] = [
     tag: "Marca pessoal · Website",
     client: "Fernanda Dezincourt, professora",
     year: "2025",
-    img: projectImage("fernanda-portrait.jpg"),
+    img: projectImage("fernanda-career.webp"),
     imageSourceUrl: "https://nandadezincourt.netlify.app/",
-    imageAlt: "Retrato de Fernanda Dezincourt publicado no website oficial.",
+    imageAlt: "Screenshot do website oficial na secção de trajectória profissional.",
     brand: { bg: "#2f5a3c", fg: "#ffffff", accent: "#f2c230" },
     desc: "Website de marca pessoal para uma professora de português para estrangeiros, com agendamento de aulas e CV.",
     stack: ["Web design", "Netlify"],
@@ -698,8 +698,37 @@ export const projectStories: Record<string, ProjectStory> = {
     approach: "O website de Fernanda Dezincourt combina marca pessoal, percurso profissional e contacto. A experiência ajuda o potencial aluno a conhecer a professora antes de iniciar a conversa sobre as aulas.",
     chapters: [
       { label: "Marca pessoal", title: "Conhecer a pessoa antes de marcar a aula.", body: "A apresentação dá protagonismo à professora e à sua actividade. Em vez de uma oferta impessoal, o website cria um contexto para reconhecer quem vai acompanhar a aprendizagem.", points: ["Apresentação da professora", "Ensino de português para estrangeiros", "Identidade pessoal consistente"] },
-      { label: "Credibilidade", title: "Um percurso profissional que pode ser consultado.", image: { src: projectImage("fernanda-profile.jpg"), sourceUrl: "https://nandadezincourt.netlify.app/", caption: "Fotografia de Fernanda publicada na secção Sobre do site oficial." }, body: "O website apresenta a professora e disponibiliza contexto sobre a sua formação e experiência, além da possibilidade de consultar o CV.", points: ["Formação e experiência", "CV para consulta", "Fotografia publicada na página"] },
-      { label: "Aulas", title: "Transformar interesse numa conversa.", image: { src: projectImage("fernanda-portrait.jpg"), sourceUrl: "https://nandadezincourt.netlify.app/", caption: "Retrato publicado na homepage de Fernanda Dezincourt." }, body: "A página liga a apresentação profissional à informação de contacto e ao agendamento por WhatsApp, para que o potencial aluno possa iniciar uma conversa sobre as aulas.", points: ["Contacto directo", "Agendamento por WhatsApp anunciado no site", "Apresentação da professora"] },
+      {
+        label: "Credibilidade",
+        title: "Um percurso profissional que pode ser consultado.",
+        image: {
+          src: projectImage("fernanda-experience.webp"),
+          sourceUrl: "https://nandadezincourt.netlify.app/",
+          caption:
+            "Screenshot das secções Educação Académica e Experiência Profissional do site oficial.",
+        },
+        body: "O website apresenta formação e experiência profissional com instituições, funções e datas, além da possibilidade de consultar o CV.",
+        points: [
+          "Formação e experiência",
+          "CV para consulta",
+          "Instituições, funções e datas publicadas",
+        ],
+      },
+      {
+        label: "Aulas",
+        title: "Transformar interesse numa conversa.",
+        image: {
+          src: projectImage("fernanda-services.webp"),
+          sourceUrl: "https://nandadezincourt.netlify.app/",
+          caption: "Screenshot da secção Serviços, com as ofertas e o CTA para agendar uma aula.",
+        },
+        body: "A secção Serviços apresenta aulas particulares, turmas em grupo e revisão literária, com uma ligação para agendar uma aula experimental por WhatsApp.",
+        points: [
+          "Aulas particulares 1:1",
+          "Turmas em grupo com até 6 alunos",
+          "Revisão literária e CTA de agendamento",
+        ],
+      },
     ],
     flowTitle: "Da primeira visita ao contacto para uma aula.",
     flow: [{ title: "Conhecer", detail: "Apresentação pessoal e actividade." }, { title: "Explorar", detail: "Formação e experiência profissional." }, { title: "Consultar", detail: "Mais contexto através do CV." }, { title: "Contactar", detail: "Conversar sobre aulas pelo WhatsApp." }],

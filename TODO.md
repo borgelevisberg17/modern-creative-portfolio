@@ -13,6 +13,7 @@
 - [x] Substituir todas as referências de imagem `/__l5e/assets-v1/...` por ficheiros de imagem versionados e servidos pela aplicação, para que também apareçam fora do armazenamento interno do Manus.
 - [x] Reutilizar a captura do Vendora já existente no projeto.
 - [x] Enriquecer os detalhes dos projetos com funcionalidades e contexto confirmados nos respetivos sites, sem inventar métricas, resultados, clientes ou tecnologias.
+- [x] No projeto Fernanda, usar somente screenshots reais do site nos cartões e capítulos, sem retratos avulsos.
 
 ## Verificações e publicação do main
 - [ ] Executar automaticamente testes, TypeScript e build em cada push para `main` e em cada pull request.

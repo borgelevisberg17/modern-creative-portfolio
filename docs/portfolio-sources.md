@@ -55,13 +55,13 @@ Os caminhos internos examinados não forneceram páginas independentes com conte
 
 **Site oficial:** https://nandadezincourt.netlify.app/
 
-**Fotos publicadas na homepage:**
+**Screenshots usados no portfólio:**
 
-- `https://nandadezincourt.netlify.app/assets/fernanda-hero-DutBKW3A.jpg` — fotografia do hero.
-- `https://nandadezincourt.netlify.app/assets/fernanda-about-eIk0Ki38.jpg` — fotografia identificada na secção “Sobre mim”.
-- `https://nandadezincourt.netlify.app/assets/fernanda-nature-BTf9iuG0.jpg` — fotografia identificada como “Fernanda na natureza”.
+- `fernanda-career.webp` — screenshot da secção Trajetória; usado como capa do projeto.
+- `fernanda-experience.webp` — screenshot de Educação Académica e Experiência Profissional; usado no capítulo de credibilidade.
+- `fernanda-services.webp` — screenshot de Como Posso Ajudar, com as ofertas e o CTA para agendar uma aula; usado no capítulo de aulas.
 
-O site apresenta Fernanda como professora de português para estrangeiros e descreve aulas 1:1, grupos pequenos, revisão/edição literária, formação, experiência e idiomas. Esses dados são declarações publicadas na própria página, não verificação independente. O site declara Cuenca, Equador, como localização. A captura com conteúdo completo foi consultada após a homepage sair do estado inicial de carregamento.
+O site apresenta Fernanda como professora de português para estrangeiros e descreve aulas 1:1, grupos pequenos, revisão/edição literária, formação, experiência e idiomas. Esses dados são declarações publicadas na própria página, não verificação independente. O site declara Cuenca, Equador, como localização. Por preferência do proprietário, os retratos publicados no site foram excluídos como imagens independentes do portfólio; as capturas escolhidas mostram a interface das secções públicas sem retratos.
 
 ## Vendora
 
@@ -84,8 +84,9 @@ Os ficheiros abaixo vivem em `public/project-images/` e são servidos pela próp
 | `ipcbook.jpg` | https://ipcbook-landing-page.vercel.app/ | Captura da homepage oficial. As alegações de catálogo e avaliação visíveis na fonte não são repetidas como resultados verificados no texto do portfólio. |
 | `ipcbook-screen-2.png` | https://ipcbook-landing-page.vercel.app/assets/images/ipcbook2.png | Imagem de interface publicada pelo próprio site; usada num capítulo do projecto. |
 | `kutala.jpg` | https://kutala.netlify.app/ | Captura da homepage oficial; métricas promocionais embutidas na fonte não são repetidas na descrição. |
-| `fernanda-profile.jpg` | https://nandadezincourt.netlify.app/assets/fernanda-about-eIk0Ki38.jpg | Fotografia publicada na secção Sobre do site oficial. |
-| `fernanda-portrait.jpg` | https://nandadezincourt.netlify.app/assets/fernanda-hero-DutBKW3A.jpg | Retrato publicado na homepage oficial. |
+| `fernanda-career.webp` | https://nandadezincourt.netlify.app/ | Screenshot da secção Trajetória; usado como capa do projeto, sem retrato avulso. |
+| `fernanda-experience.webp` | https://nandadezincourt.netlify.app/ | Screenshot das secções Educação Académica e Experiência Profissional; usado no capítulo de credibilidade. |
+| `fernanda-services.webp` | https://nandadezincourt.netlify.app/ | Screenshot das ofertas de serviços e do CTA de agendamento; usado no capítulo de aulas. |
 | `vendora.jpg` | `src/assets/shot-vendora.jpg` (asset já versionado no clone) | Captura existente reutilizada; não se inventa um domínio ou link oficial do produto. |
 
 As capturas foram obtidas de páginas e recursos de primeira parte. Para Aequitas e SIGAV, a área pública não permite validar os módulos protegidos por autenticação. Nenhuma métrica de sucesso, cliente, resultado fiscal ou funcionalidade interna foi inferida a partir de telas inacessíveis.
@@ -94,3 +95,7 @@ As capturas foram obtidas de páginas e recursos de primeira parte. Para Aequita
 ## Observação de publicação
 
 Em 1 de novembro de 2026, `https://cachiluvia.com/` respondeu HTTP 200 com o cabeçalho `server: Vercel`. Antes da correção, os novos caminhos `https://cachiluvia.com/project-images/kwanzafiscal.jpg` e `/project-images/vendora.jpg` respondiam 404. O checkout não contém configuração nem credenciais Vercel; a ligação da branch `main` ao deploy é gerida no painel do Vercel. Após o push, a publicação só será considerada confirmada quando esses assets e o HTML actualizado responderem no domínio público.
+
+## Reavaliação visual da página de Fernanda — 3 de novembro de 2026
+
+A preferência do proprietário é mostrar apenas capturas do site, não fotografias avulsas de Fernanda. A captura da secção “Sobre mim” foi excluída porque essa secção dá grande destaque ao retrato. A captura `public/project-images/fernanda-experience.webp` mostra “Educação Acadêmica” e “Experiência Profissional”, sem retrato isolado; foi obtida ao deslocar a homepage oficial `https://nandadezincourt.netlify.app/` e será usada no capítulo sobre formação/experiência.
