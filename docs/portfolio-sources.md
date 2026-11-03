@@ -96,6 +96,8 @@ As capturas foram obtidas de páginas e recursos de primeira parte. Para Aequita
 
 Em 1 de novembro de 2026, `https://cachiluvia.com/` respondeu HTTP 200 com o cabeçalho `server: Vercel`. Antes da correção, os novos caminhos `https://cachiluvia.com/project-images/kwanzafiscal.jpg` e `/project-images/vendora.jpg` respondiam 404. O checkout não contém configuração nem credenciais Vercel; a ligação da branch `main` ao deploy é gerida no painel do Vercel. Após o push, a publicação só será considerada confirmada quando esses assets e o HTML actualizado responderem no domínio público.
 
+Após o push de `6cec485` para `main`, em 3 de novembro de 2026, `https://cachiluvia.com/portfolio/fernanda-dezincourt` continua a responder HTTP 200 mas o HTML ainda menciona `fernanda-portrait.jpg` e `fernanda-profile.jpg`; os novos ficheiros `.webp` respondem HTTP 404. Portanto, a substituição está em `main`, mas ainda não foi publicada no domínio.
+
 ## Reavaliação visual da página de Fernanda — 3 de novembro de 2026
 
 A preferência do proprietário é mostrar apenas capturas do site, não fotografias avulsas de Fernanda. A captura da secção “Sobre mim” foi excluída porque essa secção dá grande destaque ao retrato. A captura `public/project-images/fernanda-experience.webp` mostra “Educação Acadêmica” e “Experiência Profissional”, sem retrato isolado; foi obtida ao deslocar a homepage oficial `https://nandadezincourt.netlify.app/` e será usada no capítulo sobre formação/experiência.
