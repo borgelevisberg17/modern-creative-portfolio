@@ -2,7 +2,7 @@
 
 # Estrela-guia
 
-As empresas obtêm o software e os websites de que precisam, feitos pela Cachilúvia.
+As empresas obtêm as soluções da Cachilúvia, prontas ou construídas à medida.
 
 ## Métrica
 
