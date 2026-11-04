@@ -1,21 +1,22 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowLeft, Check, Clock } from "lucide-react";
+import { ArrowLeft, Check, Clock, Info, Lightbulb, MessagesSquare } from "lucide-react";
 import { CtaBand } from "@/components/site/Sections";
-import { company, serviceDetails, services } from "@/lib/site-data";
+import { company, serviceDetails, serviceGuides, services } from "@/lib/site-data";
 
 export const Route = createFileRoute("/servicos/$id")({
   loader: ({ params }) => {
     const service = services.find((s) => s.id === params.id);
     const detail = serviceDetails[params.id];
-    if (!service || !detail) throw notFound();
-    return { service, detail };
+    const guide = serviceGuides[params.id];
+    if (!service || !detail || !guide) throw notFound();
+    return { service, detail, guide };
   },
   head: ({ loaderData, params }) => {
     const title = loaderData
       ? `${loaderData.service.title} — Como funciona | Cachilúvia Soluções`
       : "Serviço — Cachilúvia Soluções";
     const desc = loaderData
-      ? `${loaderData.service.short} Etapas, entregáveis, prazos e preço a partir de ${loaderData.service.price}${loaderData.service.unit ? " Kz" : ""}.`
+      ? `${loaderData.service.short} Etapas, entregáveis, prazos e ${loaderData.service.unit ? `preço a partir de ${loaderData.service.price} Kz` : loaderData.service.price.toLowerCase()}.`
       : "Detalhes do serviço.";
     return {
       meta: [
@@ -43,7 +44,7 @@ export const Route = createFileRoute("/servicos/$id")({
 });
 
 function ServiceDetail() {
-  const { service: s, detail: d } = Route.useLoaderData();
+  const { service: s, detail: d, guide: g } = Route.useLoaderData();
   const msg = encodeURIComponent(`Olá, gostaria de pedir um orçamento para o serviço: ${s.title}.`);
   const others = services.filter((x) => x.category === s.category && x.id !== s.id).slice(0, 3);
 
@@ -72,6 +73,36 @@ function ServiceDetail() {
               Pedir orçamento
             </a>
           </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-5 py-16">
+        <p className="eyebrow-decorated">Em que consiste</p>
+        <p className="mt-6 max-w-3xl text-lg leading-relaxed text-muted-foreground">{g.explanation}</p>
+      </section>
+
+      <section className="border-y bg-surface">
+        <div className="mx-auto max-w-6xl px-5 py-16">
+          <p className="eyebrow-decorated">Exemplo ilustrativo</p>
+          <h2 className="mt-5 text-3xl font-bold leading-tight sm:text-4xl">Como um pedido destes pode evoluir.</h2>
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            <div className="service-card">
+              <p className="flex items-center gap-2 text-sm font-semibold text-primary"><MessagesSquare className="h-4 w-4" /> Situação</p>
+              <p className="mt-3 text-sm text-muted-foreground">{g.example.situation}</p>
+            </div>
+            <div className="service-card">
+              <p className="flex items-center gap-2 text-sm font-semibold text-primary"><Lightbulb className="h-4 w-4" /> Solução possível</p>
+              <p className="mt-3 text-sm text-muted-foreground">{g.example.solution}</p>
+            </div>
+            <div className="service-card">
+              <p className="flex items-center gap-2 text-sm font-semibold text-primary"><Check className="h-4 w-4" /> Entrega e validação</p>
+              <p className="mt-3 text-sm text-muted-foreground">{g.example.handover}</p>
+            </div>
+          </div>
+          <p className="mt-6 flex items-start gap-2 text-sm text-muted-foreground">
+            <Info className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+            Exemplo ilustrativo para explicar o serviço; não é um caso de cliente nem uma promessa de resultado.
+          </p>
         </div>
       </section>
 
@@ -110,6 +141,18 @@ function ServiceDetail() {
         </div>
       </section>
 
+      <section className="mx-auto max-w-6xl px-5 py-16">
+        <p className="eyebrow-decorated">Como se preparar</p>
+        <h2 className="mt-5 text-3xl font-bold leading-tight sm:text-4xl">O que ajuda a primeira reunião a render.</h2>
+        <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {g.preparation.map((x) => (
+            <li key={x} className="service-card flex gap-2 text-sm text-muted-foreground">
+              <Check className="mt-0.5 h-5 w-5 shrink-0 text-primary" />{x}
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <section className="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:grid-cols-2">
         <div>
           <p className="eyebrow-decorated">O que recebe</p>
@@ -129,6 +172,28 @@ function ServiceDetail() {
           <p className="mt-6 text-sm text-muted-foreground">
             O valor "a partir de" corresponde ao âmbito mais simples. A proposta final é enviada após a reunião de levantamento, sem compromisso.
           </p>
+        </div>
+      </section>
+
+      <section className="border-y bg-surface">
+        <div className="mx-auto max-w-6xl px-5 py-16">
+          <p className="eyebrow-decorated">Âmbito e limites</p>
+          <p className="mt-6 max-w-3xl leading-relaxed text-muted-foreground">{g.scope}</p>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-5 py-16">
+        <p className="eyebrow-decorated">Dúvidas frequentes</p>
+        <div className="mt-8 grid gap-4">
+          {g.faqs.map(([q, a]) => (
+            <details key={q} className="service-card group">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-foreground">
+                {q}
+                <span className="text-primary transition-transform group-open:rotate-45">+</span>
+              </summary>
+              <p className="mt-3 text-sm text-muted-foreground">{a}</p>
+            </details>
+          ))}
         </div>
       </section>
 
