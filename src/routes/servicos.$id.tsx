@@ -1,21 +1,22 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowLeft, Check, Clock } from "lucide-react";
+import { ArrowLeft, Check, Clock, Info, Lightbulb, MessagesSquare } from "lucide-react";
 import { CtaBand } from "@/components/site/Sections";
-import { company, serviceDetails, services } from "@/lib/site-data";
+import { company, serviceDetails, serviceGuides, services } from "@/lib/site-data";
 
 export const Route = createFileRoute("/servicos/$id")({
   loader: ({ params }) => {
     const service = services.find((s) => s.id === params.id);
     const detail = serviceDetails[params.id];
-    if (!service || !detail) throw notFound();
-    return { service, detail };
+    const guide = serviceGuides[params.id];
+    if (!service || !detail || !guide) throw notFound();
+    return { service, detail, guide };
   },
   head: ({ loaderData, params }) => {
     const title = loaderData
       ? `${loaderData.service.title} — Como funciona | Cachilúvia Soluções`
       : "Serviço — Cachilúvia Soluções";
     const desc = loaderData
-      ? `${loaderData.service.short} Etapas, entregáveis, prazos e preço a partir de ${loaderData.service.price}${loaderData.service.unit ? " Kz" : ""}.`
+      ? `${loaderData.service.short} Etapas, entregáveis, prazos e ${loaderData.service.unit ? `preço a partir de ${loaderData.service.price} Kz` : loaderData.service.price.toLowerCase()}.`
       : "Detalhes do serviço.";
     return {
       meta: [
