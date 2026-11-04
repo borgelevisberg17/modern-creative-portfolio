@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, Check, Clock, Info, Lightbulb, MessagesSquare } from "lucide-react";
 import { CtaBand } from "@/components/site/Sections";
-import { company, serviceDetails, serviceGuides, services } from "@/lib/site-data";
+import { company, projects, serviceDetails, serviceGuides, serviceProjects, services } from "@/lib/site-data";
 
 export const Route = createFileRoute("/servicos/$id")({
   loader: ({ params }) => {
@@ -47,6 +47,9 @@ function ServiceDetail() {
   const { service: s, detail: d, guide: g } = Route.useLoaderData();
   const msg = encodeURIComponent(`Olá, gostaria de pedir um orçamento para o serviço: ${s.title}.`);
   const others = services.filter((x) => x.category === s.category && x.id !== s.id).slice(0, 3);
+  const related = (serviceProjects[s.id] ?? [])
+    .map((slug) => projects.find((p) => p.slug === slug))
+    .filter((p): p is NonNullable<typeof p> => Boolean(p));
 
   return (
     <>
