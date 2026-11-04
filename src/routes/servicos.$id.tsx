@@ -175,6 +175,28 @@ function ServiceDetail() {
         </div>
       </section>
 
+      <section className="border-y bg-surface">
+        <div className="mx-auto max-w-6xl px-5 py-16">
+          <p className="eyebrow-decorated">Âmbito e limites</p>
+          <p className="mt-6 max-w-3xl leading-relaxed text-muted-foreground">{g.scope}</p>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-5 py-16">
+        <p className="eyebrow-decorated">Dúvidas frequentes</p>
+        <div className="mt-8 grid gap-4">
+          {g.faqs.map(([q, a]) => (
+            <details key={q} className="service-card group">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-foreground">
+                {q}
+                <span className="text-primary transition-transform group-open:rotate-45">+</span>
+              </summary>
+              <p className="mt-3 text-sm text-muted-foreground">{a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
       {others.length > 0 && (
         <section className="border-t bg-surface">
           <div className="mx-auto max-w-6xl px-5 py-16">
