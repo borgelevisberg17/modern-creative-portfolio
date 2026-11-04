@@ -141,6 +141,18 @@ function ServiceDetail() {
         </div>
       </section>
 
+      <section className="mx-auto max-w-6xl px-5 py-16">
+        <p className="eyebrow-decorated">Como se preparar</p>
+        <h2 className="mt-5 text-3xl font-bold leading-tight sm:text-4xl">O que ajuda a primeira reunião a render.</h2>
+        <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {g.preparation.map((x) => (
+            <li key={x} className="service-card flex gap-2 text-sm text-muted-foreground">
+              <Check className="mt-0.5 h-5 w-5 shrink-0 text-primary" />{x}
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <section className="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:grid-cols-2">
         <div>
           <p className="eyebrow-decorated">O que recebe</p>
