@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowLeft, Check, Clock, Info, Lightbulb, MessagesSquare } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Check, Clock, Info, Lightbulb, MessagesSquare } from "lucide-react";
 import { CtaBand } from "@/components/site/Sections";
 import { company, projects, serviceDetails, serviceGuides, serviceProjects, services } from "@/lib/site-data";
 

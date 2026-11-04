@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { services, serviceDetails, serviceGuides } from "@/lib/site-data";
+import { projects, services, serviceDetails, serviceGuides, serviceProjects } from "@/lib/site-data";
 
 describe("service prices in kwanza", () => {
   it("website starts at 180 000 Kz", () => {
@@ -19,6 +19,14 @@ describe("service prices in kwanza", () => {
       expect(g.preparation.length).toBeGreaterThan(0);
       expect(g.scope.length).toBeGreaterThan(0);
       expect(g.faqs.length).toBeGreaterThan(0);
+    }
+  });
+  it("every service links to at least one real portfolio project", () => {
+    const slugs = new Set(projects.map((p) => p.slug));
+    for (const s of services) {
+      const related = serviceProjects[s.id];
+      expect(related?.length, s.id).toBeGreaterThan(0);
+      for (const slug of related) expect(slugs.has(slug), `${s.id} -> ${slug}`).toBe(true);
     }
   });
 });
