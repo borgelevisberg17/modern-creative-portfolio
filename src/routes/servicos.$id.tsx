@@ -76,6 +76,36 @@ function ServiceDetail() {
         </div>
       </section>
 
+      <section className="mx-auto max-w-6xl px-5 py-16">
+        <p className="eyebrow-decorated">Em que consiste</p>
+        <p className="mt-6 max-w-3xl text-lg leading-relaxed text-muted-foreground">{g.explanation}</p>
+      </section>
+
+      <section className="border-y bg-surface">
+        <div className="mx-auto max-w-6xl px-5 py-16">
+          <p className="eyebrow-decorated">Exemplo ilustrativo</p>
+          <h2 className="mt-5 text-3xl font-bold leading-tight sm:text-4xl">Como um pedido destes pode evoluir.</h2>
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            <div className="service-card">
+              <p className="flex items-center gap-2 text-sm font-semibold text-primary"><MessagesSquare className="h-4 w-4" /> Situação</p>
+              <p className="mt-3 text-sm text-muted-foreground">{g.example.situation}</p>
+            </div>
+            <div className="service-card">
+              <p className="flex items-center gap-2 text-sm font-semibold text-primary"><Lightbulb className="h-4 w-4" /> Solução possível</p>
+              <p className="mt-3 text-sm text-muted-foreground">{g.example.solution}</p>
+            </div>
+            <div className="service-card">
+              <p className="flex items-center gap-2 text-sm font-semibold text-primary"><Check className="h-4 w-4" /> Entrega e validação</p>
+              <p className="mt-3 text-sm text-muted-foreground">{g.example.handover}</p>
+            </div>
+          </div>
+          <p className="mt-6 flex items-start gap-2 text-sm text-muted-foreground">
+            <Info className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+            Exemplo ilustrativo para explicar o serviço; não é um caso de cliente nem uma promessa de resultado.
+          </p>
+        </div>
+      </section>
+
       <section className="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:grid-cols-2">
         <div>
           <p className="eyebrow-decorated">Para quem é</p>
