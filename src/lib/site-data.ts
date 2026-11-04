@@ -745,6 +745,26 @@ export type ServiceDetail = {
   priceFactors: string[];
 };
 
+/** Projectos do portfólio relacionados com cada serviço (slugs de `projects`). */
+export const serviceProjects: Record<string, string[]> = {
+  software: ["kwanzafiscal", "sigav-casi-camacupa", "aequitas"],
+  saas: ["kwanzafiscal", "aequitas", "vendora"],
+  web: ["kutala", "fernanda-dezincourt", "ipcbook"],
+  design: ["kutala", "ipcbook", "fernanda-dezincourt"],
+  ia: ["vendora", "kwanzafiscal"],
+  vibe: ["vendora", "ipcbook"],
+  cloud: ["kwanzafiscal", "aequitas"],
+  seguranca: ["sigav-casi-camacupa"],
+  infra: ["sigav-casi-camacupa"],
+  consultoria: ["kwanzafiscal", "sigav-casi-camacupa"],
+  gestao: ["kwanzafiscal", "kutala"],
+  financas: ["kwanzafiscal", "aequitas"],
+  formacao: ["sigav-casi-camacupa", "ipcbook"],
+  marketing: ["kutala", "fernanda-dezincourt"],
+  assistencia: ["sigav-casi-camacupa"],
+  comercio: ["kutala"],
+};
+
 /** Explicações comerciais: exemplos ilustrativos, não casos de clientes nem promessas contratuais. */
 export type ServiceGuide = {
   explanation: string;

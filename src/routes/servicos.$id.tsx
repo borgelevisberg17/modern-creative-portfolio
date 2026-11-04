@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowLeft, Check, Clock, Info, Lightbulb, MessagesSquare } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Check, Clock, Info, Lightbulb, MessagesSquare } from "lucide-react";
 import { CtaBand } from "@/components/site/Sections";
-import { company, serviceDetails, serviceGuides, services } from "@/lib/site-data";
+import { company, projects, serviceDetails, serviceGuides, serviceProjects, services } from "@/lib/site-data";
 
 export const Route = createFileRoute("/servicos/$id")({
   loader: ({ params }) => {
@@ -47,6 +47,9 @@ function ServiceDetail() {
   const { service: s, detail: d, guide: g } = Route.useLoaderData();
   const msg = encodeURIComponent(`Olá, gostaria de pedir um orçamento para o serviço: ${s.title}.`);
   const others = services.filter((x) => x.category === s.category && x.id !== s.id).slice(0, 3);
+  const related = (serviceProjects[s.id] ?? [])
+    .map((slug) => projects.find((p) => p.slug === slug))
+    .filter((p): p is NonNullable<typeof p> => Boolean(p));
 
   return (
     <>
@@ -196,6 +199,52 @@ function ServiceDetail() {
           ))}
         </div>
       </section>
+
+      {related.length > 0 && (
+        <section className="border-t bg-surface">
+          <div className="mx-auto max-w-6xl px-5 py-16">
+            <p className="eyebrow-decorated">Projectos relacionados</p>
+            <h2 className="mt-5 text-3xl font-bold leading-tight sm:text-4xl">Onde este serviço já foi aplicado.</h2>
+            <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {related.map((p) => (
+                <article key={p.slug} className="service-card flex flex-col">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-primary">{p.tag}</p>
+                  <h3 className="mt-2 text-lg font-bold text-foreground">{p.name}</h3>
+                  {p.problem && (
+                    <div className="mt-4">
+                      <p className="text-sm font-semibold text-foreground">O desafio</p>
+                      <p className="mt-1 text-sm text-muted-foreground">{p.problem}</p>
+                    </div>
+                  )}
+                  <div className="mt-4">
+                    <p className="text-sm font-semibold text-foreground">A solução</p>
+                    <p className="mt-1 text-sm text-muted-foreground">{p.desc}</p>
+                  </div>
+                  {p.benefits && p.benefits.length > 0 && (
+                    <div className="mt-4">
+                      <p className="text-sm font-semibold text-foreground">O que passou a ser possível</p>
+                      <ul className="mt-2 grid gap-1.5">
+                        {p.benefits.slice(0, 3).map((b) => (
+                          <li key={b} className="flex gap-2 text-sm text-muted-foreground">
+                            <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />{b}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                  <Link
+                    to="/portfolio/$slug"
+                    params={{ slug: p.slug }}
+                    className="mt-auto inline-flex items-center gap-1 pt-5 text-sm font-semibold text-primary hover:underline"
+                  >
+                    Ver o projecto <ArrowUpRight className="h-4 w-4" />
+                  </Link>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {others.length > 0 && (
         <section className="border-t bg-surface">
