@@ -11,7 +11,7 @@ describe("service prices in kwanza", () => {
   it("every service has a complete guide", () => {
     for (const s of services) {
       const g = serviceGuides[s.id];
-      expect(g, s.id).toBeDefined();
+      if (!g) throw new Error(`missing guide for ${s.id}`);
       expect(g.explanation.length).toBeGreaterThan(0);
       expect(g.example.situation.length).toBeGreaterThan(0);
       expect(g.example.solution.length).toBeGreaterThan(0);
