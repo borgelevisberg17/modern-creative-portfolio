@@ -25,7 +25,7 @@ describe("service prices in kwanza", () => {
     const slugs = new Set(projects.map((p) => p.slug));
     for (const s of services) {
       const related = serviceProjects[s.id];
-      expect(related?.length, s.id).toBeGreaterThan(0);
+      if (!related?.length) throw new Error(`missing related projects for ${s.id}`);
       for (const slug of related) expect(slugs.has(slug), `${s.id} -> ${slug}`).toBe(true);
     }
   });
