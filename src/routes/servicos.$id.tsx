@@ -44,7 +44,7 @@ export const Route = createFileRoute("/servicos/$id")({
 });
 
 function ServiceDetail() {
-  const { service: s, detail: d } = Route.useLoaderData();
+  const { service: s, detail: d, guide: g } = Route.useLoaderData();
   const msg = encodeURIComponent(`Olá, gostaria de pedir um orçamento para o serviço: ${s.title}.`);
   const others = services.filter((x) => x.category === s.category && x.id !== s.id).slice(0, 3);
 
