@@ -3135,6 +3135,56 @@ a.contact-card:hover {
   background: #38bdf8 !important;
 }
 
+.internal-hero .process-jump {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 0.5rem !important;
+  margin-top: 1.5rem !important;
+}
+
+.internal-hero .process-jump a {
+  display: inline-flex !important;
+  gap: 0.45rem !important;
+  align-items: center !important;
+  padding: 0.45rem 0.85rem !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  backdrop-filter: blur(8px) !important;
+  font-size: 0.8125rem !important;
+  font-weight: 600 !important;
+  color: #ffffff !important;
+  text-decoration: none !important;
+  transition: all 0.2s ease !important;
+}
+
+.internal-hero .process-jump a span {
+  color: #38bdf8 !important;
+  font-variant-numeric: tabular-nums !important;
+  font-weight: 700 !important;
+}
+
+.internal-hero .process-jump a:hover {
+  background: rgba(255, 255, 255, 0.2) !important;
+  border-color: #38bdf8 !important;
+  color: #ffffff !important;
+  transform: translateY(-2px) !important;
+}
+
+.internal-hero .process-jump a[aria-current="page"],
+.internal-hero .process-jump a.process-jump-active {
+  background: #38bdf8 !important;
+  border-color: #38bdf8 !important;
+  color: #07152d !important;
+  font-weight: 700 !important;
+  box-shadow: 0 4px 14px rgba(56, 189, 248, 0.4) !important;
+}
+
+.internal-hero .process-jump a[aria-current="page"] span,
+.internal-hero .process-jump a.process-jump-active span {
+  color: #07152d !important;
+}
+
 /* ═══════════════════════════════════════════════════════════════
    REFINAMENTO V4 — Hierarquia de Botões & Proteção de Conteúdo
    ═══════════════════════════════════════════════════════════════ */
@@ -3579,3 +3629,418 @@ img {
 .process-home-steps a { display: flex; gap: .6rem; align-items: center; padding: .9rem 1rem; border-radius: .9rem; background: var(--card); border: 1px solid var(--border); font-weight: 600; color: var(--foreground); transition: border-color .2s, transform .2s; }
 .process-home-steps a:hover { border-color: var(--primary); transform: translateY(-2px); }
 .process-home-steps a span { color: var(--primary); font-size: .8rem; font-weight: 700; }
+
+
+/* ─── Processo Home Banner CTA com Background Integrado ─── */
+.process-banner-card {
+  position: relative !important;
+  overflow: hidden !important;
+  border-radius: 1.75rem !important;
+  border: 1px solid rgba(56, 189, 248, 0.22) !important;
+  background-color: #07152d !important;
+  box-shadow: 0 24px 60px -15px rgba(2, 6, 23, 0.5) !important;
+  min-height: 420px !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+.process-banner-bg {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: 78% center !important;
+  z-index: 1 !important;
+  pointer-events: none !important;
+}
+
+.process-banner-overlay {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 2 !important;
+  pointer-events: none !important;
+  background: linear-gradient(90deg, 
+    rgba(6, 17, 38, 0.97) 0%, 
+    rgba(7, 21, 48, 0.92) 45%, 
+    rgba(7, 21, 48, 0.65) 70%, 
+    rgba(7, 21, 48, 0.25) 100%
+  ) !important;
+}
+
+@media (max-width: 768px) {
+  .process-banner-overlay {
+    background: linear-gradient(180deg, 
+      rgba(6, 17, 38, 0.96) 0%, 
+      rgba(7, 21, 48, 0.93) 55%, 
+      rgba(7, 21, 48, 0.85) 100%
+    ) !important;
+  }
+}
+
+.process-banner-content {
+  position: relative !important;
+  z-index: 3 !important;
+  max-width: 620px !important;
+  padding: clamp(2.25rem, 5vw, 4rem) !important;
+}
+
+.process-banner-content .eyebrow-decorated {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.process-banner-content .eyebrow-decorated::before {
+  background: #38bdf8 !important;
+}
+
+.process-banner-title {
+  margin-top: 1rem !important;
+  font-size: clamp(1.85rem, 3.4vw, 2.75rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.15 !important;
+  letter-spacing: -0.035em !important;
+  color: #ffffff !important;
+}
+
+.process-banner-title span {
+  background: linear-gradient(90deg, #7dd3fc, #38bdf8) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+}
+
+.process-banner-desc {
+  margin-top: 1.15rem !important;
+  font-size: 1.05rem !important;
+  line-height: 1.65 !important;
+  color: rgba(241, 245, 249, 0.88) !important;
+  max-width: 50ch !important;
+}
+
+.process-banner-steps-strip {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 0.5rem !important;
+  margin-top: 1.5rem !important;
+}
+
+.process-banner-step-pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.45rem !important;
+  padding: 0.35rem 0.75rem !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  backdrop-filter: blur(8px) !important;
+  font-size: 0.8125rem !important;
+  font-weight: 600 !important;
+  color: #e2e8f0 !important;
+  text-decoration: none !important;
+  transition: all 0.2s ease !important;
+}
+
+.process-banner-step-pill:hover {
+  background: rgba(255, 255, 255, 0.18) !important;
+  border-color: #38bdf8 !important;
+  color: #ffffff !important;
+  transform: translateY(-1px) !important;
+}
+
+.process-banner-step-pill span {
+  color: #38bdf8 !important;
+  font-weight: 700 !important;
+  font-family: monospace !important;
+}
+
+.process-banner-actions {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 0.875rem !important;
+  margin-top: 2rem !important;
+}
+
+.process-banner-btn-primary {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+  padding: 0.85rem 1.6rem !important;
+  border-radius: 999px !important;
+  background: #ffffff !important;
+  color: #081a3d !important;
+  font-weight: 700 !important;
+  font-size: 0.9375rem !important;
+  text-decoration: none !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25) !important;
+  transition: all 0.2s ease !important;
+}
+
+.process-banner-btn-primary:hover {
+  background: #f0f7ff !important;
+  color: #124eb6 !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32) !important;
+}
+
+.process-banner-btn-secondary {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+  padding: 0.85rem 1.35rem !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  font-size: 0.9375rem !important;
+  text-decoration: none !important;
+  backdrop-filter: blur(8px) !important;
+  transition: all 0.2s ease !important;
+}
+
+.process-banner-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.15) !important;
+  border-color: #38bdf8 !important;
+  color: #ffffff !important;
+  transform: translateY(-2px) !important;
+}
+
+
+/* ─── Processo Home CTA Centralizado e Clean ─── */
+.process-cta-clean-card {
+  position: relative !important;
+  overflow: hidden !important;
+  border-radius: 1.5rem !important;
+  border: 1px solid rgba(56, 189, 248, 0.22) !important;
+  background-color: #07152d !important;
+  box-shadow: 0 20px 50px -15px rgba(2, 6, 23, 0.45) !important;
+  min-height: 340px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  padding: clamp(2.5rem, 5vw, 4rem) 1.5rem !important;
+}
+
+.process-cta-clean-bg {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  z-index: 1 !important;
+  pointer-events: none !important;
+  opacity: 0.85 !important;
+}
+
+.process-cta-clean-overlay {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 2 !important;
+  pointer-events: none !important;
+  background: radial-gradient(
+    circle at center,
+    rgba(7, 21, 48, 0.82) 0%,
+    rgba(6, 17, 38, 0.94) 80%
+  ) !important;
+}
+
+.process-cta-clean-content {
+  position: relative !important;
+  z-index: 3 !important;
+  max-width: 660px !important;
+  margin: 0 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+}
+
+.process-cta-clean-eyebrow {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.6rem !important;
+  font-size: 0.75rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.14em !important;
+  color: #7dd3fc !important;
+}
+
+.process-cta-clean-eyebrow span:first-child {
+  display: inline-block !important;
+  width: 20px !important;
+  height: 2px !important;
+  background-color: #38bdf8 !important;
+}
+
+.process-cta-clean-title {
+  margin-top: 0.85rem !important;
+  font-size: clamp(1.85rem, 3.6vw, 2.65rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.15 !important;
+  letter-spacing: -0.035em !important;
+  color: #ffffff !important;
+}
+
+.process-cta-clean-title span {
+  background: linear-gradient(90deg, #7dd3fc, #38bdf8) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+}
+
+.process-cta-clean-desc {
+  margin-top: 0.85rem !important;
+  font-size: 1.05rem !important;
+  line-height: 1.55 !important;
+  color: rgba(241, 245, 249, 0.85) !important;
+  max-width: 48ch !important;
+}
+
+.process-cta-clean-actions {
+  margin-top: 1.75rem !important;
+  display: flex !important;
+  justify-content: center !important;
+}
+
+
+/* ─── Process Detail Page Normalization (/processo/$id) ─── */
+.process-visual-hero-wrapper {
+  width: 100%;
+  max-width: 440px;
+}
+
+.process-visual-hero-wrapper .process-visual {
+  border-color: rgba(56, 189, 248, 0.25) !important;
+  background: radial-gradient(circle at 30% 30%, rgba(18, 78, 182, 0.45), rgba(7, 21, 45, 0.88) 75%) !important;
+  box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.45) !important;
+}
+
+.process-visual-hero-wrapper .process-visual-number {
+  color: rgba(56, 189, 248, 0.22) !important;
+}
+
+.process-visual-hero-wrapper .process-visual-tags li {
+  background: rgba(10, 28, 62, 0.88) !important;
+  border-color: rgba(56, 189, 248, 0.3) !important;
+  color: #f1f5f9 !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4) !important;
+}
+
+.process-phase-card {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+  background: var(--card);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.process-phase-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--primary);
+  box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.08);
+}
+
+.process-phase-number {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--primary) 12%, var(--card));
+  color: var(--primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.process-phase-duration {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted-foreground);
+}
+
+.process-role-card {
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+  background: var(--card);
+  padding: 1.75rem;
+}
+
+.process-role-card-our {
+  border-color: color-mix(in oklab, var(--primary) 30%, var(--border));
+}
+
+.process-role-card-client {
+  border-color: color-mix(in oklab, #0284c7 30%, var(--border));
+}
+
+.process-highlight-banner {
+  border-radius: 1rem;
+  padding: 1rem 1.25rem;
+  background: color-mix(in oklab, #0284c7 10%, var(--card));
+  border: 1px solid color-mix(in oklab, #0284c7 25%, transparent);
+}
+
+.process-deliverable-item {
+  display: flex;
+  gap: 0.85rem;
+  align-items: flex-start;
+  padding: 1rem;
+  border-radius: 0.85rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.process-deliverable-index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 0.5rem;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 0.75rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.process-faq-card {
+  border: 1px solid var(--border);
+  border-radius: 1.15rem;
+  background: var(--card);
+  padding: 1.35rem;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.process-faq-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-2px);
+}
+
+.process-nav-step-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: 1.15rem;
+  border: 1px solid var(--border);
+  background: var(--card);
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.process-nav-step-card:hover {
+  border-color: var(--primary);
+  background: color-mix(in oklab, var(--primary) 4%, var(--card));
+  transform: translateY(-2px);
+}
+
+.process-nav-step-card-next {
+  justify-content: flex-end;
+}

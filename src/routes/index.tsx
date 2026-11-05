@@ -245,26 +245,38 @@ function Home() {
         </div>
       </section>
 
-      {/* ─── Processo (CTA) ─── */}
-      <section className="mx-auto max-w-6xl px-5 py-16 sm:py-20">
-        <div className="process-home-cta">
-          <div>
-            <p className="eyebrow-decorated">Processo</p>
-            <h2 className="mt-4 text-3xl font-bold leading-tight sm:text-4xl">Veja como funciona, etapa a etapa.</h2>
-            <p className="mt-4 max-w-xl text-muted-foreground">
-              Do levantamento ao acompanhamento: arquitectura, design e prototipagem, engenharia, DevOps e as ferramentas que usamos em cada fase.
+      {/* ─── Processo (CTA Centralizado e Clean) ─── */}
+      <section className="mx-auto max-w-6xl px-5 py-14 sm:py-20" aria-labelledby="process-cta-title">
+        <div className="process-cta-clean-card">
+          <img
+            src="/process-cta-clean.jpg"
+            alt="Processo e metodologia da Cachilúvia"
+            className="process-cta-clean-bg"
+            loading="lazy"
+            width={1440}
+            height={520}
+          />
+          <div className="process-cta-clean-overlay" aria-hidden="true" />
+
+          <div className="process-cta-clean-content">
+            <p className="process-cta-clean-eyebrow">
+              <span aria-hidden="true" />
+              <span>PROCESSO DE TRABALHO</span>
             </p>
-            <Link to="/processo" className="reference-primary-button mt-8 inline-flex">
-              Ver o nosso processo <ArrowRight aria-hidden="true" />
-            </Link>
+            <h2 id="process-cta-title" className="process-cta-clean-title">
+              Como transformamos ideias
+              <br />
+              em <span>soluções digitais.</span>
+            </h2>
+            <p className="process-cta-clean-desc">
+              Do diagnóstico à entrega contínua, com rigor e transparência.
+            </p>
+            <div className="process-cta-clean-actions">
+              <Link to="/processo" className="reference-primary-button">
+                Ver o nosso processo <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
-          <ol className="process-home-steps">
-            {processSteps.map((s) => (
-              <li key={s.id}>
-                <Link to="/processo/$id" params={{ id: s.id }}><span>{s.n}</span>{s.title}</Link>
-              </li>
-            ))}
-          </ol>
         </div>
       </section>
 
