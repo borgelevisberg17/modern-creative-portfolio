@@ -47,7 +47,7 @@ function StepPage() {
       <section className="page-header-section">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-14 sm:py-20 lg:grid-cols-2">
           <div>
-            <Link to="/processo" hash={step.id} className="inline-flex items-center gap-1 text-sm font-semibold text-primary">
+            <Link to="/processo" hash={step.id} className="flex w-fit items-center gap-1 text-sm font-semibold text-primary">
               <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Todo o processo
             </Link>
             <p className="eyebrow-decorated mt-6">Etapa {step.n} de 06</p>
