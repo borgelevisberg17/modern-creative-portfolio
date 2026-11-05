@@ -3315,7 +3315,7 @@ img {
 .work-card-dot { width: .7rem; height: .7rem; border-radius: 50%; background: var(--brand-accent); }
 .work-card-stage .browser-frame { margin-top: auto; transform: translateY(14%); transition: transform .5s cubic-bezier(.2,.7,.2,1); }
 .work-card:hover .work-card-stage .browser-frame { transform: translateY(6%); }
-.browser-frame { position: relative; border-radius: .75rem .75rem 0 0; overflow: hidden; background: var(--card); box-shadow: 0 30px 60px -20px rgb(0 0 0 / .45); }
+.browser-frame { position: relative; border-radius: .75rem .75rem 0 0; overflow: hidden; background: var(--card); box-shadow: 0 10px 25px -8px rgb(0 0 0 / .14); }
 .browser-frame-bar { display: flex; align-items: center; gap: .35rem; padding: .55rem .8rem; background: var(--muted); }
 .browser-frame-bar span { width: .55rem; height: .55rem; border-radius: 50%; background: var(--border); }
 .browser-frame-bar em { margin-left: .6rem; font-style: normal; font-size: .7rem; color: var(--muted-foreground); background: var(--background); padding: .1rem .7rem; border-radius: 999px; }
@@ -3324,9 +3324,9 @@ img {
 .work-card-tag { font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--primary); }
 .work-card-title { margin-top: .3rem; font-size: 1.5rem; font-weight: 800; letter-spacing: -0.03em; }
 .work-card-desc { margin-top: .4rem; font-size: .95rem; color: var(--muted-foreground); max-width: 38rem; }
-.work-card-arrow { flex-shrink: 0; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 1px solid var(--border); transition: background .3s, color .3s; }
+.work-card-arrow { flex-shrink: 0; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; border: none; background: #f1f5f9; color: var(--foreground); transition: background .3s, color .3s; }
 .work-card-arrow svg { width: 1.1rem; height: 1.1rem; }
-.work-card:hover .work-card-arrow { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+.work-card:hover .work-card-arrow { background: var(--primary); color: var(--primary-foreground); }
 @media (max-width: 640px) { .work-card-stage, .work-card-large .work-card-stage { padding: 1.25rem 1.25rem 0; aspect-ratio: 4 / 3.4; } }
 
 .product-hero { background: var(--brand-bg); color: var(--brand-fg); overflow: hidden; }
@@ -3383,14 +3383,14 @@ img {
 .case-points li { display: flex; align-items: flex-start; gap: 16px; padding: 22px 0; border-bottom: 1px solid var(--border); font-size: 16px; font-weight: 550; line-height: 1.6; }
 .case-points svg { flex-shrink: 0; width: 19px; height: 19px; margin-top: 3px; color: var(--primary); }
 .case-image { margin-top: 50px; }
-.case-image .case-image-trigger { padding: 0; display: block; position: relative; width: 100%; height: auto; overflow: hidden; border-radius: 8px; border: 1px solid var(--border); box-shadow: var(--case-image-shadow); }
+.case-image .case-image-trigger { padding: 0; display: block; position: relative; width: 100%; height: auto; overflow: hidden; border-radius: 14px; border: none; box-shadow: 0 8px 24px -6px rgb(0 0 0 / .10); }
 .case-image-trigger img { width: 100%; height: auto; display: block; }
 .case-image-expand { position: absolute; bottom: 16px; right: 16px; padding: 10px; border-radius: 6px; background: var(--background); color: var(--foreground); opacity: .9; }
 .case-image figcaption { font-size: 13px; color: var(--muted-foreground); margin-top: 14px; }
 .case-lightbox { max-width: min(1200px, 96vw); max-height: 92dvh; overflow: auto; }
 .case-lightbox img { width: 100%; height: auto; }
 .case-experience { background: var(--surface); padding: 80px 0; }
-.case-flow-visual { margin-top: 42px; padding: 36px; background: var(--background); border: 1px solid var(--border); color: var(--foreground); border-radius: 8px; }
+.case-flow-visual { margin-top: 42px; padding: 36px; background: #f8fafc; border: none; box-shadow: 0 2px 10px -2px rgb(0 0 0 / .04); color: var(--foreground); border-radius: 16px; }
 .case-flow-heading { display: flex; gap: 20px; justify-content: space-between; border-bottom: 1px solid var(--border); padding-bottom: 22px; font-weight: 750; font-size: 18px; }
 .case-flow-label { font-size: 12px; font-weight: 500; color: var(--muted-foreground); align-self: center; }
 .case-flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 35px; padding-top: 32px; }
@@ -3405,8 +3405,8 @@ img {
 .case-agent-row svg { width: 16px; height: 16px; }
 .case-hero-media > .case-flow-visual { margin-top: 0; margin-bottom: 30px; }
 .case-value { padding: 90px 0; }
-.case-outcomes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: 50px; }
-.case-outcomes > div { border-top: 2px solid var(--border); padding-top: 24px; }
+.case-outcomes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 50px; }
+.case-outcomes > div { background: #f8fafc; border-top: none; padding: 24px 28px; border-radius: 16px; box-shadow: 0 2px 8px -2px rgb(0 0 0 / .04); }
 .case-outcomes span { font-size: 13px; font-weight: 750; color: var(--primary); }
 .case-outcomes h3 { font-size: 22px; font-weight: 750; margin-top: 24px; }
 .case-outcomes p { font-size: 16px; line-height: 1.7; color: var(--muted-foreground); margin-top: 12px; }
@@ -3449,10 +3449,10 @@ img {
   position: absolute;
   overflow: hidden;
   margin: 0;
-  border: 1px solid rgb(255 255 255 / 0.72);
-  border-radius: 15px;
+  border: none;
+  border-radius: 16px;
   background: #fff;
-  box-shadow: 0 24px 54px rgb(2 12 32 / 0.32);
+  box-shadow: 0 10px 28px -6px rgb(2 12 32 / 0.14);
 }
 
 .portfolio-hero-shot img {

@@ -7,44 +7,50 @@ export function PageHeader({
   title,
   desc,
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   desc?: string;
 }) {
   return (
     <section className="page-header-section">
-      <div className="mx-auto max-w-6xl px-5 py-16 sm:py-24">
-        <p className="eyebrow-decorated">{eyebrow}</p>
-        <h1 className="page-header-title mt-5">{title}</h1>
-        {desc && <p className="page-header-desc mt-6">{desc}</p>}
+      <div className="mx-auto max-w-3xl px-5 py-16 text-center sm:py-20">
+        <h1 className="page-header-title text-3xl font-extrabold tracking-tight sm:text-4xl">{title}</h1>
+        {desc && <p className="page-header-desc mx-auto mt-4 max-w-2xl text-base text-slate-600 sm:text-lg">{desc}</p>}
       </div>
     </section>
   );
 }
 
 export function SectionHead({
-  eyebrow,
   title,
+  desc,
   link,
 }: {
   eyebrow?: string;
   title: string;
+  desc?: string;
   link?: { to: "/servicos" | "/portfolio" | "/sobre" | "/contacto"; label: string };
 }) {
   return (
-    <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-      <div className="max-w-2xl">
-        {eyebrow && <p className="eyebrow-decorated">{eyebrow}</p>}
-        <h2 className="mt-4 text-3xl font-bold leading-tight sm:text-4xl">{title}</h2>
-      </div>
+    <div className="mx-auto max-w-2xl text-center">
+      <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+        {title}
+      </h2>
+      {desc && (
+        <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+          {desc}
+        </p>
+      )}
       {link && (
-        <Link
-          to={link.to}
-          className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
-        >
-          {link.label}
-          <ArrowUpRight className="h-4 w-4" />
-        </Link>
+        <div className="mt-4 flex justify-center">
+          <Link
+            to={link.to}
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 transition-colors hover:text-blue-800 hover:underline"
+          >
+            {link.label}
+            <ArrowUpRight className="h-4 w-4" />
+          </Link>
+        </div>
       )}
     </div>
   );

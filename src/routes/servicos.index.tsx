@@ -210,9 +210,13 @@ function Servicos() {
     {landingServices.map((g, i) => (
       <section key={g.title} id={`grupo-${i}`} className={i % 2 ? "border-y bg-surface" : ""}>
         <div className="mx-auto max-w-6xl px-5 py-16">
-          <div className="service-group-header">
-            <span className="service-group-category">{g.title}</span>
-            <p className="service-group-desc mt-3">{g.description}</p>
+          <div className="mx-auto max-w-2xl text-center">
+            <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+              {g.title}
+            </h2>
+            <p className="mt-3 text-sm text-slate-600 sm:text-base">
+              {g.description}
+            </p>
           </div>
           <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {g.ids.map(id => services.find(s => s.id === id)).filter(Boolean).map(s => {
@@ -263,10 +267,14 @@ function Servicos() {
     ))}
 
     <section className="mx-auto max-w-6xl px-5 py-16">
-      <p className="eyebrow-decorated">Planos de acompanhamento</p>
-      <h2 className="mt-5 text-3xl font-bold leading-tight text-foreground sm:text-4xl">
-        O pacote certo para o seu momento.
-      </h2>
+      <div className="mx-auto max-w-2xl text-center">
+        <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+          Planos de Acompanhamento
+        </h2>
+        <p className="mt-3 text-sm text-slate-600 sm:text-base">
+          O pacote certo para cada momento de evolução da sua empresa.
+        </p>
+      </div>
       <div className="mt-10 grid gap-6 md:grid-cols-3">
         {plans.map(p => (
           <article
@@ -308,8 +316,14 @@ function Servicos() {
 
     <section className="border-t bg-surface">
       <div className="mx-auto max-w-6xl px-5 py-16">
-        <p className="eyebrow-decorated">Processo</p>
-        <h2 className="mt-5 text-3xl font-bold leading-tight sm:text-4xl">Como trabalhamos.</h2>
+        <div className="mx-auto max-w-2xl text-center">
+          <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+            Como Trabalhamos
+          </h2>
+          <p className="mt-3 text-sm text-slate-600 sm:text-base">
+            Metodologia estruturada do levantamento inicial ao acompanhamento contínuo.
+          </p>
+        </div>
         <ol className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {steps.map(([t, d], i) => (
             <li key={t} className="steps-item">
@@ -324,8 +338,14 @@ function Servicos() {
 
     {/* ─── FAQ ─── */}
     <section className="mx-auto max-w-3xl px-5 py-16">
-      <p className="eyebrow-decorated">Perguntas frequentes</p>
-      <h2 className="mt-5 text-3xl font-bold leading-tight">Tem dúvidas? Respondemos.</h2>
+      <div className="mx-auto max-w-2xl text-center">
+        <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+          Perguntas Frequentes
+        </h2>
+        <p className="mt-3 text-sm text-slate-600 sm:text-base">
+          Esclarecimentos transparentes sobre contratação, pagamentos e prazos.
+        </p>
+      </div>
       <div className="mt-10 grid gap-3">
         {faqs.map((faq) => (
           <FaqItem key={faq.q} q={faq.q} a={faq.a} />

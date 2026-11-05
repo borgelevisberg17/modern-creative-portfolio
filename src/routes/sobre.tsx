@@ -146,10 +146,14 @@ function Sobre() {
       {/* ─── Sectores ─── */}
       <section className="border-t bg-surface">
         <div className="mx-auto max-w-6xl px-5 py-16">
-          <p className="eyebrow-decorated">Sectores de actuação</p>
-          <h2 className="mt-5 text-3xl font-bold leading-tight">
-            Para quem trabalhamos.
+          <div className="mx-auto max-w-2xl text-center">
+          <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+            Sectores de Actuação
           </h2>
+          <p className="mt-3 text-sm text-slate-600 sm:text-base">
+            Experiência comprovada em indústrias essenciais para o mercado angolano.
+          </p>
+        </div>
           <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {sectors.map((s, i) => {
               const Icon = sectorIcons[i % sectorIcons.length]!;

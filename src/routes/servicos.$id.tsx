@@ -86,8 +86,14 @@ function ServiceDetail() {
 
       <section className="border-y bg-surface">
         <div className="mx-auto max-w-6xl px-5 py-16">
-          <p className="eyebrow-decorated">Exemplo ilustrativo</p>
-          <h2 className="mt-5 text-3xl font-bold leading-tight sm:text-4xl">Como um pedido destes pode evoluir.</h2>
+          <div className="mx-auto max-w-2xl text-center">
+          <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+            Exemplo Ilustrativo
+          </h2>
+          <p className="mt-3 text-sm text-slate-600 sm:text-base">
+            Como um pedido destes pode evoluir na prática.
+          </p>
+        </div>
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             <div className="service-card">
               <p className="flex items-center gap-2 text-sm font-semibold text-primary"><MessagesSquare className="h-4 w-4" /> Situação</p>
@@ -130,8 +136,14 @@ function ServiceDetail() {
 
       <section className="border-y bg-surface">
         <div className="mx-auto max-w-6xl px-5 py-16">
-          <p className="eyebrow-decorated">Como funciona</p>
-          <h2 className="mt-5 text-3xl font-bold leading-tight sm:text-4xl">Passo a passo, do pedido à entrega.</h2>
+          <div className="mx-auto max-w-2xl text-center">
+          <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+            Como Funciona
+          </h2>
+          <p className="mt-3 text-sm text-slate-600 sm:text-base">
+            Passo a passo, do pedido inicial à entrega.
+          </p>
+        </div>
           <ol className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {d.steps.map(([t, desc], i) => (
               <li key={t} className="steps-item">
@@ -145,8 +157,14 @@ function ServiceDetail() {
       </section>
 
       <section className="mx-auto max-w-6xl px-5 py-16">
-        <p className="eyebrow-decorated">Como se preparar</p>
-        <h2 className="mt-5 text-3xl font-bold leading-tight sm:text-4xl">O que ajuda a primeira reunião a render.</h2>
+        <div className="mx-auto max-w-2xl text-center">
+        <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+          Como Se Preparar
+        </h2>
+        <p className="mt-3 text-sm text-slate-600 sm:text-base">
+          O que ajuda a primeira reunião de levantamento a render.
+        </p>
+      </div>
         <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {g.preparation.map((x) => (
             <li key={x} className="service-card flex gap-2 text-sm text-muted-foreground">
@@ -186,7 +204,14 @@ function ServiceDetail() {
       </section>
 
       <section className="mx-auto max-w-6xl px-5 py-16">
-        <p className="eyebrow-decorated">Dúvidas frequentes</p>
+        <div className="mx-auto max-w-2xl text-center">
+          <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+            Perguntas Frequentes
+          </h2>
+          <p className="mt-3 text-sm text-slate-600 sm:text-base">
+            Esclarecimentos transparentes sobre este serviço.
+          </p>
+        </div>
         <div className="mt-8 grid gap-4">
           {g.faqs.map(([q, a]) => (
             <details key={q} className="service-card group">
@@ -203,8 +228,14 @@ function ServiceDetail() {
       {related.length > 0 && (
         <section className="border-t bg-surface">
           <div className="mx-auto max-w-6xl px-5 py-16">
-            <p className="eyebrow-decorated">Projectos relacionados</p>
-            <h2 className="mt-5 text-3xl font-bold leading-tight sm:text-4xl">Onde este serviço já foi aplicado.</h2>
+            <div className="mx-auto max-w-2xl text-center">
+            <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+              Projectos Relacionados
+            </h2>
+            <p className="mt-3 text-sm text-slate-600 sm:text-base">
+              Onde este serviço já foi aplicado com sucesso.
+            </p>
+          </div>
             <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {related.map((p) => (
                 <article key={p.slug} className="service-card flex flex-col">

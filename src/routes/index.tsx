@@ -145,8 +145,8 @@ function Home() {
       <section className="products-section" aria-labelledby="products-title">
         <div className="mx-auto max-w-6xl px-5 py-16 sm:py-24">
           <SectionHead
-            eyebrow="Produtos e projetos"
-            title="Soluções digitais feitas para funcionar no mundo real."
+            title="Soluções Digitais e Projectos"
+            desc="Sistemas empresariais, plataformas e aplicações desenvolvidas para o mundo real."
             link={{ to: "/portfolio", label: "Ver todo o portfólio" }}
           />
         </div>
@@ -163,8 +163,8 @@ function Home() {
       <section className="services-section" aria-labelledby="services-title">
         <div className="mx-auto max-w-6xl px-5 py-16 sm:py-24">
           <SectionHead
-            eyebrow="Serviços"
-            title="Da estratégia à execução, criamos sistemas que movem o negócio."
+            title="Serviços & Especialidades"
+            desc="Da estratégia de dados à engenharia de software, criamos soluções que aceleram o negócio."
             link={{ to: "/servicos", label: "Explorar serviços" }}
           />
           <div id="services-title" className="services-editorial-grid mt-12">
@@ -190,58 +190,17 @@ function Home() {
       {/* ─── Capacidades ─── */}
       <section className="mx-auto max-w-6xl px-5 py-16 sm:py-20">
         <SectionHead
-          eyebrow="As nossas capacidades"
-          title="Tudo para digitalizar, organizar e crescer."
+          title="Capacidades Integradas"
+          desc="Tudo o que a sua empresa precisa para digitalizar, organizar e crescer com segurança."
           link={{ to: "/servicos", label: "Como trabalhamos" }}
         />
-        <div className="mt-10 grid gap-px overflow-hidden rounded-xl border bg-border sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {services.map((service) => (
-            <div key={service.id} className="bg-card p-5 transition-colors hover:bg-surface">
-              <p className="text-xs font-semibold text-muted-foreground">{service.n}</p>
-              <h3 className="mt-2 font-bold text-foreground">{service.title}</h3>
+            <div key={service.id} className="rounded-xl bg-slate-50/80 p-4.5 shadow-2xs transition-colors hover:bg-slate-100/90">
+              <p className="text-xs font-semibold text-blue-600">{service.n}</p>
+              <h3 className="mt-1.5 text-sm font-bold text-foreground">{service.title}</h3>
             </div>
           ))}
-        </div>
-      </section>
-
-      {/* ─── Valores + Casos de sucesso ─── */}
-      <section className="border-y bg-surface">
-        <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 sm:py-20 lg:grid-cols-2">
-          <div>
-            <SectionHead
-              eyebrow="Porquê a Cachilúvia?"
-              title="Um parceiro próximo, do diagnóstico ao acompanhamento."
-            />
-            <ul className="mt-8 grid gap-4">
-              {values.map(([title, description]) => (
-                <li key={title} className="flex gap-3">
-                  <Check className="mt-1 h-5 w-5 shrink-0 text-primary" />
-                  <p>
-                    <span className="font-semibold">{title}.</span>{" "}
-                    <span className="text-muted-foreground">{description}</span>
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="flex flex-col justify-center rounded-2xl border bg-card p-6 sm:p-8">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">
-              Portfólio
-            </p>
-            <h3 className="mt-3 text-2xl font-bold text-foreground">
-              Conheça os projectos em detalhe.
-            </h3>
-            <p className="mt-3 max-w-md text-sm leading-6 text-muted-foreground">
-              Explore capturas reais, descrições documentadas e ligações às páginas oficiais dos produtos e sites.
-            </p>
-            <Link
-              to="/portfolio"
-              className="mt-6 inline-flex w-fit items-center gap-2 font-semibold text-primary"
-            >
-              Explorar todos os projectos{" "}
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </div>
         </div>
       </section>
 

@@ -1,22 +1,30 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, Check, ChevronDown } from "lucide-react";
-import { ProcessVisual } from "@/components/site/ProcessVisual";
+import {
+  Clock,
+  ArrowRight,
+  CheckCircle2,
+  ChevronDown,
+  ShieldAlert,
+  ShieldCheck,
+  MessageSquare,
+  Calendar,
+} from "lucide-react";
 import { company, processSteps } from "@/lib/site-data";
 
 export const Route = createFileRoute("/processo/")({
   head: () => ({
     meta: [
-      { title: "Como trabalhamos — Processo | Cachilúvia Soluções" },
+      { title: "Processo de Trabalho — Cachilúvia Soluções" },
       {
         name: "description",
         content:
-          "Do levantamento ao acompanhamento: as seis etapas, práticas de engenharia, design e DevOps com que a Cachilúvia constrói soluções.",
+          "Metodologia ágil e transparente em 6 etapas: do levantamento e arquitectura à entrega assistida e acompanhamento contínuo em Angola.",
       },
-      { property: "og:title", content: "Como trabalhamos — Processo da Cachilúvia Soluções" },
+      { property: "og:title", content: "Processo de Trabalho — Cachilúvia Soluções" },
       {
         property: "og:description",
         content:
-          "Levantamento, planeamento, proposta, execução, entrega e acompanhamento — explicados passo a passo.",
+          "Conheça o nosso ciclo de desenvolvimento de software, consultoria e soluções digitais.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://cachiluvia.com/processo" },
@@ -27,9 +35,28 @@ export const Route = createFileRoute("/processo/")({
   component: ProcessPage,
 });
 
+const marketComparison = [
+  {
+    risk: "Orçamentos vagos que sofrem aumentos a meio do projecto.",
+    ourFix: "Proposta fechada em Kwanzas com âmbito discriminado e preço fixado.",
+  },
+  {
+    risk: "Meses de silêncio sem ver o software em funcionamento.",
+    ourFix: "Acesso permanente ao ambiente de testes (staging) e demonstrações quinzenais.",
+  },
+  {
+    risk: "Sistemas complexos abandonados sem formação nem suporte.",
+    ourFix: "Formação prática gravada, manuais didácticos e suporte directo via WhatsApp.",
+  },
+  {
+    risk: "Dependência forçada de fornecedores para tarefas simples.",
+    ourFix: "Entrega total do código-fonte, bases de dados e documentação à sua empresa.",
+  },
+];
+
 function ProcessPage() {
   return (
-    <>
+    <div className="bg-background text-foreground">
       {/* ─── Hero padronizado de Processo ─── */}
       <section className="internal-hero processo-hero" aria-labelledby="processo-title">
         <div className="internal-hero-inner mx-auto max-w-6xl px-5">
@@ -39,10 +66,12 @@ function ProcessPage() {
             <h1 id="processo-title" className="internal-hero-title">
               Como trabalhamos,
               <br />
-              <span className="internal-hero-title-accent">etapa a etapa.</span>
+              etapa a etapa.
+              <br />
+              <span className="internal-hero-title-accent">Estratégia e rigor.</span>
             </h1>
             <p className="internal-hero-desc">
-              Da concepção à entrega com rigor técnico e transparência.
+              Da imersão no negócio à entrega assistida e acompanhamento contínuo. Eliminamos a incerteza com escopo explícito, demonstrações parciais a cada ciclo e investimento transparente em Kwanzas.
             </p>
 
             <nav className="process-jump" aria-label="Etapas do processo">
@@ -64,128 +93,40 @@ function ProcessPage() {
             </a>
           </div>
 
-          {/* Coluna direita — Composição gráfica SVG de Processo / Pipeline */}
+          {/* Coluna direita — Visual moderno sem bordas */}
           <div className="internal-hero-right" aria-hidden="true">
-            <svg
-              viewBox="0 0 480 420"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              className="internal-hero-svg"
-            >
-              {/* Linha de pipeline conectora contínua */}
-              <path
-                d="M110 90 L240 60 L370 120 L270 230 L130 250 L240 340 L380 320"
-                stroke="#38bdf8"
-                strokeWidth="2"
-                strokeDasharray="6 6"
-                opacity="0.4"
-              />
-              {/* Pistas de conexão de dados */}
-              <path d="M70 180 H410" stroke="#0ea5e9" strokeWidth="1" strokeDasharray="3 3" opacity="0.25" />
-              <path d="M140 40 V380" stroke="#0ea5e9" strokeWidth="1" strokeDasharray="3 3" opacity="0.2" />
-              <path d="M340 40 V380" stroke="#0ea5e9" strokeWidth="1" strokeDasharray="3 3" opacity="0.2" />
-
-              {/* Módulo 01 & 02: Levantamento & Planeamento */}
-              <g transform="translate(40, 45)">
-                <rect width="180" height="92" rx="12" fill="#0f2a5e" stroke="#1e40af" strokeWidth="1.5" />
-                <rect x="12" y="14" width="32" height="32" rx="8" fill="#124eb6" />
-                <circle cx="28" cy="30" r="6" stroke="#38bdf8" strokeWidth="2" fill="none" />
-                <line x1="33" y1="35" x2="38" y2="40" stroke="#38bdf8" strokeWidth="2" strokeLinecap="round" />
-                <rect x="52" y="18" width="88" height="10" rx="3" fill="#ffffff" opacity="0.95" />
-                <rect x="52" y="34" width="60" height="7" rx="2" fill="#93c5fd" opacity="0.6" />
-                <rect x="12" y="58" width="156" height="18" rx="4" fill="#1e3a8a" opacity="0.5" />
-                <text x="20" y="71" fill="#7dd3fc" fontSize="10" fontFamily="monospace" fontWeight="600">
-                  01-02 · ESCOPO &amp; PLANO
-                </text>
-              </g>
-
-              {/* Módulo Central Destaque 03 & 04: Execução & Sprints */}
-              <g transform="translate(190, 150)">
-                <rect x="6" y="6" width="220" height="118" rx="14" fill="#000000" opacity="0.3" />
-                <rect width="220" height="118" rx="14" fill="#124eb6" stroke="#38bdf8" strokeWidth="2" />
-                <rect x="14" y="14" width="36" height="36" rx="8" fill="#0284c7" />
-                <text
-                  x="32"
-                  y="38"
-                  textAnchor="middle"
-                  fill="#ffffff"
-                  fontFamily="monospace"
-                  fontWeight="bold"
-                  fontSize="16"
-                >
-                  &lt;/&gt;
-                </text>
-                <rect x="58" y="18" width="115" height="11" rx="3" fill="#ffffff" opacity="0.95" />
-                <rect x="58" y="35" width="80" height="8" rx="2" fill="#bae6fd" opacity="0.8" />
-
-                {/* Barra de progresso sprint */}
-                <rect x="14" y="62" width="192" height="14" rx="4" fill="#0369a1" opacity="0.6" />
-                <rect x="14" y="62" width="138" height="14" rx="4" fill="#38bdf8" opacity="0.85" />
-                <text x="22" y="73" fill="#0f2a5e" fontSize="9" fontFamily="system-ui, sans-serif" fontWeight="bold">
-                  SPRINTS &amp; CI/CD
-                </text>
-
-                {/* Tag de validação */}
-                <rect x="14" y="86" width="192" height="18" rx="4" fill="#0f2a5e" opacity="0.5" />
-                <circle cx="24" cy="95" r="4" fill="#4ade80" />
-                <text x="34" y="98" fill="#e0f2fe" fontSize="10" fontFamily="system-ui, sans-serif" fontWeight="500">
-                  Testes automatizados · QA
-                </text>
-              </g>
-
-              {/* Módulo 05 & 06: Entrega & Acompanhamento */}
-              <g transform="translate(45, 275)">
-                <rect width="195" height="92" rx="12" fill="#0f2a5e" stroke="#1e40af" strokeWidth="1.5" />
-                <rect x="12" y="14" width="32" height="32" rx="8" fill="#0284c7" />
-                <path
-                  d="M22 30 L27 35 L36 24"
-                  stroke="#38bdf8"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
+            <div className="relative w-full max-w-[420px] rounded-2xl bg-slate-900/50 p-5 shadow-xl backdrop-blur-md">
+              <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-slate-950">
+                <img
+                  src="/process-images/figma-design-cachiluvia.png"
+                  alt="Metodologia e engenharia de software da Cachilúvia Soluções"
+                  className="h-full w-full object-cover object-center"
                 />
-                <rect x="52" y="18" width="95" height="10" rx="3" fill="#ffffff" opacity="0.95" />
-                <rect x="52" y="34" width="70" height="7" rx="2" fill="#93c5fd" opacity="0.6" />
-                <rect x="12" y="58" width="171" height="18" rx="4" fill="#1e3a8a" opacity="0.5" />
-                <text x="20" y="71" fill="#7dd3fc" fontSize="10" fontFamily="monospace" fontWeight="600">
-                  05-06 · DEPLOY &amp; SLA
-                </text>
-              </g>
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
+                <div className="absolute bottom-3 inset-x-3 flex items-center justify-between text-xs text-white">
+                  <span className="font-semibold text-sky-300">Design de UI &amp; Engenharia</span>
+                  <span className="font-mono text-white/80">01 → 06</span>
+                </div>
+              </div>
 
-              {/* Checkpoints circulares numerados */}
-              <g transform="translate(195, 80)">
-                <circle cx="12" cy="12" r="14" fill="#0f2a5e" stroke="#38bdf8" strokeWidth="2" />
-                <text
-                  x="12"
-                  y="16"
-                  textAnchor="middle"
-                  fill="#38bdf8"
-                  fontSize="11"
-                  fontWeight="bold"
-                  fontFamily="monospace"
-                >
-                  03
-                </text>
-              </g>
-              <g transform="translate(385, 280)">
-                <circle cx="12" cy="12" r="14" fill="#124eb6" stroke="#4ade80" strokeWidth="2" />
-                <text
-                  x="12"
-                  y="16"
-                  textAnchor="middle"
-                  fill="#ffffff"
-                  fontSize="11"
-                  fontWeight="bold"
-                  fontFamily="monospace"
-                >
-                  06
-                </text>
-              </g>
-            </svg>
+              <div className="mt-4 grid gap-2">
+                <div className="flex items-center justify-between rounded-lg bg-white/10 px-3 py-2 text-xs text-slate-200">
+                  <span className="font-semibold">Preço Fechado em Kwanzas</span>
+                  <span className="font-mono text-cyan-400 font-bold">100% Kz</span>
+                </div>
+                <div className="flex items-center justify-between rounded-lg bg-white/10 px-3 py-2 text-xs text-slate-200">
+                  <span className="font-semibold">Demonstrações em Staging</span>
+                  <span className="font-mono text-cyan-400 font-bold">1-2 sem</span>
+                </div>
+                <div className="flex items-center justify-between rounded-lg bg-white/10 px-3 py-2 text-xs text-slate-200">
+                  <span className="font-semibold">Garantia Pós-Deploy</span>
+                  <span className="font-mono text-cyan-400 font-bold">30-90 dias</span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
-        {/* Onda de transição para o primeiro passo */}
         <div className="internal-hero-wave" aria-hidden="true">
           <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M0,0 C360,60 1080,60 1440,0 L1440,60 L0,60 Z" fill="var(--background, #ffffff)" />
@@ -193,71 +134,179 @@ function ProcessPage() {
         </div>
       </section>
 
-      {/* ─── Etapas do Processo ─── */}
-      {processSteps.map((step, i) => (
-        <section
-          key={step.id}
-          id={step.id}
-          className={`process-section ${i % 2 ? "process-section-tinted" : ""}`}
-        >
-          <div
-            className={`mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 sm:py-24 lg:grid-cols-2 ${
-              i % 2 ? "lg:[&>*:first-child]:order-2" : ""
-            }`}
-          >
-            <ProcessVisual step={step} />
-            <div>
-              <p className="eyebrow-decorated">Etapa {step.n}</p>
-              <h2 className="mt-4 text-3xl font-bold leading-tight sm:text-4xl">{step.title}</h2>
-              <p className="mt-3 text-lg font-medium text-foreground">{step.summary}</p>
-              <p className="mt-4 text-muted-foreground">{step.description}</p>
-              <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-                {step.practices.map((p) => (
-                  <li key={p.title} className="flex gap-2 text-sm">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-                    <span className="font-semibold">{p.title}</span>
-                  </li>
-                ))}
-              </ul>
-              <Link
-                to="/processo/$id"
-                params={{ id: step.id }}
-                className="mt-8 inline-flex items-center gap-2 font-semibold text-primary hover:underline"
-              >
-                Saber mais sobre {step.title.toLowerCase()}{" "}
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </div>
-          </div>
-        </section>
-      ))}
+      {/* ─── As 6 Etapas — Layout Limpo, Visual e Direto (Sem Excesso de Texto) ─── */}
+      <div className="divide-y divide-slate-100 bg-white">
+        {processSteps.map((step, i) => {
+          const isOdd = i % 2 === 1;
+          return (
+            <section
+              key={step.id}
+              id={step.id}
+              className={`scroll-mt-20 py-16 sm:py-20 ${isOdd ? "bg-slate-50/50" : "bg-white"}`}
+              aria-labelledby={`heading-${step.id}`}
+            >
+              <div className="mx-auto max-w-6xl px-5">
+                <div
+                  className={`grid items-center gap-10 lg:grid-cols-12 lg:gap-14 ${
+                    isOdd ? "lg:[&>*:first-child]:order-2" : ""
+                  }`}
+                >
+                  {/* Visual da Etapa em Moldura Limpa sem bordas */}
+                  <div className="lg:col-span-6">
+                    <div className="overflow-hidden rounded-2xl bg-slate-900 shadow-md">
+                      <div className="relative aspect-[16/10] w-full">
+                        <img
+                          src={step.image}
+                          alt={step.title}
+                          className="h-full w-full object-cover object-center"
+                          loading={i < 2 ? "eager" : "lazy"}
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent pointer-events-none" />
+                        <div className="absolute top-4 left-4 flex items-center gap-2">
+                          <span className="rounded-full bg-slate-900/80 px-3 py-1 font-mono text-xs font-bold text-cyan-400 backdrop-blur-md">
+                            FASE {step.n}
+                          </span>
+                          <span className="rounded-full bg-blue-600/90 px-3 py-1 text-xs font-medium text-white backdrop-blur-md">
+                            {step.badge}
+                          </span>
+                        </div>
+                        <div className="absolute bottom-3 inset-x-4 flex items-center justify-between text-xs text-slate-200">
+                          <span className="flex items-center gap-1.5 font-medium">
+                            <Clock className="h-3.5 w-3.5 text-cyan-400" />
+                            {step.duration}
+                          </span>
+                          <span className="font-mono text-white/70">
+                            {step.n} / 06
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
 
-      {/* ─── Faixa de Contacto Final ─── */}
-      <section className="cta-band">
-        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-5 py-16 sm:flex-row sm:items-center">
-          <div>
-            <h2 className="max-w-xl text-3xl font-bold leading-tight text-primary-foreground sm:text-4xl">
-              Pronto para começar o seu projecto?
+                  {/* Informação Executiva e Direta */}
+                  <div className="lg:col-span-6">
+                    <span className="font-mono text-xs font-bold uppercase tracking-wider text-blue-600">
+                      Etapa {step.n} de 06
+                    </span>
+                    <h2
+                      id={`heading-${step.id}`}
+                      className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl"
+                    >
+                      {step.title}
+                    </h2>
+                    <p className="mt-2 text-base font-semibold text-blue-700">
+                      {step.tagline}
+                    </p>
+                    <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+                      {step.summary}
+                    </p>
+
+                    {/* Entregáveis Concretos */}
+                    <div className="mt-6">
+                      <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                        O que é entregue nesta fase:
+                      </p>
+                      <ul className="mt-3 space-y-2">
+                        {step.deliverables.slice(0, 3).map((d) => (
+                          <li
+                            key={d}
+                            className="flex items-center gap-2.5 text-xs font-semibold text-slate-700 sm:text-sm"
+                          >
+                            <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+                            <span>{d}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="mt-8 flex items-center gap-4">
+                      <Link
+                        to="/processo/$id"
+                        params={{ id: step.id }}
+                        className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-bold text-white shadow-xs transition-all hover:bg-blue-700 hover:shadow-sm"
+                      >
+                        Ver Detalhes da Etapa
+                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          );
+        })}
+      </div>
+
+      {/* ─── Quadro de Proteção do Investimento (Clean & Direto) ─── */}
+      <section className="bg-white py-16 sm:py-20" aria-labelledby="transparencia-title">
+        <div className="mx-auto max-w-6xl px-5">
+          <div className="mx-auto max-w-2xl text-center">
+            <h2 id="transparencia-title" className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+              Garantia &amp; Mitigação de Riscos
             </h2>
-            <p className="mt-3 max-w-xl text-primary-foreground/80">
-              Marque uma reunião de levantamento sem compromisso ou peça já um orçamento.
+            <p className="mt-3 text-sm text-slate-600 sm:text-base">
+              Rigor técnico desenhado para proteger o seu investimento em cada marco do projecto.
             </p>
           </div>
-          <div className="flex flex-wrap gap-3">
+
+          <div className="mt-10 grid gap-4 sm:grid-cols-2">
+            {marketComparison.map((item, idx) => (
+              <div
+                key={idx}
+                className="rounded-2xl bg-slate-50/80 p-5 shadow-2xs"
+              >
+                <div className="flex items-start gap-2.5">
+                  <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-rose-500" />
+                  <p className="text-xs text-slate-500">
+                    <span className="font-semibold text-slate-700">Risco comum:</span> {item.risk}
+                  </p>
+                </div>
+                <div className="mt-3 flex items-start gap-2.5 pt-3">
+                  <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                  <p className="text-xs font-bold text-slate-900">
+                    <span className="text-emerald-700">Compromisso Cachilúvia:</span> {item.ourFix}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ─── Faixa de Contacto Final ─── */}
+      <section className="relative overflow-hidden bg-gradient-to-r from-blue-700 via-blue-600 to-cyan-600 py-16 text-white sm:py-20">
+        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 px-5 sm:flex-row sm:items-center">
+          <div className="max-w-2xl">
+            <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">
+              Pronto para colocar o seu projecto em marcha?
+            </h2>
+            <p className="mt-3 text-sm text-blue-50/90 sm:text-base">
+              Agende uma sessão inicial de levantamento sem custos. Analisamos os seus processos e desenhamos a melhor solução técnica.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap gap-3.5 shrink-0">
+            <a
+              href={company.whatsappHref}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-blue-700 shadow-md transition-all hover:bg-blue-50 hover:shadow-lg"
+            >
+              <MessageSquare className="h-4 w-4 text-emerald-600" aria-hidden="true" />
+              Conversar no WhatsApp
+            </a>
             <a
               href={company.calendlyHref}
               target="_blank"
               rel="noreferrer"
-              className="cta-band-button"
+              className="inline-flex items-center gap-2 rounded-full bg-blue-900/40 px-6 py-3 text-sm font-semibold text-white shadow-sm backdrop-blur-sm transition-all hover:bg-blue-900/60"
             >
-              Contratar a Cachilúvia <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+              <Calendar className="h-4 w-4" aria-hidden="true" />
+              Agendar Reunião
             </a>
-            <Link to="/servicos" className="cta-band-button">
-              Ver serviços e preços
-            </Link>
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }
