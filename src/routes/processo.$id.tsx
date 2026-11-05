@@ -38,7 +38,7 @@ export const Route = createFileRoute("/processo/$id")({
 
 function StepPage() {
   const { index } = Route.useLoaderData();
-  const step = processSteps[index];
+  const step = processSteps[index]!;
   const prev = processSteps[index - 1];
   const next = processSteps[index + 1];
 
