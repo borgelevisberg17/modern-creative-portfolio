@@ -15,6 +15,6 @@
 - Project screenshots use asset pointers and retain their verified public source URL in site data; unavailable screenshots render an honest fallback rather than a substitute or invented domain.
 - Product detail narratives and chapter image provenance live in projectStories in site-data.ts; shared editorial views explain capabilities without claiming measured results or imitating private interfaces.
 - Quote simulator math lives in src/lib/pricing.ts with tests in src/test/pricing.test.ts; keep UI free of pricing logic.
-- Site uses separate pages (/, /servicos, /servicos/$id, /portfolio, /portfolio/$slug, /sobre, /contacto) with Neuron-style sections; /precos redirects to /servicos to keep old links.
+- Site uses separate pages (/, /servicos, /servicos/$id, /processo, /processo/$id (steps in processSteps), /portfolio, /portfolio/$slug, /sobre, /contacto) with Neuron-style sections; /precos redirects to /servicos to keep old links.
 - Shared header/footer live in src/components/site/Layout.tsx mounted in __root; content stays visible without scroll-triggered animation to avoid reveal and scroll failures.
 - Contact actions use company details from site-data.ts and open email, telephone or WhatsApp directly; do not show a received-message confirmation without actual delivery.

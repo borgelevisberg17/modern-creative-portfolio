@@ -1003,3 +1003,124 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     priceFactors: ["Marcas e quantidades", "Importação", "Instalação"],
   },
 };
+
+// ─── Processo de trabalho (página /processo e /processo/$id) ───
+export type ProcessStep = {
+  id: string;
+  n: string;
+  title: string;
+  summary: string;
+  description: string;
+  visual: string[]; // etiquetas mostradas na ilustração
+  practices: { title: string; detail: string }[];
+  activities: string[];
+  deliverables: string[];
+  tools: string[];
+  clientRole: string;
+  duration: string;
+};
+
+export const processSteps: ProcessStep[] = [
+  {
+    id: "levantamento", n: "01", title: "Levantamento",
+    summary: "Compreendemos o contexto, os desafios e os resultados pretendidos.",
+    description: "Antes de propor qualquer tecnologia, ouvimos. Reunimos com as pessoas que vivem o problema, observamos como o trabalho acontece hoje e identificamos o que realmente precisa de mudar.",
+    visual: ["Entrevistas", "Processos actuais", "Dores", "Objectivos"],
+    practices: [
+      { title: "Entrevistas com intervenientes", detail: "Conversas estruturadas com gestão, equipa operacional e, quando possível, clientes finais." },
+      { title: "Mapeamento de processos", detail: "Desenhamos o fluxo actual (as-is) para localizar retrabalho, papel e pontos de falha." },
+      { title: "Análise de sistemas existentes", detail: "Avaliamos ferramentas, dados e integrações já em uso para aproveitar o que funciona." },
+      { title: "Definição de objectivos", detail: "Traduzimos expectativas em objectivos verificáveis e prioridades de negócio." },
+    ],
+    activities: ["Reunião de descoberta", "Recolha de documentos e exemplos reais", "Mapa do processo actual", "Lista de requisitos e restrições"],
+    deliverables: ["Resumo do diagnóstico", "Mapa do processo actual", "Lista priorizada de necessidades"],
+    tools: ["Google Meet / presencial", "Miro / FigJam", "Notion", "Questionários"],
+    clientRole: "Disponibilizar tempo das pessoas-chave, exemplos de documentos e acesso aos sistemas actuais.",
+    duration: "Normalmente 2 a 10 dias úteis, conforme a dimensão.",
+  },
+  {
+    id: "planeamento", n: "02", title: "Planeamento",
+    summary: "Definimos âmbito, recursos, prioridades e etapas.",
+    description: "Transformamos o diagnóstico num plano claro: o que entra na primeira versão, o que fica para depois, quem faz o quê e em que ordem. É aqui que desenhamos a arquitectura e os primeiros protótipos.",
+    visual: ["Âmbito", "Arquitectura", "Protótipo", "Cronograma"],
+    practices: [
+      { title: "Arquitectura de solução", detail: "Escolhemos a estrutura técnica (web, mobile, cloud, integrações) adequada à escala e ao orçamento." },
+      { title: "Design e prototipagem", detail: "Wireframes e protótipos navegáveis em Figma para validar ecrãs antes de programar." },
+      { title: "Priorização por valor", detail: "Organizamos funcionalidades em versões (MVP primeiro) para entregar valor cedo." },
+      { title: "Gestão de riscos", detail: "Identificamos dependências, riscos técnicos e legais (ex.: facturação, dados pessoais)." },
+    ],
+    activities: ["Definição de âmbito e fases", "Esboço da arquitectura", "Wireframes e protótipo", "Plano de recursos e cronograma"],
+    deliverables: ["Documento de âmbito", "Diagrama de arquitectura", "Protótipo navegável", "Cronograma por fases"],
+    tools: ["Figma", "Miro", "Notion / Jira", "Diagramas C4"],
+    clientRole: "Validar prioridades, comentar o protótipo e confirmar o que é essencial na primeira versão.",
+    duration: "Normalmente 1 a 3 semanas.",
+  },
+  {
+    id: "proposta", n: "03", title: "Proposta",
+    summary: "Apresentamos a solução técnica e de negócio alinhada.",
+    description: "Reunimos tudo numa proposta transparente: solução, fases, prazos estimados, investimento em kwanzas e condições. Sem letras pequenas — o que está incluído e o que não está fica escrito.",
+    visual: ["Solução", "Fases", "Investimento", "Condições"],
+    practices: [
+      { title: "Estimativa fundamentada", detail: "Valores calculados por fase e esforço, com base no âmbito acordado — não em suposições." },
+      { title: "Âmbito explícito", detail: "Listamos o incluído, o excluído e custos de terceiros (domínio, alojamento, licenças)." },
+      { title: "Propriedade e garantias", detail: "Clarificamos titularidade do código, período de correcções e condições de suporte." },
+      { title: "Pagamento por marcos", detail: "Faseamento de pagamentos ligado a entregas verificáveis." },
+    ],
+    activities: ["Apresentação da proposta", "Esclarecimento de dúvidas", "Ajustes de âmbito", "Assinatura e arranque"],
+    deliverables: ["Proposta técnica e comercial", "Cronograma estimado", "Contrato / acordo de serviço"],
+    tools: ["Documento PDF", "Reunião de apresentação", "Assinatura digital"],
+    clientRole: "Rever a proposta, pedir ajustes e confirmar a decisão.",
+    duration: "Entrega da proposta em 2 a 5 dias úteis após o planeamento.",
+  },
+  {
+    id: "execucao", n: "04", title: "Execução",
+    summary: "Desenvolvemos com comunicação contínua e entregas parciais.",
+    description: "Construímos em ciclos curtos. A cada ciclo mostramos algo funcional, recolhemos feedback e ajustamos. As boas práticas de engenharia e DevOps garantem qualidade desde o primeiro dia.",
+    visual: ["Sprint", "Código", "Revisão", "Deploy"],
+    practices: [
+      { title: "Desenvolvimento iterativo", detail: "Sprints de 1 a 2 semanas com demonstração no fim de cada ciclo." },
+      { title: "Engenharia de qualidade", detail: "Controlo de versões com Git, revisão de código, testes automatizados e padrões consistentes." },
+      { title: "DevOps e CI/CD", detail: "Integração e publicação contínuas: cada alteração é verificada e publicada num ambiente de testes." },
+      { title: "Segurança por defeito", detail: "Autenticação, permissões, cópias de segurança e protecção de dados desde o início." },
+    ],
+    activities: ["Sprints com demonstrações", "Ambiente de testes acessível ao cliente", "Relatórios de progresso", "Ajustes com base no feedback"],
+    deliverables: ["Versões funcionais parciais", "Ambiente de testes (staging)", "Registo de alterações"],
+    tools: ["GitHub", "React / TypeScript", "Node / Python", "PostgreSQL", "Docker", "GitHub Actions", "Vercel / Cloud"],
+    clientRole: "Testar as versões parciais e dar feedback dentro dos prazos combinados.",
+    duration: "Depende do âmbito: de 2 semanas (website) a vários meses (software à medida).",
+  },
+  {
+    id: "entrega", n: "05", title: "Entrega",
+    summary: "Testamos, corrigimos e entregamos o previsto.",
+    description: "Antes de entrar em produção, a solução passa por testes de aceitação com a sua equipa. Publicamos, migramos dados quando necessário e formamos os utilizadores.",
+    visual: ["Testes", "Aceitação", "Publicação", "Formação"],
+    practices: [
+      { title: "Testes de aceitação", detail: "Validação dos cenários reais com os utilizadores, contra os critérios da proposta." },
+      { title: "Publicação controlada", detail: "Deploy em produção com plano de reversão e monitorização inicial." },
+      { title: "Migração de dados", detail: "Importação de dados existentes, com verificação de integridade." },
+      { title: "Formação e documentação", detail: "Sessões práticas e manuais para que a equipa use a solução com autonomia." },
+    ],
+    activities: ["Checklist de aceitação", "Correcção de falhas encontradas", "Publicação em produção", "Formação dos utilizadores"],
+    deliverables: ["Solução em produção", "Manual de utilização", "Credenciais e acessos", "Código-fonte conforme acordado"],
+    tools: ["Testes automatizados", "Checklists de QA", "Monitorização", "Gravações de formação"],
+    clientRole: "Participar nos testes de aceitação e indicar os utilizadores a formar.",
+    duration: "Normalmente 1 a 2 semanas.",
+  },
+  {
+    id: "acompanhamento", n: "06", title: "Acompanhamento",
+    summary: "Suporte, manutenção, actualizações e evolução.",
+    description: "A entrega é o início. Acompanhamos o funcionamento, corrigimos o que surgir, mantemos tudo actualizado e seguro, e planeamos as próximas melhorias consigo.",
+    visual: ["Suporte", "Monitorização", "Actualizações", "Evolução"],
+    practices: [
+      { title: "Suporte técnico", detail: "Canal directo por WhatsApp, email ou telefone, com tempos de resposta acordados." },
+      { title: "Monitorização e backups", detail: "Acompanhamento de disponibilidade, desempenho e cópias de segurança regulares." },
+      { title: "Manutenção preventiva", detail: "Actualizações de segurança e de dependências antes de se tornarem problemas." },
+      { title: "Roadmap de evolução", detail: "Revisões periódicas para priorizar novas funcionalidades com base no uso real." },
+    ],
+    activities: ["Período de garantia de correcções", "Plano de suporte mensal (opcional)", "Revisões periódicas", "Novas versões"],
+    deliverables: ["Relatórios de suporte", "Actualizações aplicadas", "Plano de evolução"],
+    tools: ["WhatsApp / email", "Monitorização de uptime", "Backups automáticos", "Gestor de tarefas"],
+    clientRole: "Reportar problemas pelo canal combinado e partilhar novas necessidades.",
+    duration: "Contínuo, através de plano de suporte mensal ou por pedido.",
+  },
+];

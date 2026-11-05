@@ -15,6 +15,8 @@ import { Route as PrecosRouteImport } from './routes/precos'
 import { Route as SobreRouteImport } from './routes/sobre'
 import { Route as PortfolioIndexRouteImport } from './routes/portfolio.index'
 import { Route as PortfolioSlugRouteImport } from './routes/portfolio.$slug'
+import { Route as ProcessoIndexRouteImport } from './routes/processo.index'
+import { Route as ProcessoIdRouteImport } from './routes/processo.$id'
 import { Route as ServicosIndexRouteImport } from './routes/servicos.index'
 import { Route as ServicosIdRouteImport } from './routes/servicos.$id'
 
@@ -48,6 +50,16 @@ const PortfolioSlugRoute = PortfolioSlugRouteImport.update({
   path: '/portfolio/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProcessoIndexRoute = ProcessoIndexRouteImport.update({
+  id: '/processo/',
+  path: '/processo/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProcessoIdRoute = ProcessoIdRouteImport.update({
+  id: '/processo/$id',
+  path: '/processo/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ServicosIndexRoute = ServicosIndexRouteImport.update({
   id: '/servicos/',
   path: '/servicos/',
@@ -65,8 +77,10 @@ export interface FileRoutesByFullPath {
   '/precos': typeof PrecosRoute
   '/sobre': typeof SobreRoute
   '/portfolio/$slug': typeof PortfolioSlugRoute
+  '/processo/$id': typeof ProcessoIdRoute
   '/servicos/$id': typeof ServicosIdRoute
   '/portfolio/': typeof PortfolioIndexRoute
+  '/processo/': typeof ProcessoIndexRoute
   '/servicos/': typeof ServicosIndexRoute
 }
 export interface FileRoutesByTo {
@@ -75,8 +89,10 @@ export interface FileRoutesByTo {
   '/precos': typeof PrecosRoute
   '/sobre': typeof SobreRoute
   '/portfolio/$slug': typeof PortfolioSlugRoute
+  '/processo/$id': typeof ProcessoIdRoute
   '/servicos/$id': typeof ServicosIdRoute
   '/portfolio': typeof PortfolioIndexRoute
+  '/processo': typeof ProcessoIndexRoute
   '/servicos': typeof ServicosIndexRoute
 }
 export interface FileRoutesById {
@@ -86,8 +102,10 @@ export interface FileRoutesById {
   '/precos': typeof PrecosRoute
   '/sobre': typeof SobreRoute
   '/portfolio/$slug': typeof PortfolioSlugRoute
+  '/processo/$id': typeof ProcessoIdRoute
   '/servicos/$id': typeof ServicosIdRoute
   '/portfolio/': typeof PortfolioIndexRoute
+  '/processo/': typeof ProcessoIndexRoute
   '/servicos/': typeof ServicosIndexRoute
 }
 export interface FileRouteTypes {
@@ -98,8 +116,10 @@ export interface FileRouteTypes {
     | '/precos'
     | '/sobre'
     | '/portfolio/$slug'
+    | '/processo/$id'
     | '/servicos/$id'
     | '/portfolio/'
+    | '/processo/'
     | '/servicos/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -108,8 +128,10 @@ export interface FileRouteTypes {
     | '/precos'
     | '/sobre'
     | '/portfolio/$slug'
+    | '/processo/$id'
     | '/servicos/$id'
     | '/portfolio'
+    | '/processo'
     | '/servicos'
   id:
     | '__root__'
@@ -118,8 +140,10 @@ export interface FileRouteTypes {
     | '/precos'
     | '/sobre'
     | '/portfolio/$slug'
+    | '/processo/$id'
     | '/servicos/$id'
     | '/portfolio/'
+    | '/processo/'
     | '/servicos/'
   fileRoutesById: FileRoutesById
 }
@@ -129,8 +153,10 @@ export interface RootRouteChildren {
   PrecosRoute: typeof PrecosRoute
   SobreRoute: typeof SobreRoute
   PortfolioSlugRoute: typeof PortfolioSlugRoute
+  ProcessoIdRoute: typeof ProcessoIdRoute
   ServicosIdRoute: typeof ServicosIdRoute
   PortfolioIndexRoute: typeof PortfolioIndexRoute
+  ProcessoIndexRoute: typeof ProcessoIndexRoute
   ServicosIndexRoute: typeof ServicosIndexRoute
 }
 
@@ -178,6 +204,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PortfolioSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/processo/': {
+      id: '/processo/'
+      path: '/processo'
+      fullPath: '/processo/'
+      preLoaderRoute: typeof ProcessoIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/processo/$id': {
+      id: '/processo/$id'
+      path: '/processo/$id'
+      fullPath: '/processo/$id'
+      preLoaderRoute: typeof ProcessoIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/servicos/': {
       id: '/servicos/'
       path: '/servicos'
@@ -201,8 +241,10 @@ const rootRouteChildren: RootRouteChildren = {
   PrecosRoute: PrecosRoute,
   SobreRoute: SobreRoute,
   PortfolioSlugRoute: PortfolioSlugRoute,
+  ProcessoIdRoute: ProcessoIdRoute,
   ServicosIdRoute: ServicosIdRoute,
   PortfolioIndexRoute: PortfolioIndexRoute,
+  ProcessoIndexRoute: ProcessoIndexRoute,
   ServicosIndexRoute: ServicosIndexRoute,
 }
 export const routeTree = rootRouteImport
