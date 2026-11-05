@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
-import { CtaBand } from "@/components/site/Sections";
 import { ProcessVisual } from "@/components/site/ProcessVisual";
 import { company, processSteps } from "@/lib/site-data";
 
@@ -81,4 +80,3 @@ function ProcessPage() {
   );
 }
 
-export { CtaBand };

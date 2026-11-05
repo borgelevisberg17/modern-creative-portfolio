@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import { SectionHead, CtaBand } from "@/components/site/Sections";
 import { ProductCard } from "@/components/site/ProductCard";
-import { company, services, projects, values, steps, technologies } from "@/lib/site-data";
+import { company, services, projects, values, technologies, processSteps } from "@/lib/site-data";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -245,20 +245,27 @@ function Home() {
         </div>
       </section>
 
-      {/* ─── Processo ─── */}
+      {/* ─── Processo (CTA) ─── */}
       <section className="mx-auto max-w-6xl px-5 py-16 sm:py-20">
-        <SectionHead eyebrow="Processo" title="Como trabalhamos." />
-        <ol className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {steps.map(([title, description], index) => (
-            <li key={title} className="steps-item">
-              <p className="steps-number">
-                {String(index + 1).padStart(2, "0")}
-              </p>
-              <h3 className="mt-2 font-bold text-foreground">{title}</h3>
-              <p className="mt-2 text-sm text-muted-foreground">{description}</p>
-            </li>
-          ))}
-        </ol>
+        <div className="process-home-cta">
+          <div>
+            <p className="eyebrow-decorated">Processo</p>
+            <h2 className="mt-4 text-3xl font-bold leading-tight sm:text-4xl">Veja como funciona, etapa a etapa.</h2>
+            <p className="mt-4 max-w-xl text-muted-foreground">
+              Do levantamento ao acompanhamento: arquitectura, design e prototipagem, engenharia, DevOps e as ferramentas que usamos em cada fase.
+            </p>
+            <Link to="/processo" className="reference-primary-button mt-8 inline-flex">
+              Ver o nosso processo <ArrowRight aria-hidden="true" />
+            </Link>
+          </div>
+          <ol className="process-home-steps">
+            {processSteps.map((s) => (
+              <li key={s.id}>
+                <Link to="/processo/$id" params={{ id: s.id }}><span>{s.n}</span>{s.title}</Link>
+              </li>
+            ))}
+          </ol>
+        </div>
       </section>
 
       <CtaBand />
