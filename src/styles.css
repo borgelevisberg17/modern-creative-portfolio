@@ -952,22 +952,9 @@
   overflow: hidden;
 }
 .technology-band {
-  border-block: 1px solid #d6e0ee;
   background: #f8fbff;
 }
-.technology-band::before,
-.products-section::before,
-.services-section::before {
-  position: absolute;
-  top: 0;
-  right: 8%;
-  width: 220px;
-  height: 220px;
-  border: 1px solid rgb(18 78 182 / 10%);
-  border-radius: 50%;
-  content: "";
-  pointer-events: none;
-}
+/* decorative circles removed */
 .technology-band-heading {
   display: flex;
   align-items: end;
@@ -1092,34 +1079,40 @@
 }
 .services-section {
   background: #f2f7fd;
-  border-block: 1px solid #d6e0ee;
 }
 .services-editorial-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1px;
-  overflow: hidden;
-  border: 1px solid #cbd9eb;
-  border-radius: 1rem;
-  background: #cbd9eb;
+  gap: 0.75rem;
+  overflow: visible;
+  border: none;
+  border-radius: 0;
+  background: transparent;
 }
 .service-editorial-card {
   position: relative;
   min-height: 310px;
   padding: 1.5rem;
+  border-radius: 1rem;
   background: #fff;
   color: #14264d;
   text-decoration: none;
   transition:
     background 250ms ease,
     color 250ms ease,
-    transform 250ms ease;
+    transform 250ms ease,
+    box-shadow 250ms ease;
 }
 .service-editorial-card:hover {
   z-index: 1;
   background: #124eb6;
   color: #fff;
-  transform: translateY(-6px);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.10);
+}
+.service-editorial-card--photo:hover {
+  background: none;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.25);
 }
 .service-editorial-number {
   display: block;
@@ -1595,7 +1588,6 @@
   width: 100%;
   margin-top: 2.5rem;
   overflow: hidden;
-  border-block: 1px solid #dce5f0;
   padding-block: 1.2rem;
   mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
 }
@@ -3812,9 +3804,9 @@ img {
   position: relative !important;
   overflow: hidden !important;
   border-radius: 1.5rem !important;
-  border: 1px solid rgba(56, 189, 248, 0.22) !important;
+  border: none !important;
   background-color: #07152d !important;
-  box-shadow: 0 20px 50px -15px rgba(2, 6, 23, 0.45) !important;
+  box-shadow: 0 8px 24px -8px rgba(2, 6, 23, 0.30) !important;
   min-height: 340px !important;
   display: flex !important;
   align-items: center !important;
@@ -4050,6 +4042,7 @@ img {
   background-position: center;
   color: #fff;
   border-color: transparent;
+  overflow: hidden;
 }
 .service-editorial-card--photo h3,
 .service-editorial-card--photo .service-editorial-number,
