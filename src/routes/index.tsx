@@ -38,10 +38,10 @@ export const Route = createFileRoute("/")({
 });
 
 const featuredServices = [
-  { title: "Software", icon: Code2 },
-  { title: "IA & Automação", icon: Cpu },
-  { title: "Consultoria", icon: BarChart3 },
-  { title: "Cibersegurança", icon: ShieldCheck },
+  { title: "Software", icon: Code2, bg: "/service-bg-software.jpg" },
+  { title: "IA & Automação", icon: Cpu, bg: "/service-bg-ia.jpg" },
+  { title: "Consultoria", icon: BarChart3, bg: "/service-bg-consultoria.jpg" },
+  { title: "Cibersegurança", icon: ShieldCheck, bg: "/service-bg-seguranca.jpg" },
 ];
 
 function Home() {
@@ -67,10 +67,10 @@ function Home() {
 
         <img
           className="reference-portrait"
-          src="/cachiluvia-hero-cutout-natural.png"
-          alt="Equipa Cachilúvia Soluções: profissionais de tecnologia e gestão"
-          width={1400}
-          height={1123}
+          src="/cachiluvia-ceo-arms-crossed.png"
+          alt="Fundadora da Cachilúvia Soluções de braços cruzados"
+          width={1024}
+          height={1280}
           fetchPriority="high"
         />
 
@@ -168,12 +168,13 @@ function Home() {
             link={{ to: "/servicos", label: "Explorar serviços" }}
           />
           <div id="services-title" className="services-editorial-grid mt-12">
-            {featuredServices.map(({ title, icon: Icon }, index) => (
+            {featuredServices.map(({ title, icon: Icon, bg }, index) => (
               <Link
                 key={title}
                 to="/servicos"
                 hash={`grupo-${index}`}
-                className="service-editorial-card group"
+                className="service-editorial-card service-editorial-card--photo group"
+                style={{ backgroundImage: `linear-gradient(180deg, rgb(8 20 40 / 35%), rgb(8 20 40 / 85%)), url(${bg})` }}
               >
                 <span className="service-editorial-number">0{index + 1}</span>
                 <Icon aria-hidden="true" className="service-editorial-icon" />

@@ -4044,3 +4044,16 @@ img {
 .process-nav-step-card-next {
   justify-content: flex-end;
 }
+
+.service-editorial-card--photo {
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+  border-color: transparent;
+}
+.service-editorial-card--photo h3,
+.service-editorial-card--photo .service-editorial-number,
+.service-editorial-card--photo .service-editorial-icon,
+.service-editorial-card--photo .service-editorial-link {
+  color: #fff;
+}
