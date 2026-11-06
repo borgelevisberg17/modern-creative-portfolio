@@ -133,7 +133,7 @@ function Sobre() {
         </div>
         <div className="about-image-frame">
           <img
-            src="/cachiluvia-ceo-arms-crossed-slim.png"
+            src="/cachiluvia-ceo-arms-crossed.png"
             alt="Fundadora da Cachilúvia Soluções"
             loading="lazy"
             width={1024}
