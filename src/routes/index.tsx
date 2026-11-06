@@ -67,7 +67,7 @@ function Home() {
 
         <img
           className="reference-portrait"
-          src="/cachiluvia-ceo-arms-crossed.png"
+          src="/cachiluvia-ceo-arms-crossed-slim.png"
           alt="Fundadora da Cachilúvia Soluções de braços cruzados"
           width={1024}
           height={1280}
