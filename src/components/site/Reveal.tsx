@@ -1,24 +1,27 @@
-import { motion, useInView } from "framer-motion";
-import { useRef, type HTMLAttributes } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import type { HTMLAttributes } from "react";
 
 export function Reveal({
   delay = 0,
-  y = 24,
+  y = 16,
+  x = 0,
   children,
   className,
   id,
-}: HTMLAttributes<HTMLDivElement> & { delay?: number; y?: number }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-8% 0px" });
+}: HTMLAttributes<HTMLDivElement> & { delay?: number; y?: number; x?: number }) {
+  const prefersReducedMotion = useReducedMotion();
 
   return (
     <motion.div
-      ref={ref}
       id={id}
       className={className}
-      initial={{ opacity: 0, y }}
-      animate={isInView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
+      initial={prefersReducedMotion ? false : { x, y }}
+      animate={{ x: 0, y: 0 }}
+      transition={{
+        duration: prefersReducedMotion ? 0 : 0.65,
+        delay: prefersReducedMotion ? 0 : delay,
+        ease: [0.22, 1, 0.36, 1],
+      }}
     >
       {children}
     </motion.div>
@@ -60,7 +63,9 @@ export function PageHero({
 }) {
   return (
     <section className="mx-auto max-w-6xl px-5 py-16">
-      <SectionTitle eyebrow={eyebrow} title={title} outline={outline} desc={desc} />
+      <Reveal>
+        <SectionTitle eyebrow={eyebrow} title={title} outline={outline} desc={desc} />
+      </Reveal>
     </section>
   );
 }

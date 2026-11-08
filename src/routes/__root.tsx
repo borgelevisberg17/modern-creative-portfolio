@@ -4,13 +4,16 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 
 import { Header, Footer } from "@/components/site/Layout";
+import { CursorFollower } from "@/components/site/CursorFollower";
 import { Toaster } from "sonner";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -48,9 +51,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          Algo correu mal
-        </h1>
+        <h1 className="text-xl font-semibold tracking-tight text-foreground">Algo correu mal</h1>
         <p className="mt-2 text-sm text-muted-foreground">
           Ocorreu um erro inesperado. Pode tentar de novo ou voltar ao início.
         </p>
@@ -82,7 +83,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Cachilúvia Soluções — Tecnologia, Gestão e Serviços" },
-      { name: "description", content: "Software, IA, cloud, consultoria e gestão empresarial em Angola." },
+      {
+        name: "description",
+        content: "Software, IA, cloud, consultoria e gestão empresarial em Angola.",
+      },
       { property: "og:site_name", content: "Cachilúvia Soluções" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -95,7 +99,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", type: "image/png", href: "/favicon.png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -128,12 +135,22 @@ function useContentProtection() {
     // Bloquear atalhos de teclado (Ctrl+C, Ctrl+A, Ctrl+U, Ctrl+S, Ctrl+P)
     const handleKeyDown = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement;
-      const isInput = target?.tagName === "INPUT" || target?.tagName === "TEXTAREA" || target?.isContentEditable;
+      const isInput =
+        target?.tagName === "INPUT" || target?.tagName === "TEXTAREA" || target?.isContentEditable;
       if (isInput) return;
 
       if (
         (e.ctrlKey || e.metaKey) &&
-        (e.key === "c" || e.key === "C" || e.key === "a" || e.key === "A" || e.key === "s" || e.key === "S" || e.key === "u" || e.key === "U" || e.key === "p" || e.key === "P")
+        (e.key === "c" ||
+          e.key === "C" ||
+          e.key === "a" ||
+          e.key === "A" ||
+          e.key === "s" ||
+          e.key === "S" ||
+          e.key === "u" ||
+          e.key === "U" ||
+          e.key === "p" ||
+          e.key === "P")
       ) {
         e.preventDefault();
       }
@@ -142,7 +159,8 @@ function useContentProtection() {
     // Bloquear evento de cópia
     const handleCopy = (e: ClipboardEvent) => {
       const target = e.target as HTMLElement;
-      const isInput = target?.tagName === "INPUT" || target?.tagName === "TEXTAREA" || target?.isContentEditable;
+      const isInput =
+        target?.tagName === "INPUT" || target?.tagName === "TEXTAREA" || target?.isContentEditable;
       if (!isInput) {
         e.preventDefault();
       }
@@ -171,14 +189,32 @@ function useContentProtection() {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const prefersReducedMotion = useReducedMotion();
+  const mainRef = useRef<HTMLElement>(null);
+  const previousPathname = useRef(pathname);
   useContentProtection();
+
+  useEffect(() => {
+    if (previousPathname.current === pathname) return;
+    previousPathname.current = pathname;
+    mainRef.current?.focus({ preventScroll: true });
+  }, [pathname]);
 
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+      <CursorFollower />
       <Header />
-      <main>
-        <Outlet />
+      <main ref={mainRef} id="main-content" tabIndex={-1} aria-label="Conteúdo principal">
+        <motion.div
+          key={pathname}
+          initial={prefersReducedMotion ? false : { x: 10 }}
+          animate={{ x: 0 }}
+          transition={{ duration: prefersReducedMotion ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <Outlet />
+        </motion.div>
       </main>
       <Footer />
       <Toaster theme="light" position="bottom-right" />

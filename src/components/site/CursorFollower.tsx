@@ -1,0 +1,72 @@
+import { useEffect, useState } from "react";
+import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
+
+const spring = { damping: 28, stiffness: 360, mass: 0.35 };
+
+export function CursorFollower() {
+  const prefersReducedMotion = useReducedMotion();
+  const pointerX = useMotionValue(0);
+  const pointerY = useMotionValue(0);
+  const ringX = useSpring(pointerX, spring);
+  const ringY = useSpring(pointerY, spring);
+  const [visible, setVisible] = useState(false);
+  const [isHovering, setIsHovering] = useState(false);
+
+  useEffect(() => {
+    if (prefersReducedMotion || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      return;
+    }
+
+    const handlePointerMove = (event: PointerEvent) => {
+      if (event.pointerType === "touch") return;
+      pointerX.set(event.clientX);
+      pointerY.set(event.clientY);
+      setVisible(true);
+      setIsHovering(
+        Boolean(
+          (event.target as Element | null)?.closest(
+            "a, button, [role='button'], [data-cursor='hover']",
+          ),
+        ),
+      );
+    };
+
+    const handlePointerOut = (event: PointerEvent) => {
+      if (!event.relatedTarget) {
+        setVisible(false);
+        setIsHovering(false);
+      }
+    };
+
+    window.addEventListener("pointermove", handlePointerMove, { passive: true });
+    window.addEventListener("pointerout", handlePointerOut, { passive: true });
+
+    return () => {
+      window.removeEventListener("pointermove", handlePointerMove);
+      window.removeEventListener("pointerout", handlePointerOut);
+    };
+  }, [prefersReducedMotion, pointerX, pointerY]);
+
+  return (
+    <>
+      <motion.span
+        aria-hidden="true"
+        className="cursor-follower-dot"
+        style={{ x: pointerX, y: pointerY, translateX: "-50%", translateY: "-50%" }}
+        animate={{ opacity: visible ? 1 : 0 }}
+        transition={{ duration: 0.14 }}
+      />
+      <motion.span
+        aria-hidden="true"
+        className="cursor-follower-ring"
+        style={{ x: ringX, y: ringY, translateX: "-50%", translateY: "-50%" }}
+        animate={{
+          opacity: visible ? (isHovering ? 0.9 : 0.52) : 0,
+          width: isHovering ? 48 : 34,
+          height: isHovering ? 48 : 34,
+        }}
+        transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+      />
+    </>
+  );
+}

@@ -44,9 +44,15 @@ function Portfolio() {
               <span className="internal-hero-title-accent">identidade própria.</span>
             </h1>
             <p className="internal-hero-desc">
-              De facturação em Angola à educação, comércio e acção social. Explore sites e interfaces reais dos projectos, com descrições baseadas em informação publicada pelas próprias fontes.
+              De facturação em Angola à educação, comércio e acção social. Explore sites e
+              interfaces reais dos projectos, com descrições baseadas em informação publicada pelas
+              próprias fontes.
             </p>
-            <a href="#projectos-destaque" className="internal-hero-scroll-hint" aria-label="Ver projectos em destaque">
+            <a
+              href="#projectos-destaque"
+              className="internal-hero-scroll-hint"
+              aria-label="Ver projectos em destaque"
+            >
               <ChevronDown aria-hidden="true" />
               <span>Ver projectos em destaque</span>
             </a>
@@ -64,7 +70,10 @@ function Portfolio() {
                   <span />
                   <em>kwanzafiscal.com</em>
                 </div>
-                <img src="/project-images/kwanzafiscal.jpg" alt="Homepage oficial do KwanzaFiscal" />
+                <img
+                  src="/project-images/kwanzafiscal.jpg"
+                  alt="Homepage oficial do KwanzaFiscal"
+                />
               </figure>
               <figure className="portfolio-hero-shot portfolio-hero-shot-book">
                 <div className="portfolio-hero-label">IPCbook</div>
@@ -72,7 +81,10 @@ function Portfolio() {
               </figure>
               <figure className="portfolio-hero-shot portfolio-hero-shot-kutala">
                 <div className="portfolio-hero-label">Kutala Business Corporation</div>
-                <img src="/project-images/kutala.jpg" alt="Homepage oficial da Kutala Business Corporation" />
+                <img
+                  src="/project-images/kutala.jpg"
+                  alt="Homepage oficial da Kutala Business Corporation"
+                />
               </figure>
             </div>
           </div>
@@ -81,25 +93,31 @@ function Portfolio() {
         {/* Onda de transição para a secção de projectos */}
         <div className="internal-hero-wave" aria-hidden="true">
           <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M0,0 C360,60 1080,60 1440,0 L1440,60 L0,60 Z" fill="var(--color-surface, #f8fafc)" />
+            <path
+              d="M0,0 C360,60 1080,60 1440,0 L1440,60 L0,60 Z"
+              fill="var(--color-surface, #f8fafc)"
+            />
           </svg>
         </div>
       </section>
 
       <section id="projectos-destaque" className="mx-auto max-w-6xl px-5 py-16">
         <div className="mb-12 text-center">
-          <p className="font-mono text-xs font-bold uppercase tracking-wider text-blue-600">Trabalhos em Produção</p>
+          <p className="font-mono text-xs font-bold uppercase tracking-wider text-blue-600">
+            Trabalhos em Produção
+          </p>
           <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
             Sistemas e plataformas com impacto comprovado
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-sm text-slate-600 sm:text-base">
-            Conheça os produtos desenvolvidos para operações em Angola, com arquitectura escalável e capturas reais verificáveis.
+            Conheça os produtos desenvolvidos para operações em Angola, com arquitectura escalável e
+            capturas reais verificáveis.
           </p>
         </div>
 
         <div className="work-grid">
           {projects.map((p, i) => (
-            <ProductCard key={p.slug} project={p} large={i % 3 === 0} />
+            <ProductCard key={p.slug} project={p} large={i % 3 === 0} index={i} />
           ))}
         </div>
       </section>

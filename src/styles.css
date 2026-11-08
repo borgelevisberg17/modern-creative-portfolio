@@ -4050,3 +4050,52 @@ img {
 .service-editorial-card--photo .service-editorial-link {
   color: #fff;
 }
+
+
+/* Brand motion: non-blocking cursor feedback and reduced-motion-safe technology ticker. */
+.cursor-follower-dot,
+.cursor-follower-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none;
+  border-radius: 9999px;
+  will-change: transform;
+}
+.cursor-follower-dot {
+  width: 7px;
+  height: 7px;
+  background: #1174d8;
+  box-shadow: 0 0 14px rgb(17 116 216 / 38%);
+}
+.cursor-follower-ring {
+  z-index: 9998;
+  border: 1px solid rgb(17 116 216 / 52%);
+  background: rgb(78 190 226 / 5%);
+}
+@media (hover: none), (pointer: coarse) {
+  .cursor-follower-dot,
+  .cursor-follower-ring {
+    display: none !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cursor-follower-dot,
+  .cursor-follower-ring {
+    display: none !important;
+  }
+  .technology-marquee {
+    overflow-x: auto;
+    mask-image: none;
+    scrollbar-width: thin;
+  }
+  .technology-marquee-track {
+    animation: none !important;
+    transform: none !important;
+    will-change: auto;
+  }
+  .technology-marquee-group[aria-hidden="true"] {
+    display: none;
+  }
+}

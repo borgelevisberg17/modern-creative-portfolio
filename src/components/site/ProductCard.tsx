@@ -1,3 +1,4 @@
+import { motion, useReducedMotion } from "framer-motion";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import type { CSSProperties } from "react";
@@ -25,7 +26,9 @@ export function BrowserFrame({ project, eager }: { project: Project; eager?: boo
   return (
     <div className="browser-frame">
       <div className="browser-frame-bar" aria-hidden="true">
-        <span /><span /><span />
+        <span />
+        <span />
+        <span />
         <em>{host}</em>
       </div>
       <img
@@ -39,31 +42,54 @@ export function BrowserFrame({ project, eager }: { project: Project; eager?: boo
   );
 }
 
-export function ProductCard({ project, large }: { project: Project; large?: boolean }) {
+export function ProductCard({
+  project,
+  large,
+  index = 0,
+}: {
+  project: Project;
+  large?: boolean;
+  index?: number;
+}) {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <Link
       to="/portfolio/$slug"
       params={{ slug: project.slug }}
-      className={`work-card group ${large ? "work-card-large" : ""}`}
+      className={`work-card group focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 ${large ? "work-card-large" : ""}`}
       style={brandVars(project)}
     >
-      <div className="work-card-stage">
-        <div className="work-card-brand">
-          <span className="work-card-dot" aria-hidden="true" />
-          {project.name}
+      <motion.div
+        className="flex flex-col gap-5"
+        initial={prefersReducedMotion ? false : { y: 14 }}
+        animate={{ y: 0 }}
+        transition={{
+          duration: prefersReducedMotion ? 0 : 0.62,
+          delay: prefersReducedMotion ? 0 : Math.min(index * 0.07, 0.35),
+          ease: [0.22, 1, 0.36, 1],
+        }}
+        whileHover={prefersReducedMotion ? undefined : { y: -5 }}
+        whileTap={prefersReducedMotion ? undefined : { scale: 0.99 }}
+      >
+        <div className="work-card-stage">
+          <div className="work-card-brand">
+            <span className="work-card-dot" aria-hidden="true" />
+            {project.name}
+          </div>
+          <BrowserFrame project={project} />
         </div>
-        <BrowserFrame project={project} />
-      </div>
-      <div className="work-card-meta">
-        <div>
-          <p className="work-card-tag">{project.tag}</p>
-          <h3 className="work-card-title">{project.name}</h3>
-          <p className="work-card-desc">{project.desc}</p>
+        <div className="work-card-meta">
+          <div>
+            <p className="work-card-tag">{project.tag}</p>
+            <h3 className="work-card-title">{project.name}</h3>
+            <p className="work-card-desc">{project.desc}</p>
+          </div>
+          <span className="work-card-arrow" aria-hidden="true">
+            <ArrowUpRight />
+          </span>
         </div>
-        <span className="work-card-arrow" aria-hidden="true">
-          <ArrowUpRight />
-        </span>
-      </div>
+      </motion.div>
     </Link>
   );
 }
