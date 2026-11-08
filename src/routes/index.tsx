@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
+import type { PointerEvent } from "react";
 import { ArrowRight, ArrowUpRight, BarChart3, Check, Code2, Cpu, ShieldCheck } from "lucide-react";
 import { SectionHead, CtaBand } from "@/components/site/Sections";
 import { ProductCard } from "@/components/site/ProductCard";
@@ -37,14 +38,74 @@ const featuredServices = [
   { title: "Cibersegurança", icon: ShieldCheck, bg: "/service-bg-seguranca.jpg" },
 ];
 
+const heroTitleVariants = {
+  hidden: {},
+  visible: { transition: { delayChildren: 0.12, staggerChildren: 0.045 } },
+};
+
+const heroWordVariants = {
+  hidden: { y: 18, opacity: 0.82, filter: "blur(3px)" },
+  visible: {
+    y: 0,
+    opacity: 1,
+    filter: "blur(0px)",
+    transition: { duration: 0.68, ease: [0.76, 0, 0.24, 1] },
+  },
+};
+
 function Home() {
   const prefersReducedMotion = useReducedMotion();
+  const pointerX = useMotionValue(0);
+  const pointerY = useMotionValue(0);
+  const smoothX = useSpring(pointerX, { damping: 26, stiffness: 90, mass: 0.45 });
+  const smoothY = useSpring(pointerY, { damping: 26, stiffness: 90, mass: 0.45 });
+  const portraitX = useTransform(smoothX, [-1, 1], [18, -18]);
+  const portraitY = useTransform(smoothY, [-1, 1], [12, -12]);
+  const portraitRotateX = useTransform(smoothY, [-1, 1], [-3, 3]);
+  const portraitRotateY = useTransform(smoothX, [-1, 1], [4, -4]);
+  const orbitX = useTransform(smoothX, [-1, 1], [14, -14]);
+  const orbitY = useTransform(smoothY, [-1, 1], [10, -10]);
+  const circuitX = useTransform(smoothX, [-1, 1], [-22, 22]);
+  const circuitY = useTransform(smoothY, [-1, 1], [-15, 15]);
+
+  const handlePointerMove = (event: PointerEvent<HTMLElement>) => {
+    if (prefersReducedMotion || event.pointerType === "touch") return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    pointerX.set(((event.clientX - bounds.left) / bounds.width) * 2 - 1);
+    pointerY.set(((event.clientY - bounds.top) / bounds.height) * 2 - 1);
+  };
+
+  const resetPointer = () => {
+    pointerX.set(0);
+    pointerY.set(0);
+  };
 
   return (
     <>
       {/* ─── Hero ─── */}
-      <section className="reference-hero" aria-labelledby="hero-title">
-        <svg className="reference-circuit" viewBox="0 0 360 390" fill="none" aria-hidden="true">
+      <section
+        className="reference-hero"
+        aria-labelledby="hero-title"
+        onPointerMove={handlePointerMove}
+        onPointerLeave={resetPointer}
+      >
+        <motion.div
+          aria-hidden="true"
+          className="reference-hero-atmosphere"
+          style={{ x: orbitX, y: orbitY }}
+          animate={prefersReducedMotion ? undefined : { rotate: 360, scale: [0.97, 1.035, 0.97] }}
+          transition={{
+            rotate: { duration: 48, repeat: Infinity, ease: "linear" },
+            scale: { duration: 9, repeat: Infinity, ease: "easeInOut" },
+          }}
+        />
+        <motion.svg
+          className="reference-circuit"
+          style={{ x: circuitX, y: circuitY }}
+          viewBox="0 0 360 390"
+          fill="none"
+          aria-hidden="true"
+        >
           <g stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="12">
             <motion.path
               d="M347 28H191l-45 45v72l44 44h83v79l-39 39H88l-43-43V164l44-44h75"
@@ -70,52 +131,64 @@ function Home() {
               cx="191"
               cy="28"
               r="10"
-              initial={prefersReducedMotion ? false : { scale: 0 }}
-              animate={prefersReducedMotion ? undefined : { scale: 1 }}
-              transition={{ delay: 0.45, type: "spring", stiffness: 260, damping: 18 }}
+              initial={prefersReducedMotion ? false : { scale: 0.35, opacity: 0.5 }}
+              animate={
+                prefersReducedMotion ? undefined : { scale: [1, 1.45, 1], opacity: [1, 0.55, 1] }
+              }
+              transition={{ delay: 0.3, duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
             />
             <motion.circle
               cx="315"
               cy="56"
               r="10"
-              initial={prefersReducedMotion ? false : { scale: 0 }}
-              animate={prefersReducedMotion ? undefined : { scale: 1 }}
-              transition={{ delay: 0.55, type: "spring", stiffness: 260, damping: 18 }}
+              initial={prefersReducedMotion ? false : { scale: 0.35, opacity: 0.5 }}
+              animate={
+                prefersReducedMotion ? undefined : { scale: [1, 1.45, 1], opacity: [1, 0.55, 1] }
+              }
+              transition={{ delay: 0.65, duration: 3.1, repeat: Infinity, ease: "easeInOut" }}
             />
             <motion.circle
               cx="359"
               cy="244"
               r="10"
-              initial={prefersReducedMotion ? false : { scale: 0 }}
-              animate={prefersReducedMotion ? undefined : { scale: 1 }}
-              transition={{ delay: 0.65, type: "spring", stiffness: 260, damping: 18 }}
+              initial={prefersReducedMotion ? false : { scale: 0.35, opacity: 0.5 }}
+              animate={
+                prefersReducedMotion ? undefined : { scale: [1, 1.45, 1], opacity: [1, 0.55, 1] }
+              }
+              transition={{ delay: 0.95, duration: 3.4, repeat: Infinity, ease: "easeInOut" }}
             />
             <motion.circle
               cx="347"
               cy="344"
               r="10"
-              initial={prefersReducedMotion ? false : { scale: 0 }}
-              animate={prefersReducedMotion ? undefined : { scale: 1 }}
-              transition={{ delay: 0.75, type: "spring", stiffness: 260, damping: 18 }}
+              initial={prefersReducedMotion ? false : { scale: 0.35, opacity: 0.5 }}
+              animate={
+                prefersReducedMotion ? undefined : { scale: [1, 1.45, 1], opacity: [1, 0.55, 1] }
+              }
+              transition={{ delay: 1.25, duration: 3.7, repeat: Infinity, ease: "easeInOut" }}
             />
             <motion.circle
               cx="44"
               cy="213"
               r="10"
-              initial={prefersReducedMotion ? false : { scale: 0 }}
-              animate={prefersReducedMotion ? undefined : { scale: 1 }}
-              transition={{ delay: 0.85, type: "spring", stiffness: 260, damping: 18 }}
+              initial={prefersReducedMotion ? false : { scale: 0.35, opacity: 0.5 }}
+              animate={
+                prefersReducedMotion ? undefined : { scale: [1, 1.45, 1], opacity: [1, 0.55, 1] }
+              }
+              transition={{ delay: 1.55, duration: 4, repeat: Infinity, ease: "easeInOut" }}
             />
             <motion.circle
               cx="87"
               cy="165"
               r="10"
-              initial={prefersReducedMotion ? false : { scale: 0 }}
-              animate={prefersReducedMotion ? undefined : { scale: 1 }}
-              transition={{ delay: 0.95, type: "spring", stiffness: 260, damping: 18 }}
+              initial={prefersReducedMotion ? false : { scale: 0.35, opacity: 0.5 }}
+              animate={
+                prefersReducedMotion ? undefined : { scale: [1, 1.45, 1], opacity: [1, 0.55, 1] }
+              }
+              transition={{ delay: 1.85, duration: 4.3, repeat: Infinity, ease: "easeInOut" }}
             />
           </g>
-        </svg>
+        </motion.svg>
 
         <motion.img
           className="reference-portrait"
@@ -124,10 +197,17 @@ function Home() {
           width={1024}
           height={1280}
           fetchPriority="high"
-          initial={prefersReducedMotion ? false : { x: 16, scale: 1.015 }}
-          animate={{ x: 0, scale: 1 }}
+          style={{
+            x: portraitX,
+            y: portraitY,
+            rotateX: portraitRotateX,
+            rotateY: portraitRotateY,
+            transformPerspective: 950,
+          }}
+          initial={prefersReducedMotion ? false : { opacity: 0.88, scale: 1.025 }}
+          animate={{ opacity: 1, scale: 1 }}
           transition={{
-            duration: prefersReducedMotion ? 0 : 0.9,
+            duration: prefersReducedMotion ? 0 : 1.05,
             delay: prefersReducedMotion ? 0 : 0.12,
             ease: [0.22, 1, 0.36, 1],
           }}
@@ -136,10 +216,10 @@ function Home() {
         <div className="reference-hero-copy">
           <motion.p
             className="reference-eyebrow"
-            initial={prefersReducedMotion ? false : { y: 12 }}
+            initial={prefersReducedMotion ? false : { y: 18, opacity: 0.78, filter: "blur(2px)" }}
             animate={{ y: 0 }}
             transition={{
-              duration: prefersReducedMotion ? 0 : 0.62,
+              duration: prefersReducedMotion ? 0 : 0.72,
               delay: prefersReducedMotion ? 0 : 0.05,
               ease: [0.22, 1, 0.36, 1],
             }}
@@ -150,25 +230,50 @@ function Home() {
           <motion.h1
             id="hero-title"
             className="reference-hero-title"
-            initial={prefersReducedMotion ? false : { y: 12 }}
-            animate={{ y: 0 }}
-            transition={{
-              duration: prefersReducedMotion ? 0 : 0.68,
-              delay: prefersReducedMotion ? 0 : 0.12,
-              ease: [0.22, 1, 0.36, 1],
-            }}
+            aria-label="Transformamos desafios empresariais em soluções digitais inteligentes."
+            initial={prefersReducedMotion ? false : "hidden"}
+            animate="visible"
+            variants={heroTitleVariants}
           >
-            Transformamos desafios empresariais
-            <br />
-            em soluções <span>digitais inteligentes.</span>
+            <span className="reference-title-line">
+              <motion.span className="reference-title-word" variants={heroWordVariants}>
+                Transformamos
+              </motion.span>{" "}
+              <motion.span className="reference-title-word" variants={heroWordVariants}>
+                desafios
+              </motion.span>{" "}
+              <motion.span className="reference-title-word" variants={heroWordVariants}>
+                empresariais
+              </motion.span>
+            </span>{" "}
+            <span className="reference-title-line">
+              <motion.span className="reference-title-word" variants={heroWordVariants}>
+                em
+              </motion.span>{" "}
+              <motion.span className="reference-title-word" variants={heroWordVariants}>
+                soluções
+              </motion.span>{" "}
+              <motion.span
+                className="reference-title-word reference-title-accent"
+                variants={heroWordVariants}
+              >
+                digitais
+              </motion.span>{" "}
+              <motion.span
+                className="reference-title-word reference-title-accent"
+                variants={heroWordVariants}
+              >
+                inteligentes.
+              </motion.span>
+            </span>
           </motion.h1>
           <motion.p
             className="reference-hero-description"
-            initial={prefersReducedMotion ? false : { y: 10 }}
-            animate={{ y: 0 }}
+            initial={prefersReducedMotion ? false : { y: 18, opacity: 0.8, filter: "blur(2px)" }}
+            animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
             transition={{
-              duration: prefersReducedMotion ? 0 : 0.62,
-              delay: prefersReducedMotion ? 0 : 0.22,
+              duration: prefersReducedMotion ? 0 : 0.72,
+              delay: prefersReducedMotion ? 0 : 0.45,
               ease: [0.22, 1, 0.36, 1],
             }}
           >
@@ -188,7 +293,11 @@ function Home() {
                 delay: prefersReducedMotion ? 0 : 0.3,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              whileHover={prefersReducedMotion ? undefined : { y: -3, scale: 1.02 }}
+              whileHover={
+                prefersReducedMotion
+                  ? undefined
+                  : { y: -7, scale: 1.045, boxShadow: "0 18px 38px rgb(13 97 220 / 28%)" }
+              }
               whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
             >
               Marcar Reunião <ArrowRight aria-hidden="true" />

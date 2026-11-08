@@ -62,6 +62,7 @@ export function ProductCard({
     >
       <motion.div
         className="flex flex-col gap-5"
+        style={{ transformPerspective: 1100 }}
         initial={prefersReducedMotion ? false : { y: 14 }}
         animate={{ y: 0 }}
         transition={{
@@ -69,7 +70,16 @@ export function ProductCard({
           delay: prefersReducedMotion ? 0 : Math.min(index * 0.07, 0.35),
           ease: [0.22, 1, 0.36, 1],
         }}
-        whileHover={prefersReducedMotion ? undefined : { y: -5 }}
+        whileHover={
+          prefersReducedMotion
+            ? undefined
+            : {
+                y: -8,
+                scale: 1.016,
+                rotateX: 1.2,
+                transition: { type: "spring", stiffness: 240, damping: 18 },
+              }
+        }
         whileTap={prefersReducedMotion ? undefined : { scale: 0.99 }}
       >
         <div className="work-card-stage">

@@ -61,11 +61,12 @@ export function CursorFollower() {
         className="cursor-follower-ring"
         style={{ x: ringX, y: ringY, translateX: "-50%", translateY: "-50%" }}
         animate={{
-          opacity: visible ? (isHovering ? 0.9 : 0.52) : 0,
-          width: isHovering ? 48 : 34,
-          height: isHovering ? 48 : 34,
+          opacity: visible ? (isHovering ? 0.95 : 0.72) : 0,
+          width: isHovering ? 64 : 42,
+          height: isHovering ? 64 : 42,
+          scale: isHovering ? 1.08 : 1,
         }}
-        transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.24, ease: [0.76, 0, 0.24, 1] }}
       />
     </>
   );

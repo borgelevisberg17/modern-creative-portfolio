@@ -9,7 +9,7 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 
 import { Header, Footer } from "@/components/site/Layout";
@@ -193,12 +193,14 @@ function RootComponent() {
   const prefersReducedMotion = useReducedMotion();
   const mainRef = useRef<HTMLElement>(null);
   const previousPathname = useRef(pathname);
+  const [transitionPathname, setTransitionPathname] = useState<string | null>(null);
   useContentProtection();
 
   useEffect(() => {
     if (previousPathname.current === pathname) return;
     previousPathname.current = pathname;
     mainRef.current?.focus({ preventScroll: true });
+    setTransitionPathname(pathname);
   }, [pathname]);
 
   return (
@@ -209,15 +211,47 @@ function RootComponent() {
       <main ref={mainRef} id="main-content" tabIndex={-1} aria-label="Conteúdo principal">
         <motion.div
           key={pathname}
-          initial={prefersReducedMotion ? false : { x: 10 }}
-          animate={{ x: 0 }}
-          transition={{ duration: prefersReducedMotion ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}
+          initial={prefersReducedMotion ? false : { opacity: 0.78, x: 32, y: 12, scale: 0.988 }}
+          animate={{ opacity: 1, x: 0, y: 0, scale: 1 }}
+          transition={{ duration: prefersReducedMotion ? 0 : 0.58, ease: [0.76, 0, 0.24, 1] }}
         >
           <Outlet />
         </motion.div>
       </main>
       <Footer />
       <Toaster theme="light" position="bottom-right" />
+      {transitionPathname && (
+        <>
+          <motion.div
+            key={`route-curtain-${transitionPathname}`}
+            aria-hidden="true"
+            className="route-transition-curtain"
+            initial={prefersReducedMotion ? false : { scaleY: 1 }}
+            animate={{ scaleY: 0 }}
+            transition={{ duration: prefersReducedMotion ? 0 : 0.62, ease: [0.76, 0, 0.24, 1] }}
+            style={{ transformOrigin: "top" }}
+            onAnimationComplete={() =>
+              setTransitionPathname((current) => (current === transitionPathname ? null : current))
+            }
+          />
+          <motion.div
+            key={`route-accent-curtain-${transitionPathname}`}
+            aria-hidden="true"
+            className="route-transition-accent"
+            initial={prefersReducedMotion ? false : { scaleY: 1 }}
+            animate={{ scaleY: 0 }}
+            transition={{
+              duration: prefersReducedMotion ? 0 : 0.48,
+              delay: prefersReducedMotion ? 0 : 0.08,
+              ease: [0.76, 0, 0.24, 1],
+            }}
+            style={{ transformOrigin: "bottom" }}
+            onAnimationComplete={() =>
+              setTransitionPathname((current) => (current === transitionPathname ? null : current))
+            }
+          />
+        </>
+      )}
     </QueryClientProvider>
   );
 }
