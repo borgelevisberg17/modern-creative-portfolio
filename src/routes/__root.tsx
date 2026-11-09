@@ -191,10 +191,19 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const prefersReducedMotion = useReducedMotion();
+  // Framer Motion resolves this hook only after hydration. Remounting the route
+  // once the value is known prevents SSR initial styles from remaining frozen.
+  const motionPreference =
+    prefersReducedMotion === null ? "pending" : prefersReducedMotion ? "reduced" : "full";
+  const [isHydrated, setIsHydrated] = useState(false);
   const mainRef = useRef<HTMLElement>(null);
   const previousPathname = useRef(pathname);
   const [transitionPathname, setTransitionPathname] = useState<string | null>(null);
   useContentProtection();
+
+  useEffect(() => {
+    setIsHydrated(true);
+  }, []);
 
   useEffect(() => {
     if (previousPathname.current === pathname) return;
@@ -210,7 +219,7 @@ function RootComponent() {
       <Header />
       <main ref={mainRef} id="main-content" tabIndex={-1} aria-label="Conteúdo principal">
         <motion.div
-          key={pathname}
+          key={`${pathname}-${motionPreference}-${isHydrated ? "hydrated" : "ssr"}`}
           initial={prefersReducedMotion ? false : { opacity: 0.78, x: 32, y: 12, scale: 0.988 }}
           animate={{ opacity: 1, x: 0, y: 0, scale: 1 }}
           transition={{ duration: prefersReducedMotion ? 0 : 0.58, ease: [0.76, 0, 0.24, 1] }}
