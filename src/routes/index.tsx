@@ -322,27 +322,14 @@ function Home() {
       </section>
 
       {/* ─── Tecnologias ─── */}
-      <section className="technology-band" aria-labelledby="technology-title">
-        <div className="mx-auto max-w-6xl px-5 py-12 sm:py-16">
-          <div className="technology-band-heading">
-            <p className="eyebrow-label">Tecnologias que usamos</p>
-            <h2 id="technology-title">Ferramentas certas para criar produtos digitais sólidos.</h2>
-          </div>
-          <div
-            className="technology-marquee"
-            aria-label="Todas as tecnologias e ferramentas utilizadas"
-          >
+      <section className="technology-band" aria-label="Tecnologias utilizadas">
+        <div className="technology-band-inner mx-auto max-w-6xl px-5">
+          <div className="technology-marquee" aria-label="Tecnologias utilizadas">
             <div className="technology-marquee-track">
               {[0, 1].map((copy) => (
-                <div
-                  className="technology-marquee-group"
-                  key={copy}
-                  aria-hidden={copy === 1 ? "true" : undefined}
-                >
+                <div className="technology-marquee-group" key={copy} aria-hidden={copy === 1}>
                   {technologies.map((technology) => (
-                    <span className="technology-marquee-item" key={technology}>
-                      {technology}
-                    </span>
+                    <span className="technology-marquee-item" key={technology}>{technology}</span>
                   ))}
                 </div>
               ))}

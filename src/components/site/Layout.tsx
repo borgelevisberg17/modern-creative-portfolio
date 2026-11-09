@@ -109,92 +109,72 @@ export function FloatingWhatsApp() {
 }
 
 export function Footer() {
-  const footerServices = [
-    "Software e aplicações",
-    "Websites e landing pages",
-    "IA, automação e dados",
-    "Cloud e alojamento",
-  ];
-  const footerFocus = ["Tecnologia", "Gestão", "Cibersegurança", "Formação"];
-  const footerResources = ["Portfólio", "Sobre nós", "Como trabalhamos", "Contacto"];
+  const footerProductLinks = [
+    { label: "Serviços", to: "/servicos" },
+    { label: "Projetos", to: "/portfolio" },
+    { label: "Processo", to: "/processo" },
+    { label: "Contacto", to: "/contacto" },
+  ] as const;
+  const footerCompanyLinks = [
+    { label: "Sobre nós", to: "/sobre" },
+    { label: "Valores", to: "/sobre", hash: "valores" },
+    { label: "Carreiras", to: "/contacto" },
+    { label: "Contacto", to: "/contacto" },
+  ] as const;
 
   return (
     <>
       <footer className="site-footer site-footer-reference">
         <div className="site-footer-reference-inner mx-auto max-w-6xl px-5">
-          <div className="site-footer-talk">
-            <h2>Vamos conversar!</h2>
-            <a
-              href={company.calendlyHref}
-              target="_blank"
-              rel="noreferrer"
-              className="site-footer-talk-button"
-            >
-              Fale connosco <ArrowUpRight aria-hidden="true" />
-            </a>
-          </div>
-          <div className="site-footer-columns">
-            <div>
-              <h3>Empresa</h3>
-              <Link to="/sobre" className={footerLinkClass}>Sobre nós</Link>
-              <Link to="/portfolio" className={footerLinkClass}>Projetos</Link>
-              <Link to="/sobre" hash="valores" className={footerLinkClass}>Valores</Link>
-              <Link to="/contacto" className={footerLinkClass}>Contacto</Link>
+          <div className="site-footer-reference-card">
+            <div className="site-footer-card-intro">
+              <Logo className="site-footer-card-logo" />
+              <p>
+                Soluções digitais para organizações que querem trabalhar melhor, crescer com clareza e
+                transformar ideias em resultados.
+              </p>
+              <div className="site-footer-socials" aria-label="Contactos rápidos">
+                <a href="https://www.linkedin.com/company/cachiluvia" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+                  <span aria-hidden="true">in</span>
+                </a>
+                <a href="https://www.facebook.com/cachiluvia" target="_blank" rel="noreferrer" aria-label="Facebook">
+                  <span aria-hidden="true">f</span>
+                </a>
+                <a href="https://www.instagram.com/cachiluvia" target="_blank" rel="noreferrer" aria-label="Instagram">
+                  <span aria-hidden="true">◎</span>
+                </a>
+                <a href={company.whatsappHref} target="_blank" rel="noreferrer" aria-label="WhatsApp">
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
             </div>
-            <div>
-              <h3>Serviços</h3>
-              {footerServices.map((item) => (
-                <Link key={item} to="/servicos" className={footerLinkClass}>{item}</Link>
-              ))}
-            </div>
-            <div>
-              <h3>Áreas de foco</h3>
-              {footerFocus.map((item) => (
-                <Link key={item} to="/servicos" className={footerLinkClass}>{item}</Link>
-              ))}
-            </div>
-            <div>
-              <h3>Recursos</h3>
-              {footerResources.map((item) => (
-                <Link
-                  key={item}
-                  to={
-                    item === "Portfólio"
-                      ? "/portfolio"
-                      : item === "Sobre nós"
-                        ? "/sobre"
-                        : item === "Contacto"
-                          ? "/contacto"
-                          : "/servicos"
-                  }
-                  className={footerLinkClass}
-                >
-                  {item}
-                </Link>
-              ))}
+            <div className="site-footer-card-columns">
+              <div>
+                <h3>Serviços</h3>
+                {footerProductLinks.map((item) => (
+                  <Link key={item.label} to={item.to} className={footerLinkClass}>{item.label}</Link>
+                ))}
+              </div>
+              <div>
+                <h3>Empresa</h3>
+                {footerCompanyLinks.map((item) => (
+                  <Link key={item.label} to={item.to} hash={item.hash} className={footerLinkClass}>{item.label}</Link>
+                ))}
+              </div>
+              <div>
+                <h3>Recursos</h3>
+                <a href={`mailto:${company.email}`} className={footerLinkClass}>Email</a>
+                <a href={company.phoneHref} className={footerLinkClass}>Telefone</a>
+                <a href={company.calendlyHref} target="_blank" rel="noreferrer" className={footerLinkClass}>Marcar reunião</a>
+                <Link to="/contacto" className={footerLinkClass}>Ajuda</Link>
+              </div>
             </div>
           </div>
         </div>
         <div className="site-footer-reference-bottom mx-auto max-w-6xl px-5">
-          <span>{company.name} © 2026</span>
-          <a href={`mailto:${company.email}`} className={footerLinkClass}>
-            Privacidade e contacto
-          </a>
+          <span>© 2026 {company.name}</span>
           <span>{company.location}</span>
-          <a href={company.phoneHref} className={footerLinkClass}>
-            +244 {company.phone}
-          </a>
-          <div className="site-footer-socials" aria-label="Contactos rápidos">
-            <a href="https://www.linkedin.com/company/cachiluvia" target="_blank" rel="noreferrer" aria-label="LinkedIn">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 8.5H3V21h3.5V8.5ZM4.75 3A2.05 2.05 0 1 0 4.75 7.1 2.05 2.05 0 0 0 4.75 3ZM21 13.84C21 10.08 18.99 8.33 16.3 8.33c-2.2 0-3.18 1.2-3.73 2.04V8.5H9.08V21h3.49v-6.19c0-1.63.31-3.2 2.32-3.2 1.98 0 2 1.86 2 3.3V21H21v-7.16Z" /></svg>
-            </a>
-            <a href="https://www.facebook.com/cachiluvia" target="_blank" rel="noreferrer" aria-label="Facebook">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.87.24-1.46 1.5-1.46h1.7V3.96c-.3-.04-1.32-.13-2.5-.13-2.47 0-4.16 1.5-4.16 4.25V10H7.25v3h2.79v8h3.46Z" /></svg>
-            </a>
-            <a href="https://www.instagram.com/cachiluvia" target="_blank" rel="noreferrer" aria-label="Instagram">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" className="social-icon-fill" /></svg>
-            </a>
-          </div>
+          <a href={`mailto:${company.email}`} className={footerLinkClass}>Privacidade e contacto</a>
         </div>
       </footer>
       <FloatingWhatsApp />

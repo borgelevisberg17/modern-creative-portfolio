@@ -4221,3 +4221,221 @@ img {
     will-change: auto;
   }
 }
+
+
+/* Minimal blue footer and uninterrupted technology marquee. */
+.technology-band {
+  overflow: hidden;
+  background: #fff;
+}
+
+.technology-band-inner {
+  position: relative;
+  z-index: 1;
+  padding-block: clamp(1rem, 2.2vw, 1.75rem);
+}
+
+.technology-marquee {
+  margin-top: 0;
+  overflow: hidden;
+  padding-block: 0.8rem;
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+}
+
+.technology-marquee:hover .technology-marquee-track,
+.technology-marquee-track {
+  animation-play-state: running;
+}
+
+.site-footer-reference {
+  overflow: hidden;
+  background: #fff;
+  color: #1a2140;
+}
+
+.site-footer-reference-inner {
+  display: block;
+  padding-top: clamp(2.25rem, 5vw, 4.5rem);
+  padding-bottom: clamp(1.35rem, 3vw, 2.5rem);
+}
+
+.site-footer-reference-card {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(250px, 1.05fr) minmax(0, 1.75fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  overflow: hidden;
+  padding: clamp(2rem, 4vw, 3.75rem);
+  border-radius: 1rem;
+  background: linear-gradient(112deg, #3d18f4 0%, #4a20ef 50%, #522bff 100%);
+  color: #fff;
+  box-shadow: 0 22px 55px rgb(55 32 216 / 18%);
+}
+
+.site-footer-reference-card::before,
+.site-footer-reference-card::after {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.site-footer-reference-card::before {
+  top: -12rem;
+  right: -5rem;
+  width: 27rem;
+  height: 27rem;
+  border: 1px solid rgb(255 255 255 / 16%);
+  box-shadow: 0 0 0 2.25rem rgb(255 255 255 / 4%), 0 0 0 5rem rgb(255 255 255 / 3%);
+}
+
+.site-footer-reference-card::after {
+  right: 18%;
+  bottom: -15rem;
+  width: 28rem;
+  height: 28rem;
+  background: radial-gradient(circle, rgb(36 0 180 / 24%), transparent 68%);
+}
+
+.site-footer-card-intro,
+.site-footer-card-columns {
+  position: relative;
+  z-index: 1;
+}
+
+.site-footer-card-logo {
+  display: block;
+  width: min(12rem, 100%);
+  filter: brightness(0) invert(1);
+}
+
+.site-footer-card-intro p {
+  max-width: 19rem;
+  margin: 1.35rem 0 1.5rem;
+  color: rgb(255 255 255 / 78%);
+  font-size: 0.82rem;
+  line-height: 1.65;
+}
+
+.site-footer-card-columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3vw, 3rem);
+}
+
+.site-footer-card-columns > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.72rem;
+}
+
+.site-footer-card-columns h3 {
+  margin: 0 0 0.25rem;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.site-footer-reference .site-footer-card-columns .site-footer-link {
+  color: rgb(255 255 255 / 78%);
+  font-size: 0.72rem;
+  line-height: 1.35;
+  text-decoration: none;
+  transition: color 180ms ease, transform 180ms ease;
+}
+
+.site-footer-reference .site-footer-card-columns .site-footer-link:hover {
+  color: #fff;
+  transform: translateX(2px);
+}
+
+.site-footer-reference .site-footer-socials {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0;
+}
+
+.site-footer-reference .site-footer-socials a {
+  display: inline-flex;
+  width: 2rem;
+  height: 2rem;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: #3214c8;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform 180ms ease, background 180ms ease;
+}
+
+.site-footer-reference .site-footer-socials a:hover {
+  border-color: transparent;
+  background: #d9d2ff;
+  color: #3214c8;
+  transform: translateY(-2px);
+}
+
+.site-footer-reference-bottom {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  min-height: 4.5rem;
+  border-top: 1px solid #e6e8f0;
+  color: #73798d;
+  font-size: 0.72rem;
+}
+
+.site-footer-reference-bottom > span:first-child {
+  color: #555c73;
+}
+
+.site-footer-reference-bottom .site-footer-link {
+  color: #73798d;
+  text-decoration: none;
+}
+
+.site-footer-reference-bottom .site-footer-link:hover {
+  color: #3214c8;
+}
+
+@media (max-width: 760px) {
+  .site-footer-reference-card {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+    padding: 2rem 1.5rem;
+  }
+
+  .site-footer-card-columns {
+    gap: 1.5rem;
+  }
+
+  .site-footer-reference-bottom {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    padding-block: 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .site-footer-card-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .site-footer-card-columns > div:last-child {
+    grid-column: span 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .technology-marquee {
+    overflow: hidden;
+    mask-image: none;
+  }
+}
