@@ -16,7 +16,7 @@ export function Logo({ className = "" }: { className?: string }) {
   return (
     <img
       src="/cachiluvia-logo.png"
-      alt="Cachilúvia Soluções — Gestão e Serviços, Lda."
+      alt="Cachiluvia Soluções — Gestão e Serviços, Lda."
       className={className}
       width={1833}
       height={559}
@@ -32,7 +32,7 @@ export function Header() {
   return (
     <header className="reference-header">
       <div className="reference-header-inner">
-        <Link to="/" aria-label="Cachilúvia Soluções — Início" className="reference-brand">
+        <Link to="/" aria-label="Cachiluvia Soluções — Início" className="reference-brand">
           <Logo className="reference-logo" />
         </Link>
 
@@ -124,7 +124,7 @@ export function Footer() {
 
   return (
     <>
-      <footer className="site-footer site-footer-reference">
+      <footer id="site-footer" className="site-footer site-footer-reference">
         <div className="site-footer-reference-inner mx-auto max-w-6xl px-5">
           <div className="site-footer-reference-card">
             <div className="site-footer-card-intro">
@@ -158,7 +158,14 @@ export function Footer() {
               <div>
                 <h3>Empresa</h3>
                 {footerCompanyLinks.map((item) => (
-                  <Link key={item.label} to={item.to} hash={item.hash} className={footerLinkClass}>{item.label}</Link>
+                  <Link
+                    key={item.label}
+                    to={item.to}
+                    {...(item.hash ? { hash: item.hash } : {})}
+                    className={footerLinkClass}
+                  >
+                    {item.label}
+                  </Link>
                 ))}
               </div>
               <div>

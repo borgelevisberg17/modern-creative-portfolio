@@ -23,12 +23,12 @@ export const Route = createFileRoute("/processo/$id")({
   head: ({ loaderData }) => {
     const step = processSteps[loaderData?.index ?? 0];
     if (!step) {
-      return { meta: [{ title: "Etapa não encontrada — Cachilúvia Soluções" }] };
+      return { meta: [{ title: "Etapa não encontrada — Cachiluvia Soluções" }] };
     }
     return {
       meta: [
         {
-          title: `Etapa ${step.n}: ${step.title} — Processo Cachilúvia Soluções`,
+          title: `Etapa ${step.n}: ${step.title} — Processo Cachiluvia Soluções`,
         },
         {
           name: "description",
@@ -36,7 +36,7 @@ export const Route = createFileRoute("/processo/$id")({
         },
         {
           property: "og:title",
-          content: `Etapa ${step.n}: ${step.title} — Cachilúvia Soluções`,
+          content: `Etapa ${step.n}: ${step.title} — Cachiluvia Soluções`,
         },
         {
           property: "og:description",
@@ -61,7 +61,7 @@ function ProcessDetailPage() {
   const StepIcon = processIcons[step.id] ?? Sparkles;
 
   const waMessage = encodeURIComponent(
-    `Olá Cachilúvia, gostaria de saber mais sobre a etapa de ${step.title} (Etapa ${step.n}).`
+    `Olá Cachiluvia, gostaria de saber mais sobre a etapa de ${step.title} (Etapa ${step.n}).`
   );
 
   return (
@@ -175,7 +175,7 @@ function ProcessDetailPage() {
                       <StepIcon className="h-4 w-4" />
                     </div>
                     <span className="text-xs font-bold tracking-wide">
-                      {step.title} · Cachilúvia Soluções
+                      {step.title} · Cachiluvia Soluções
                     </span>
                   </div>
                   <span className="rounded-full bg-white/20 px-2.5 py-0.5 font-mono text-[11px] font-bold backdrop-blur-sm">

@@ -7,13 +7,13 @@ import { projects } from "@/lib/site-data";
 export const Route = createFileRoute("/portfolio/")({
   head: () => ({
     meta: [
-      { title: "Projetos e produtos — Cachilúvia Soluções" },
+      { title: "Projetos e produtos — Cachiluvia Soluções" },
       {
         name: "description",
         content:
-          "Explore capturas reais de produtos, sites e sistemas desenvolvidos pela Cachilúvia Soluções.",
+          "Explore capturas reais de produtos, sites e sistemas desenvolvidos pela Cachiluvia Soluções.",
       },
-      { property: "og:title", content: "Portfólio — Cachilúvia Soluções" },
+      { property: "og:title", content: "Portfólio — Cachiluvia Soluções" },
       {
         property: "og:description",
         content:

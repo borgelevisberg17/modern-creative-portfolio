@@ -25,10 +25,10 @@ import { landingServices, services, plans, steps, company } from "@/lib/site-dat
 
 export const Route = createFileRoute("/servicos/")({
   head: () => ({ meta: [
-    { title: "Serviços e preços — Cachilúvia Soluções" },
+    { title: "Serviços e preços — Cachiluvia Soluções" },
     { name: "description", content: "Software, websites, IA, cloud, suporte técnico, gestão, finanças e formação. Preços de referência em kwanzas (Kz), alinhados ao mercado angolano." },
-    { property: "og:title", content: "Serviços e preços — Cachilúvia Soluções" },
-    { property: "og:description", content: "Conheça todos os serviços da Cachilúvia Soluções e os preços de referência." },
+    { property: "og:title", content: "Serviços e preços — Cachiluvia Soluções" },
+    { property: "og:description", content: "Conheça todos os serviços da Cachiluvia Soluções e os preços de referência." },
     { property: "og:type", content: "website" },
     { property: "og:url", content: "https://cachiluvia.com/servicos" },
     { name: "twitter:card", content: "summary_large_image" },

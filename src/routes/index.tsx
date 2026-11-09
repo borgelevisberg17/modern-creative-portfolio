@@ -3,19 +3,18 @@ import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } fro
 import type { PointerEvent } from "react";
 import { ArrowRight, ArrowUpRight, BarChart3, Check, Code2, Cpu, ShieldCheck } from "lucide-react";
 import { SectionHead, CtaBand } from "@/components/site/Sections";
-import { ProductCard } from "@/components/site/ProductCard";
 import { company, services, projects, values, technologies, processSteps } from "@/lib/site-data";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Cachilúvia Soluções — Tecnologia, Gestão e Inovação" },
+      { title: "Cachiluvia Soluções — Tecnologia, Gestão e Inovação" },
       {
         name: "description",
         content:
-          "Somos a Cachilúvia Soluções — Gestão & Negócios, Lda. Desenvolvemos soluções inteligentes em informática, gestão, programação, finanças e cibersegurança.",
+          "Somos a Cachiluvia Soluções — Gestão & Negócios, Lda. Desenvolvemos soluções inteligentes em informática, gestão, programação, finanças e cibersegurança.",
       },
-      { property: "og:title", content: "Cachilúvia Soluções — Tecnologia, Gestão e Inovação" },
+      { property: "og:title", content: "Cachiluvia Soluções — Tecnologia, Gestão e Inovação" },
       {
         property: "og:description",
         content: "Transformamos desafios empresariais em soluções digitais inteligentes.",
@@ -193,7 +192,7 @@ function Home() {
         <motion.img
           className="reference-portrait"
           src="/cachiluvia-ceo-arms-crossed-slim.png"
-          alt="Fundadora da Cachilúvia Soluções de braços cruzados"
+          alt="Fundadora da Cachiluvia Soluções de braços cruzados"
           width={1024}
           height={1280}
           fetchPriority="high"
@@ -225,7 +224,7 @@ function Home() {
             }}
           >
             <span aria-hidden="true" />
-            <span>CACHILÚVIA SOLUÇÕES</span>
+            <span>CACHILUVIA SOLUÇÕES</span>
           </motion.p>
           <motion.h1
             id="hero-title"
@@ -339,20 +338,34 @@ function Home() {
       </section>
 
       {/* ─── Projetos em destaque ─── */}
-      <section className="products-section" aria-labelledby="products-title">
-        <div className="mx-auto max-w-6xl px-5 py-16 sm:py-24">
-          <SectionHead
-            title="Soluções Digitais e Projectos"
-            desc="Sistemas empresariais, plataformas e aplicações desenvolvidas para o mundo real."
-            link={{ to: "/portfolio", label: "Ver todo o portfólio" }}
-          />
-        </div>
-        <div id="products-title" className="mx-auto max-w-6xl px-5 pb-16 sm:pb-24">
-          <div className="work-grid">
-            {projects.slice(0, 5).map((project, index) => (
-              <ProductCard key={project.slug} project={project} large={index === 0} />
-            ))}
+      <section className="home-projects-showcase" aria-labelledby="products-title">
+        <div className="home-projects-inner mx-auto max-w-7xl px-5">
+          <h2 id="products-title" className="sr-only">Projetos em destaque</h2>
+          <div className="home-projects-carousel" aria-label="Projetos em destaque">
+            <div className="home-projects-track">
+              {[0, 1].map((copy) => (
+                <div className="home-projects-group" key={copy} aria-hidden={copy === 1}>
+                  {projects.slice(0, 5).map((project, index) => (
+                    <Link
+                      key={`${copy}-${project.slug}`}
+                      to="/portfolio/$slug"
+                      params={{ slug: project.slug }}
+                      className={`home-project-slide home-project-slide-${index + 1}`}
+                      tabIndex={copy === 1 ? -1 : undefined}
+                    >
+                      <div className="home-project-slide-frame">
+                        <img src={project.img} alt="" loading={index < 3 ? "eager" : "lazy"} />
+                        <span>{project.name}</span>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              ))}
+            </div>
           </div>
+          <Link to="/portfolio" className="home-projects-link">
+            Ver todos os projetos <ArrowUpRight aria-hidden="true" />
+          </Link>
         </div>
       </section>
 
@@ -415,7 +428,7 @@ function Home() {
         <div className="process-cta-clean-card">
           <img
             src="/process-cta-clean.jpg"
-            alt="Processo e metodologia da Cachilúvia"
+            alt="Processo e metodologia da Cachiluvia"
             className="process-cta-clean-bg"
             loading="lazy"
             width={1440}

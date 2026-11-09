@@ -185,7 +185,7 @@
     }
   }
 }
-/* Cachilúvia — hero reconstruído a partir da referência enviada. */
+/* Cachiluvia — hero reconstruído a partir da referência enviada. */
 :root {
   --background: #eef3fa;
   --foreground: #101d40;
@@ -1933,7 +1933,7 @@
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   CACHILÚVIA — REDESIGN DE IDENTIDADE VISUAL
+   CACHILUVIA — REDESIGN DE IDENTIDADE VISUAL
    Classes novas que complementam o sistema existente.
    ═══════════════════════════════════════════════════════════════ */
 
@@ -4437,5 +4437,180 @@ img {
   .technology-marquee {
     overflow: hidden;
     mask-image: none;
+  }
+}
+
+
+/* Cachiluvia blue footer treatment. */
+.site-footer-reference-card {
+  background: linear-gradient(112deg, #0a3f9e 0%, #124eb6 52%, #1476dc 100%);
+}
+
+.site-footer-reference-card::after {
+  background: radial-gradient(circle, rgb(13 191 206 / 30%), transparent 68%);
+}
+
+.site-footer-reference .site-footer-socials a {
+  color: #0b4baa;
+}
+
+.site-footer-reference .site-footer-socials a:hover {
+  color: #0b4baa;
+}
+
+/* Clean project strip inspired by the dark reference carousel. */
+.home-projects-showcase {
+  position: relative;
+  overflow: hidden;
+  background: #080a0e;
+  color: #fff;
+}
+
+.home-projects-inner {
+  position: relative;
+  padding-block: clamp(2.75rem, 7vw, 6rem) clamp(2.5rem, 5vw, 4rem);
+}
+
+.home-projects-carousel {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(1.5rem, 4vw, 3rem);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.home-projects-track {
+  display: flex;
+  width: max-content;
+  animation: home-projects-loop 44s linear infinite;
+  will-change: transform;
+}
+
+.home-projects-group {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: clamp(1.1rem, 2.8vw, 2.8rem);
+  padding-right: clamp(1.1rem, 2.8vw, 2.8rem);
+}
+
+.home-project-slide {
+  display: block;
+  width: clamp(8.8rem, 17vw, 15rem);
+  flex: 0 0 auto;
+  color: #fff;
+  text-decoration: none;
+  transform: perspective(900px) rotateY(14deg) scale(.92);
+  transition: transform 300ms ease, opacity 300ms ease;
+  opacity: .72;
+}
+
+.home-project-slide:nth-child(even) {
+  transform: perspective(900px) rotateY(-14deg) scale(.92);
+}
+
+.home-project-slide-3 {
+  transform: perspective(900px) rotateY(0deg) scale(1.08);
+  opacity: 1;
+}
+
+.home-project-slide-3:hover,
+.home-project-slide:hover {
+  opacity: 1;
+}
+
+.home-project-slide:hover {
+  transform: perspective(900px) rotateY(0deg) scale(1.04) translateY(-6px);
+}
+
+.home-project-slide-frame {
+  position: relative;
+  aspect-ratio: 0.72;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 16%);
+  border-radius: .28rem;
+  background: #10141d;
+  box-shadow: 0 20px 45px rgb(0 0 0 / 30%);
+}
+
+.home-project-slide-frame::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 52%, rgb(0 0 0 / 70%));
+  content: "";
+}
+
+.home-project-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 600ms cubic-bezier(.2, .8, .2, 1);
+}
+
+.home-project-slide:hover img {
+  transform: scale(1.06);
+}
+
+.home-project-slide-frame span {
+  position: absolute;
+  z-index: 1;
+  right: .8rem;
+  bottom: .8rem;
+  left: .8rem;
+  overflow: hidden;
+  color: #fff;
+  font-size: clamp(.68rem, 1vw, .82rem);
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.home-projects-link {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: .45rem;
+  margin: .25rem auto 0;
+  color: rgb(255 255 255 / 68%);
+  font-size: .78rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.home-projects-link:hover {
+  color: #fff;
+}
+
+.home-projects-link svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+@keyframes home-projects-loop {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+@media (max-width: 640px) {
+  .home-projects-group {
+    gap: .8rem;
+    padding-right: .8rem;
+  }
+
+  .home-project-slide {
+    width: 8rem;
+  }
+
+  .home-projects-track {
+    animation-duration: 34s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-projects-track {
+    animation-duration: 90s;
+    animation-play-state: running;
   }
 }

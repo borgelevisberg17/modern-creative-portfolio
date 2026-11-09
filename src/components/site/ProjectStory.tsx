@@ -67,7 +67,7 @@ export function ProjectContact({ project, href }: { project: Project; href: stri
     <div className="case-inner">
       <p className="case-kicker">O próximo passo</p>
       <h2>{project.services.includes("Website") || project.services.includes("Design") ? "Uma presença assim para o seu negócio?" : "Veja como se aplica ao seu negócio."}</h2>
-      <p>Converse com a Cachilúvia sobre o {project.name} e as necessidades da sua organização.</p>
+      <p>Converse com a Cachiluvia sobre o {project.name} e as necessidades da sua organização.</p>
       <Button asChild size="lg" className="case-brand-button">
         <a href={href} target="_blank" rel="noreferrer"><MessageCircle aria-hidden="true" /> Falar sobre este projecto</a>
       </Button>

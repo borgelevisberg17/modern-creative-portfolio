@@ -22,8 +22,8 @@ export const Route = createFileRoute("/portfolio/$slug")({
   head: ({ loaderData }) => {
     const p = loaderData?.project;
     const title = p
-      ? `${p.name} — Portfólio Cachilúvia Soluções`
-      : "Projecto — Cachilúvia Soluções";
+      ? `${p.name} — Portfólio Cachiluvia Soluções`
+      : "Projecto — Cachiluvia Soluções";
     const url = `https://cachiluvia.com/portfolio/${p?.slug ?? ""}`;
     const img = p?.img
       ? p.img.startsWith("https://")
@@ -33,9 +33,9 @@ export const Route = createFileRoute("/portfolio/$slug")({
     return {
       meta: [
         { title },
-        { name: "description", content: p?.desc ?? "Projecto da Cachilúvia Soluções." },
+        { name: "description", content: p?.desc ?? "Projecto da Cachiluvia Soluções." },
         { property: "og:title", content: title },
-        { property: "og:description", content: p?.desc ?? "Projecto da Cachilúvia Soluções." },
+        { property: "og:description", content: p?.desc ?? "Projecto da Cachiluvia Soluções." },
         { property: "og:type", content: "article" },
         { property: "og:url", content: url },
         ...(img
@@ -73,7 +73,7 @@ function ProjectDetailPage() {
   const demoHref =
     p.demoHref ??
     `${company.whatsappHref}?text=${encodeURIComponent(
-      `Olá Cachilúvia, gostaria de saber mais sobre o projecto ${p.name}.`
+      `Olá Cachiluvia, gostaria de saber mais sobre o projecto ${p.name}.`
     )}`;
 
   const host = p.imageSourceUrl ? new URL(p.imageSourceUrl).host : null;
@@ -224,7 +224,7 @@ function ProjectDetailPage() {
                   Arquitectura &amp; Solução
                 </span>
                 <h2 className="mt-2 text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
-                  A Abordagem da Cachilúvia
+                  A Abordagem da Cachiluvia
                 </h2>
                 <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
                   {story?.approach ??
@@ -270,7 +270,7 @@ function ProjectDetailPage() {
               </div>
 
               <div className="mt-8 border-t border-slate-200/50 pt-5 flex items-center justify-between">
-                <span className="text-xs text-slate-500">Desenvolvido por Cachilúvia Soluções</span>
+                <span className="text-xs text-slate-500">Desenvolvido por Cachiluvia Soluções</span>
                 <a
                   href={demoHref}
                   target="_blank"
@@ -394,13 +394,13 @@ function ProjectDetailPage() {
         </section>
       )}
 
-      {/* ─── Outros Projectos da Cachilúvia ─── */}
+      {/* ─── Outros Projectos da Cachiluvia ─── */}
       <section className="bg-slate-50/60 py-14 sm:py-20">
         <div className="mx-auto max-w-6xl px-5">
           <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <p className="font-mono text-xs font-bold uppercase tracking-wider text-blue-600">
-                Portfólio Cachilúvia
+                Portfólio Cachiluvia
               </p>
               <h2 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
                 Outros Projectos em Destaque

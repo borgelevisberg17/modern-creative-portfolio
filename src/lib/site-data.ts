@@ -378,7 +378,7 @@ export const projects: Project[] = [
     slug: "kwanzafiscal",
     name: "KwanzaFiscal",
     tag: "Produto próprio · SaaS de facturação",
-    client: "Produto Cachilúvia",
+    client: "Produto Cachiluvia",
     year: "2026",
     img: projectImage("kwanzafiscal.jpg"),
     imageSourceUrl: "https://kwanzafiscal.com/",
@@ -396,7 +396,7 @@ export const projects: Project[] = [
     slug: "vendora",
     name: "Vendora",
     tag: "Produto próprio · Vendas com IA",
-    client: "Produto Cachilúvia",
+    client: "Produto Cachiluvia",
     year: "2026",
     img: projectImage("vendora.jpg"),
     imageAlt: "Captura local existente da página do Vendora, preservada no projecto.",
@@ -412,7 +412,7 @@ export const projects: Project[] = [
     slug: "aequitas",
     name: "Aequitas",
     tag: "Finanças · ERP & Salários Angola",
-    client: "Produto Cachilúvia",
+    client: "Produto Cachiluvia",
     year: "2026",
     img: projectImage("aequitas.jpg"),
     imageSourceUrl: "https://aequitas.cachiluvia.com/auth",
@@ -543,7 +543,7 @@ export const sectors = [
 ];
 
 export const company = {
-  name: "Cachilúvia Soluções",
+  name: "Cachiluvia Soluções",
   email: "suporte@cachiluvia.com",
   phone: "936 370 703",
   phoneHref: "tel:+244936370703",
@@ -902,7 +902,7 @@ export const serviceGuides: Record<string, ServiceGuide> = {
     example: { situation: "Uma empresa não sabe se deve comprar um sistema existente ou desenvolver uma ferramenta à medida.", solution: "A análise compara necessidades, adaptação, custos recorrentes, integração e dependência de fornecedores, em vez de escolher apenas pelo preço inicial.", handover: "O parecer apresenta opções e uma recomendação com prioridades, para a gestão decidir o investimento e o ritmo de implementação." },
     preparation: ["Formule a decisão ou dificuldade que pretende esclarecer.", "Reúna propostas, contratos e informação sobre os sistemas actuais.", "Indique orçamento disponível, prioridades e quem tomará a decisão."],
     scope: "A contratação por hora precisa de uma estimativa de esforço e de entregas acordadas. A implementação das recomendações, compras e gestão de projectos não estão automaticamente incluídas. Estimativas de fornecedores podem mudar e precisam de confirmação antes da compra.",
-    faqs: [["Tenho de desenvolver depois com a Cachilúvia?", "A consultoria pode ser contratada como análise independente. Qualquer implementação posterior deve ter uma proposta própria, sem pressupor contratação automática."], ["Uma reunião é suficiente?", "Depende da pergunta. Uma decisão limitada pode exigir poucas horas; um diagnóstico com vários processos exige mais recolha de informação e análise."], ["Recebo apenas uma opinião verbal?", "Os entregáveis indicam um parecer escrito e orientações de implementação. A profundidade e o formato de cada documento são acordados para a necessidade em causa."]],
+    faqs: [["Tenho de desenvolver depois com a Cachiluvia?", "A consultoria pode ser contratada como análise independente. Qualquer implementação posterior deve ter uma proposta própria, sem pressupor contratação automática."], ["Uma reunião é suficiente?", "Depende da pergunta. Uma decisão limitada pode exigir poucas horas; um diagnóstico com vários processos exige mais recolha de informação e análise."], ["Recebo apenas uma opinião verbal?", "Os entregáveis indicam um parecer escrito e orientações de implementação. A profundidade e o formato de cada documento são acordados para a necessidade em causa."]],
   },
   gestao: {
     explanation: "Gestão empresarial organiza a forma como o trabalho é distribuído, acompanhado e melhorado. O diagnóstico procura processos sem responsável claro, informação dispersa e decisões sem indicadores. O acompanhamento transforma essas observações num plano de acção, com prioridades que a equipa consegue executar.",

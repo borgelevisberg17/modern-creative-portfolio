@@ -23,10 +23,10 @@ import { company, values, sectors } from "@/lib/site-data";
 export const Route = createFileRoute("/sobre")({
   head: () => ({
     meta: [
-      { title: "A empresa — Cachilúvia Soluções" },
-      { name: "description", content: "Conheça a Cachilúvia Soluções: empresa angolana de tecnologia, gestão e serviços em Camacupa, Bié." },
-      { property: "og:title", content: "A empresa — Cachilúvia Soluções" },
-      { property: "og:description", content: "Valores, sectores de actuação e forma de trabalhar da Cachilúvia Soluções." },
+      { title: "A empresa — Cachiluvia Soluções" },
+      { name: "description", content: "Conheça a Cachiluvia Soluções: empresa angolana de tecnologia, gestão e serviços em Camacupa, Bié." },
+      { property: "og:title", content: "A empresa — Cachiluvia Soluções" },
+      { property: "og:description", content: "Valores, sectores de actuação e forma de trabalhar da Cachiluvia Soluções." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://cachiluvia.com/sobre" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -49,7 +49,7 @@ function Sobre() {
           <div className="internal-hero-left sobre-hero-left">
             <p className="eyebrow-decorated">A empresa</p>
             <h1 id="sobre-title" className="internal-hero-title sobre-hero-title">
-              Conheça a Cachilúvia.
+              Conheça a Cachiluvia.
               <br />
               Tecnologia e gestão
               <br />
@@ -134,7 +134,7 @@ function Sobre() {
         <div className="about-image-frame">
           <img
             src="/cachiluvia-ceo-arms-crossed-slim.png"
-            alt="Fundadora da Cachilúvia Soluções"
+            alt="Fundadora da Cachiluvia Soluções"
             loading="lazy"
             width={1024}
             height={1280}

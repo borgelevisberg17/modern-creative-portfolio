@@ -5,9 +5,9 @@ import { company, services } from "@/lib/site-data";
 
 export const Route = createFileRoute("/contacto")({
   head: () => ({ meta: [
-    { title: "Contacto — Cachilúvia Soluções" },
-    { name: "description", content: "Fale com a Cachilúvia Soluções por WhatsApp, telefone ou e-mail. Camacupa, Bié, Angola." },
-    { property: "og:title", content: "Contacto — Cachilúvia Soluções" },
+    { title: "Contacto — Cachiluvia Soluções" },
+    { name: "description", content: "Fale com a Cachiluvia Soluções por WhatsApp, telefone ou e-mail. Camacupa, Bié, Angola." },
+    { property: "og:title", content: "Contacto — Cachiluvia Soluções" },
     { property: "og:description", content: "Conte-nos o que a sua empresa precisa. Respondemos por WhatsApp, telefone ou e-mail." },
     { property: "og:type", content: "website" },
     { property: "og:url", content: "https://cachiluvia.com/contacto" },
@@ -321,7 +321,7 @@ function Contacto() {
           <div className="contact-location-address">
             <MapPin className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" aria-hidden="true" />
             <div>
-              <p className="font-bold text-foreground">Cachilúvia Soluções — Gestão &amp; Negócios, Lda.</p>
+              <p className="font-bold text-foreground">Cachiluvia Soluções — Gestão &amp; Negócios, Lda.</p>
               <p className="mt-1 text-muted-foreground">{company.address}</p>
               <p className="text-muted-foreground">{company.location}</p>
             </div>
@@ -337,7 +337,7 @@ function Contacto() {
         </div>
         <div className="contact-map-embed">
           <iframe
-            title="Localização Cachilúvia Soluções — Camacupa, Bié"
+            title="Localização Cachiluvia Soluções — Camacupa, Bié"
             src="https://maps.google.com/maps?q=Camacupa,Bie,Angola&output=embed&z=13"
             width="100%"
             height="300"

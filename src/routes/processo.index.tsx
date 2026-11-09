@@ -14,13 +14,13 @@ import { company, processSteps } from "@/lib/site-data";
 export const Route = createFileRoute("/processo/")({
   head: () => ({
     meta: [
-      { title: "Processo de Trabalho — Cachilúvia Soluções" },
+      { title: "Processo de Trabalho — Cachiluvia Soluções" },
       {
         name: "description",
         content:
           "Metodologia ágil e transparente em 6 etapas: do levantamento e arquitectura à entrega assistida e acompanhamento contínuo em Angola.",
       },
-      { property: "og:title", content: "Processo de Trabalho — Cachilúvia Soluções" },
+      { property: "og:title", content: "Processo de Trabalho — Cachiluvia Soluções" },
       {
         property: "og:description",
         content:
@@ -99,7 +99,7 @@ function ProcessPage() {
               <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-slate-950">
                 <img
                   src="/process-images/figma-design-cachiluvia.png"
-                  alt="Metodologia e engenharia de software da Cachilúvia Soluções"
+                  alt="Metodologia e engenharia de software da Cachiluvia Soluções"
                   className="h-full w-full object-cover object-center"
                 />
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
@@ -264,7 +264,7 @@ function ProcessPage() {
                 <div className="mt-3 flex items-start gap-2.5 pt-3">
                   <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
                   <p className="text-xs font-bold text-slate-900">
-                    <span className="text-emerald-700">Compromisso Cachilúvia:</span> {item.ourFix}
+                    <span className="text-emerald-700">Compromisso Cachiluvia:</span> {item.ourFix}
                   </p>
                 </div>
               </div>

@@ -13,8 +13,8 @@ export const Route = createFileRoute("/servicos/$id")({
   },
   head: ({ loaderData, params }) => {
     const title = loaderData
-      ? `${loaderData.service.title} — Como funciona | Cachilúvia Soluções`
-      : "Serviço — Cachilúvia Soluções";
+      ? `${loaderData.service.title} — Como funciona | Cachiluvia Soluções`
+      : "Serviço — Cachiluvia Soluções";
     const desc = loaderData
       ? `${loaderData.service.short} Etapas, entregáveis, prazos e ${loaderData.service.unit ? `preço a partir de ${loaderData.service.price} Kz` : loaderData.service.price.toLowerCase()}.`
       : "Detalhes do serviço.";
