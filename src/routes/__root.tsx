@@ -15,6 +15,7 @@ import { motion } from "framer-motion";
 import { Header, Footer } from "@/components/site/Layout";
 import { CursorFollower } from "@/components/site/CursorFollower";
 import { MotionPreferenceProvider, useMotionPreference } from "@/components/site/MotionPreference";
+import { entranceInitialState, entranceTransition, motionEase } from "@/lib/motion";
 import { Toaster } from "sonner";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -221,6 +222,10 @@ function RootContent() {
     setTransitionPathname(pathname);
   }, [pathname]);
 
+  useEffect(() => {
+    if (prefersReducedMotion && transitionPathname !== null) setTransitionPathname(null);
+  }, [prefersReducedMotion, transitionPathname]);
+
   return (
     <>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
@@ -229,24 +234,24 @@ function RootContent() {
       <main ref={mainRef} id="main-content" tabIndex={-1} aria-label="Conteúdo principal">
         <motion.div
           key={`${pathname}-${motionPreference}-${isHydrated ? "hydrated" : "ssr"}`}
-          initial={prefersReducedMotion ? false : { opacity: 0.78, x: 32, y: 12, scale: 0.988 }}
-          animate={{ opacity: 1, x: 0, y: 0, scale: 1 }}
-          transition={{ duration: prefersReducedMotion ? 0 : 0.58, ease: [0.76, 0, 0.24, 1] }}
+          initial={entranceInitialState(prefersReducedMotion, 10)}
+          animate={{ opacity: 1, y: 0 }}
+          transition={entranceTransition(prefersReducedMotion, 0.48)}
         >
           <Outlet />
         </motion.div>
       </main>
       <Footer />
       <Toaster theme="light" position="bottom-right" />
-      {transitionPathname && (
+      {transitionPathname && !prefersReducedMotion && (
         <>
           <motion.div
             key={`route-curtain-${transitionPathname}`}
             aria-hidden="true"
             className="route-transition-curtain"
-            initial={prefersReducedMotion ? false : { scaleY: 1 }}
+            initial={{ scaleY: 1 }}
             animate={{ scaleY: 0 }}
-            transition={{ duration: prefersReducedMotion ? 0 : 0.62, ease: [0.76, 0, 0.24, 1] }}
+            transition={{ duration: 0.52, ease: motionEase.route }}
             style={{ transformOrigin: "top" }}
             onAnimationComplete={() =>
               setTransitionPathname((current) => (current === transitionPathname ? null : current))
@@ -256,12 +261,12 @@ function RootContent() {
             key={`route-accent-curtain-${transitionPathname}`}
             aria-hidden="true"
             className="route-transition-accent"
-            initial={prefersReducedMotion ? false : { scaleY: 1 }}
+            initial={{ scaleY: 1 }}
             animate={{ scaleY: 0 }}
             transition={{
-              duration: prefersReducedMotion ? 0 : 0.48,
-              delay: prefersReducedMotion ? 0 : 0.08,
-              ease: [0.76, 0, 0.24, 1],
+              duration: 0.44,
+              delay: 0.05,
+              ease: motionEase.route,
             }}
             style={{ transformOrigin: "bottom" }}
             onAnimationComplete={() =>

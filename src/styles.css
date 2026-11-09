@@ -4136,7 +4136,6 @@ img {
   background: none !important;
   color: #101d40 !important;
   -webkit-text-fill-color: #101d40;
-  will-change: transform, filter, opacity;
 }
 .reference-hero-title .reference-title-accent {
   background: var(--gradient-text) !important;
@@ -4145,7 +4144,7 @@ img {
   color: transparent !important;
   -webkit-background-clip: text !important;
   -webkit-text-fill-color: transparent;
-  animation: reference-title-sheen 6.5s ease-in-out infinite;
+  animation: reference-title-sheen 9s ease-in-out infinite;
 }
 @keyframes reference-title-sheen {
   0%,
@@ -4158,15 +4157,14 @@ img {
 }
 .reference-service-item {
   transition:
-    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
     border-color 240ms ease,
     background 240ms ease,
-    box-shadow 320ms ease;
-  will-change: transform;
+    box-shadow 280ms ease;
 }
 .reference-service-item:hover,
 .reference-service-item:focus-visible {
-  transform: translateY(-6px);
+  transform: translateY(-4px);
   border-color: rgb(13 97 220 / 38%);
   background: rgb(255 255 255 / 72%);
   box-shadow: 0 12px 28px rgb(16 29 64 / 9%);
@@ -4833,7 +4831,7 @@ html[data-motion="full"] .route-transition-accent {
 }
 
 html[data-motion="full"] .reference-hero-title .reference-title-accent {
-  animation: reference-title-sheen 6.5s ease-in-out infinite !important;
+  animation: reference-title-sheen 9s ease-in-out infinite !important;
 }
 
 html[data-motion="full"] .technology-marquee {

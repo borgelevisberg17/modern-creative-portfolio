@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 import { useMotionPreference } from "@/components/site/MotionPreference";
 
-const spring = { damping: 28, stiffness: 360, mass: 0.35 };
+const spring = { damping: 32, stiffness: 280, mass: 0.45 };
 
 export function CursorFollower() {
   const prefersReducedMotion = useMotionPreference();
@@ -55,7 +55,7 @@ export function CursorFollower() {
         className="cursor-follower-dot"
         style={{ x: pointerX, y: pointerY, translateX: "-50%", translateY: "-50%" }}
         animate={{ opacity: visible ? 1 : 0 }}
-        transition={{ duration: 0.14 }}
+        transition={{ duration: 0.16, ease: "easeOut" }}
       />
       <motion.span
         aria-hidden="true"
@@ -67,7 +67,7 @@ export function CursorFollower() {
           height: isHovering ? 64 : 42,
           scale: isHovering ? 1.08 : 1,
         }}
-        transition={{ duration: 0.24, ease: [0.76, 0, 0.24, 1] }}
+        transition={{ duration: 0.28, ease: "easeOut" }}
       />
     </>
   );

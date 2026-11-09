@@ -4,6 +4,12 @@ import type { PointerEvent } from "react";
 import { ArrowRight, ArrowUpRight, BarChart3, Check, Code2, Cpu, ShieldCheck } from "lucide-react";
 import { SectionHead, CtaBand } from "@/components/site/Sections";
 import { useMotionPreference } from "@/components/site/MotionPreference";
+import {
+  entranceInitialState,
+  entranceTransition,
+  motionEase,
+  reducedMotionFadeDuration,
+} from "@/lib/motion";
 import { company, services, projects, values, technologies, processSteps } from "@/lib/site-data";
 
 export const Route = createFileRoute("/")({
@@ -38,29 +44,38 @@ const featuredServices = [
   { title: "Cibersegurança", icon: ShieldCheck, bg: "/service-bg-seguranca.jpg" },
 ];
 
-const heroTitleVariants: Variants = {
+const getHeroTitleVariants = (reducedMotion: boolean): Variants => ({
   hidden: {},
-  visible: { transition: { delayChildren: 0.12, staggerChildren: 0.045 } },
-};
+  visible: {
+    transition: {
+      delayChildren: reducedMotion ? 0 : 0.08,
+      staggerChildren: reducedMotion ? 0 : 0.035,
+    },
+  },
+});
 
-const heroWordVariants: Variants = {
-  hidden: { y: 18, opacity: 0.82, filter: "blur(3px)" },
+const getHeroWordVariants = (reducedMotion: boolean): Variants => ({
+  hidden: { y: reducedMotion ? 0 : 12, opacity: 0.84 },
   visible: {
     y: 0,
     opacity: 1,
-    filter: "blur(0px)",
-    transition: { duration: 0.68, ease: [0.76, 0, 0.24, 1] },
+    transition: {
+      duration: reducedMotion ? reducedMotionFadeDuration : 0.54,
+      ease: reducedMotion ? "easeOut" : motionEase.enter,
+    },
   },
-};
+});
 
 function Home() {
   const prefersReducedMotion = useMotionPreference();
+  const titleVariants = getHeroTitleVariants(prefersReducedMotion);
+  const wordVariants = getHeroWordVariants(prefersReducedMotion);
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
-  const smoothX = useSpring(pointerX, { damping: 26, stiffness: 90, mass: 0.45 });
-  const smoothY = useSpring(pointerY, { damping: 26, stiffness: 90, mass: 0.45 });
-  const portraitX = useTransform(smoothX, [-1, 1], [18, -18]);
-  const portraitY = useTransform(smoothY, [-1, 1], [12, -12]);
+  const smoothX = useSpring(pointerX, { damping: 32, stiffness: 180, mass: 0.45 });
+  const smoothY = useSpring(pointerY, { damping: 32, stiffness: 180, mass: 0.45 });
+  const portraitX = useTransform(smoothX, [-1, 1], [12, -12]);
+  const portraitY = useTransform(smoothY, [-1, 1], [8, -8]);
   const portraitRotateX = useTransform(smoothY, [-1, 1], [-3, 3]);
   const portraitRotateY = useTransform(smoothX, [-1, 1], [4, -4]);
   const orbitX = useTransform(smoothX, [-1, 1], [14, -14]);
@@ -204,25 +219,19 @@ function Home() {
             rotateY: portraitRotateY,
             transformPerspective: 950,
           }}
-          initial={prefersReducedMotion ? false : { opacity: 0.88, scale: 1.025 }}
+          initial={
+            prefersReducedMotion ? { opacity: 0.84 } : { opacity: 0.84, scale: 1.025 }
+          }
           animate={{ opacity: 1, scale: 1 }}
-          transition={{
-            duration: prefersReducedMotion ? 0 : 1.05,
-            delay: prefersReducedMotion ? 0 : 0.12,
-            ease: [0.22, 1, 0.36, 1],
-          }}
+          transition={entranceTransition(prefersReducedMotion, 0.82, 0.08)}
         />
 
         <div className="reference-hero-copy">
           <motion.p
             className="reference-eyebrow"
-            initial={prefersReducedMotion ? false : { y: 18, opacity: 0.78, filter: "blur(2px)" }}
-            animate={{ y: 0 }}
-            transition={{
-              duration: prefersReducedMotion ? 0 : 0.72,
-              delay: prefersReducedMotion ? 0 : 0.05,
-              ease: [0.22, 1, 0.36, 1],
-            }}
+            initial={entranceInitialState(prefersReducedMotion, 10)}
+            animate={{ y: 0, opacity: 1 }}
+            transition={entranceTransition(prefersReducedMotion, 0.52, 0.02)}
           >
             <span aria-hidden="true" />
             <span>CACHILUVIA SOLUÇÕES</span>
@@ -231,37 +240,37 @@ function Home() {
             id="hero-title"
             className="reference-hero-title"
             aria-label="Transformamos desafios empresariais em soluções digitais inteligentes."
-            initial={prefersReducedMotion ? false : "hidden"}
+            initial="hidden"
             animate="visible"
-            variants={heroTitleVariants}
+            variants={titleVariants}
           >
             <span className="reference-title-line">
-              <motion.span className="reference-title-word" variants={heroWordVariants}>
+              <motion.span className="reference-title-word" variants={wordVariants}>
                 Transformamos
               </motion.span>{" "}
-              <motion.span className="reference-title-word" variants={heroWordVariants}>
+              <motion.span className="reference-title-word" variants={wordVariants}>
                 desafios
               </motion.span>{" "}
-              <motion.span className="reference-title-word" variants={heroWordVariants}>
+              <motion.span className="reference-title-word" variants={wordVariants}>
                 empresariais
               </motion.span>
             </span>{" "}
             <span className="reference-title-line">
-              <motion.span className="reference-title-word" variants={heroWordVariants}>
+              <motion.span className="reference-title-word" variants={wordVariants}>
                 em
               </motion.span>{" "}
-              <motion.span className="reference-title-word" variants={heroWordVariants}>
+              <motion.span className="reference-title-word" variants={wordVariants}>
                 soluções
               </motion.span>{" "}
               <motion.span
                 className="reference-title-word reference-title-accent"
-                variants={heroWordVariants}
+                variants={wordVariants}
               >
                 digitais
               </motion.span>{" "}
               <motion.span
                 className="reference-title-word reference-title-accent"
-                variants={heroWordVariants}
+                variants={wordVariants}
               >
                 inteligentes.
               </motion.span>
@@ -269,13 +278,9 @@ function Home() {
           </motion.h1>
           <motion.p
             className="reference-hero-description"
-            initial={prefersReducedMotion ? false : { y: 18, opacity: 0.8, filter: "blur(2px)" }}
-            animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
-            transition={{
-              duration: prefersReducedMotion ? 0 : 0.72,
-              delay: prefersReducedMotion ? 0 : 0.45,
-              ease: [0.22, 1, 0.36, 1],
-            }}
+            initial={entranceInitialState(prefersReducedMotion, 10)}
+            animate={{ y: 0, opacity: 1 }}
+            transition={entranceTransition(prefersReducedMotion, 0.54, 0.32)}
           >
             Desenvolvimento de software, automação com IA, consultoria de gestão e cibersegurança —
             tudo numa parceria local, em Angola.
@@ -286,17 +291,18 @@ function Home() {
               className="reference-primary-button focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
               target="_blank"
               rel="noreferrer"
-              initial={prefersReducedMotion ? false : { y: 10 }}
-              animate={{ y: 0 }}
-              transition={{
-                duration: prefersReducedMotion ? 0 : 0.55,
-                delay: prefersReducedMotion ? 0 : 0.3,
-                ease: [0.22, 1, 0.36, 1],
-              }}
+              initial={entranceInitialState(prefersReducedMotion, 8)}
+              animate={{ y: 0, opacity: 1 }}
+              transition={entranceTransition(prefersReducedMotion, 0.48, 0.22)}
               whileHover={
                 prefersReducedMotion
                   ? {}
-                  : { y: -7, scale: 1.045, boxShadow: "0 18px 38px rgb(13 97 220 / 28%)" }
+                  : {
+                      y: -3,
+                      scale: 1.015,
+                      boxShadow: "0 14px 30px rgb(13 97 220 / 24%)",
+                      transition: { type: "spring", stiffness: 260, damping: 24, mass: 0.7 },
+                    }
               }
               whileTap={prefersReducedMotion ? {} : { scale: 0.98 }}
             >

@@ -32,3 +32,7 @@
 - [x] Corrigir a animação acelerada do carrossel no Edge sem criar movimento instantâneo quando o sistema pede movimento reduzido.
 - [x] Permitir ativar as animações neste dispositivo para que a transição entre páginas, o efeito do cursor e as animações do hero também possam ser vistos no Edge.
 - [x] Preservar o comportamento atual nos outros computadores e em dispositivos móveis, incluindo a preferência por movimento reduzido e a ausência do cursor personalizado em ecrãs táteis.
+
+## Fluidez das animações e transições
+- [x] Melhorar as transições entre páginas e o movimento dos componentes, textos e hero para parecerem contínuos e suaves no uso normal, sem exigir uma alteração da preferência do sistema.
+- [x] Evitar filtros de blur e deslocamentos grandes nos textos; manter uma alternativa de fades curtos e sem movimento espacial para quem prefere movimento reduzido.

@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import type { CSSProperties } from "react";
 import type { Project } from "@/lib/site-data";
 import { useMotionPreference } from "@/components/site/MotionPreference";
+import { entranceInitialState, entranceTransition } from "@/lib/motion";
 
 /** Brand colours come from product data, so they are applied as CSS variables. */
 export function brandVars(p: Project): CSSProperties {
@@ -64,21 +65,17 @@ export function ProductCard({
       <motion.div
         className="flex flex-col gap-5"
         style={{ transformPerspective: 1100 }}
-        initial={prefersReducedMotion ? false : { y: 14 }}
-        animate={{ y: 0 }}
-        transition={{
-          duration: prefersReducedMotion ? 0 : 0.62,
-          delay: prefersReducedMotion ? 0 : Math.min(index * 0.07, 0.35),
-          ease: [0.22, 1, 0.36, 1],
-        }}
+        initial={entranceInitialState(prefersReducedMotion, 10)}
+        animate={{ y: 0, opacity: 1 }}
+        transition={entranceTransition(prefersReducedMotion, 0.54, Math.min(index * 0.045, 0.22))}
         whileHover={
           prefersReducedMotion
             ? {}
             : {
-                y: -8,
-                scale: 1.016,
-                rotateX: 1.2,
-                transition: { type: "spring", stiffness: 240, damping: 18 },
+                y: -4,
+                scale: 1.01,
+                rotateX: 0.5,
+                transition: { type: "spring", stiffness: 210, damping: 26, mass: 0.7 },
               }
           }
         whileTap={prefersReducedMotion ? {} : { scale: 0.99 }}

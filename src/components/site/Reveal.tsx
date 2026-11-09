@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import type { HTMLAttributes } from "react";
 import { useMotionPreference } from "@/components/site/MotionPreference";
+import { entranceInitialState, entranceTransition } from "@/lib/motion";
 
 export function Reveal({
   delay = 0,
@@ -16,13 +17,9 @@ export function Reveal({
     <motion.div
       id={id}
       className={className}
-      initial={prefersReducedMotion ? false : { x, y }}
-      animate={{ x: 0, y: 0 }}
-      transition={{
-        duration: prefersReducedMotion ? 0 : 0.65,
-        delay: prefersReducedMotion ? 0 : delay,
-        ease: [0.22, 1, 0.36, 1],
-      }}
+      initial={{ ...entranceInitialState(prefersReducedMotion, y), x: prefersReducedMotion ? 0 : x }}
+      animate={{ x: 0, y: 0, opacity: 1 }}
+      transition={entranceTransition(prefersReducedMotion, 0.56, delay)}
     >
       {children}
     </motion.div>
