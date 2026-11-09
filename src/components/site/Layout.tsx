@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { company } from "@/lib/site-data";
+import { MotionPreferenceControl } from "@/components/site/MotionPreference";
 
 const nav = [
   { to: "/", label: "Início" },
@@ -161,7 +162,7 @@ export function Footer() {
                   <Link
                     key={item.label}
                     to={item.to}
-                    {...(item.hash ? { hash: item.hash } : {})}
+                    {...("hash" in item ? { hash: item.hash } : {})}
                     className={footerLinkClass}
                   >
                     {item.label}
@@ -182,6 +183,7 @@ export function Footer() {
           <span>© 2026 {company.name}</span>
           <span>{company.location}</span>
           <a href={`mailto:${company.email}`} className={footerLinkClass}>Privacidade e contacto</a>
+          <MotionPreferenceControl />
         </div>
       </footer>
       <FloatingWhatsApp />

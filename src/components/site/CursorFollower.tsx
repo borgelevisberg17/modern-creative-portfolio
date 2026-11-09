@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
-import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
+import { motion, useMotionValue, useSpring } from "framer-motion";
+import { useMotionPreference } from "@/components/site/MotionPreference";
 
 const spring = { damping: 28, stiffness: 360, mass: 0.35 };
 
 export function CursorFollower() {
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useMotionPreference();
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
   const ringX = useSpring(pointerX, spring);

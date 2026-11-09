@@ -162,15 +162,6 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
 @layer base {
   section[id] {
     scroll-margin-top: 90px;
@@ -4094,7 +4085,6 @@ img {
   }
   .technology-marquee-track {
     animation: none !important;
-    transform: none !important;
     will-change: auto;
   }
   .technology-marquee-group[aria-hidden="true"] {
@@ -4206,9 +4196,6 @@ img {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .reference-hero-atmosphere {
-    transform: none !important;
-  }
   .reference-hero-title .reference-title-accent {
     animation: none !important;
   }
@@ -4831,4 +4818,64 @@ img {
     justify-content: flex-start;
     padding-right: .8rem;
   }
+}
+
+/* User opt-in restores the full-motion experience when the OS asks for reduced motion. */
+html[data-motion="full"] {
+  scroll-behavior: smooth;
+}
+
+html[data-motion="full"] .cursor-follower-dot,
+html[data-motion="full"] .cursor-follower-ring,
+html[data-motion="full"] .route-transition-curtain,
+html[data-motion="full"] .route-transition-accent {
+  display: block !important;
+}
+
+html[data-motion="full"] .reference-hero-title .reference-title-accent {
+  animation: reference-title-sheen 6.5s ease-in-out infinite !important;
+}
+
+html[data-motion="full"] .technology-marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent);
+}
+
+html[data-motion="full"] .technology-marquee-track {
+  animation: technology-marquee-loop 120s linear infinite !important;
+  will-change: transform;
+}
+
+html[data-motion="full"] .technology-marquee-group[aria-hidden="true"] {
+  display: flex !important;
+}
+
+html[data-motion="full"] .home-projects-track {
+  animation-duration: 92s !important;
+  animation-play-state: running !important;
+}
+
+@media (max-width: 640px) {
+  html[data-motion="full"] .home-projects-track {
+    animation-duration: 72s !important;
+  }
+}
+
+.motion-preference-control {
+  display: inline-flex;
+  align-items: center;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.motion-preference-control:hover,
+.motion-preference-control:focus-visible {
+  color: #3214c8;
 }

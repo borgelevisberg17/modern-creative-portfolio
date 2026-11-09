@@ -1,5 +1,6 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import type { HTMLAttributes } from "react";
+import { useMotionPreference } from "@/components/site/MotionPreference";
 
 export function Reveal({
   delay = 0,
@@ -9,7 +10,7 @@ export function Reveal({
   className,
   id,
 }: HTMLAttributes<HTMLDivElement> & { delay?: number; y?: number; x?: number }) {
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useMotionPreference();
 
   return (
     <motion.div

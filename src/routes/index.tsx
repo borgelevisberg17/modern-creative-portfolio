@@ -1,8 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
+import { motion, useMotionValue, useSpring, useTransform, type Variants } from "framer-motion";
 import type { PointerEvent } from "react";
 import { ArrowRight, ArrowUpRight, BarChart3, Check, Code2, Cpu, ShieldCheck } from "lucide-react";
 import { SectionHead, CtaBand } from "@/components/site/Sections";
+import { useMotionPreference } from "@/components/site/MotionPreference";
 import { company, services, projects, values, technologies, processSteps } from "@/lib/site-data";
 
 export const Route = createFileRoute("/")({
@@ -37,12 +38,12 @@ const featuredServices = [
   { title: "Cibersegurança", icon: ShieldCheck, bg: "/service-bg-seguranca.jpg" },
 ];
 
-const heroTitleVariants = {
+const heroTitleVariants: Variants = {
   hidden: {},
   visible: { transition: { delayChildren: 0.12, staggerChildren: 0.045 } },
 };
 
-const heroWordVariants = {
+const heroWordVariants: Variants = {
   hidden: { y: 18, opacity: 0.82, filter: "blur(3px)" },
   visible: {
     y: 0,
@@ -53,7 +54,7 @@ const heroWordVariants = {
 };
 
 function Home() {
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useMotionPreference();
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
   const smoothX = useSpring(pointerX, { damping: 26, stiffness: 90, mass: 0.45 });
@@ -92,7 +93,7 @@ function Home() {
           aria-hidden="true"
           className="reference-hero-atmosphere"
           style={{ x: orbitX, y: orbitY }}
-          animate={prefersReducedMotion ? undefined : { rotate: 360, scale: [0.97, 1.035, 0.97] }}
+          animate={prefersReducedMotion ? {} : { rotate: 360, scale: [0.97, 1.035, 0.97] }}
           transition={{
             rotate: { duration: 48, repeat: Infinity, ease: "linear" },
             scale: { duration: 9, repeat: Infinity, ease: "easeInOut" },
@@ -109,19 +110,19 @@ function Home() {
             <motion.path
               d="M347 28H191l-45 45v72l44 44h83v79l-39 39H88l-43-43V164l44-44h75"
               initial={prefersReducedMotion ? false : { pathLength: 0 }}
-              animate={prefersReducedMotion ? undefined : { pathLength: 1 }}
+              animate={prefersReducedMotion ? {} : { pathLength: 1 }}
               transition={{ duration: 1.25, ease: "easeInOut" }}
             />
             <motion.path
               d="M358 93h-43l-37-37h-43M359 244h-42l-25 25M44 213v56l37 38M87 165h79l20 20"
               initial={prefersReducedMotion ? false : { pathLength: 0 }}
-              animate={prefersReducedMotion ? undefined : { pathLength: 1 }}
+              animate={prefersReducedMotion ? {} : { pathLength: 1 }}
               transition={{ duration: 1.05, delay: 0.22, ease: "easeInOut" }}
             />
             <motion.path
               d="M347 344h-65l-29-29M341 1v37l18 18M111 95h38l25 25"
               initial={prefersReducedMotion ? false : { pathLength: 0 }}
-              animate={prefersReducedMotion ? undefined : { pathLength: 1 }}
+              animate={prefersReducedMotion ? {} : { pathLength: 1 }}
               transition={{ duration: 0.9, delay: 0.36, ease: "easeInOut" }}
             />
           </g>
@@ -132,7 +133,7 @@ function Home() {
               r="10"
               initial={prefersReducedMotion ? false : { scale: 0.35, opacity: 0.5 }}
               animate={
-                prefersReducedMotion ? undefined : { scale: [1, 1.45, 1], opacity: [1, 0.55, 1] }
+                prefersReducedMotion ? {} : { scale: [1, 1.45, 1], opacity: [1, 0.55, 1] }
               }
               transition={{ delay: 0.3, duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
             />
@@ -142,7 +143,7 @@ function Home() {
               r="10"
               initial={prefersReducedMotion ? false : { scale: 0.35, opacity: 0.5 }}
               animate={
-                prefersReducedMotion ? undefined : { scale: [1, 1.45, 1], opacity: [1, 0.55, 1] }
+                prefersReducedMotion ? {} : { scale: [1, 1.45, 1], opacity: [1, 0.55, 1] }
               }
               transition={{ delay: 0.65, duration: 3.1, repeat: Infinity, ease: "easeInOut" }}
             />
@@ -152,7 +153,7 @@ function Home() {
               r="10"
               initial={prefersReducedMotion ? false : { scale: 0.35, opacity: 0.5 }}
               animate={
-                prefersReducedMotion ? undefined : { scale: [1, 1.45, 1], opacity: [1, 0.55, 1] }
+                prefersReducedMotion ? {} : { scale: [1, 1.45, 1], opacity: [1, 0.55, 1] }
               }
               transition={{ delay: 0.95, duration: 3.4, repeat: Infinity, ease: "easeInOut" }}
             />
@@ -162,7 +163,7 @@ function Home() {
               r="10"
               initial={prefersReducedMotion ? false : { scale: 0.35, opacity: 0.5 }}
               animate={
-                prefersReducedMotion ? undefined : { scale: [1, 1.45, 1], opacity: [1, 0.55, 1] }
+                prefersReducedMotion ? {} : { scale: [1, 1.45, 1], opacity: [1, 0.55, 1] }
               }
               transition={{ delay: 1.25, duration: 3.7, repeat: Infinity, ease: "easeInOut" }}
             />
@@ -172,7 +173,7 @@ function Home() {
               r="10"
               initial={prefersReducedMotion ? false : { scale: 0.35, opacity: 0.5 }}
               animate={
-                prefersReducedMotion ? undefined : { scale: [1, 1.45, 1], opacity: [1, 0.55, 1] }
+                prefersReducedMotion ? {} : { scale: [1, 1.45, 1], opacity: [1, 0.55, 1] }
               }
               transition={{ delay: 1.55, duration: 4, repeat: Infinity, ease: "easeInOut" }}
             />
@@ -182,7 +183,7 @@ function Home() {
               r="10"
               initial={prefersReducedMotion ? false : { scale: 0.35, opacity: 0.5 }}
               animate={
-                prefersReducedMotion ? undefined : { scale: [1, 1.45, 1], opacity: [1, 0.55, 1] }
+                prefersReducedMotion ? {} : { scale: [1, 1.45, 1], opacity: [1, 0.55, 1] }
               }
               transition={{ delay: 1.85, duration: 4.3, repeat: Infinity, ease: "easeInOut" }}
             />
@@ -294,10 +295,10 @@ function Home() {
               }}
               whileHover={
                 prefersReducedMotion
-                  ? undefined
+                  ? {}
                   : { y: -7, scale: 1.045, boxShadow: "0 18px 38px rgb(13 97 220 / 28%)" }
               }
-              whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
+              whileTap={prefersReducedMotion ? {} : { scale: 0.98 }}
             >
               Marcar Reunião <ArrowRight aria-hidden="true" />
             </motion.a>

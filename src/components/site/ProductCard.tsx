@@ -1,8 +1,9 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import type { CSSProperties } from "react";
 import type { Project } from "@/lib/site-data";
+import { useMotionPreference } from "@/components/site/MotionPreference";
 
 /** Brand colours come from product data, so they are applied as CSS variables. */
 export function brandVars(p: Project): CSSProperties {
@@ -51,7 +52,7 @@ export function ProductCard({
   large?: boolean;
   index?: number;
 }) {
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useMotionPreference();
 
   return (
     <Link
@@ -72,15 +73,15 @@ export function ProductCard({
         }}
         whileHover={
           prefersReducedMotion
-            ? undefined
+            ? {}
             : {
                 y: -8,
                 scale: 1.016,
                 rotateX: 1.2,
                 transition: { type: "spring", stiffness: 240, damping: 18 },
               }
-        }
-        whileTap={prefersReducedMotion ? undefined : { scale: 0.99 }}
+          }
+        whileTap={prefersReducedMotion ? {} : { scale: 0.99 }}
       >
         <div className="work-card-stage">
           <div className="work-card-brand">

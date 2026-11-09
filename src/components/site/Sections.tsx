@@ -1,7 +1,8 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { company } from "@/lib/site-data";
+import { useMotionPreference } from "@/components/site/MotionPreference";
 
 export function PageHeader({
   eyebrow,
@@ -12,7 +13,7 @@ export function PageHeader({
   title: string;
   desc?: string;
 }) {
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useMotionPreference();
 
   return (
     <section className="page-header-section">
@@ -46,7 +47,7 @@ export function SectionHead({
   desc?: string;
   link?: { to: "/servicos" | "/portfolio" | "/sobre" | "/contacto"; label: string };
 }) {
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useMotionPreference();
 
   return (
     <motion.div
@@ -77,7 +78,7 @@ export function CtaBand({
 }: {
   title?: string;
 }) {
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = useMotionPreference();
 
   return (
     <section className="cta-band">
@@ -95,8 +96,8 @@ export function CtaBand({
           target="_blank"
           rel="noreferrer"
           className="cta-band-button focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-          whileHover={prefersReducedMotion ? undefined : { x: 4 }}
-          whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
+          whileHover={prefersReducedMotion ? {} : { x: 4 }}
+          whileTap={prefersReducedMotion ? {} : { scale: 0.98 }}
           transition={{ duration: 0.2, ease: "easeOut" }}
         >
           Marcar Reunião <ArrowUpRight aria-hidden="true" className="h-4 w-4" />

@@ -27,3 +27,8 @@
 
 - [x] Preservar as páginas, rotas, componentes e estrutura existentes que não precisem ser alterados para a nova página inicial.
 - [x] Usar a mesma imagem que o usuário enviou como referência visual da página inicial.
+
+## Movimento consistente no Edge
+- [x] Corrigir a animação acelerada do carrossel no Edge sem criar movimento instantâneo quando o sistema pede movimento reduzido.
+- [x] Permitir ativar as animações neste dispositivo para que a transição entre páginas, o efeito do cursor e as animações do hero também possam ser vistos no Edge.
+- [x] Preservar o comportamento atual nos outros computadores e em dispositivos móveis, incluindo a preferência por movimento reduzido e a ausência do cursor personalizado em ecrãs táteis.

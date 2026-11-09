@@ -10,10 +10,11 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 
 import { Header, Footer } from "@/components/site/Layout";
 import { CursorFollower } from "@/components/site/CursorFollower";
+import { MotionPreferenceProvider, useMotionPreference } from "@/components/site/MotionPreference";
 import { Toaster } from "sonner";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -189,12 +190,20 @@ function useContentProtection() {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  return (
+    <QueryClientProvider client={queryClient}>
+      <MotionPreferenceProvider>
+        <RootContent />
+      </MotionPreferenceProvider>
+    </QueryClientProvider>
+  );
+}
+
+function RootContent() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
-  const prefersReducedMotion = useReducedMotion();
-  // Framer Motion resolves this hook only after hydration. Remounting the route
-  // once the value is known prevents SSR initial styles from remaining frozen.
-  const motionPreference =
-    prefersReducedMotion === null ? "pending" : prefersReducedMotion ? "reduced" : "full";
+  const prefersReducedMotion = useMotionPreference();
+  // Remount after the saved/system preference resolves to avoid stale SSR motion styles.
+  const motionPreference = prefersReducedMotion ? "reduced" : "full";
   const [isHydrated, setIsHydrated] = useState(false);
   const mainRef = useRef<HTMLElement>(null);
   const previousPathname = useRef(pathname);
@@ -213,7 +222,7 @@ function RootComponent() {
   }, [pathname]);
 
   return (
-    <QueryClientProvider client={queryClient}>
+    <>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <CursorFollower />
       <Header />
@@ -261,6 +270,6 @@ function RootComponent() {
           />
         </>
       )}
-    </QueryClientProvider>
+    </>
   );
 }
