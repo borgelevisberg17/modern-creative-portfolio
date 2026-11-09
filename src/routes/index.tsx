@@ -363,6 +363,15 @@ function Home() {
               ))}
             </div>
           </div>
+          <div className="home-projects-dots" aria-label="Projetos apresentados no carrossel">
+            {projects.slice(0, 5).map((project, index) => (
+              <span
+                key={project.slug}
+                className={`home-project-dot${index === 0 ? " is-active" : ""}`}
+                aria-label={project.name}
+              />
+            ))}
+          </div>
           <Link to="/portfolio" className="home-projects-link">
             Ver todos os projetos <ArrowUpRight aria-hidden="true" />
           </Link>
