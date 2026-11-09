@@ -118,7 +118,7 @@ export function Footer() {
   const footerCompanyLinks = [
     { label: "Sobre nós", to: "/sobre" },
     { label: "Valores", to: "/sobre", hash: "valores" },
-    { label: "Carreiras", to: "/contacto" },
+    { label: "Preços", to: "/precos" },
     { label: "Contacto", to: "/contacto" },
   ] as const;
 
@@ -135,16 +135,16 @@ export function Footer() {
               </p>
               <div className="site-footer-socials" aria-label="Contactos rápidos">
                 <a href="https://www.linkedin.com/company/cachiluvia" target="_blank" rel="noreferrer" aria-label="LinkedIn">
-                  <span aria-hidden="true">in</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 8.25A1.75 1.75 0 1 0 6.5 4.75a1.75 1.75 0 0 0 0 3.5ZM5 9.75h3v9.5H5v-9.5Zm4.75 0h2.88v1.3h.04c.4-.75 1.38-1.55 2.84-1.55 3.04 0 3.6 2 3.6 4.61v5.14h-3v-4.56c0-1.09-.02-2.49-1.52-2.49s-1.76 1.19-1.76 2.41v4.64h-3v-9.5Z" /></svg>
                 </a>
                 <a href="https://www.facebook.com/cachiluvia" target="_blank" rel="noreferrer" aria-label="Facebook">
-                  <span aria-hidden="true">f</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.87.24-1.46 1.5-1.46h1.7V3.96c-.3-.04-1.33-.13-2.53-.13-2.5 0-4.22 1.53-4.22 4.35V10H7.1v3h2.85v8h3.55Z" /></svg>
                 </a>
                 <a href="https://www.instagram.com/cachiluvia" target="_blank" rel="noreferrer" aria-label="Instagram">
-                  <span aria-hidden="true">◎</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" fill="none" stroke="currentColor" strokeWidth="2" /><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" strokeWidth="2" /><circle cx="17.4" cy="6.7" r="1" /></svg>
                 </a>
                 <a href={company.whatsappHref} target="_blank" rel="noreferrer" aria-label="WhatsApp">
-                  <span aria-hidden="true">↗</span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z" /><path d="M12.05 21.79h-.01a9.88 9.88 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26C2.16 6.45 6.6 2.02 12.05 2.02a9.83 9.83 0 0 1 6.99 2.9 9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88Zm0-21.79C5.5 0 0.16 5.34.16 11.89c0 2.1.55 4.15 1.58 5.95L.05 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.89A11.82 11.82 0 0 0 20.46 3.5 11.82 11.82 0 0 0 12.05 0Z" /></svg>
                 </a>
               </div>
             </div>

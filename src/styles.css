@@ -4768,3 +4768,67 @@ img {
   .home-project-dot:nth-child(4) { animation-delay: -43.2s; }
   .home-project-dot:nth-child(5) { animation-delay: -57.6s; }
 }
+
+
+/* Reference-style framing: one front-facing active card, angled neighbors at the edges. */
+.home-projects-carousel {
+  padding-inline: 0;
+}
+
+.home-projects-track {
+  width: 200vw;
+}
+
+.home-projects-group {
+  width: 100vw;
+  box-sizing: border-box;
+  justify-content: center;
+  padding-right: 0;
+}
+
+.home-project-slide,
+.home-project-slide:nth-child(even) {
+  transform: perspective(1000px) rotateY(18deg) scale(.84);
+  opacity: .72;
+}
+
+.home-project-slide:nth-child(even) {
+  transform: perspective(1000px) rotateY(-18deg) scale(.84);
+}
+
+.home-project-slide-3 {
+  transform: perspective(1000px) rotateY(0deg) scale(1.08);
+  opacity: 1;
+  z-index: 2;
+}
+
+.home-project-slide-3:hover,
+.home-project-slide:hover {
+  transform: perspective(1000px) rotateY(0deg) scale(1.1) translateY(-5px);
+}
+
+.site-footer-reference .site-footer-socials a svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  fill: currentColor;
+}
+
+.site-footer-reference .site-footer-socials a[aria-label="Instagram"] svg {
+  fill: none;
+}
+
+.site-footer-reference .site-footer-socials a[aria-label="Instagram"] svg circle:last-child {
+  fill: currentColor;
+}
+
+@media (max-width: 760px) {
+  .home-projects-track {
+    width: max-content;
+  }
+
+  .home-projects-group {
+    width: max-content;
+    justify-content: flex-start;
+    padding-right: .8rem;
+  }
+}
