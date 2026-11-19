@@ -4976,7 +4976,6 @@ html[data-motion="full"] .home-projects-track {
 @media(prefers-reduced-motion:reduce) { .review-scroll-link,.review-rating button,.review-submit,.review-bottom-cta>a { transition:none; } }
 
 /* Full-viewport customer review experience */
-html:has(
 html:has(.review-experience),body:has(.review-experience){width:100%;height:100%;overflow:hidden!important}
 body:has(.review-experience){margin:0}
 #main-content.review-route-main{width:100%;height:100dvh;min-height:0;overflow:hidden;outline:0}
