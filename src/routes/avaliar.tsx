@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "framer-motion";
 import { useMemo, useState, type FormEvent } from "react";
 import { ArrowLeft, ArrowRight, Check, Heart, Send, Star } from "lucide-react";
+import { company } from "@/lib/site-data";
 
 export const Route = createFileRoute("/avaliar")({
   head: () => ({ meta: [
@@ -46,7 +47,7 @@ function ReviewPage() {
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const subject = encodeURIComponent("Avaliação (" + rating + "/5) — " + name);
-    window.location.href = "mailto:suporte@cachiluvia.com?subject=" + subject + "&body=" + encodeURIComponent(mailBody);
+    window.location.href = "mailto:" + company.email + "?subject=" + subject + "&body=" + encodeURIComponent(mailBody);
     setDone(true);
   }
 
@@ -98,14 +99,14 @@ function ReviewPage() {
             <label className="review-comment-field">Conte-nos um pouco da sua experiência<textarea required minLength={12} maxLength={600} rows={3} value={comment} onChange={e=>setComment(e.target.value)} placeholder="O que mais valorizou? O que poderíamos ter feito melhor?"/></label>
             <div className="review-form-bottom"><label className="review-publish-consent"><input type="checkbox" checked={allowPublish} onChange={e=>setAllowPublish(e.target.checked)}/><span>Autorizo a publicação do meu testemunho com o meu nome.</span></label><span className="review-counter">{comment.length}/600</span></div>
             <button className="review-send" type="submit" disabled={!rating}>Enviar avaliação <Send size={16}/></button>
-            <p className="review-form-privacy">A sua avaliação é recebida de forma privada. A publicação do testemunho depende da sua autorização.</p>
+            <p className="review-form-privacy">A avaliação será enviada por email. A publicação do testemunho só acontece com a sua autorização.</p>
           </motion.form> : <motion.div key="thanks" className="review-thanks-card" initial={{opacity:0, y:22, scale:.94}} animate={{opacity:1,y:0,scale:1}} transition={{duration:.55}}>
             <motion.div className="review-success-icon" initial={{scale:0,rotate:-25}} animate={{scale:1,rotate:0}} transition={{type:"spring",stiffness:180,damping:12,delay:.15}}><Check size={34}/></motion.div>
             <span className="review-overline">OBRIGADO POR PARTILHAR A SUA OPINIÃO</span>
             <div className="review-thanks-stars">{[1,2,3,4,5].map(n=><Star key={n} size={22} fill={n<=rating?"currentColor":"none"}/>)}</div>
             <h2>{selected.title}</h2><p>{selected.message}</p><strong>{selected.action}</strong>
             <div className="review-thanks-rule"/>
-            <small>{name ? "Obrigado, "+name+"." : "Obrigado por dedicar o seu tempo à Cachiluvia."} A sua voz tem valor. Confirme o envio no seu aplicativo de email.</small>
+            <small>{name ? "Obrigado, "+name+"." : "Obrigado por dedicar o seu tempo à Cachiluvia."} A avaliação foi preparada no seu aplicativo de email. Reveja os dados e confirme o envio para concluir.</small>
             <Link to="/" className="review-thanks-back">Voltar ao site <ArrowRight size={16}/></Link>
           </motion.div>}
         </AnimatePresence>
