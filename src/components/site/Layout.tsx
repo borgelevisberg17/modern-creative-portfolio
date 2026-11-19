@@ -10,6 +10,7 @@ const nav = [
   { to: "/servicos", label: "Serviços" },
   { to: "/processo", label: "Processo" },
   { to: "/portfolio", label: "Projetos" },
+  { to: "/avaliar", label: "Avalie-nos" },
   { to: "/contacto", label: "Contacto" },
 ] as const;
 
