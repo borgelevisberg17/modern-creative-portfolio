@@ -56,14 +56,21 @@ function ReviewPage() {
 
   return (
     <main className="review-experience">
-      <div className="review-atmosphere" aria-hidden="true" />
-      <div className="review-orb review-orb-one" aria-hidden="true" />
-      <div className="review-orb review-orb-two" aria-hidden="true" />
       <header className="review-topbar">
         <Link to="/" className="review-back"><ArrowLeft size={16} /> <span>Voltar ao site</span></Link>
         <span className="review-brand-mark">CACHILUVIA <i>·</i> A SUA VOZ IMPORTA</span>
       </header>
 
+
+
+      <section className="review-stage">
+        <div className="review-left-panel">
+        <motion.div className="review-pitch" initial={{ opacity:0, y:18 }} animate={{ opacity:1,y:0 }} transition={{duration:.6}}>
+          <span className="review-overline"><Heart size={14}/> UMA EXPERIÊNCIA QUE MERECE SER PARTILHADA</span>
+          <h1>O que construímos juntos <em>merece a sua opinião.</em></h1>
+          <p>A sua experiência pode inspirar o próximo projecto — e ajudar-nos a ser ainda melhores. Conte-nos, com sinceridade, como foi trabalhar connosco.</p>
+          <div className="review-pitch-foot"><span className="review-pitch-stars">★★★★★</span><span>A sua opinião faz a diferença.</span></div>
+        </motion.div>
       <div className="review-marquees" aria-hidden="true">
         {columns.map((items, column) => <div className={"review-marquee-column " + (column === 1 ? "reverse" : "")} key={column}>
           <div className="review-marquee-track">
@@ -75,14 +82,7 @@ function ReviewPage() {
           </div>
         </div>)}
       </div>
-
-      <section className="review-stage">
-        <motion.div className="review-pitch" initial={{ opacity:0, y:18 }} animate={{ opacity:1,y:0 }} transition={{duration:.6}}>
-          <span className="review-overline"><Heart size={14}/> UMA EXPERIÊNCIA QUE MERECE SER PARTILHADA</span>
-          <h1>O que construímos juntos <em>merece a sua opinião.</em></h1>
-          <p>A sua experiência pode inspirar o próximo projecto — e ajudar-nos a ser ainda melhores. Conte-nos, com sinceridade, como foi trabalhar connosco.</p>
-          <div className="review-pitch-foot"><span className="review-pitch-stars">★★★★★</span><span>A sua opinião faz a diferença.</span></div>
-        </motion.div>
+        </div>
 
         <AnimatePresence mode="wait">
           {!done ? <motion.form key="form" className="review-glass-form" onSubmit={submit} initial={{opacity:0, y:24, scale:.98}} animate={{opacity:1,y:0,scale:1}} exit={{opacity:0,y:-12,scale:.98}} transition={{duration:.35}}>
