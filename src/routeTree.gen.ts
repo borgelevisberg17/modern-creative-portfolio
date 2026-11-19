@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ContactoRouteImport } from './routes/contacto'
 import { Route as PrecosRouteImport } from './routes/precos'
+import { Route as AvaliarRouteImport } from './routes/avaliar'
 import { Route as SobreRouteImport } from './routes/sobre'
 import { Route as PortfolioIndexRouteImport } from './routes/portfolio.index'
 import { Route as PortfolioSlugRouteImport } from './routes/portfolio.$slug'
@@ -33,6 +34,11 @@ const ContactoRoute = ContactoRouteImport.update({
 const PrecosRoute = PrecosRouteImport.update({
   id: '/precos',
   path: '/precos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AvaliarRoute = AvaliarRouteImport.update({
+  id: '/avaliar',
+  path: '/avaliar',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SobreRoute = SobreRouteImport.update({
@@ -75,6 +81,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/contacto': typeof ContactoRoute
   '/precos': typeof PrecosRoute
+  '/avaliar': typeof AvaliarRoute
   '/sobre': typeof SobreRoute
   '/portfolio/$slug': typeof PortfolioSlugRoute
   '/processo/$id': typeof ProcessoIdRoute
@@ -87,6 +94,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/contacto': typeof ContactoRoute
   '/precos': typeof PrecosRoute
+  '/avaliar': typeof AvaliarRoute
   '/sobre': typeof SobreRoute
   '/portfolio/$slug': typeof PortfolioSlugRoute
   '/processo/$id': typeof ProcessoIdRoute
@@ -100,6 +108,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/contacto': typeof ContactoRoute
   '/precos': typeof PrecosRoute
+  '/avaliar': typeof AvaliarRoute
   '/sobre': typeof SobreRoute
   '/portfolio/$slug': typeof PortfolioSlugRoute
   '/processo/$id': typeof ProcessoIdRoute
@@ -114,6 +123,9 @@ export interface FileRouteTypes {
     | '/'
     | '/contacto'
     | '/precos'
+    | '/avaliar'
+    | '/avaliar'
+    | '/avaliar'
     | '/sobre'
     | '/portfolio/$slug'
     | '/processo/$id'
@@ -151,6 +163,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ContactoRoute: typeof ContactoRoute
   PrecosRoute: typeof PrecosRoute
+  AvaliarRoute: typeof AvaliarRoute
   SobreRoute: typeof SobreRoute
   PortfolioSlugRoute: typeof PortfolioSlugRoute
   ProcessoIdRoute: typeof ProcessoIdRoute
@@ -181,6 +194,13 @@ declare module '@tanstack/react-router' {
       path: '/precos'
       fullPath: '/precos'
       preLoaderRoute: typeof PrecosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/avaliar': {
+      id: '/avaliar'
+      path: '/avaliar'
+      fullPath: '/avaliar'
+      preLoaderRoute: typeof AvaliarRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sobre': {
@@ -239,6 +259,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ContactoRoute: ContactoRoute,
   PrecosRoute: PrecosRoute,
+  AvaliarRoute: AvaliarRoute,
   SobreRoute: SobreRoute,
   PortfolioSlugRoute: PortfolioSlugRoute,
   ProcessoIdRoute: ProcessoIdRoute,
