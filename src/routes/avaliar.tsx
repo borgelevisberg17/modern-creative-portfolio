@@ -101,11 +101,11 @@ function ReviewPage() {
             <p className="review-form-privacy">A sua avaliação é recebida de forma privada. A publicação do testemunho depende da sua autorização.</p>
           </motion.form> : <motion.div key="thanks" className="review-thanks-card" initial={{opacity:0, y:22, scale:.94}} animate={{opacity:1,y:0,scale:1}} transition={{duration:.55}}>
             <motion.div className="review-success-icon" initial={{scale:0,rotate:-25}} animate={{scale:1,rotate:0}} transition={{type:"spring",stiffness:180,damping:12,delay:.15}}><Check size={34}/></motion.div>
-            <span className="review-overline">AVALIAÇÃO REGISTADA NESTA EXPERIÊNCIA</span>
+            <span className="review-overline">OBRIGADO POR PARTILHAR A SUA OPINIÃO</span>
             <div className="review-thanks-stars">{[1,2,3,4,5].map(n=><Star key={n} size={22} fill={n<=rating?"currentColor":"none"}/>)}</div>
             <h2>{selected.title}</h2><p>{selected.message}</p><strong>{selected.action}</strong>
             <div className="review-thanks-rule"/>
-            <small>{name ? "Obrigado, "+name+"." : "Obrigado por dedicar o seu tempo à Cachiluvia."} A sua voz tem valor.</small>
+            <small>{name ? "Obrigado, "+name+"." : "Obrigado por dedicar o seu tempo à Cachiluvia."} A sua voz tem valor. Confirme o envio no seu aplicativo de email.</small>
             <Link to="/" className="review-thanks-back">Voltar ao site <ArrowRight size={16}/></Link>
           </motion.div>}
         </AnimatePresence>
