@@ -1,127 +1,117 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { motion } from "framer-motion";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { AnimatePresence, motion } from "framer-motion";
 import { useMemo, useState, type FormEvent } from "react";
-import { ArrowRight, CheckCircle2, Heart, MessageSquareQuote, ShieldCheck, Sparkles, Star } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Heart, Send, Star } from "lucide-react";
 
 export const Route = createFileRoute("/avaliar")({
-  head: () => ({
-    meta: [
-      { title: "Partilhe a sua experiência — Cachiluvia Soluções" },
-      { name: "description", content: "A sua opinião ajuda-nos a evoluir. Avalie os nossos serviços e partilhe a sua experiência com a Cachiluvia Soluções." },
-      { property: "og:title", content: "A sua experiência importa — Cachiluvia Soluções" },
-      { property: "og:description", content: "Conte-nos como foi trabalhar connosco." },
-    ],
-  }),
+  head: () => ({ meta: [
+    { title: "A sua opinião importa — Cachiluvia Soluções" },
+    { name: "description", content: "Avalie a sua experiência com a Cachiluvia Soluções." },
+  ] }),
   component: ReviewPage,
 });
 
-const examples = [
-  { quote: "A equipa compreendeu exactamente o que precisávamos e transformou a ideia numa solução prática. Comunicação excelente do início ao fim.", name: "Cliente de tecnologia", role: "Desenvolvimento de software", initials: "CT", tone: "blue" },
-  { quote: "Profissionalismo, atenção aos detalhes e acompanhamento próximo. Sentimos que tínhamos um parceiro comprometido com os nossos resultados.", name: "Parceiro empresarial", role: "Consultoria e gestão", initials: "PE", tone: "violet" },
-  { quote: "Uma experiência muito positiva. O processo foi simples, transparente e o resultado superou as nossas expectativas.", name: "Cliente de serviços", role: "Soluções digitais", initials: "CS", tone: "teal" },
+const samples = [
+  { text: "A equipa ouviu as nossas necessidades e entregou uma solução que fez a diferença.", name: "Cliente de tecnologia", service: "Soluções digitais", initials: "CT", stars: 5 },
+  { text: "Acompanhamento próximo, comunicação clara e muito profissionalismo.", name: "Parceiro empresarial", service: "Consultoria", initials: "PE", stars: 5 },
+  { text: "O processo foi simples e o resultado correspondeu ao que procurávamos.", name: "Cliente de serviços", service: "Gestão e serviços", initials: "CS", stars: 4 },
+  { text: "Uma equipa disponível para encontrar soluções e melhorar continuamente.", name: "Cliente de formação", service: "Academia", initials: "CF", stars: 5 },
+  { text: "Gostei da atenção aos detalhes e da forma como a equipa acompanhou o projecto.", name: "Cliente independente", service: "Desenvolvimento", initials: "CI", stars: 4 },
+  { text: "Uma experiência positiva, com espaço para crescer e fazer ainda melhor.", name: "Parceiro local", service: "Assistência técnica", initials: "PL", stars: 4 },
 ];
+const ratingCopy = {
+  1: { title: "Obrigado pela sua honestidade.", message: "Lamentamos que a experiência não tenha correspondido às suas expectativas. O seu feedback é importante para percebermos o que falhou e corrigirmos o que estiver ao nosso alcance.", action: "Vamos ouvir, aprender e melhorar." },
+  2: { title: "Obrigado por nos alertar.", message: "Percebemos que ainda há pontos importantes a melhorar. Agradecemos por nos dar a oportunidade de compreender melhor a sua experiência.", action: "O seu comentário ajuda-nos a dar o próximo passo." },
+  3: { title: "Obrigado por nos ajudar a evoluir.", message: "Ficamos felizes por alguns aspectos terem correspondido, e queremos trabalhar naquilo que poderia ter sido melhor.", action: "Vamos transformar este feedback em melhorias." },
+  4: { title: "É muito bom saber disso!", message: "Agradecemos por confiar na nossa equipa e por partilhar uma experiência positiva. Vamos continuar a elevar a qualidade do nosso trabalho.", action: "Obrigado por fazer parte do nosso percurso." },
+  5: { title: "Que alegria receber a sua avaliação!", message: "Saber que superámos as suas expectativas é uma enorme motivação para toda a equipa. Obrigado por confiar na Cachiluvia e por partilhar a sua experiência.", action: "A sua confiança inspira-nos a ir ainda mais longe." },
+} as const;
 
 function ReviewPage() {
-  const [rating, setRating] = useState(5);
-  const [hoverRating, setHoverRating] = useState(0);
+  const [rating, setRating] = useState(0);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [service, setService] = useState("");
-  const [role, setRole] = useState("");
-  const [testimonial, setTestimonial] = useState("");
-  const [permission, setPermission] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
-  const previewName = name.trim() || "O seu nome";
-  const previewText = testimonial.trim() || "A sua experiência vai aparecer aqui. Conte-nos o que mais valorizou no nosso trabalho…";
+  const [comment, setComment] = useState("");
+  const [allowPublish, setAllowPublish] = useState(false);
+  const [done, setDone] = useState(false);
+  const [showExamples, setShowExamples] = useState(false);
   const mailBody = useMemo(() => [
-    "NOVA AVALIAÇÃO — CACHILUVIA SOLUÇÕES",
-    "", "Nome: " + name, "Email: " + email, "Função/Empresa: " + role,
-    "Serviço: " + service, "Classificação: " + rating + "/5",
-    "Autorização para publicação: " + (permission ? "Sim" : "Não"),
-    "", "Testemunho:", testimonial,
-  ].join("\n"), [name, email, role, service, rating, permission, testimonial]);
+    "NOVA AVALIAÇÃO — CACHILUVIA SOLUÇÕES", "", "Nome: " + name,
+    "Email: " + email, "Serviço: " + service, "Classificação: " + rating + "/5",
+    "Autorização para publicação: " + (allowPublish ? "Sim" : "Não"),
+    "", "Testemunho:", comment,
+  ].join("\n"), [name, email, service, rating, allowPublish, comment]);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const subject = encodeURIComponent("Avaliação de serviço — " + (name.trim() || "Cliente"));
+    const subject = encodeURIComponent("Avaliação (" + rating + "/5) — " + name);
     window.location.href = "mailto:suporte@cachiluvia.com?subject=" + subject + "&body=" + encodeURIComponent(mailBody);
-    setSubmitted(true);
+    setDone(true);
   }
 
+  const columns = [samples, [...samples].reverse()];
+  const selected = rating ? ratingCopy[rating as keyof typeof ratingCopy] : ratingCopy[5];
+
   return (
-    <div className="review-page">
-      <section className="review-hero">
-        <div className="review-hero-image" aria-hidden="true" />
-        <div className="review-hero-shade" aria-hidden="true" />
-        <div className="review-hero-content">
-          <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .65 }}>
-            <span className="review-eyebrow"><Heart size={14} /> A sua opinião faz a diferença</span>
-            <h1>A sua experiência<br /><span>merece ser ouvida.</span></h1>
-            <p>Cada projecto deixa uma história. Partilhe a sua e ajude outras pessoas a descobrir o que podemos construir juntos.</p>
-            <a className="review-scroll-link" href="#deixar-avaliacao">Partilhar a minha experiência <ArrowRight size={17} /></a>
-          </motion.div>
-          <div className="review-hero-note">
-            <div className="review-note-stars"><Star /><Star /><Star /><Star /><Star /></div>
-            <strong>Uma opinião sincera vale muito.</strong>
-            <span>Leva apenas alguns minutos.</span>
+    <main className="review-experience">
+      <div className="review-atmosphere" aria-hidden="true" />
+      <div className="review-orb review-orb-one" aria-hidden="true" />
+      <div className="review-orb review-orb-two" aria-hidden="true" />
+      <header className="review-topbar">
+        <Link to="/" className="review-back"><ArrowLeft size={16} /> <span>Voltar ao site</span></Link>
+        <span className="review-brand-mark">CACHILUVIA <i>·</i> A SUA VOZ IMPORTA</span>
+      </header>
+
+      <div className="review-marquees" aria-hidden="true">
+        {columns.map((items, column) => <div className={"review-marquee-column " + (column === 1 ? "reverse" : "")} key={column}>
+          <div className="review-marquee-track">
+            {[0,1,2,3].map(copy => <div className="review-marquee-set" key={copy}>{items.map((item,index) => <article className="review-floating-card" key={item.initials + index}>
+              <div className="review-floating-stars">{Array.from({length:5},(_,i)=><span key={i}>{i < item.stars ? "★" : "☆"}</span>)}</div>
+              <p>“{item.text}”</p>
+              <div className="review-floating-person"><span>{item.initials}</span><div><strong>{item.name}</strong><small>{item.service}</small></div></div>
+            </article>)}</div>)}
           </div>
-        </div>
+        </div>)}
+      </div>
+
+      <section className="review-stage">
+        <motion.div className="review-pitch" initial={{ opacity:0, y:18 }} animate={{ opacity:1,y:0 }} transition={{duration:.6}}>
+          <span className="review-overline"><Heart size={14}/> UMA EXPERIÊNCIA QUE MERECE SER PARTILHADA</span>
+          <h1>O que construímos juntos <em>merece a sua opinião.</em></h1>
+          <p>A sua experiência pode inspirar o próximo projecto — e ajudar-nos a ser ainda melhores. Conte-nos, com sinceridade, como foi trabalhar connosco.</p>
+          <div className="review-pitch-foot"><span className="review-pitch-stars">★★★★★</span><span>A sua opinião faz a diferença.</span></div>
+        </motion.div>
+
+        <AnimatePresence mode="wait">
+          {!done ? <motion.form key="form" className="review-glass-form" onSubmit={submit} initial={{opacity:0, y:24, scale:.98}} animate={{opacity:1,y:0,scale:1}} exit={{opacity:0,y:-12,scale:.98}} transition={{duration:.35}}>
+            <div className="review-form-top"><div><span>PARTILHE A SUA EXPERIÊNCIA</span><h2>Avalie o nosso trabalho</h2></div><div className="review-step">01 <i>/</i> 01</div></div>
+            <fieldset className="review-star-field"><legend>Como classificaria a sua experiência?</legend><div className="review-star-picker">
+              {[1,2,3,4,5].map(n=><button key={n} type="button" aria-label={n+" estrelas"} aria-pressed={rating===n} className={n<=rating?"selected":""} onClick={()=>setRating(n)}><Star size={27} fill={n<=rating?"currentColor":"none"}/></button>)}
+              <span>{rating ? ["","Muito insatisfeito","Insatisfeito","Razoável","Satisfeito","Excelente"][rating] : "Seleccione as estrelas"}</span>
+            </div></fieldset>
+            <div className="review-input-grid">
+              <label>O seu nome<input required value={name} onChange={e=>setName(e.target.value)} placeholder="Nome e apelido" autoComplete="name"/></label>
+              <label>O seu email<input required type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="email@exemplo.com" autoComplete="email"/></label>
+              <label className="review-service-field">Que serviço utilizou?<select required value={service} onChange={e=>setService(e.target.value)}><option value="" disabled>Escolha o serviço</option><option>Desenvolvimento de software</option><option>Websites e soluções digitais</option><option>Inteligência artificial e automação</option><option>Consultoria e gestão</option><option>Formação e capacitação</option><option>Assistência técnica</option><option>Outro serviço</option></select></label>
+            </div>
+            <label className="review-comment-field">Conte-nos um pouco da sua experiência<textarea required minLength={12} maxLength={600} rows={3} value={comment} onChange={e=>setComment(e.target.value)} placeholder="O que mais valorizou? O que poderíamos ter feito melhor?"/></label>
+            <div className="review-form-bottom"><label className="review-publish-consent"><input type="checkbox" checked={allowPublish} onChange={e=>setAllowPublish(e.target.checked)}/><span>Autorizo a publicação do meu testemunho com o meu nome.</span></label><span className="review-counter">{comment.length}/600</span></div>
+            <button className="review-send" type="submit" disabled={!rating}>Enviar avaliação <Send size={16}/></button>
+            <p className="review-form-privacy">A sua avaliação é recebida de forma privada. A publicação do testemunho depende da sua autorização.</p>
+          </motion.form> : <motion.div key="thanks" className="review-thanks-card" initial={{opacity:0, y:22, scale:.94}} animate={{opacity:1,y:0,scale:1}} transition={{duration:.55}}>
+            <motion.div className="review-success-icon" initial={{scale:0,rotate:-25}} animate={{scale:1,rotate:0}} transition={{type:"spring",stiffness:180,damping:12,delay:.15}}><Check size={34}/></motion.div>
+            <span className="review-overline">AVALIAÇÃO REGISTADA NESTA EXPERIÊNCIA</span>
+            <div className="review-thanks-stars">{[1,2,3,4,5].map(n=><Star key={n} size={22} fill={n<=rating?"currentColor":"none"}/>)}</div>
+            <h2>{selected.title}</h2><p>{selected.message}</p><strong>{selected.action}</strong>
+            <div className="review-thanks-rule"/>
+            <small>{name ? "Obrigado, "+name+"." : "Obrigado por dedicar o seu tempo à Cachiluvia."} A sua voz tem valor.</small>
+            <Link to="/" className="review-thanks-back">Voltar ao site <ArrowRight size={16}/></Link>
+          </motion.div>}
+        </AnimatePresence>
       </section>
-
-      <section className="review-main" id="deixar-avaliacao">
-        <div className="review-intro">
-          <span className="review-kicker">FEEDBACK QUE NOS FAZ CRESCER</span>
-          <h2>Conte-nos como foi <span>a sua experiência.</span></h2>
-          <p>Queremos saber o que correu bem, o que podemos melhorar e como o nosso trabalho contribuiu para os seus objectivos.</p>
-          <div className="review-trust-list">
-            <div><ShieldCheck size={18} /><span>Os seus dados são tratados com cuidado.</span></div>
-            <div><MessageSquareQuote size={18} /><span>Partilhe apenas o que se sentir confortável.</span></div>
-            <div><Sparkles size={18} /><span>O seu feedback ajuda-nos a melhorar.</span></div>
-          </div>
-        </div>
-
-        <div className="review-layout">
-          <motion.form className="review-form" onSubmit={handleSubmit} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .12 }} transition={{ duration: .55 }}>
-            <div className="review-form-heading"><span>01 / A SUA AVALIAÇÃO</span><h3>Como avalia o nosso trabalho?</h3><p>Escolha a classificação que melhor representa a sua experiência.</p></div>
-            <div className="review-rating" role="radiogroup" aria-label="Classificação de 1 a 5 estrelas" onMouseLeave={() => setHoverRating(0)}>
-              {[1,2,3,4,5].map((value) => <button key={value} type="button" role="radio" aria-checked={rating === value} aria-label={value + (value === 1 ? " estrela" : " estrelas")} className={value <= (hoverRating || rating) ? "is-active" : ""} onMouseEnter={() => setHoverRating(value)} onFocus={() => setHoverRating(value)} onBlur={() => setHoverRating(0)} onClick={() => setRating(value)}><Star size={29} fill="currentColor" /></button>)}
-              <span>{["","Não correspondeu","Abaixo do esperado","Foi satisfatório","Muito bom","Excelente!"][hoverRating || rating]}</span>
-            </div>
-
-            <div className="review-form-heading review-form-subheading"><span>02 / SOBRE SI</span><h3>Quem está a partilhar?</h3></div>
-            <div className="review-fields">
-              <label>Nome completo <input required value={name} onChange={e => setName(e.target.value)} placeholder="Como devemos identificar?" autoComplete="name" /></label>
-              <label>Email <input required type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="seuemail@exemplo.com" autoComplete="email" /></label>
-              <label>Empresa ou função <span className="review-optional">Opcional</span><input value={role} onChange={e => setRole(e.target.value)} placeholder="Ex.: Gestor na Empresa X" /></label>
-              <label>Que serviço utilizou? <select required value={service} onChange={e => setService(e.target.value)}><option value="" disabled>Seleccione o serviço</option><option>Desenvolvimento de software</option><option>Websites e soluções digitais</option><option>Inteligência artificial e automação</option><option>Consultoria e gestão</option><option>Formação e capacitação</option><option>Assistência técnica</option><option>Outro serviço</option></select></label>
-            </div>
-
-            <div className="review-form-heading review-form-subheading"><span>03 / A SUA HISTÓRIA</span><h3>O que gostaria de nos contar?</h3><p>O que mais gostou? Que resultado alcançou? A sua perspectiva pode inspirar alguém.</p></div>
-            <label className="review-message-label">O seu testemunho<textarea required minLength={20} maxLength={800} value={testimonial} onChange={e => setTestimonial(e.target.value)} placeholder="A minha experiência com a Cachiluvia foi…" rows={5} /><span className="review-char-count">{testimonial.length}/800 caracteres · mínimo 20</span></label>
-            <label className="review-consent"><input type="checkbox" checked={permission} onChange={e => setPermission(e.target.checked)} /><span>Autorizo a Cachiluvia Soluções a publicar este testemunho, juntamente com o meu nome e função, nos seus canais de comunicação. <strong>Esta autorização é opcional.</strong></span></label>
-            <button className="review-submit" type="submit">Enviar a minha avaliação <ArrowRight size={18} /></button>
-            {submitted && <p className="review-submit-hint"><CheckCircle2 size={17} /> O seu aplicativo de email deverá abrir com a avaliação pronta para enviar. Confirme o envio por lá.</p>}
-            <p className="review-privacy">Ao enviar, os seus dados serão utilizados para receber e tratar a sua avaliação. Não publicaremos o seu testemunho sem a sua autorização.</p>
-          </motion.form>
-
-          <aside className="review-aside">
-            <div className="review-preview-card">
-              <div className="review-preview-top"><span><span className="review-live-dot" /> PRÉ-VISUALIZAÇÃO</span><MessageSquareQuote size={20} /></div>
-              <div className="review-preview-stars">{[1,2,3,4,5].map(n => <Star key={n} size={16} fill={n <= rating ? "currentColor" : "none"} />)}</div>
-              <blockquote>“{previewText}”</blockquote>
-              <div className="review-preview-author"><div className="review-avatar">{previewName.slice(0,1).toUpperCase()}</div><div><strong>{previewName}</strong><span>{role.trim() || "Cliente Cachiluvia"}{service ? " · " + service : ""}</span></div></div>
-              <div className="review-preview-caption">Assim poderá aparecer o seu testemunho, caso autorize a sua publicação.</div>
-            </div>
-            <div className="review-inspiration">
-              <div className="review-inspiration-heading"><span>HISTÓRIAS QUE INSPIRAM</span><Sparkles size={17} /></div>
-              <h3>Experiências reais começam com uma boa parceria.</h3>
-              {examples.map((item, index) => <motion.article key={item.initials} className="review-example" initial={{ opacity: 0, x: 14 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: index * .1, duration: .4 }}><div className="review-example-stars">★★★★★</div><p>“{item.quote}”</p><div className="review-example-author"><span className={"review-example-avatar " + item.tone}>{item.initials}</span><div><strong>{item.name}</strong><small>{item.role}</small></div></div></motion.article>)}
-              <p className="review-example-disclaimer">Exemplos ilustrativos de formato, não são avaliações verificadas de clientes.</p>
-            </div>
-          </aside>
-        </div>
-      </section>
-      <section className="review-bottom-cta"><div><span>OBRIGADO POR FAZER PARTE DESTA JORNADA</span><h2>O próximo passo começa com <em>a sua opinião.</em></h2><p>Continuamos a construir soluções melhores, com pessoas como si.</p></div><a href="mailto:suporte@cachiluvia.com">Fale connosco <ArrowRight size={17} /></a></section>
-    </div>
+      <footer className="review-bottomline"><span>© {new Date().getFullYear()} Cachiluvia Soluções</span><span>Feito com atenção. Melhorado com a sua opinião.</span><button type="button" onClick={()=>setShowExamples(v=>!v)}>{showExamples?"Ocultar exemplos":"Ver exemplos"}</button></footer>
+      {showExamples && <div className="review-examples-popover"><strong>Avaliações ilustrativas</strong><p>Os testemunhos animados no fundo são exemplos visuais, não avaliações reais de clientes.</p></div>}
+    </main>
   );
 }
