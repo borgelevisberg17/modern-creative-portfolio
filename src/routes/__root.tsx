@@ -202,6 +202,7 @@ function RootComponent() {
 
 function RootContent() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const isReviewRoute = pathname === "/avaliar";
   const prefersReducedMotion = useMotionPreference();
   // Remount after the saved/system preference resolves to avoid stale SSR motion styles.
   const motionPreference = prefersReducedMotion ? "reduced" : "full";
@@ -229,9 +230,9 @@ function RootContent() {
   return (
     <>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <CursorFollower />
-      <Header />
-      <main ref={mainRef} id="main-content" tabIndex={-1} aria-label="Conteúdo principal">
+      {!isReviewRoute && <CursorFollower />}
+      {!isReviewRoute && <Header />
+      <main ref={mainRef} id="main-content" tabIndex={-1} aria-label="Conteúdo principal" className={isReviewRoute ? "review-route-main" : undefined}>
         <motion.div
           key={`${pathname}-${motionPreference}-${isHydrated ? "hydrated" : "ssr"}`}
           initial={entranceInitialState(prefersReducedMotion, 10)}
@@ -241,7 +242,7 @@ function RootContent() {
           <Outlet />
         </motion.div>
       </main>
-      <Footer />
+      {!isReviewRoute && <Footer />
       <Toaster theme="light" position="bottom-right" />
       {transitionPathname && !prefersReducedMotion && (
         <>
