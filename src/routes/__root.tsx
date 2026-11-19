@@ -231,7 +231,7 @@ function RootContent() {
     <>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       {!isReviewRoute && <CursorFollower />}
-      {!isReviewRoute && <Header />
+      {!isReviewRoute && <Header />}
       <main ref={mainRef} id="main-content" tabIndex={-1} aria-label="Conteúdo principal" className={isReviewRoute ? "review-route-main" : undefined}>
         <motion.div
           key={`${pathname}-${motionPreference}-${isHydrated ? "hydrated" : "ssr"}`}
@@ -242,7 +242,7 @@ function RootContent() {
           <Outlet />
         </motion.div>
       </main>
-      {!isReviewRoute && <Footer />
+      {!isReviewRoute && <Footer />}
       <Toaster theme="light" position="bottom-right" />
       {transitionPathname && !prefersReducedMotion && (
         <>
