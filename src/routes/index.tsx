@@ -38,7 +38,7 @@ export const Route = createFileRoute("/")({
 });
 
 const serviceIcons = [Code2, Network, BarChart3, GraduationCap] as const;
-const serviceKickers = ["Engenharia digital", "Infraestrutura & continuidade", "Estratégia & operação", "Pessoas & marca"];
+const serviceKickers = ["Software & soluções digitais", "Suporte & tecnologia", "Gestão & consultoria", "Formação & capacitação"];
 const processIcons = [Workflow, BriefcaseBusiness, Code2, Check] as const;
 
 function Home() {
@@ -51,26 +51,21 @@ function Home() {
         <div className="cch-hero-blueprint" aria-hidden="true" />
         <div className="cch-hero-inner">
           <div className="cch-hero-copy">
-            <p className="cch-eyebrow"><span className="cch-live-dot" /> EMPRESA ANGOLANA <span className="cch-eyebrow-divider">/</span> CAMACUPA, BIÉ</p>
+            <p className="cch-eyebrow"><span className="cch-live-dot" /> EMPRESA ANGOLANA</p>
             <h1 id="ch-hero-title">
               Tecnologia que resolve.<br />
               <span>Gestão que faz avançar.</span>
             </h1>
             <p className="cch-hero-lead">
-              Desenvolvemos software e organizamos operações para empresas e instituições angolanas — da facturação e gestão financeira ao suporte técnico e à capacitação das equipas.
+              Criamos software e melhoramos operações de empresas e instituições, com soluções digitais, gestão, suporte técnico e formação.
             </p>
             <div className="cch-hero-actions">
-              <Link className="cch-primary-action" to="/contacto">Falar sobre o meu projecto <ArrowUpRight size={18} /></Link>
-              <Link className="cch-secondary-action" to="/portfolio">Ver o que já construímos <ArrowRight size={17} /></Link>
-            </div>
-            <div className="cch-hero-proof">
-              <span className="cch-proof-rule" />
-              <span>Da necessidade no terreno à solução em funcionamento.</span>
+              <Link className="cch-primary-action" to="/contacto">Falar connosco <ArrowUpRight size={18} /></Link>
+              <Link className="cch-secondary-action" to="/portfolio">Ver projectos <ArrowRight size={17} /></Link>
             </div>
           </div>
 
           <div className="cch-hero-stage">
-            <div className="cch-stage-coordinate cch-coordinate-top">CAMACUPA <span>·</span> BIÉ</div>
             <div className="cch-stage-orbit" aria-hidden="true"><span /><span /><span /></div>
             <div className="cch-stage-monogram" aria-hidden="true">CS</div>
             <div className="cch-stage-photo">
@@ -101,7 +96,6 @@ function Home() {
               <span><strong>SIGAV</strong><small>Gestão institucional</small></span>
               <span className="cch-chip-signal" />
             </div>
-            <div className="cch-stage-coordinate cch-coordinate-bottom">TECNOLOGIA <span>×</span> OPERAÇÃO <span>×</span> PESSOAS</div>
           </div>
         </div>
         <div className="cch-hero-bottomline">
@@ -114,10 +108,10 @@ function Home() {
         <div className="ch-capabilities-heading">
           <div className="ch-section-intro">
             <p className="ch-eyebrow"><span /> O que fazemos</p>
-            <h2 id="ch-capabilities-title">Competências diferentes. Uma resposta integrada para o seu negócio.</h2>
+            <h2 id="ch-capabilities-title">Tecnologia e gestão para desafios reais.</h2>
           </div>
           <p className="ch-capabilities-lead">
-            Da tecnologia à gestão, reunimos as áreas necessárias para resolver problemas concretos e acompanhar cada projecto até à sua implementação.
+            Unimos software, suporte técnico, consultoria e formação numa resposta coordenada.
           </p>
         </div>
         <div className="ch-capability-grid">
@@ -131,14 +125,13 @@ function Home() {
                 className="ch-capability-card"
               >
                 <div className="ch-capability-top">
-                  <span className="ch-card-number">0{index + 1} <i>/ 04</i></span>
                   <span className="ch-icon-box"><Icon size={22} strokeWidth={1.7} /></span>
                 </div>
                 <p className="ch-card-kicker">{serviceKickers[index]}</p>
                 <h3>{item.title}</h3>
                 <p className="ch-card-description">{item.description}</p>
                 <div className="ch-capability-footer">
-                  <span>{item.ids.length} {item.ids.length === 1 ? "serviço relacionado" : "serviços relacionados"}</span>
+                  <span>Explorar esta área</span>
                   <span className="ch-card-arrow" aria-label="Explorar especialidade"><ArrowUpRight size={19} /></span>
                 </div>
               </Link>
