@@ -31,73 +31,19 @@ export const Route = createFileRoute("/portfolio/")({
 function Portfolio() {
   return (
     <>
-      {/* ─── Hero padronizado de Portfólio ─── */}
-      <section className="internal-hero" aria-labelledby="portfolio-title">
-        <div className="internal-hero-inner mx-auto max-w-6xl px-5">
-          <div className="internal-hero-left">
-            <p className="eyebrow-decorated">Portfólio &amp; Produtos</p>
-            <h1 id="portfolio-title" className="internal-hero-title">
-              Produtos, plataformas
-              <br />
-              e marcas com
-              <br />
-              <span className="internal-hero-title-accent">identidade própria.</span>
-            </h1>
-            <p className="internal-hero-desc">
-              De facturação em Angola à educação, comércio e acção social. Explore sites e
-              interfaces reais dos projectos, com descrições baseadas em informação publicada pelas
-              próprias fontes.
-            </p>
-            <a
-              href="#projectos-destaque"
-              className="internal-hero-scroll-hint"
-              aria-label="Ver projectos em destaque"
-            >
-              <ChevronDown aria-hidden="true" />
-              <span>Ver projectos em destaque</span>
-            </a>
+      <section className="portfolio-intro-hero" aria-labelledby="portfolio-title">
+        <div className="portfolio-intro-inner">
+          <div className="portfolio-intro-copy">
+            <p className="portfolio-intro-kicker">Projectos & produtos</p>
+            <h1 id="portfolio-title">Ideias que ganham <em>forma.</em></h1>
+            <p>Produtos digitais e plataformas pensados para responder a desafios concretos. Explore o que estamos a construir e os trabalhos que desenvolvemos.</p>
+            <a href="#projectos-destaque" className="portfolio-intro-action">Explorar projectos <span>↘</span></a>
           </div>
-
-          <div
-            className="internal-hero-right portfolio-hero-visual"
-            aria-label="Capturas reais dos projectos KwanzaFiscal, IPCbook e Kutala"
-          >
-            <div className="portfolio-hero-collage">
-              <figure className="portfolio-hero-shot portfolio-hero-shot-main">
-                <div className="portfolio-hero-browser">
-                  <span />
-                  <span />
-                  <span />
-                  <em>kwanzafiscal.com</em>
-                </div>
-                <img
-                  src="/project-images/kwanzafiscal.jpg"
-                  alt="Homepage oficial do KwanzaFiscal"
-                />
-              </figure>
-              <figure className="portfolio-hero-shot portfolio-hero-shot-book">
-                <div className="portfolio-hero-label">IPCbook</div>
-                <img src="/project-images/ipcbook.jpg" alt="Website oficial do IPCbook" />
-              </figure>
-              <figure className="portfolio-hero-shot portfolio-hero-shot-kutala">
-                <div className="portfolio-hero-label">Kutala Business Corporation</div>
-                <img
-                  src="/project-images/kutala.jpg"
-                  alt="Homepage oficial da Kutala Business Corporation"
-                />
-              </figure>
-            </div>
+          <div className="portfolio-intro-art" aria-label="Imagens de projectos da Cachiluvia">
+            <figure className="portfolio-art-main"><img src="/project-images/kwanzafiscal.jpg" alt="Interface do KwanzaFiscal" /><figcaption>KwanzaFiscal <span>01 / Produto</span></figcaption></figure>
+            <figure className="portfolio-art-secondary"><img src="/project-images/ipcbook.jpg" alt="Website IPCbook" /><figcaption>IPCbook</figcaption></figure>
+            <span className="portfolio-art-index">CS / DIGITAL</span>
           </div>
-        </div>
-
-        {/* Onda de transição para a secção de projectos */}
-        <div className="internal-hero-wave" aria-hidden="true">
-          <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-            <path
-              d="M0,0 C360,60 1080,60 1440,0 L1440,60 L0,60 Z"
-              fill="var(--color-surface, #f8fafc)"
-            />
-          </svg>
         </div>
       </section>
 
