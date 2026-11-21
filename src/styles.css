@@ -7639,10 +7639,43 @@ body:has(.review-experience) { margin: 0; }
 }
 
 
-/* Footer editorial — estrutura aberta, sem cartão dentro do rodapé. */
+/* Footer editorial — azul institucional igual ao menu mobile. */
 .site-footer-reference {
-  background: #0b1d30;
-  color: #f4f7fa;
+  background: #1256c5;
+  color: #fff;
+}
+.site-footer-reference .site-footer-card-logo {
+  filter: brightness(0) invert(1);
+}
+.site-footer-editorial-brand p {
+  color: rgba(255,255,255,.82);
+}
+.site-footer-editorial-links h3 {
+  color: #fff;
+}
+.site-footer-reference .site-footer-editorial-links .site-footer-link {
+  color: rgba(255,255,255,.78);
+}
+.site-footer-reference .site-footer-editorial-links .site-footer-link:hover,
+.site-footer-reference .site-footer-editorial-links .site-footer-booking-link {
+  color: #fff;
+}
+.site-footer-reference .site-footer-socials a {
+  color: rgba(255,255,255,.82);
+}
+.site-footer-reference .site-footer-socials a:hover {
+  color: #fff;
+}
+.site-footer-reference-bottom {
+  border-top-color: rgba(255,255,255,.24);
+  color: rgba(255,255,255,.68);
+}
+.site-footer-reference-bottom > span:first-child,
+.site-footer-reference-bottom .site-footer-link {
+  color: rgba(255,255,255,.78);
+}
+.site-footer-reference-bottom .site-footer-link:hover {
+  color: #fff;
 }
 .site-footer-reference-inner {
   padding-top: clamp(3.25rem, 6vw, 5rem);
