@@ -1,5 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ChevronDown } from "lucide-react";
 import { ProductCard } from "@/components/site/ProductCard";
 import { CtaBand } from "@/components/site/Sections";
 import { projects } from "@/lib/site-data";
