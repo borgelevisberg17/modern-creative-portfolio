@@ -53,29 +53,31 @@ function ServiceDetail() {
 
   return (
     <>
-      <section className="page-header-section">
-        <div className="mx-auto max-w-6xl px-5 py-16 sm:py-20">
-          <Link to="/servicos" className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline">
-            <ArrowLeft className="h-4 w-4" /> Todos os serviços
-          </Link>
-          <p className="eyebrow-decorated mt-6">{s.category}</p>
-          <h1 className="page-header-title mt-5">{s.title}</h1>
-          <p className="page-header-desc mt-6">{s.short}</p>
-          <div className="mt-8 flex flex-wrap items-end gap-8">
-            <div>
-              <p className="text-xs text-muted-foreground">{s.unit ? "A partir de" : "Preço"}</p>
-              <p className="mt-1">
-                <span className="service-card-price">{s.unit ? `${s.price} Kz` : s.price}</span>
-                {s.unit && <span className="service-card-price-unit"> {s.unit}</span>}
-              </p>
+      <section className="service-detail-hero">
+        <div className="service-detail-inner mx-auto max-w-6xl px-5">
+          <div className="service-detail-copy">
+            <Link to="/servicos" className="service-detail-back">
+              <ArrowLeft className="h-4 w-4" /> Todos os serviços
+            </Link>
+            <p className="eyebrow-decorated mt-8">{s.category} · Serviço {s.n}</p>
+            <h1 className="service-detail-title">{s.title}</h1>
+            <p className="service-detail-description">{s.short}</p>
+            <div className="service-detail-includes">
+              {s.items.slice(0, 3).map((item) => (
+                <span key={item}><Check className="h-4 w-4" />{item}</span>
+              ))}
             </div>
-            <p className="flex items-center gap-2 text-sm text-muted-foreground">
-              <Clock className="h-4 w-4 text-primary" /> {d.timeline}
-            </p>
-            <a href={`${company.whatsappHref}?text=${msg}`} target="_blank" rel="noreferrer" className="cta-band-button">
-              Pedir orçamento
-            </a>
           </div>
+          <aside className="service-detail-quote">
+            <span className="service-detail-quote-label">Investimento de referência</span>
+            <p className="service-detail-price">{s.unit ? `${s.price} Kz` : s.price}</p>
+            {s.unit && <p className="service-detail-unit">{s.unit}</p>}
+            <div className="service-detail-time"><Clock className="h-4 w-4" /> Prazo indicativo: {d.timeline}</div>
+            <p className="service-detail-note">O valor e o prazo finais dependem do âmbito e dos requisitos confirmados no levantamento.</p>
+            <a href={`${company.whatsappHref}?text=${msg}`} target="_blank" rel="noreferrer" className="service-detail-action">
+              Solicitar proposta <ArrowUpRight className="h-4 w-4" />
+            </a>
+          </aside>
         </div>
       </section>
 
@@ -233,7 +235,7 @@ function ServiceDetail() {
               Projectos Relacionados
             </h2>
             <p className="mt-3 text-sm text-slate-600 sm:text-base">
-              Onde este serviço já foi aplicado com sucesso.
+              Projectos e produtos relacionados com esta área de trabalho.
             </p>
           </div>
             <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -253,7 +255,7 @@ function ServiceDetail() {
                   </div>
                   {p.benefits && p.benefits.length > 0 && (
                     <div className="mt-4">
-                      <p className="text-sm font-semibold text-foreground">O que passou a ser possível</p>
+                      <p className="text-sm font-semibold text-foreground">Capacidades relevantes</p>
                       <ul className="mt-2 grid gap-1.5">
                         {p.benefits.slice(0, 3).map((b) => (
                           <li key={b} className="flex gap-2 text-sm text-muted-foreground">
