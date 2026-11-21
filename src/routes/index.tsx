@@ -51,22 +51,22 @@ function Home() {
         <div className="ch-hero-backdrop" aria-hidden="true" />
         <div className="ch-hero-inner">
           <div className="ch-hero-copy">
-            <p className="ch-eyebrow"><span /> Tecnologia <i>·</i> Estratégia <i>·</i> Resultados</p>
+            <p className="ch-eyebrow"><span /> Tecnologia <i>·</i> Consultoria <i>·</i> Gestão</p>
             <h1 id="ch-hero-title">
-              O próximo passo do seu negócio começa com <em>boas decisões.</em>
+              Transformamos desafios de negócio em <em>soluções que funcionam.</em>
             </h1>
             <p className="ch-hero-lead">
-              Unimos tecnologia, consultoria e gestão para resolver desafios reais, simplificar operações e preparar empresas para crescer.
+              Desenvolvemos soluções digitais, estruturamos operações e apoiamos decisões estratégicas para empresas e instituições que precisam de avançar com confiança.
             </p>
             <div className="ch-hero-actions">
               <a className="ch-button ch-button-dark" href={company.calendlyHref} target="_blank" rel="noreferrer">
-                Fale com a nossa equipa <ArrowUpRight size={17} />
+                Falar sobre o meu projecto <ArrowUpRight size={17} />
               </a>
-              <Link className="ch-text-link" to="/portfolio">Conheça os projectos <ArrowRight size={16} /></Link>
+              <Link className="ch-text-link" to="/portfolio">Ver o nosso trabalho <ArrowRight size={16} /></Link>
             </div>
             <div className="ch-hero-note">
               <span className="ch-note-mark"><Check size={14} /></span>
-              <span>Uma parceria próxima, com visão técnica e compreensão do negócio.</span>
+              <span>Da análise à implementação, trabalhamos lado a lado com a sua equipa.</span>
             </div>
           </div>
           <div className="ch-hero-visual">
@@ -88,8 +88,8 @@ function Home() {
           </div>
         </div>
         <div className="ch-hero-bottom">
-          <span>Da ideia à operação.</span>
-          <span className="ch-scroll-cue">Explore a nossa abordagem <span>↓</span></span>
+          <span>Tecnologia com visão de negócio.</span>
+          <span className="ch-scroll-cue">Conheça a Cachiluvia <span>↓</span></span>
         </div>
       </section>
 
