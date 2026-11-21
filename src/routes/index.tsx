@@ -112,7 +112,7 @@ function Home() {
         </div>
         <div className="ch-capability-list">
           {landingServices.map((item, index) => {
-            const focusAreas = item.ids.slice(0, 3).map((id) => services.find((service) => service.id === id)?.title).filter(Boolean);
+            const focusAreas = item.ids.slice(0, 3).map((id) => services.find((service) => service.id === id)?.title).filter((title): title is string => Boolean(title));
             return (
               <Link
                 key={item.title}
