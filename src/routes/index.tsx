@@ -70,7 +70,7 @@ function Home() {
           </div>
 
           <div className="cch-hero-stage">
-            <div className="cch-stage-coordinate cch-coordinate-top">09° 41' S <span>·</span> 16° 46' E</div>
+            <div className="cch-stage-coordinate cch-coordinate-top">CAMACUPA <span>·</span> BIÉ</div>
             <div className="cch-stage-orbit" aria-hidden="true"><span /><span /><span /></div>
             <div className="cch-stage-monogram" aria-hidden="true">CS</div>
             <div className="cch-stage-photo">
