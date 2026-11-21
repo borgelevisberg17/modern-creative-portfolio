@@ -260,12 +260,16 @@ function Home() {
         <div className="ch-contact-image" aria-hidden="true" />
         <div className="ch-contact-copy">
           <p className="ch-eyebrow"><span /> Vamos conversar</p>
-          <h2 id="ch-contact-title">Tem um desafio? <em>Vamos pensar na solução.</em></h2>
-          <p>Conte-nos o que pretende melhorar. A nossa equipa ajuda a identificar o caminho mais adequado para a sua realidade.</p>
+          <h2 id="ch-contact-title">O próximo passo começa <em>com uma conversa.</em></h2>
+          <p>Reserve um momento com a nossa equipa. Vamos conhecer o seu desafio, esclarecer prioridades e perceber como podemos ajudar.</p>
         </div>
         <div className="ch-contact-actions">
-          <a className="ch-button ch-button-dark" href={company.whatsappHref} target="_blank" rel="noreferrer">Falar pelo WhatsApp <ArrowUpRight size={17} /></a>
-          <Link className="ch-contact-secondary" to="/contacto">Outras formas de contacto <ArrowRight size={16} /></Link>
+          <a className="ch-button ch-button-dark ch-contact-primary" href={company.calendlyHref} target="_blank" rel="noreferrer">
+            Agendar uma reunião <ArrowUpRight size={17} />
+          </a>
+          <a className="ch-contact-secondary" href={company.whatsappHref} target="_blank" rel="noreferrer">
+            Prefere falar agora? WhatsApp <ArrowRight size={16} />
+          </a>
         </div>
       </section>
     </main>
