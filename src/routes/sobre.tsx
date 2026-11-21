@@ -42,69 +42,21 @@ const sectorIcons = [Building2, User, Landmark, GraduationCap, ShoppingBag, Hote
 function Sobre() {
   return (
     <>
-      {/* ─── Hero institucional 2 colunas ─── */}
-      <section className="internal-hero sobre-hero" aria-labelledby="sobre-title">
-        <div className="internal-hero-inner sobre-hero-inner mx-auto max-w-6xl px-5">
-          {/* Coluna esquerda */}
-          <div className="internal-hero-left sobre-hero-left">
-            <p className="eyebrow-decorated">A empresa</p>
-            <h1 id="sobre-title" className="internal-hero-title sobre-hero-title">
-              Conheça a Cachiluvia.
-              <br />
-              Tecnologia e gestão
-              <br />
-              <span className="internal-hero-title-accent sobre-hero-title-accent">com visão.</span>
-            </h1>
-            <p className="internal-hero-desc sobre-hero-desc">{company.description}</p>
-            <a href="#valores" className="internal-hero-scroll-hint sobre-scroll-hint" aria-label="Ir para os nossos valores">
-              <ChevronDown aria-hidden="true" />
-              <span>Os nossos valores</span>
-            </a>
+      <section className="about-intro-hero" aria-labelledby="sobre-title">
+        <div className="about-intro-inner">
+          <div className="about-intro-copy">
+            <p className="about-intro-kicker">Quem somos · Camacupa, Bié</p>
+            <h1 id="sobre-title">Conhecimento local.<br/><em>Visão para avançar.</em></h1>
+            <p>{company.description}</p>
+            <a href="#valores" className="about-intro-link">O que nos orienta <span>↓</span></a>
           </div>
-
-          {/* Coluna direita — composição geométrica SVG */}
-          <div className="internal-hero-right sobre-hero-right" aria-hidden="true">
-            <svg
-              viewBox="0 0 480 420"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              className="internal-hero-svg sobre-geo-svg"
-            >
-              {/* Rectângulo grande navy — fundo */}
-              <rect x="120" y="60" width="240" height="280" rx="8" fill="#0f2a5e" opacity="0.9" transform="rotate(-8 120 60)" />
-              {/* Rectângulo médio azul primário */}
-              <rect x="80" y="100" width="200" height="220" rx="8" fill="#124eb6" opacity="0.85" transform="rotate(4 80 100)" />
-              {/* Rectângulo cyan pequeno */}
-              <rect x="200" y="180" width="130" height="110" rx="6" fill="#0ea5e9" opacity="0.8" transform="rotate(-3 200 180)" />
-              {/* Rectângulo azul claro sobreposição */}
-              <rect x="60" y="200" width="160" height="100" rx="6" fill="#3b82f6" opacity="0.6" transform="rotate(6 60 200)" />
-              {/* Rectângulo pequeno destaque */}
-              <rect x="220" y="130" width="80" height="80" rx="4" fill="#1d4ed8" opacity="0.95" transform="rotate(-5 220 130)" />
-              {/* Texto CS centrado */}
-              <text
-                x="50%"
-                y="52%"
-                textAnchor="middle"
-                dominantBaseline="middle"
-                fontFamily="Manrope, system-ui, sans-serif"
-                fontWeight="800"
-                fontSize="72"
-                fill="white"
-                opacity="0.95"
-                letterSpacing="-2"
-              >
-                CS
-              </text>
-            </svg>
+          <div className="about-intro-portrait">
+            <img src="/cachiluvia-ceo-arms-crossed-slim.png" alt="Fundadora da Cachiluvia Soluções" width={1024} height={1280}/>
+            <div className="about-portrait-caption"><span>01 — Liderança</span><strong>Cachiluvia Soluções</strong></div>
+            <div className="about-portrait-mark">CS</div>
           </div>
         </div>
-
-        {/* Transição wave para a secção seguinte */}
-        <div className="internal-hero-wave sobre-hero-wave" aria-hidden="true">
-          <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M0,0 C360,60 1080,60 1440,0 L1440,60 L0,60 Z" fill="var(--color-surface, #f8fafc)" />
-          </svg>
-        </div>
+        <div className="about-intro-bottom"><span>TECNOLOGIA</span><i/><span>GESTÃO</span><i/><span>SERVIÇOS</span><i/><span>CAPACITAÇÃO</span></div>
       </section>
 
       {/* ─── Valores ─── */}
