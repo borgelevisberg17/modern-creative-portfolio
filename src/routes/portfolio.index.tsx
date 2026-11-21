@@ -107,11 +107,10 @@ function Portfolio() {
             Trabalhos em Produção
           </p>
           <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
-            Sistemas e plataformas com impacto comprovado
+            Sistemas e plataformas desenvolvidos para desafios reais
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-sm text-slate-600 sm:text-base">
-            Conheça os produtos desenvolvidos para operações em Angola, com arquitectura escalável e
-            capturas reais verificáveis.
+            Conheça produtos, interfaces e sistemas desenvolvidos para diferentes contextos de negócio, com capturas reais e informação verificável.
           </p>
         </div>
 
