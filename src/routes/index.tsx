@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { motion } from "framer-motion";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -7,10 +6,8 @@ import {
   BriefcaseBusiness,
   Check,
   Code2,
-  Cpu,
   GraduationCap,
   Network,
-  ShieldCheck,
   Workflow,
 } from "lucide-react";
 import { company, landingServices, projects, processSteps, services, technologies } from "@/lib/site-data";
