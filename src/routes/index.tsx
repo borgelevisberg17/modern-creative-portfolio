@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowDown, ArrowRight, ArrowUpRight, Check, Code2, Database, FileSpreadsheet, Headphones, Layers3, MessageCircle, MonitorSmartphone, Network, ShieldCheck, Sparkles, Workflow, Zap } from "lucide-react";
-import { company, landingServices, processSteps, projects, technologies } from "@/lib/site-data";
+import { company, processSteps, projects, technologies } from "@/lib/site-data";
 
 export const Route = createFileRoute("/")({
   head: () => ({
