@@ -1,30 +1,33 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { motion, useMotionValue, useSpring, useTransform, type Variants } from "framer-motion";
-import type { PointerEvent } from "react";
-import { ArrowRight, ArrowUpRight, BarChart3, Check, Code2, Cpu, ShieldCheck } from "lucide-react";
-import { SectionHead, CtaBand } from "@/components/site/Sections";
-import { useMotionPreference } from "@/components/site/MotionPreference";
+import { motion } from "framer-motion";
 import {
-  entranceInitialState,
-  entranceTransition,
-  motionEase,
-  reducedMotionFadeDuration,
-} from "@/lib/motion";
-import { company, services, projects, values, technologies, processSteps } from "@/lib/site-data";
+  ArrowRight,
+  ArrowUpRight,
+  BarChart3,
+  BriefcaseBusiness,
+  Check,
+  Code2,
+  Cpu,
+  GraduationCap,
+  Network,
+  ShieldCheck,
+  Workflow,
+} from "lucide-react";
+import { company, landingServices, projects, processSteps, services, technologies } from "@/lib/site-data";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Cachiluvia Soluções — Tecnologia, Gestão e Inovação" },
+      { title: "Cachiluvia Soluções — Tecnologia, Consultoria e Gestão" },
       {
         name: "description",
         content:
-          "Somos a Cachiluvia Soluções — Gestão & Negócios, Lda. Desenvolvemos soluções inteligentes em informática, gestão, programação, finanças e cibersegurança.",
+          "Apoiamos empresas e instituições na criação de soluções digitais, na organização do negócio e na capacitação das suas equipas.",
       },
-      { property: "og:title", content: "Cachiluvia Soluções — Tecnologia, Gestão e Inovação" },
+      { property: "og:title", content: "Cachiluvia Soluções — Tecnologia, Consultoria e Gestão" },
       {
         property: "og:description",
-        content: "Transformamos desafios empresariais em soluções digitais inteligentes.",
+        content: "Tecnologia, consultoria e gestão para transformar desafios em progresso.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://cachiluvia.com/" },
@@ -37,445 +40,169 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
-const featuredServices = [
-  { title: "Software", icon: Code2, bg: "/service-bg-software.jpg" },
-  { title: "IA & Automação", icon: Cpu, bg: "/service-bg-ia.jpg" },
-  { title: "Consultoria", icon: BarChart3, bg: "/service-bg-consultoria.jpg" },
-  { title: "Cibersegurança", icon: ShieldCheck, bg: "/service-bg-seguranca.jpg" },
-];
-
-const getHeroTitleVariants = (reducedMotion: boolean): Variants => ({
-  hidden: {},
-  visible: {
-    transition: {
-      delayChildren: reducedMotion ? 0 : 0.08,
-      staggerChildren: reducedMotion ? 0 : 0.035,
-    },
-  },
-});
-
-const getHeroWordVariants = (reducedMotion: boolean): Variants => ({
-  hidden: { y: reducedMotion ? 0 : 12, opacity: 0.84 },
-  visible: {
-    y: 0,
-    opacity: 1,
-    transition: {
-      duration: reducedMotion ? reducedMotionFadeDuration : 0.54,
-      ease: reducedMotion ? "easeOut" : motionEase.enter,
-    },
-  },
-});
+const serviceIcons = [Code2, Network, BarChart3, GraduationCap] as const;
+const serviceKickers = ["Engenharia digital", "Infraestrutura & continuidade", "Estratégia & operação", "Pessoas & marca"];
+const processIcons = [Workflow, BriefcaseBusiness, Code2, Check] as const;
 
 function Home() {
-  const prefersReducedMotion = useMotionPreference();
-  const titleVariants = getHeroTitleVariants(prefersReducedMotion);
-  const wordVariants = getHeroWordVariants(prefersReducedMotion);
-  const pointerX = useMotionValue(0);
-  const pointerY = useMotionValue(0);
-  const smoothX = useSpring(pointerX, { damping: 32, stiffness: 180, mass: 0.45 });
-  const smoothY = useSpring(pointerY, { damping: 32, stiffness: 180, mass: 0.45 });
-  const portraitX = useTransform(smoothX, [-1, 1], [12, -12]);
-  const portraitY = useTransform(smoothY, [-1, 1], [8, -8]);
-  const portraitRotateX = useTransform(smoothY, [-1, 1], [-3, 3]);
-  const portraitRotateY = useTransform(smoothX, [-1, 1], [4, -4]);
-  const orbitX = useTransform(smoothX, [-1, 1], [14, -14]);
-  const orbitY = useTransform(smoothY, [-1, 1], [10, -10]);
-  const circuitX = useTransform(smoothX, [-1, 1], [-22, 22]);
-  const circuitY = useTransform(smoothY, [-1, 1], [-15, 15]);
-
-  const handlePointerMove = (event: PointerEvent<HTMLElement>) => {
-    if (prefersReducedMotion || event.pointerType === "touch") return;
-    const bounds = event.currentTarget.getBoundingClientRect();
-    pointerX.set(((event.clientX - bounds.left) / bounds.width) * 2 - 1);
-    pointerY.set(((event.clientY - bounds.top) / bounds.height) * 2 - 1);
-  };
-
-  const resetPointer = () => {
-    pointerX.set(0);
-    pointerY.set(0);
-  };
+  const featuredProjects = projects.slice(0, 3);
+  const featuredSteps = processSteps.slice(0, 4);
 
   return (
-    <>
-      {/* ─── Hero ─── */}
-      <section
-        className="reference-hero"
-        aria-labelledby="hero-title"
-        onPointerMove={handlePointerMove}
-        onPointerLeave={resetPointer}
-      >
-        <motion.div
-          aria-hidden="true"
-          className="reference-hero-atmosphere"
-          style={{ x: orbitX, y: orbitY }}
-          animate={prefersReducedMotion ? {} : { rotate: 360, scale: [0.97, 1.035, 0.97] }}
-          transition={{
-            rotate: { duration: 48, repeat: Infinity, ease: "linear" },
-            scale: { duration: 9, repeat: Infinity, ease: "easeInOut" },
-          }}
-        />
-        <motion.svg
-          className="reference-circuit"
-          style={{ x: circuitX, y: circuitY }}
-          viewBox="0 0 360 390"
-          fill="none"
-          aria-hidden="true"
-        >
-          <g stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="12">
-            <motion.path
-              d="M347 28H191l-45 45v72l44 44h83v79l-39 39H88l-43-43V164l44-44h75"
-              initial={prefersReducedMotion ? false : { pathLength: 0 }}
-              animate={prefersReducedMotion ? {} : { pathLength: 1 }}
-              transition={{ duration: 1.25, ease: "easeInOut" }}
-            />
-            <motion.path
-              d="M358 93h-43l-37-37h-43M359 244h-42l-25 25M44 213v56l37 38M87 165h79l20 20"
-              initial={prefersReducedMotion ? false : { pathLength: 0 }}
-              animate={prefersReducedMotion ? {} : { pathLength: 1 }}
-              transition={{ duration: 1.05, delay: 0.22, ease: "easeInOut" }}
-            />
-            <motion.path
-              d="M347 344h-65l-29-29M341 1v37l18 18M111 95h38l25 25"
-              initial={prefersReducedMotion ? false : { pathLength: 0 }}
-              animate={prefersReducedMotion ? {} : { pathLength: 1 }}
-              transition={{ duration: 0.9, delay: 0.36, ease: "easeInOut" }}
-            />
-          </g>
-          <g fill="currentColor">
-            <motion.circle
-              cx="191"
-              cy="28"
-              r="10"
-              initial={prefersReducedMotion ? false : { scale: 0.35, opacity: 0.5 }}
-              animate={
-                prefersReducedMotion ? {} : { scale: [1, 1.45, 1], opacity: [1, 0.55, 1] }
-              }
-              transition={{ delay: 0.3, duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
-            />
-            <motion.circle
-              cx="315"
-              cy="56"
-              r="10"
-              initial={prefersReducedMotion ? false : { scale: 0.35, opacity: 0.5 }}
-              animate={
-                prefersReducedMotion ? {} : { scale: [1, 1.45, 1], opacity: [1, 0.55, 1] }
-              }
-              transition={{ delay: 0.65, duration: 3.1, repeat: Infinity, ease: "easeInOut" }}
-            />
-            <motion.circle
-              cx="359"
-              cy="244"
-              r="10"
-              initial={prefersReducedMotion ? false : { scale: 0.35, opacity: 0.5 }}
-              animate={
-                prefersReducedMotion ? {} : { scale: [1, 1.45, 1], opacity: [1, 0.55, 1] }
-              }
-              transition={{ delay: 0.95, duration: 3.4, repeat: Infinity, ease: "easeInOut" }}
-            />
-            <motion.circle
-              cx="347"
-              cy="344"
-              r="10"
-              initial={prefersReducedMotion ? false : { scale: 0.35, opacity: 0.5 }}
-              animate={
-                prefersReducedMotion ? {} : { scale: [1, 1.45, 1], opacity: [1, 0.55, 1] }
-              }
-              transition={{ delay: 1.25, duration: 3.7, repeat: Infinity, ease: "easeInOut" }}
-            />
-            <motion.circle
-              cx="44"
-              cy="213"
-              r="10"
-              initial={prefersReducedMotion ? false : { scale: 0.35, opacity: 0.5 }}
-              animate={
-                prefersReducedMotion ? {} : { scale: [1, 1.45, 1], opacity: [1, 0.55, 1] }
-              }
-              transition={{ delay: 1.55, duration: 4, repeat: Infinity, ease: "easeInOut" }}
-            />
-            <motion.circle
-              cx="87"
-              cy="165"
-              r="10"
-              initial={prefersReducedMotion ? false : { scale: 0.35, opacity: 0.5 }}
-              animate={
-                prefersReducedMotion ? {} : { scale: [1, 1.45, 1], opacity: [1, 0.55, 1] }
-              }
-              transition={{ delay: 1.85, duration: 4.3, repeat: Infinity, ease: "easeInOut" }}
-            />
-          </g>
-        </motion.svg>
-
-        <motion.img
-          className="reference-portrait"
-          src="/cachiluvia-ceo-arms-crossed-slim.png"
-          alt="Fundadora da Cachiluvia Soluções de braços cruzados"
-          width={1024}
-          height={1280}
-          fetchPriority="high"
-          style={{
-            x: portraitX,
-            y: portraitY,
-            rotateX: portraitRotateX,
-            rotateY: portraitRotateY,
-            transformPerspective: 950,
-          }}
-          initial={
-            prefersReducedMotion ? { opacity: 0.84 } : { opacity: 0.84, scale: 1.025 }
-          }
-          animate={{ opacity: 1, scale: 1 }}
-          transition={entranceTransition(prefersReducedMotion, 0.82, 0.08)}
-        />
-
-        <div className="reference-hero-copy">
-          <motion.p
-            className="reference-eyebrow"
-            initial={entranceInitialState(prefersReducedMotion, 10)}
-            animate={{ y: 0, opacity: 1 }}
-            transition={entranceTransition(prefersReducedMotion, 0.52, 0.02)}
-          >
-            <span aria-hidden="true" />
-            <span>CACHILUVIA SOLUÇÕES</span>
-          </motion.p>
-          <motion.h1
-            id="hero-title"
-            className="reference-hero-title"
-            aria-label="Transformamos desafios empresariais em soluções digitais inteligentes."
-            initial="hidden"
-            animate="visible"
-            variants={titleVariants}
-          >
-            <span className="reference-title-line">
-              <motion.span className="reference-title-word" variants={wordVariants}>
-                Transformamos
-              </motion.span>{" "}
-              <motion.span className="reference-title-word" variants={wordVariants}>
-                desafios
-              </motion.span>{" "}
-              <motion.span className="reference-title-word" variants={wordVariants}>
-                empresariais
-              </motion.span>
-            </span>{" "}
-            <span className="reference-title-line">
-              <motion.span className="reference-title-word" variants={wordVariants}>
-                em
-              </motion.span>{" "}
-              <motion.span className="reference-title-word" variants={wordVariants}>
-                soluções
-              </motion.span>{" "}
-              <motion.span
-                className="reference-title-word reference-title-accent"
-                variants={wordVariants}
-              >
-                digitais
-              </motion.span>{" "}
-              <motion.span
-                className="reference-title-word reference-title-accent"
-                variants={wordVariants}
-              >
-                inteligentes.
-              </motion.span>
-            </span>
-          </motion.h1>
-          <motion.p
-            className="reference-hero-description"
-            initial={entranceInitialState(prefersReducedMotion, 10)}
-            animate={{ y: 0, opacity: 1 }}
-            transition={entranceTransition(prefersReducedMotion, 0.54, 0.32)}
-          >
-            Desenvolvimento de software, automação com IA, consultoria de gestão e cibersegurança —
-            tudo numa parceria local, em Angola.
-          </motion.p>
-          <div className="reference-hero-actions">
-            <motion.a
-              href={company.calendlyHref}
-              className="reference-primary-button focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
-              target="_blank"
-              rel="noreferrer"
-              initial={entranceInitialState(prefersReducedMotion, 8)}
-              animate={{ y: 0, opacity: 1 }}
-              transition={entranceTransition(prefersReducedMotion, 0.48, 0.22)}
-              whileHover={
-                prefersReducedMotion
-                  ? {}
-                  : {
-                      y: -3,
-                      scale: 1.015,
-                      boxShadow: "0 14px 30px rgb(13 97 220 / 24%)",
-                      transition: { type: "spring", stiffness: 260, damping: 24, mass: 0.7 },
-                    }
-              }
-              whileTap={prefersReducedMotion ? {} : { scale: 0.98 }}
-            >
-              Marcar Reunião <ArrowRight aria-hidden="true" />
-            </motion.a>
-            <Link
-              to="/portfolio"
-              className="reference-secondary-button focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
-            >
-              Ver projetos
-            </Link>
-          </div>
-
-          <div className="reference-service-strip" aria-label="Áreas de atuação">
-            {featuredServices.map(({ title, icon: Icon }) => (
-              <Link key={title} to="/servicos" className="reference-service-item">
-                <Icon aria-hidden="true" className="reference-service-icon" />
-                <span>{title}</span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ─── Tecnologias ─── */}
-      <section className="technology-band" aria-label="Tecnologias utilizadas">
-        <div className="technology-band-inner mx-auto max-w-6xl px-5">
-          <div className="technology-marquee" aria-label="Tecnologias utilizadas">
-            <div className="technology-marquee-track">
-              {[0, 1].map((copy) => (
-                <div className="technology-marquee-group" key={copy} aria-hidden={copy === 1}>
-                  {technologies.map((technology) => (
-                    <span className="technology-marquee-item" key={technology}>{technology}</span>
-                  ))}
-                </div>
-              ))}
+    <main className="ch-home">
+      <section className="ch-hero" aria-labelledby="ch-hero-title">
+        <div className="ch-hero-backdrop" aria-hidden="true" />
+        <div className="ch-hero-inner">
+          <div className="ch-hero-copy">
+            <p className="ch-eyebrow"><span /> Tecnologia <i>·</i> Estratégia <i>·</i> Resultados</p>
+            <h1 id="ch-hero-title">
+              O próximo passo do seu negócio começa com <em>boas decisões.</em>
+            </h1>
+            <p className="ch-hero-lead">
+              Unimos tecnologia, consultoria e gestão para resolver desafios reais, simplificar operações e preparar empresas para crescer.
+            </p>
+            <div className="ch-hero-actions">
+              <a className="ch-button ch-button-dark" href={company.calendlyHref} target="_blank" rel="noreferrer">
+                Fale com a nossa equipa <ArrowUpRight size={17} />
+              </a>
+              <Link className="ch-text-link" to="/portfolio">Conheça os projectos <ArrowRight size={16} /></Link>
+            </div>
+            <div className="ch-hero-note">
+              <span className="ch-note-mark"><Check size={14} /></span>
+              <span>Uma parceria próxima, com visão técnica e compreensão do negócio.</span>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* ─── Projetos em destaque ─── */}
-      <section className="home-projects-showcase" aria-labelledby="products-title">
-        <div className="home-projects-inner mx-auto max-w-7xl px-5">
-          <h2 id="products-title" className="sr-only">Projetos em destaque</h2>
-          <div className="home-projects-carousel" aria-label="Projetos em destaque">
-            <div className="home-projects-track">
-              {[0, 1].map((copy) => (
-                <div className="home-projects-group" key={copy} aria-hidden={copy === 1}>
-                  {projects.slice(0, 5).map((project, index) => (
-                    <Link
-                      key={`${copy}-${project.slug}`}
-                      to="/portfolio/$slug"
-                      params={{ slug: project.slug }}
-                      className={`home-project-slide home-project-slide-${index + 1}`}
-                      tabIndex={copy === 1 ? -1 : undefined}
-                    >
-                      <div className="home-project-slide-frame">
-                        <img src={project.img} alt="" loading={index < 3 ? "eager" : "lazy"} />
-                        <span>{project.name}</span>
-                      </div>
-                    </Link>
-                  ))}
-                </div>
-              ))}
-            </div>
-          </div>
-          <div className="home-projects-dots" aria-label="Projetos apresentados no carrossel">
-            {projects.slice(0, 5).map((project, index) => (
-              <span
-                key={project.slug}
-                className={`home-project-dot${index === 0 ? " is-active" : ""}`}
-                aria-label={project.name}
+          <div className="ch-hero-visual">
+            <div className="ch-portrait-wash" aria-hidden="true" />
+            <div className="ch-portrait-frame">
+              <img
+                src="/cachiluvia-ceo-arms-crossed-slim.png"
+                alt="Directora executiva da Cachiluvia Soluções"
+                width={1024}
+                height={1280}
+                fetchPriority="high"
               />
-            ))}
-          </div>
-          <Link to="/portfolio" className="home-projects-link">
-            Ver todos os projetos <ArrowUpRight aria-hidden="true" />
-          </Link>
-        </div>
-      </section>
-
-      {/* ─── Serviços editoriais ─── */}
-      <section className="services-section" aria-labelledby="services-title">
-        <div className="mx-auto max-w-6xl px-5 py-16 sm:py-24">
-          <SectionHead
-            title="Serviços & Especialidades"
-            desc="Da estratégia de dados à engenharia de software, criamos soluções que aceleram o negócio."
-            link={{ to: "/servicos", label: "Explorar serviços" }}
-          />
-          <div id="services-title" className="services-editorial-grid mt-12">
-            {featuredServices.map(({ title, icon: Icon, bg }, index) => (
-              <Link
-                key={title}
-                to="/servicos"
-                hash={`grupo-${index}`}
-                className="service-editorial-card service-editorial-card--photo group"
-                style={{
-                  backgroundImage: `linear-gradient(180deg, rgb(8 20 40 / 35%), rgb(8 20 40 / 85%)), url(${bg})`,
-                }}
-              >
-                <span className="service-editorial-number">0{index + 1}</span>
-                <Icon aria-hidden="true" className="service-editorial-icon" />
-                <h3>{title}</h3>
-                <span className="service-editorial-link">
-                  Saber mais <ArrowUpRight aria-hidden="true" />
-                </span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ─── Capacidades ─── */}
-      <section className="mx-auto max-w-6xl px-5 py-16 sm:py-20">
-        <SectionHead
-          title="Capacidades Integradas"
-          desc="Tudo o que a sua empresa precisa para digitalizar, organizar e crescer com segurança."
-          link={{ to: "/servicos", label: "Como trabalhamos" }}
-        />
-        <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {services.map((service) => (
-            <div
-              key={service.id}
-              className="rounded-xl bg-slate-50/80 p-4.5 shadow-2xs transition-colors hover:bg-slate-100/90"
-            >
-              <p className="text-xs font-semibold text-blue-600">{service.n}</p>
-              <h3 className="mt-1.5 text-sm font-bold text-foreground">{service.title}</h3>
             </div>
+            <div className="ch-portrait-caption">
+              <span className="ch-caption-line" />
+              <div><strong>Cachiluvia Soluções</strong><small>Gestão e Serviços, Lda.</small></div>
+            </div>
+            <div className="ch-hero-index" aria-hidden="true">01 <span>/ 04</span></div>
+          </div>
+        </div>
+        <div className="ch-hero-bottom">
+          <span>Da ideia à operação.</span>
+          <span className="ch-scroll-cue">Explore a nossa abordagem <span>↓</span></span>
+        </div>
+      </section>
+
+      <section className="ch-capabilities" aria-labelledby="ch-capabilities-title">
+        <div className="ch-section-intro">
+          <p className="ch-eyebrow"><span /> O que fazemos</p>
+          <h2 id="ch-capabilities-title">Um parceiro para os desafios que não se resolvem com uma única ferramenta.</h2>
+          <p>Da primeira análise à implementação, reunimos competências que trabalham melhor em conjunto.</p>
+        </div>
+        <div className="ch-capability-grid">
+          {landingServices.map((item, index) => {
+            const Icon = serviceIcons[index] ?? Code2;
+            return (
+              <Link key={item.title} to="/servicos" className="ch-capability-card">
+                <div className="ch-capability-top">
+                  <span className="ch-card-number">0{index + 1}</span>
+                  <span className="ch-icon-box"><Icon size={21} strokeWidth={1.8} /></span>
+                </div>
+                <p className="ch-card-kicker">{serviceKickers[index]}</p>
+                <h3>{item.title}</h3>
+                <p className="ch-card-description">{item.description}</p>
+                <span className="ch-card-arrow" aria-label="Explorar especialidade"><ArrowUpRight size={19} /></span>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="ch-projects" aria-labelledby="ch-projects-title">
+        <div className="ch-projects-heading">
+          <div>
+            <p className="ch-eyebrow"><span /> Trabalho que se pode explorar</p>
+            <h2 id="ch-projects-title">Ideias transformadas em <em>produtos e experiências.</em></h2>
+          </div>
+          <Link to="/portfolio" className="ch-outline-link">Ver portfólio completo <ArrowUpRight size={16} /></Link>
+        </div>
+        <div className="ch-project-grid">
+          {featuredProjects.map((project, index) => (
+            <Link
+              key={project.slug}
+              to="/portfolio/$slug"
+              params={{ slug: project.slug }}
+              className={`ch-project-card ch-project-card-${index + 1}`}
+            >
+              <div className="ch-project-image">
+                <img src={project.img} alt={project.imageAlt ?? `Imagem do projecto ${project.name}`} loading="lazy" />
+                <span className="ch-project-open"><ArrowUpRight size={20} /></span>
+                <span className="ch-project-count">0{index + 1}</span>
+              </div>
+              <div className="ch-project-meta"><span>{project.tag}</span><span>{project.year}</span></div>
+              <h3>{project.name}</h3>
+              <p>{project.desc}</p>
+              <span className="ch-project-cta">Explorar projecto <ArrowRight size={15} /></span>
+            </Link>
           ))}
         </div>
       </section>
 
-      {/* ─── Processo (CTA Centralizado e Clean) ─── */}
-      <section
-        className="mx-auto max-w-6xl px-5 py-14 sm:py-20"
-        aria-labelledby="process-cta-title"
-      >
-        <div className="process-cta-clean-card">
-          <img
-            src="/process-cta-clean.jpg"
-            alt="Processo e metodologia da Cachiluvia"
-            className="process-cta-clean-bg"
-            loading="lazy"
-            width={1440}
-            height={520}
-          />
-          <div className="process-cta-clean-overlay" aria-hidden="true" />
-
-          <div className="process-cta-clean-content">
-            <p className="process-cta-clean-eyebrow">
-              <span aria-hidden="true" />
-              <span>PROCESSO DE TRABALHO</span>
-            </p>
-            <h2 id="process-cta-title" className="process-cta-clean-title">
-              Como transformamos ideias
-              <br />
-              em <span>soluções digitais.</span>
-            </h2>
-            <p className="process-cta-clean-desc">
-              Do diagnóstico à entrega contínua, com rigor e transparência.
-            </p>
-            <div className="process-cta-clean-actions">
-              <Link to="/processo" className="reference-primary-button">
-                Ver o nosso processo <ArrowRight className="h-4 w-4" aria-hidden="true" />
+      <section className="ch-method" aria-labelledby="ch-method-title">
+        <div className="ch-method-copy">
+          <p className="ch-eyebrow"><span /> Como trabalhamos</p>
+          <h2 id="ch-method-title">Clareza antes de começar. <em>Rigor até entregar.</em></h2>
+          <p>Um processo transparente para reduzir incerteza, alinhar expectativas e manter cada decisão ligada aos objectivos do projecto.</p>
+          <Link to="/processo" className="ch-button ch-button-light">Conheça o processo <ArrowUpRight size={17} /></Link>
+        </div>
+        <div className="ch-method-steps">
+          {featuredSteps.map((step, index) => {
+            const Icon = processIcons[index] ?? Check;
+            return (
+              <Link key={step.id} to="/processo/$id" params={{ id: step.id }} className="ch-method-step">
+                <div className="ch-step-top"><span>{step.n}</span><Icon size={20} strokeWidth={1.7} /></div>
+                <h3>{step.title}</h3>
+                <p>{step.summary}</p>
+                <span className="ch-step-arrow"><ArrowUpRight size={16} /></span>
               </Link>
-            </div>
-          </div>
+            );
+          })}
         </div>
       </section>
 
-      <CtaBand />
-      <p className="sr-only">{company.name}</p>
-    </>
+      <section className="ch-expertise" aria-labelledby="ch-expertise-title">
+        <div className="ch-expertise-heading">
+          <p className="ch-eyebrow"><span /> Competências integradas</p>
+          <h2 id="ch-expertise-title">A capacidade certa para cada etapa do seu negócio.</h2>
+        </div>
+        <div className="ch-expertise-list">
+          {services.slice(0, 8).map((service) => (
+            <Link key={service.id} to="/servicos/$id" params={{ id: service.id }} className="ch-expertise-item">
+              <span>{service.n}</span><strong>{service.title}</strong><ArrowUpRight size={16} />
+            </Link>
+          ))}
+        </div>
+        <div className="ch-tech-row">
+          <span>Tecnologias e ferramentas</span>
+          <div>{technologies.slice(0, 9).map((technology) => <span key={technology}>{technology}</span>)}</div>
+        </div>
+      </section>
+
+      <section className="ch-contact" aria-labelledby="ch-contact-title">
+        <div className="ch-contact-image" aria-hidden="true" />
+        <div className="ch-contact-copy">
+          <p className="ch-eyebrow"><span /> Vamos conversar</p>
+          <h2 id="ch-contact-title">Tem um desafio? <em>Vamos pensar na solução.</em></h2>
+          <p>Conte-nos o que pretende melhorar. A nossa equipa ajuda a identificar o caminho mais adequado para a sua realidade.</p>
+        </div>
+        <div className="ch-contact-actions">
+          <a className="ch-button ch-button-dark" href={company.whatsappHref} target="_blank" rel="noreferrer">Falar pelo WhatsApp <ArrowUpRight size={17} /></a>
+          <Link className="ch-contact-secondary" to="/contacto">Outras formas de contacto <ArrowRight size={16} /></Link>
+        </div>
+      </section>
+    </main>
   );
 }
