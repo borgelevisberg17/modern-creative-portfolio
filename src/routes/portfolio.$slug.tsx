@@ -79,9 +79,9 @@ function ProjectDetailPage() {
   const host = p.imageSourceUrl ? new URL(p.imageSourceUrl).host : null;
 
   return (
-    <div className="bg-background text-foreground" style={brandVars(p)}>
+    <div className="project-detail-page bg-background text-foreground" style={brandVars(p)}>
       {/* ─── Hero do Projecto (Visual, Limpo e sem Bordas) ─── */}
-      <section className="relative overflow-hidden bg-slate-950 py-12 text-white sm:py-16">
+      <section className="relative overflow-hidden project-detail-hero py-12 text-white sm:py-16">
         <div className="mx-auto max-w-6xl px-5">
           {/* Breadcrumb de topo */}
           <Link
@@ -96,7 +96,7 @@ function ProjectDetailPage() {
             {/* Lado Esquerdo: Identificação e Resumo Executivo */}
             <div className="lg:col-span-7">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-full bg-blue-500/15 px-3 py-1 font-mono text-xs font-bold text-cyan-300">
+                <span className="project-detail-tag rounded-full px-3 py-1 font-mono text-xs font-bold">
                   {p.tag}
                 </span>
                 <span className="text-xs text-slate-400">
@@ -121,7 +121,7 @@ function ProjectDetailPage() {
                 {p.stack.map((tech) => (
                   <span
                     key={tech}
-                    className="rounded-lg bg-white/10 px-3 py-1 text-xs font-semibold text-slate-200 backdrop-blur-sm"
+                    className="project-detail-tech rounded-lg px-3 py-1 text-xs font-semibold"
                   >
                     {tech}
                   </span>
@@ -157,7 +157,7 @@ function ProjectDetailPage() {
 
             {/* Lado Direito: Captura de Ecrã Real em Moldura Limpa sem Bordas */}
             <div className="lg:col-span-5">
-              <div className="relative overflow-hidden rounded-2xl bg-slate-900 shadow-xl">
+              <div className="relative overflow-hidden project-detail-image-frame rounded-2xl shadow-xl">
                 {p.img ? (
                   <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-950">
                     <img
@@ -189,8 +189,8 @@ function ProjectDetailPage() {
         <div className="mx-auto max-w-6xl px-5">
           <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
             {/* Coluna 1: O Desafio & Capacidades */}
-            <div className="rounded-2xl bg-slate-50/80 p-6 sm:p-8 lg:col-span-6 shadow-2xs">
-              <span className="font-mono text-xs font-bold uppercase tracking-wider text-blue-600">
+            <div className="project-detail-panel rounded-2xl p-6 sm:p-8 lg:col-span-6 shadow-2xs">
+              <span className="font-mono text-xs font-bold uppercase tracking-wider project-detail-kicker">
                 Contexto &amp; Desafio
               </span>
               <h2 className="mt-2 text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
@@ -305,7 +305,7 @@ function ProjectDetailPage() {
               {story.chapters.map((chapter) => (
                 <div
                   key={chapter.title}
-                  className="flex flex-col justify-between overflow-hidden rounded-2xl bg-white p-6 shadow-2xs transition-all hover:shadow-xs"
+                  className="flex flex-col justify-between overflow-hidden project-detail-chapter rounded-2xl bg-white p-6 shadow-2xs transition-all hover:shadow-xs"
                 >
                   <div>
                     {chapter.image && (
@@ -365,7 +365,7 @@ function ProjectDetailPage() {
           <div className="mx-auto max-w-6xl px-5">
             <div className="mx-auto max-w-2xl text-center">
               <span className="font-mono text-xs font-bold uppercase tracking-wider text-blue-600">
-                Impacto Real
+                Valor e possibilidades
               </span>
               <h2 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
                 Valor Operacional Entregue
@@ -376,7 +376,7 @@ function ProjectDetailPage() {
               {story.outcomes.map((item, i) => (
                 <div
                   key={item.title}
-                  className="rounded-2xl bg-slate-50/80 p-6 shadow-2xs transition-all hover:-translate-y-0.5 hover:shadow-xs"
+                  className="project-detail-outcome rounded-2xl p-6 shadow-2xs transition-all hover:-translate-y-0.5 hover:shadow-xs"
                 >
                   <span className="font-mono text-xs font-bold text-blue-600">
                     0{i + 1}
@@ -449,7 +449,7 @@ function ProjectDetailPage() {
       </section>
 
       {/* ─── Faixa de Contacto Final Directa ─── */}
-      <section className="relative overflow-hidden bg-gradient-to-r from-blue-700 via-blue-600 to-cyan-600 py-16 text-white sm:py-20">
+      <section className="relative overflow-hidden project-detail-cta py-16 text-white sm:py-20">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 px-5 sm:flex-row sm:items-center">
           <div className="max-w-2xl">
             <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">
@@ -464,7 +464,7 @@ function ProjectDetailPage() {
             href={demoHref}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-blue-700 shadow-md transition-all hover:bg-blue-50 hover:shadow-lg shrink-0"
+            className="inline-flex items-center gap-2 project-detail-cta-button rounded-full bg-white px-6 py-3 text-sm font-bold shadow-md transition-all hover:shadow-lg shrink-0"
           >
             <MessageCircle className="h-4 w-4 text-emerald-600" />
             Falar no WhatsApp
