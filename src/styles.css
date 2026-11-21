@@ -8008,3 +8008,10 @@ body:has(.review-experience) { margin: 0; }
  .contact-intro-bottom{gap:10px;min-height:50px;font-size:8px;letter-spacing:.08em}
 }
 @media(prefers-reduced-motion:reduce){.process-map-step>span{transition:none}}
+
+.about-facts-panel{align-self:stretch;min-height:340px;padding:clamp(28px,5vw,55px);display:flex;flex-direction:column;justify-content:flex-end;background:#e3edf3;border-left:4px solid #2363b6}
+.about-facts-panel .eyebrow-decorated{margin-bottom:auto;color:#245ca6}
+.about-facts-panel strong{display:block;color:#17232e;font-size:clamp(32px,4vw,48px);letter-spacing:-.06em}
+.about-facts-panel>p:not(.eyebrow-decorated){max-width:440px;margin:14px 0 0;color:#586874;font-size:14px;line-height:1.7}
+.about-facts-panel>span{margin-top:30px;color:#647783;font-size:9px;font-weight:750;letter-spacing:.14em}
+@media(max-width:760px){.about-facts-panel{min-height:260px;padding:25px}}
