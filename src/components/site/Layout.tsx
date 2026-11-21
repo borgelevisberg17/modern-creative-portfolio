@@ -171,8 +171,8 @@ export function Footer() {
             <div className="site-footer-card-intro">
               <Logo className="site-footer-card-logo" />
               <p>
-                Soluções digitais para organizações que querem trabalhar melhor, crescer com clareza e
-                transformar ideias em resultados.
+                Tecnologia, gestão, suporte e formação para ajudar empresas e instituições a
+                organizar operações, resolver desafios e avançar com confiança.
               </p>
               <div className="site-footer-socials" aria-label="Contactos rápidos">
                 <a href="https://www.linkedin.com/company/cachiluvia" target="_blank" rel="noreferrer" aria-label="LinkedIn">
@@ -213,7 +213,7 @@ export function Footer() {
                 <h3>Recursos</h3>
                 <a href={`mailto:${company.email}`} className={footerLinkClass}>Email</a>
                 <a href={company.phoneHref} className={footerLinkClass}>Telefone</a>
-                <a href={company.calendlyHref} target="_blank" rel="noreferrer" className={footerLinkClass}>Marcar reunião</a>
+                <a href={company.calendlyHref} target="_blank" rel="noreferrer" className={`${footerLinkClass} site-footer-booking-link`}>Agendar reunião</a>
                 <Link to="/contacto" className={footerLinkClass}>Ajuda</Link>
               </div>
             </div>
