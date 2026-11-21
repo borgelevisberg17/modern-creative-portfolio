@@ -6247,3 +6247,7 @@ body:has(.review-experience) { margin: 0; }
   .cch-hero-copy h1,.cch-hero-lead,.cch-hero-actions,.cch-stage-photo,.cch-project-chip,.cch-stage-orbit { animation: none !important; }
   .cch-nav-link,.cch-nav-link::after,.cch-header-cta,.cch-primary-action { transition: none !important; }
 }
+
+/* Prevent legacy homepage overlays from bleeding into the new hero. */
+.cch-hero::after { content: none !important; }
+.cch-hero .ch-hero-backdrop { display: none !important; }
