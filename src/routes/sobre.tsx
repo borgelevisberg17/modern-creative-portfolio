@@ -83,17 +83,12 @@ function Sobre() {
             })}
           </ul>
         </div>
-        <div className="about-image-frame">
-          <img
-            src="/cachiluvia-ceo-arms-crossed-slim.png"
-            alt="Fundadora da Cachiluvia Soluções"
-            loading="lazy"
-            width={1024}
-            height={1280}
-            className="about-image"
-          />
-        </div>
-      </section>
+        <aside className="about-facts-panel">
+          <p className="eyebrow-decorated">A nossa base</p>
+          <strong>Camacupa, Bié.</strong>
+          <p>É a partir do contexto local que desenvolvemos relações, compreendemos necessidades e construímos respostas para empresas e instituições.</p>
+          <span>ANGOLA · SERVIÇOS · TECNOLOGIA</span>
+        </aside>     </section>
 
       {/* ─── Sectores ─── */}
       <section className="border-t bg-surface">
