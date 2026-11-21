@@ -5466,3 +5466,98 @@ body:has(.review-experience) { margin: 0; }
 .process-detail-page .bg-slate-50\/80{background:#f3f4f1}
 .process-detail-page .shadow-md,.process-detail-page .shadow-xl{box-shadow:0 12px 30px rgb(22 31 40 / 7%)}
 @media(max-width:760px){.service-detail-hero{padding:112px 0 48px}.service-detail-inner{grid-template-columns:1fr;gap:28px}.service-detail-title{font-size:clamp(38px,10vw,52px)}.service-detail-description{font-size:14px}.service-detail-quote{padding:23px}.process-detail-page>section:first-child{padding-top:112px}}
+
+/* Homepage first-pass: header + hero only */
+.reference-header{height:104px}
+.reference-header-inner{max-width:1440px;padding-inline:clamp(24px,5vw,76px);gap:28px}
+.reference-logo{width:clamp(190px,15vw,236px)}
+.reference-nav{position:static;left:auto;transform:none;margin-left:auto;gap:clamp(18px,2.2vw,32px)}
+.reference-nav-link{min-height:42px;color:#4d5660;font-size:12px;font-weight:600;white-space:nowrap}
+.reference-nav-link:hover,.reference-nav-link.is-active{color:#1c2730}
+.reference-nav-link::after{height:1px;background:#587b96}
+.reference-header-cta{min-width:158px;min-height:43px;padding-inline:16px;border:1px solid #202a33;border-radius:3px;background:#202a33;color:#fff;font-size:11px;font-weight:650;box-shadow:none}
+.reference-header-cta:hover{background:#40596d;box-shadow:none}
+.reference-menu-button{border-radius:3px;background:#fff;color:#202a33;border-color:#d9dfe1}
+.reference-mobile-nav{border-radius:4px;border-color:#e0e4e5;background:#fff;box-shadow:0 18px 44px rgb(20 28 36 / 12%)}
+.reference-mobile-link{border-radius:3px;color:#29333c}
+.reference-mobile-link:hover{background:#f2f4f3}
+.reference-mobile-cta{border-radius:3px;background:#202a33;color:#fff}
+.ch-hero{min-height:690px;background:#f4f4f1}
+.ch-hero-backdrop{inset:0 0 0 48%;background:linear-gradient(90deg,#f4f4f1 0%,rgb(244 244 241 / 55%) 24%,rgb(244 244 241 / 5%) 100%),url('/process-images/hero-showcase-solutions.png') center/cover no-repeat;opacity:.28}
+.ch-hero::after{background:linear-gradient(90deg,#f4f4f1 0%,#f4f4f1 39%,rgb(244 244 241 / 86%) 57%,rgb(244 244 241 / 8%) 100%)}
+.ch-hero-inner{width:min(1240px,calc(100% - 64px));min-height:620px;grid-template-columns:minmax(0,1.08fr) minmax(360px,.82fr);gap:48px;padding:112px 0 38px}
+.ch-hero-copy{max-width:670px;padding:10px 0 28px}
+.ch-hero-copy .ch-eyebrow{margin-bottom:26px;color:#58636b;letter-spacing:.14em}
+.ch-hero-copy h1{max-width:680px;font-size:clamp(46px,5.15vw,70px);line-height:1.035;letter-spacing:-.067em;font-weight:650;color:#1b2229}
+.ch-hero-copy h1 em{color:#587b96}
+.ch-hero-lead{max-width:540px;margin-top:24px;color:#606a72;font-size:15px;line-height:1.8}
+.ch-hero-actions{gap:24px;margin-top:30px}
+.ch-button-dark{background:#202a33;border-radius:3px}
+.ch-button-dark:hover{background:#49677f}
+.ch-text-link{color:#394650}
+.ch-hero-note{margin-top:36px;color:#69747b;font-size:10px}
+.ch-note-mark{border-radius:3px;color:#587b96;border-color:#cbd3d5}
+.ch-hero-visual{min-height:520px}
+.ch-portrait-wash{width:min(430px,100%);height:430px;right:2%;bottom:5%;border-radius:48% 48% 3px 3px;background:linear-gradient(145deg,#e0e4e2,#f7f7f3 72%)}
+.ch-portrait-wash::before{border-color:rgb(255 255 255 / 75%)}
+.ch-portrait-frame{width:min(460px,100%);height:min(540px,100%)}
+.ch-portrait-frame img{max-height:540px;filter:drop-shadow(0 16px 22px rgb(23 30 39 / 10%))}
+.ch-portrait-caption{top:20%;right:-3%;padding:11px 14px;border:1px solid #e2e5e2;border-radius:3px;background:rgb(255 255 255 / 92%);backdrop-filter:blur(8px)}
+.ch-caption-line{background:#587b96}
+.ch-hero-index{right:2%;bottom:32px;color:#45515a}
+.ch-hero-bottom{width:min(1240px,calc(100% - 64px));padding-bottom:17px;color:#858d91}
+.ch-scroll-cue span{color:#587b96}
+@media(max-width:1180px){
+ .reference-header{height:96px}
+ .reference-header-inner{padding-inline:28px;gap:18px}
+ .reference-logo{width:190px}
+ .reference-nav{gap:15px}
+ .reference-nav-link{font-size:11px}
+ .reference-header-cta{min-width:140px;padding-inline:12px}
+ .ch-hero-inner{gap:28px}
+}
+@media(max-width:940px){
+ .reference-header{height:88px}
+ .reference-header-inner{padding-inline:22px}
+ .reference-logo{width:min(218px,58vw)}
+ .ch-hero{min-height:unset}
+ .ch-hero-backdrop{inset:42% 0 0;opacity:.2}
+ .ch-hero::after{background:linear-gradient(180deg,#f4f4f1 0%,rgb(244 244 241 / 94%) 49%,rgb(244 244 241 / 32%) 100%)}
+ .ch-hero-inner{width:min(720px,calc(100% - 44px));min-height:unset;grid-template-columns:1fr;gap:8px;padding:126px 0 20px}
+ .ch-hero-copy{max-width:680px;padding:0}
+ .ch-hero-copy h1{max-width:650px;font-size:clamp(44px,7.6vw,62px)}
+ .ch-hero-lead{max-width:580px;font-size:15px}
+ .ch-hero-visual{min-height:390px;max-height:440px}
+ .ch-portrait-wash{width:min(370px,78%);height:360px;right:50%;transform:translateX(50%)}
+ .ch-portrait-frame{height:420px}
+ .ch-portrait-frame img{max-height:420px}
+ .ch-portrait-caption{top:15%;right:7%}
+ .ch-hero-index{right:5%;bottom:22px}
+ .ch-hero-note{margin-top:27px}
+ .ch-hero-bottom{width:calc(100% - 44px)}
+}
+@media(max-width:560px){
+ .reference-header{height:76px}
+ .reference-header-inner{padding-inline:18px}
+ .reference-logo{width:min(190px,58vw)}
+ .reference-menu-button{width:42px;height:42px}
+ .reference-mobile-nav{top:68px;right:12px;left:12px}
+ .ch-hero-inner{width:calc(100% - 38px);padding-top:108px}
+ .ch-hero-copy .ch-eyebrow{font-size:9px;letter-spacing:.1em;gap:7px;margin-bottom:20px}
+ .ch-hero-copy h1{font-size:clamp(39px,10.4vw,49px);line-height:1.04}
+ .ch-hero-lead{margin-top:18px;font-size:14px;line-height:1.7}
+ .ch-hero-actions{align-items:stretch;gap:15px;margin-top:24px}
+ .ch-hero-actions .ch-button{min-height:47px;padding-inline:15px;font-size:11px}
+ .ch-text-link{font-size:11px}
+ .ch-hero-note{align-items:flex-start;margin-top:22px;font-size:10px;line-height:1.5}
+ .ch-hero-visual{min-height:330px;max-height:360px;margin-top:0}
+ .ch-portrait-wash{width:min(310px,88%);height:310px;bottom:0}
+ .ch-portrait-frame{height:350px}
+ .ch-portrait-frame img{max-height:350px;max-width:100%}
+ .ch-portrait-caption{top:12%;right:0;padding:9px 10px}
+ .ch-caption-line{height:27px}
+ .ch-portrait-caption strong{font-size:10px}
+ .ch-portrait-caption small{font-size:9px}
+ .ch-hero-index{right:0;bottom:14px;font-size:10px}
+ .ch-hero-bottom{width:calc(100% - 38px);font-size:8px;gap:10px}
+}
