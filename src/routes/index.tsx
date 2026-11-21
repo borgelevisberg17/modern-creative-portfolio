@@ -195,41 +195,63 @@ function Home() {
       </section>
 
       <section className="ch-method" aria-labelledby="ch-method-title">
-        <div className="ch-method-copy">
+        <div className="ch-method-intro">
           <p className="ch-eyebrow"><span /> Como trabalhamos</p>
-          <h2 id="ch-method-title">Clareza antes de começar. <em>Rigor até entregar.</em></h2>
-          <p>Um processo transparente para reduzir incerteza, alinhar expectativas e manter cada decisão ligada aos objectivos do projecto.</p>
-          <Link to="/processo" className="ch-button ch-button-light">Conheça o processo <ArrowUpRight size={17} /></Link>
+          <h2 id="ch-method-title">O trabalho começa por <em>compreender.</em></h2>
+          <p>Não partimos directamente para ferramentas ou funcionalidades. Primeiro percebemos como a sua organização funciona; depois definimos, construímos e acompanhamos uma resposta adequada.</p>
+          <Link to="/processo" className="ch-method-link">Ver o processo completo <ArrowUpRight size={17} /></Link>
+          <div className="ch-method-note"><span className="ch-method-note-mark" /> <span>Decisões alinhadas com o contexto, as pessoas e os objectivos do projecto.</span></div>
         </div>
-        <div className="ch-method-steps">
-          {featuredSteps.map((step, index) => {
-            const Icon = processIcons[index] ?? Check;
-            return (
-              <Link key={step.id} to="/processo/$id" params={{ id: step.id }} className="ch-method-step">
-                <div className="ch-step-top"><span>{step.n}</span><Icon size={20} strokeWidth={1.7} /></div>
-                <h3>{step.title}</h3>
-                <p>{step.summary}</p>
-                <span className="ch-step-arrow"><ArrowUpRight size={16} /></span>
-              </Link>
-            );
-          })}
+        <div className="ch-method-flow">
+          <div className="ch-method-flow-heading"><span>DO PRIMEIRO CONTACTO À EVOLUÇÃO</span><span>01 — 04</span></div>
+          <div className="ch-method-steps">
+            {featuredSteps.map((step, index) => {
+              const Icon = processIcons[index] ?? Check;
+              return (
+                <Link key={step.id} to="/processo/$id" params={{ id: step.id }} className="ch-method-step">
+                  <span className="ch-method-step-index">0{index + 1}</span>
+                  <div className="ch-method-step-body">
+                    <div className="ch-method-step-title"><h3>{step.title}</h3><Icon size={19} strokeWidth={1.7} /></div>
+                    <p>{step.summary}</p>
+                  </div>
+                  <ArrowUpRight className="ch-method-step-arrow" size={18} />
+                </Link>
+              );
+            })}
+          </div>
+          <p className="ch-method-footnote">O âmbito e as etapas são ajustados à natureza de cada trabalho.</p>
         </div>
       </section>
 
       <section className="ch-expertise" aria-labelledby="ch-expertise-title">
-        <div className="ch-expertise-heading">
-          <p className="ch-eyebrow"><span /> Competências integradas</p>
-          <h2 id="ch-expertise-title">A capacidade certa para cada etapa do seu negócio.</h2>
+        <div className="ch-expertise-top">
+          <div className="ch-expertise-heading">
+            <p className="ch-eyebrow"><span /> A nossa capacidade</p>
+            <h2 id="ch-expertise-title">Competências diferentes. <em>Uma resposta integrada.</em></h2>
+          </div>
+          <p className="ch-expertise-lead">A Cachiluvia reúne competências para actuar em várias frentes de uma mesma organização — da tecnologia à gestão, do suporte à capacitação.</p>
         </div>
-        <div className="ch-expertise-list">
-          {services.slice(0, 8).map((service) => (
-            <Link key={service.id} to="/servicos/$id" params={{ id: service.id }} className="ch-expertise-item">
-              <span>{service.n}</span><strong>{service.title}</strong><ArrowUpRight size={16} />
-            </Link>
-          ))}
+        <div className="ch-expertise-grid">
+          {landingServices.map((area, index) => {
+            const areaServices = area.ids.map((id) => services.find((service) => service.id === id)).filter((service) => Boolean(service));
+            return (
+              <article className="ch-expertise-area" key={area.title}>
+                <span className="ch-expertise-number">0{index + 1}</span>
+                <div className="ch-expertise-area-copy">
+                  <h3>{area.title}</h3>
+                  <p>{area.description}</p>
+                  <div className="ch-expertise-skills">
+                    {areaServices.map((service) => service && (
+                      <Link key={service.id} to="/servicos/$id" params={{ id: service.id }}>{service.title}<ArrowUpRight size={13} /></Link>
+                    ))}
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
         <div className="ch-tech-row">
-          <span>Tecnologias e ferramentas</span>
+          <span>Ferramentas e tecnologias que utilizamos</span>
           <div>{technologies.slice(0, 9).map((technology) => <span key={technology}>{technology}</span>)}</div>
         </div>
       </section>
