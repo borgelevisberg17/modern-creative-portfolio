@@ -121,7 +121,7 @@ function ContactForm() {
         Enviar por E-mail
       </button>
       <p className="contact-form-note">
-        Ao submeter, o seu cliente de e-mail será aberto com os dados preenchidos para ${company.email}.
+        Ao submeter, o seu cliente de e-mail será aberto com os dados preenchidos para {company.email}.
       </p>
     </form>
   );
