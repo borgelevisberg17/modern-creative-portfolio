@@ -50,10 +50,7 @@ export function Header() {
         <div id="mobile-nav" className="cch-mobile-overlay is-open" role="dialog" aria-modal="true" aria-label="Menu principal">
           <div className="cch-mobile-overlay-inner">
             <div className="cch-mobile-topline">
-              <div className="cch-mobile-identity">
-                <span className="cch-mobile-brand">CACHILUVIA<span>®</span></span>
-                <span className="cch-mobile-brand-sub">GESTÃO &amp; SERVIÇOS</span>
-              </div>
+              <Logo className="cch-mobile-logo" />
               <button type="button" className="cch-mobile-close" onClick={closeMenu} aria-label="Fechar menu">
                 <span>FECHAR</span><X aria-hidden="true" />
               </button>
@@ -77,15 +74,10 @@ export function Header() {
               ))}
             </nav>
             <div className="cch-mobile-bottom">
-              <div className="cch-mobile-location">
-                <span className="cch-live-dot" />
-                <span>ANGOLA <i>·</i> CAMACUPA, BIÉ</span>
-              </div>
               <Link to="/contacto" onClick={closeMenu} className="cch-mobile-cta">
                 <span>Vamos conversar sobre o seu projecto</span>
                 <ArrowUpRight aria-hidden="true" />
               </Link>
-              <p>TECNOLOGIA APLICADA. GESTÃO COM PROPÓSITO.</p>
             </div>
           </div>
         </div>,
