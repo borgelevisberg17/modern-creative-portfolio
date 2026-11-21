@@ -8,10 +8,8 @@ const nav = [
   { to: "/", label: "Início" },
   { to: "/sobre", label: "Sobre Nós" },
   { to: "/servicos", label: "Serviços" },
-  { to: "/processo", label: "Processo" },
-  { to: "/portfolio", label: "Projetos" },
-  { to: "/avaliar", label: "Avalie-nos" },
-  { to: "/contacto", label: "Contacto" },
+  { to: "/portfolio", label: "Projectos" },
+  { to: "/processo", label: "Como trabalhamos" },
 ] as const;
 
 export function Logo({ className = "" }: { className?: string }) {
@@ -53,12 +51,12 @@ export function Header() {
 
         <div className="reference-header-actions">
           <a
-            href={company.calendlyHref}
+            href="/contacto"
             className="reference-header-cta"
             target="_blank"
             rel="noreferrer"
           >
-            <span>Book a Call</span>
+            <span>Solicitar proposta</span>
             <ArrowUpRight aria-hidden="true" />
           </a>
         </div>
@@ -87,6 +85,9 @@ export function Header() {
               {item.label}
             </Link>
           ))}
+          <Link to="/contacto" onClick={() => setOpen(false)} className="reference-mobile-cta">
+            Solicitar proposta <ArrowUpRight aria-hidden="true" />
+          </Link>
         </nav>
       )}
     </header>
