@@ -272,7 +272,7 @@ function Contacto() {
           <div className="contact-split-form">
             <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Envie-nos a sua mensagem</h2>
             <p className="mt-3 text-sm text-muted-foreground">
-              Prefere uma forma estruturada? Preencha o formulário e será redirecionado para o WhatsApp com a mensagem pronta.
+              Prefere uma forma estruturada? Preencha o formulário e o seu cliente de e-mail será aberto com a mensagem pronta.
             </p>
             <div className="mt-8">
               <ContactForm />
