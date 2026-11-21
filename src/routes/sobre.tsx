@@ -15,7 +15,6 @@ import {
   Hotel,
   RefreshCw,
   UserCheck,
-  ChevronDown,
 } from "lucide-react";
 import { CtaBand } from "@/components/site/Sections";
 import { company, values, sectors } from "@/lib/site-data";
