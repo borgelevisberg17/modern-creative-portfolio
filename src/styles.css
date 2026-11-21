@@ -5413,3 +5413,56 @@ body:has(.review-experience) { margin: 0; }
 
 /* Cachiluvia internal-page corporate refinement */
 .internal-hero{position:relative;overflow:hidden;padding:154px 0 70px;background:#f5f6f4;color:#171b22}.internal-hero:before{position:absolute;inset:0 0 0 54%;content:"";background:radial-gradient(ellipse at 70% 48%,#e4e8e9 0%,#eef0ee 42%,transparent 74%);pointer-events:none}.internal-hero-inner{position:relative;z-index:1;min-height:420px;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(320px,.96fr);align-items:center;gap:clamp(28px,5vw,76px);max-width:1240px}.internal-hero-title{margin:22px 0 0;color:#171b22;font-size:clamp(42px,5.2vw,68px);font-weight:650;letter-spacing:-.065em;line-height:1.02}.internal-hero-title-accent{color:#245ca6;background:none;-webkit-text-fill-color:currentColor}.internal-hero-desc{max-width:570px;margin-top:24px;color:#69727c;font-size:15px;line-height:1.8}.internal-hero-scroll-hint{color:#303944}.internal-hero-scroll-hint svg{color:#245ca6}.internal-hero-wave{display:none}.sobre-hero-right svg rect{fill:#dfe4e5;stroke:#cbd2d5}.sobre-hero-right svg rect:nth-of-type(2){fill:#cbd5dc}.sobre-hero-right svg rect:nth-of-type(3){fill:#aebfcb}.sobre-hero-right svg rect:nth-of-type(4){fill:#e8eceb}.sobre-hero-right svg rect:nth-of-type(5){fill:#245ca6}.portfolio-hero-shot{border:1px solid #e1e4e6;border-radius:7px;box-shadow:0 18px 45px rgb(20 28 36 / 10%)}.portfolio-hero-browser{background:#e9ecee}.portfolio-hero-label{background:#202630}.value-card,.sector-pill,.service-card,.plan-card,.steps-item,.contact-card,.faq-item,.work-card,.portfolio-card{border-color:#e3e6e8;box-shadow:0 8px 24px rgb(24 32 40 / 3%)}.value-card{padding:17px 18px;border-radius:5px;background:#fff}.value-card:hover{border-color:#c6d2dc;background:#fafbfa}.value-icon-wrap,.sector-pill-icon{border-radius:4px;background:#eef1f2}.value-icon-wrap svg,.sector-pill-icon svg{color:#245ca6}.sector-pill{border-radius:4px;background:#fff;color:#29313a}.sector-pill:hover{border-color:#b9c8d4;background:#f8f9f8}.service-card{position:relative;min-height:100%;padding:25px;border:1px solid #e3e6e8;border-radius:5px;background:#fff;box-shadow:0 7px 22px rgb(20 28 36 / 3%);transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease}.service-card:hover{transform:translateY(-3px);border-color:#b8c9d8;box-shadow:0 18px 36px rgb(20 28 36 / 7%)}.service-card-icon-wrap{display:grid;width:46px;height:46px;place-items:center;border-radius:4px;background:#edf1f3}.service-card-icon{color:#245ca6}.price-type-badge{border-radius:2px;background:#f0f2f2;color:#59636d;font-size:9px;letter-spacing:.08em;text-transform:uppercase}.service-card-price{color:#202630;font-size:21px;font-weight:700;letter-spacing:-.04em}.service-card-price-unit{color:#7b838b;font-size:11px}.service-card-cta{display:inline-flex;align-items:center;justify-content:center;min-height:42px;margin-top:15px;padding:0 16px;border-radius:3px;background:#202630;color:#fff;font-size:11px;font-weight:650;text-decoration:none}.service-card-cta:hover{background:#245ca6;color:#fff}.plan-card{border-radius:5px;background:#fff;padding:28px}.plan-card-featured{border-color:#26313c;background:#202630;color:#fff}.plan-cta{border-radius:3px}.plan-cta-featured{background:#fff;color:#202630}.work-grid{gap:24px}.work-card-stage{border-radius:4px;box-shadow:none}.portfolio-card{border-radius:5px}.portfolio-featured-card{border-radius:5px}.process-jump a{border:1px solid #e0e4e6;border-radius:3px;background:rgb(255 255 255 / 80%);color:#46515c}.process-jump a:hover{border-color:#9eafbd;background:#fff;color:#245ca6}.process-visual{border-radius:5px;background:#f0f2f1;box-shadow:none}.process-visual-core{border-radius:5px;background:#293541;box-shadow:none}.process-section-tinted{border-color:#e5e7e8;background:#f6f7f5}.contact-card{border-radius:4px;background:#fff}.contact-card-highlight{background:#202630;color:#fff}.contact-split{gap:clamp(28px,5vw,72px);align-items:start}.contact-split-form{padding:clamp(22px,3vw,38px);border:1px solid #e2e5e7;border-radius:5px;background:#fff}.contact-cta-section{border-radius:5px;background:#202630;box-shadow:none}.contact-form-input{min-height:47px;border:1px solid #dce1e4;border-radius:3px;background:#fbfbfa;color:#202630}.contact-form-input:focus{border-color:#6d8ca9;outline:2px solid rgb(36 92 166 / 12%)}.contact-form-submit{min-height:47px;border-radius:3px;background:#202630}.contact-form-submit:hover{background:#245ca6}.contact-map-embed{border:0;border-radius:4px;box-shadow:none}.internal-hero~section h2{letter-spacing:-.045em}.internal-hero~section .text-blue-600,.internal-hero~section .text-blue-700{color:#245ca6}.internal-hero~section .bg-blue-600,.internal-hero~section .bg-blue-700{background-color:#202630}.internal-hero~section .rounded-2xl{border-radius:5px}.internal-hero~section .rounded-xl{border-radius:4px}.internal-hero~section .rounded-full{border-radius:3px}.internal-hero~section .shadow-md,.internal-hero~section .shadow-xl{box-shadow:0 10px 28px rgb(20 28 36 / 8%)}@media(max-width:900px){.internal-hero{padding-top:125px;padding-bottom:54px}.internal-hero-inner{min-height:360px;grid-template-columns:1fr .82fr;gap:24px}.internal-hero-title{font-size:clamp(38px,5.8vw,54px)}}@media(max-width:640px){.internal-hero{padding:112px 0 38px}.internal-hero:before{inset:45% 0 0}.internal-hero-inner{display:flex;min-height:auto;flex-direction:column;align-items:stretch;gap:24px}.internal-hero-title{margin-top:17px;font-size:clamp(38px,10vw,52px);line-height:1.03}.internal-hero-desc{margin-top:18px;font-size:14px;line-height:1.7}.internal-hero-right{width:100%;max-width:440px;min-height:210px;margin:0 auto}.internal-hero-svg{max-height:260px}.portfolio-hero-visual{min-height:260px}.portfolio-hero-collage{transform:scale(.85);transform-origin:center top}.contact-split{grid-template-columns:1fr}.contact-split-form{padding:20px}.work-grid{grid-template-columns:1fr}.plan-card{padding:22px}}@media(prefers-reduced-motion:reduce){.service-card,.portfolio-card,.work-card-stage,.internal-hero *{transition-duration:.01ms!important}}
+
+/* Service detail — commercial brief */
+.service-detail-hero{position:relative;overflow:hidden;padding:142px 0 76px;background:#f3f4f1;color:#1b222a}
+.service-detail-hero:after{position:absolute;right:-10%;top:-45%;width:65%;height:150%;border:1px solid #dfe3e1;border-radius:50%;content:"";pointer-events:none}
+.service-detail-inner{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.62fr);align-items:center;gap:clamp(34px,7vw,100px)}
+.service-detail-copy{max-width:680px}
+.service-detail-back{display:inline-flex;align-items:center;gap:8px;color:#58636d;font-size:12px;font-weight:650;text-decoration:none}
+.service-detail-back:hover{color:#245ca6}
+.service-detail-title{max-width:700px;margin-top:24px;font-size:clamp(42px,5.5vw,68px);font-weight:650;letter-spacing:-.065em;line-height:1.02;color:#171b22}
+.service-detail-description{max-width:600px;margin-top:22px;color:#626d76;font-size:16px;line-height:1.8}
+.service-detail-includes{display:grid;gap:10px;margin-top:28px}
+.service-detail-includes span{display:flex;align-items:center;gap:10px;color:#3e4a53;font-size:13px}
+.service-detail-includes svg{flex:none;color:#527b9d}
+.service-detail-quote{padding:30px;background:#fff;border:1px solid #e1e5e5;border-radius:5px;box-shadow:0 18px 42px rgb(22 31 40 / 6%)}
+.service-detail-quote-label{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#7a858d}
+.service-detail-price{margin-top:13px;font-size:clamp(26px,3vw,36px);font-weight:700;letter-spacing:-.05em;color:#1d2730}
+.service-detail-unit{margin-top:3px;color:#78828a;font-size:12px}
+.service-detail-time{display:flex;align-items:center;gap:9px;margin-top:24px;padding-top:18px;border-top:1px solid #e8ebeb;color:#4f5b64;font-size:12px}
+.service-detail-time svg{color:#527b9d}
+.service-detail-note{margin-top:15px;color:#7b858d;font-size:11px;line-height:1.65}
+.service-detail-action{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:24px;padding:14px 16px;background:#202a33;color:white;border-radius:3px;font-size:12px;font-weight:650;text-decoration:none;transition:background .2s}
+.service-detail-action:hover{background:#245ca6}
+.project-detail-hero{background:#202a33!important;color:#fff}
+.project-detail-hero h1{letter-spacing:-.055em}
+.project-detail-hero .text-blue-600,.project-detail-hero .text-cyan-300{color:#a9c0d0}
+.project-detail-tag{background:rgb(255 255 255 / 10%);color:#d9e3e8}
+.project-detail-tech{background:rgb(255 255 255 / 9%);color:#e0e6e9}
+.project-detail-image-frame{border:1px solid rgb(255 255 255 / 13%);background:#18212a;box-shadow:0 24px 60px rgb(0 0 0 / 20%)}
+.project-detail-panel{background:#f2f3f1}
+.project-detail-chapter{border:1px solid #e6e8e7;border-radius:5px;box-shadow:0 8px 24px rgb(20 28 36 / 3%)}
+.project-detail-kicker{color:#527b9d!important}
+.project-detail-outcome{background:#f2f3f1;border:1px solid #e6e8e7}
+.project-detail-cta{background:#202a33}
+.project-detail-cta-button{color:#202a33}
+.project-detail-cta-button:hover{background:#e8edf0}
+.project-detail-page .rounded-2xl{border-radius:5px}
+.project-detail-page .rounded-xl{border-radius:4px}
+.project-detail-page .rounded-full{border-radius:3px}
+.project-detail-page .text-blue-600,.project-detail-page .text-blue-700{color:#527b9d}
+.project-detail-page .bg-blue-600{background:#202a33}
+.project-detail-page .bg-blue-600:hover{background:#245ca6}
+.process-detail-page>section:first-child{background:#f3f4f1!important;padding-top:140px}
+.process-detail-page>section:first-child .rounded-xl{border-radius:4px;background:#fff}
+.process-detail-page>section:first-child .bg-blue-100{background:#e8edf0;color:#435b6b}
+.process-detail-page>section:first-child .text-blue-700,.process-detail-page>section:first-child .text-blue-600{color:#527b9d}
+.process-detail-page .rounded-2xl{border-radius:5px}
+.process-detail-page .rounded-xl{border-radius:4px}
+.process-detail-page .bg-blue-600{background:#26333d}
+.process-detail-page .bg-blue-600:hover{background:#245ca6}
+.process-detail-page .text-blue-600,.process-detail-page .text-blue-700{color:#527b9d}
+.process-detail-page .bg-slate-50\/80{background:#f3f4f1}
+.process-detail-page .shadow-md,.process-detail-page .shadow-xl{box-shadow:0 12px 30px rgb(22 31 40 / 7%)}
+@media(max-width:760px){.service-detail-hero{padding:112px 0 48px}.service-detail-inner{grid-template-columns:1fr;gap:28px}.service-detail-title{font-size:clamp(38px,10vw,52px)}.service-detail-description{font-size:14px}.service-detail-quote{padding:23px}.process-detail-page>section:first-child{padding-top:112px}}
