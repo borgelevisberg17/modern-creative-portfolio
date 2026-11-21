@@ -6732,3 +6732,40 @@ body:has(.review-experience) { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   .cch-mobile-overlay,.cch-mobile-link,.cch-mobile-link > svg { transition: none !important; }
 }
+
+
+/* MOBILE NAV — identidade oficial em azul sólido */
+@media (max-width: 940px) {
+  .cch-mobile-overlay,
+  .cch-mobile-overlay.is-open {
+    background: #1256c5 !important;
+    background-image: none !important;
+    color: #fff;
+  }
+  .cch-mobile-overlay::before { display: none !important; }
+  .cch-mobile-logo {
+    display: block;
+    width: clamp(150px, 42vw, 190px);
+    height: auto;
+    filter: brightness(0) invert(1);
+  }
+  .cch-mobile-intro > span { color: rgba(255,255,255,.72); }
+  .cch-mobile-intro p { color: rgba(255,255,255,.88); }
+  .cch-mobile-link,
+  .cch-mobile-link:hover,
+  .cch-mobile-link.is-active { color: #fff; }
+  .cch-mobile-link > svg,
+  .cch-mobile-close svg { color: #fff; }
+  .cch-mobile-cta {
+    border: 1px solid #fff;
+    background: #fff !important;
+    color: #1256c5 !important;
+    box-shadow: none !important;
+  }
+  .cch-mobile-cta svg { color: #1256c5; }
+  .cch-mobile-close {
+    border-color: rgba(255,255,255,.55);
+    background: transparent;
+    color: #fff;
+  }
+}
