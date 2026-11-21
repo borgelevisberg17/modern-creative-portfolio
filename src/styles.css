@@ -8032,3 +8032,22 @@ body:has(.review-experience) { margin: 0; }
 .process-stage-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgb(4 18 32 / 70%),transparent 55%)}
 .process-stage-visual>span{position:absolute;z-index:1;left:20px;bottom:18px;color:#fff;font-size:10px;font-weight:750;letter-spacing:.16em}
 @media(max-width:760px){.process-stage-hero{padding:52px 20px}.process-stage-inner{grid-template-columns:1fr;gap:28px}.process-stage-kicker{margin-top:27px}.process-stage-copy h1{font-size:clamp(38px,10vw,54px)}.process-stage-visual{min-height:260px}}
+
+/* Internal pages — breathing room below the sticky navigation, matching the home hero rhythm. */
+.portfolio-intro-hero,
+.about-intro-hero,
+.process-intro-hero,
+.contact-intro-hero,
+.services-intro {
+  padding-top: calc(clamp(68px, 9vw, 112px) + 34px);
+}
+
+@media (max-width: 760px) {
+  .portfolio-intro-hero,
+  .about-intro-hero,
+  .process-intro-hero,
+  .contact-intro-hero,
+  .services-intro {
+    padding-top: calc(60px + 24px);
+  }
+}
