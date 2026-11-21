@@ -50,15 +50,10 @@ export function Header() {
         </nav>
 
         <div className="reference-header-actions">
-          <a
-            href="/contacto"
-            className="reference-header-cta"
-            target="_blank"
-            rel="noreferrer"
-          >
+          <Link to="/contacto" className="reference-header-cta">
             <span>Solicitar proposta</span>
             <ArrowUpRight aria-hidden="true" />
-          </a>
+          </Link>
         </div>
 
         <button
@@ -81,6 +76,7 @@ export function Header() {
               to={item.to}
               onClick={() => setOpen(false)}
               className="reference-mobile-link"
+              activeProps={{ className: "reference-mobile-link is-active" }}
             >
               {item.label}
             </Link>
