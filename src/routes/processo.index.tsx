@@ -71,7 +71,7 @@ function ProcessPage() {
               <span className="internal-hero-title-accent">Estratégia e rigor.</span>
             </h1>
             <p className="internal-hero-desc">
-              Da imersão no negócio à entrega assistida e acompanhamento contínuo. Eliminamos a incerteza com escopo explícito, demonstrações parciais a cada ciclo e investimento transparente em Kwanzas.
+              Da imersão no negócio à entrega assistida e acompanhamento contínuo. Reduzimos a incerteza com âmbito definido, pontos de validação ao longo do trabalho e investimento apresentado com transparência.
             </p>
 
             <nav className="process-jump" aria-label="Etapas do processo">
@@ -242,10 +242,10 @@ function ProcessPage() {
         <div className="mx-auto max-w-6xl px-5">
           <div className="mx-auto max-w-2xl text-center">
             <h2 id="transparencia-title" className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-              Garantia &amp; Mitigação de Riscos
+              Transparência em cada etapa
             </h2>
             <p className="mt-3 text-sm text-slate-600 sm:text-base">
-              Rigor técnico desenhado para proteger o seu investimento em cada marco do projecto.
+              Acordos claros, acompanhamento próximo e entregáveis definidos ajudam a manter o projecto sob controlo.
             </p>
           </div>
 
@@ -278,10 +278,10 @@ function ProcessPage() {
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 px-5 sm:flex-row sm:items-center">
           <div className="max-w-2xl">
             <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">
-              Pronto para colocar o seu projecto em marcha?
+              Vamos estruturar o próximo passo do seu projecto?
             </h2>
             <p className="mt-3 text-sm text-blue-50/90 sm:text-base">
-              Agende uma sessão inicial de levantamento sem custos. Analisamos os seus processos e desenhamos a melhor solução técnica.
+              Partilhe o desafio com a nossa equipa. Vamos compreender o contexto e avaliar consigo o caminho mais adequado.
             </p>
           </div>
 
