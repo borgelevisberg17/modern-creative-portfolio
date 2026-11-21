@@ -8015,3 +8015,20 @@ body:has(.review-experience) { margin: 0; }
 .about-facts-panel>p:not(.eyebrow-decorated){max-width:440px;margin:14px 0 0;color:#586874;font-size:14px;line-height:1.7}
 .about-facts-panel>span{margin-top:30px;color:#647783;font-size:9px;font-weight:750;letter-spacing:.14em}
 @media(max-width:760px){.about-facts-panel{min-height:260px;padding:25px}}
+
+.process-stage-hero{background:#101f31;color:#fff;padding:clamp(58px,8vw,94px) 24px}
+.process-stage-inner{width:min(1160px,100%);margin:auto;display:grid;grid-template-columns:minmax(0,.95fr) minmax(360px,1.05fr);gap:clamp(35px,7vw,90px);align-items:center}
+.process-stage-back{display:inline-flex;align-items:center;gap:8px;color:#b7c9d8;font-size:11px;font-weight:650;text-decoration:none}
+.process-stage-back svg{width:15px;height:15px}
+.process-stage-kicker{margin:36px 0 13px;color:#76c9f1;font-size:10px;font-weight:750;letter-spacing:.15em;text-transform:uppercase}
+.process-stage-copy h1{margin:0;color:#fff;font-size:clamp(38px,5vw,62px);font-weight:750;line-height:1;letter-spacing:-.06em}
+.process-stage-tagline{margin:17px 0 0;color:#9bd9f7;font-size:18px;font-weight:650}
+.process-stage-description{max-width:540px;margin:13px 0 0;color:#c0cbd5;font-size:14px;line-height:1.75}
+.process-stage-meta{display:flex;flex-wrap:wrap;gap:12px 20px;margin-top:25px}
+.process-stage-meta span{display:inline-flex;align-items:center;gap:8px;color:#d4e0e9;font-size:11px}
+.process-stage-meta svg{width:15px;height:15px;color:#79c9ed}
+.process-stage-visual{position:relative;min-height:340px;overflow:hidden;background:#243a50}
+.process-stage-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.process-stage-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgb(4 18 32 / 70%),transparent 55%)}
+.process-stage-visual>span{position:absolute;z-index:1;left:20px;bottom:18px;color:#fff;font-size:10px;font-weight:750;letter-spacing:.16em}
+@media(max-width:760px){.process-stage-hero{padding:52px 20px}.process-stage-inner{grid-template-columns:1fr;gap:28px}.process-stage-kicker{margin-top:27px}.process-stage-copy h1{font-size:clamp(38px,10vw,54px)}.process-stage-visual{min-height:260px}}
