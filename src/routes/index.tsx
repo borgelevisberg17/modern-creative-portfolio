@@ -47,49 +47,56 @@ function Home() {
 
   return (
     <main className="ch-home">
-      <section className="ch-hero" aria-labelledby="ch-hero-title">
-        <div className="ch-hero-backdrop" aria-hidden="true" />
-        <div className="ch-hero-inner">
-          <div className="ch-hero-copy">
-            <p className="ch-eyebrow"><span /> Tecnologia <i>·</i> Consultoria <i>·</i> Gestão</p>
+      <section className="ch-hero ch-creative-hero" aria-labelledby="ch-hero-title">
+        <div className="creative-hero-grid" aria-hidden="true" />
+        <div className="creative-hero-orbit creative-hero-orbit-one" aria-hidden="true" />
+        <div className="creative-hero-orbit creative-hero-orbit-two" aria-hidden="true" />
+        <div className="ch-hero-inner creative-hero-inner">
+          <div className="ch-hero-copy creative-hero-copy">
+            <p className="creative-eyebrow"><span className="creative-eyebrow-dot" /> CACHILUVIA SOLUÇÕES <i>—</i> ANGOLA, AO MUNDO</p>
             <h1 id="ch-hero-title">
-              Tecnologia e gestão para <em>resolver problemas concretos.</em>
+              Ideias grandes.<br />
+              <span className="creative-title-accent">Sistemas que</span><br />
+              fazem acontecer<span className="creative-title-period">.</span>
             </h1>
-            <p className="ch-hero-lead">
-              Criamos sistemas digitais, apoiamos a organização das operações e prestamos consultoria para empresas e instituições que precisam de trabalhar com mais clareza e controlo.
+            <p className="ch-hero-lead creative-hero-lead">
+              Tecnologia, criatividade e gestão a trabalhar juntas para transformar desafios reais em soluções que funcionam. Sem complicar o que já é complicado.
             </p>
-            <div className="ch-hero-actions">
-              <Link className="ch-button ch-button-dark" to="/contacto">
-                Falar sobre o meu projecto <ArrowUpRight size={17} />
+            <div className="ch-hero-actions creative-hero-actions">
+              <Link className="ch-button ch-button-dark creative-primary-cta" to="/contacto">
+                Vamos criar algo <ArrowUpRight size={18} />
               </Link>
-              <Link className="ch-text-link" to="/portfolio">Ver o nosso trabalho <ArrowRight size={16} /></Link>
+              <Link className="ch-text-link creative-secondary-cta" to="/portfolio">Ver projectos <ArrowRight size={16} /></Link>
             </div>
-            <div className="ch-hero-note">
-              <span className="ch-note-mark"><Check size={14} /></span>
-              <span>Do diagnóstico à implementação, com acompanhamento ao longo do projecto.</span>
+            <div className="creative-hero-footnote">
+              <span className="creative-footnote-line" />
+              <span>Da primeira conversa à última linha de código.</span>
             </div>
           </div>
-          <div className="ch-hero-visual">
-            <div className="ch-portrait-wash" aria-hidden="true" />
-            <div className="ch-portrait-frame">
-              <img
-                src="/cachiluvia-ceo-arms-crossed-slim.png"
-                alt="Directora executiva da Cachiluvia Soluções"
-                width={1024}
-                height={1280}
-                fetchPriority="high"
-              />
+          <div className="ch-hero-visual creative-hero-visual">
+            <div className="creative-photo-stage">
+              <div className="creative-photo-backdrop" />
+              <div className="ch-portrait-frame creative-portrait-frame">
+                <img
+                  src="/cachiluvia-ceo-arms-crossed-slim.png"
+                  alt="Directora executiva da Cachiluvia Soluções"
+                  width={1024}
+                  height={1280}
+                  fetchPriority="high"
+                />
+              </div>
+              <div className="creative-sticker creative-sticker-top"><span>IDEIAS</span><strong>+</strong><span>ACÇÃO</span></div>
+              <div className="creative-photo-note"><span>01</span><div><strong>Visão que constrói.</strong><small>Gestão e Serviços, Lda.</small></div></div>
+              <div className="creative-photo-spark" aria-hidden="true">✳</div>
             </div>
-            <div className="ch-portrait-caption">
-              <span className="ch-caption-line" />
-              <div><strong>Cachiluvia Soluções</strong><small>Gestão e Serviços, Lda.</small></div>
-            </div>
-            <div className="ch-hero-index" aria-hidden="true">01 <span>/ 04</span></div>
+            <div className="creative-hero-side-label">ESTRATÉGIA · DESIGN · ENGENHARIA</div>
           </div>
         </div>
-        <div className="ch-hero-bottom">
-          <span>Tecnologia com visão de negócio.</span>
-          <span className="ch-scroll-cue">Conheça a Cachiluvia <span>↓</span></span>
+        <div className="creative-hero-marquee" aria-label="Áreas de actuação">
+          <div className="creative-marquee-track">
+            <span>TECNOLOGIA <i>✳</i> ESTRATÉGIA <i>✳</i> CRIATIVIDADE <i>✳</i> EXECUÇÃO <i>✳</i> GESTÃO <i>✳</i></span>
+            <span aria-hidden="true">TECNOLOGIA <i>✳</i> ESTRATÉGIA <i>✳</i> CRIATIVIDADE <i>✳</i> EXECUÇÃO <i>✳</i> GESTÃO <i>✳</i></span>
+          </div>
         </div>
       </section>
 
