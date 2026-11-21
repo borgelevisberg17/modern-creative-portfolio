@@ -3,9 +3,6 @@ import {
   Clock,
   ArrowRight,
   CheckCircle2,
-  ChevronDown,
-  ShieldAlert,
-  ShieldCheck,
   MessageSquare,
   Calendar,
 } from "lucide-react";
