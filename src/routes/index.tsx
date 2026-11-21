@@ -1,206 +1,148 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowDown, ArrowRight, ArrowUpRight, Check, Code2, Database, FileSpreadsheet, Headphones, Layers3, MessageCircle, MonitorSmartphone, Network, ShieldCheck, Sparkles, Workflow, Zap } from "lucide-react";
-import { company, processSteps, projects, technologies } from "@/lib/site-data";
+import { ArrowDownRight, ArrowRight, ArrowUpRight, Check, ChevronDown, Code2, FileSpreadsheet, FolderOpen, MessageCircle, MoveHorizontal, ShieldCheck, Sparkles, Workflow, Zap } from "lucide-react";
+import { company, projects, technologies } from "@/lib/site-data";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Cachiluvia Soluções — Tecnologia, IA e Gestão em Angola" },
-      { name: "description", content: "Software, automação, gestão e suporte técnico para empresas e instituições em Angola." },
-      { property: "og:title", content: "Cachiluvia Soluções — Tecnologia, IA e Gestão em Angola" },
-      { property: "og:description", content: "Transformamos desafios operacionais em soluções digitais e processos mais organizados." },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://cachiluvia.com/" },
-      { property: "og:image", content: "https://cachiluvia.com/og-cover.jpg" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: "https://cachiluvia.com/" }],
-  }),
+  head: () => ({ meta: [
+    { title: "Cachiluvia Soluções — Software, IA e Gestão em Angola" },
+    { name: "description", content: "Software sob medida, automação com IA e sistemas de gestão para empresas e instituições em Angola." },
+    { property: "og:title", content: "Cachiluvia Soluções — Software, IA e Gestão em Angola" },
+    { property: "og:description", content: "Tecnologia, IA e gestão sem drama." },
+    { property: "og:type", content: "website" },
+    { property: "og:url", content: "https://cachiluvia.com/" },
+  ], links: [{ rel: "canonical", href: "https://cachiluvia.com/" }] }),
   component: Home,
 });
 
-const problemExamples = [
-  { icon: FileSpreadsheet, title: "Informação espalhada", detail: "Folhas de cálculo, cadernos e ficheiros sem uma fonte única de consulta." },
-  { icon: MessageCircle, title: "Pedidos difíceis de acompanhar", detail: "Conversas e solicitações importantes perdem-se entre canais e pessoas." },
-  { icon: Workflow, title: "Processos manuais", detail: "Tarefas repetidas ocupam tempo que podia ser dedicado ao trabalho principal." },
+const chaos = [
+  { tag: "ERRO #REF!", title: "Vendas_Final_v7.xlsx", desc: "Alguém apagou a fórmula da coluna D na terça-feira.", tone: "coral", icon: FileSpreadsheet },
+  { tag: "47 ÁUDIOS", title: "Pedidos perdidos no WhatsApp", desc: "\"Chefe, o comprovativo está lá em cima no grupo...\"", tone: "mango", icon: MessageCircle },
+  { tag: "SEM HISTÓRICO", title: "Pasta de papel desaparecida", desc: "Relatório da direção adiado até encontrarem o caderno.", tone: "rose", icon: FolderOpen },
+  { tag: "MANUAL", title: "Copiar e colar até às 22h", desc: "Equipa talentosa presa em tarefas que uma IA faz em 3s.", tone: "lilac", icon: Workflow },
+];
+const organised = [
+  { tag: "DADOS CENTRALIZADOS", title: "Informação num só lugar", desc: "Registos organizados e acessíveis a quem precisa.", tone: "mint", icon: FileSpreadsheet },
+  { tag: "PEDIDOS ACOMPANHADOS", title: "Histórico sempre disponível", desc: "Cada pedido tem contexto, estado e responsável.", tone: "blue", icon: MessageCircle },
+  { tag: "PROCESSOS DIGITAIS", title: "Menos tarefas repetidas", desc: "Fluxos automatizados onde a tecnologia acrescenta valor.", tone: "mango", icon: Zap },
+  { tag: "CONTROLO OPERACIONAL", title: "Decisões com informação", desc: "Uma visão mais clara do que acontece na operação.", tone: "mint", icon: Workflow },
+];
+const symptoms = [
+  { title: "A Planilha Mutante", desc: "Começou simples em 2019. Hoje tem 19 abas, ninguém sabe qual é a versão certa e só o João sabe porque é que a célula Z42 dá erro.", action: "Clique para exterminar" },
+  { title: "Arqueologia em Papel", desc: "Quando a direção pede um relatório do trimestre passado, metade da equipa transforma-se em detetive à procura de fichas e recibos.", action: "Clique para digitalizar" },
+  { title: "Robôs Humanos", desc: "Pessoas brilhantes a passar horas a copiar dados de um sistema para outro e a responder às mesmas perguntas todos os dias.", action: "Clique para automatizar" },
 ];
 const pillars = [
-  { id: "software", label: "Software & IA", title: "Ferramentas feitas à medida do trabalho real.", description: "Desenvolvemos aplicações, plataformas e automações para responder a necessidades concretas — da primeira ideia à evolução do produto.", services: ["Software e aplicações", "Plataformas SaaS", "IA e automação", "Websites e experiência digital", "Vibe coding e MVPs"], icon: Code2, color: "coral" },
-  { id: "management", label: "Gestão & consultoria", title: "Mais clareza na operação e nas decisões.", description: "Apoiamos a organização de processos, a transformação digital e a estruturação de rotinas de gestão e acompanhamento.", services: ["Consultoria e transformação digital", "Gestão empresarial", "Organização financeira", "Mapeamento de processos"], icon: Layers3, color: "mango" },
-  { id: "support", label: "Suporte & formação", title: "Tecnologia acompanhada por pessoas.", description: "Apoiamos equipamentos, redes e utilizadores, e capacitamos equipas para adoptarem ferramentas com confiança.", services: ["Redes e suporte técnico", "Assistência a equipamentos", "Cloud e alojamento", "Cibersegurança", "Formação profissional"], icon: Headphones, color: "mint" },
+  { label: "1. Software & IA sob Medida", kicker: "Engenharia + Velocidade com IA", title: "Software que trabalha como a sua empresa pensa.", desc: "Desenvolvemos plataformas web, apps mobile, SaaS e automações inteligentes (incluindo Vibe Coding e MVPs rápidos com IA) para lançar em semanas aquilo que antes levava meses.", items: ["Software & Aplicações à medida", "Plataformas SaaS e Websites de alta conversão", "UI/UX & Design Digital focado no utilizador", "IA, Automação & Dados para cortar tarefas repetitivas", "Vibe Coding & MVPs rápidos com IA"], fire: "Software ou App sob Medida" },
+  { label: "2. Gestão & Consultoria Digital", kicker: "Clareza Financeira & Operacional", title: "Organize a casa antes de acelerar o crescimento.", desc: "Ajudamos gestores e equipas em Angola a estruturar processos, finanças e presença digital para que cada decisão seja baseada em números claros e não em palpites.", items: ["Consultoria & Transformação Digital prática", "Gestão Empresarial orientada a resultados", "Contabilidade & Finanças organizadas", "Marca & Presença Digital com identidade forte"], fire: "Gestão, Processos & Consultoria" },
+  { label: "3. Blindagem, Cloud & Formação", kicker: "Proteção, Infraestrutura & Equipa Preparada", title: "Sistemas seguros e equipa confiante para os usar.", desc: "De nada serve ter tecnologia de ponta se a rede cai ou a equipa não domina as ferramentas. Cuidamos da cloud, da cibersegurança e da formação profissional.", items: ["Cloud & Alojamento estável", "Cibersegurança e controlo de acessos por perfil", "Redes, Suporte & Assistência Técnica local", "Formação Profissional prática (presencial e online)"], fire: "Cibersegurança, Cloud ou Formação" },
 ];
-const chaosItems = [
-  { tag: "VERSÕES DIFERENTES", title: "Relatórios em vários ficheiros", detail: "Qual é o documento actualizado? Quem tem a última versão?", icon: FileSpreadsheet, tone: "pink" },
-  { tag: "INFORMAÇÃO DISPERSA", title: "Pedidos em várias conversas", detail: "O histórico está dividido entre mensagens, chamadas e notas.", icon: MessageCircle, tone: "yellow" },
-  { tag: "ROTINAS MANUAIS", title: "Tarefas repetidas todos os dias", detail: "A equipa volta a executar passos que podiam ser simplificados.", icon: Workflow, tone: "lilac" },
-  { tag: "POUCA VISIBILIDADE", title: "Decisões sem visão conjunta", detail: "Os dados existem, mas não estão organizados para apoiar a decisão.", icon: Database, tone: "blue" },
-];
-const orderItems = [
-  { tag: "INFORMAÇÃO CENTRALIZADA", title: "Uma fonte de consulta organizada", detail: "Dados estruturados, acessíveis às pessoas certas.", icon: Database, tone: "mint" },
-  { tag: "FLUXOS DEFINIDOS", title: "Pedidos com acompanhamento", detail: "Etapas claras e histórico de trabalho num só fluxo.", icon: Workflow, tone: "blue" },
-  { tag: "MENOS REPETIÇÃO", title: "Rotinas apoiadas por tecnologia", detail: "Automação aplicada onde faz sentido para a operação.", icon: Zap, tone: "yellow" },
-  { tag: "MAIS CONTROLO", title: "Informação útil para decidir", detail: "Ferramentas alinhadas com as necessidades da equipa.", icon: Layers3, tone: "coral" },
+const stack = [
+  ["C# / .NET","backend"],[".NET MAUI","backend"],["Blazor","frontend"],["TypeScript","frontend"],["JavaScript","frontend"],["Python","backend"],["Node.js","backend"],["Express.js","backend"],["Flask","backend"],["PHP","backend"],["React","frontend"],["SQLite","frontend"],["MySQL","frontend"],["Firebase","frontend"],["Supabase","frontend"],["Git / GitHub","ai"],["Linux","ai"],["Docker","ai"],["Telegram API","ai"],["Discord API","ai"],["Gemini API","ai"],["OpenAI API","ai"]
+] as const;
+const cases = {
+  sigav: { name: "SIGAV — CASI Camacupa (Bié)", subtitle: "Sistema Integrado de Gestão e Assistência ao Vulnerável", after: ["Cadastro e acompanhamento de vulneráveis e famílias", "Livro diário digital de atendimentos, denúncias e visitas", "Gestão de entrega de apoios sociais e bens", "Mapas estatísticos e relatórios em PDF e Word"], impact: "Dados organizados · Acesso seguro · Decisões em segundos", before: "Retrabalho manual · Zero histórico centralizado", slug: "sigav-casi-camacupa" },
+  kwanzafiscal: { name: "KwanzaFiscal", subtitle: "Facturação e gestão empresarial para o mercado angolano", after: ["Documentos e séries de facturação", "POS e operações de venda", "Gestão de artigos e stock", "Compras, tesouraria e relatórios"], impact: "Facturação e operações de gestão num só produto", before: "Operações distribuídas por ferramentas diferentes", slug: "kwanzafiscal" },
+  vendora: { name: "Vendora", subtitle: "Vendas com agentes de inteligência artificial", after: ["Agentes especializados em marketing e vendas", "Facebook, Instagram, WhatsApp e site", "Clientes e encomendas numa base partilhada", "Regras, permissões e métricas de vendas"], impact: "Canais ligados a uma operação comercial", before: "Mensagens, clientes e encomendas dispersos", slug: "vendora" },
+};
+const steps = [
+  { time: "30 min", title: "Conversa sem gravata", desc: "Você mostra onde dói hoje (a planilha, o papel, o processo lento). Nós fazemos o diagnóstico claro e dizemos exatamente o que vale a pena construir.", tip: "Não precisa de ter um documento técnico pronto — basta explicar o problema no seu dia a dia." },
+  { time: "Rápido", title: "Protótipo vivo na mão", desc: "Nada de desaparecer 6 meses e voltar com surpresas. Você testa protótipos clicáveis e entregas contínuas com a nossa equipa desde o início.", tip: "Validamos a solução consigo antes de avançar para a implementação completa." },
+  { time: "Local", title: "Lançamento + Suporte real", desc: "Colocamos em produção, formamos a sua equipa e ficamos por perto em Angola para garantir que o sistema cresce consigo.", tip: "Acompanhamento próximo, com equipa local em Camacupa & Luanda." },
 ];
 
 function Home() {
   const [orderMode, setOrderMode] = useState(false);
-  const [activePillar, setActivePillar] = useState(0);
-  const [selectedProblems, setSelectedProblems] = useState<string[]>([]);
-  const [need, setNeed] = useState("Software e soluções digitais");
-  const [urgency, setUrgency] = useState("A avaliar");
-  const [name, setName] = useState("");
-  const active = pillars[activePillar];
-  const featuredProjects = projects.filter((project) => ["kwanzafiscal", "vendora", "aequitas", "sigav-casi-camacupa"].includes(project.slug));
-  const selectedProblemText = selectedProblems.length
-    ? problemExamples.filter((item) => selectedProblems.includes(item.title)).map((item) => item.title).join(", ")
-    : "Ainda estou a identificar o desafio";
-  const whatsappMessage = encodeURIComponent("Olá, equipa Cachiluvia! Gostaria de conversar sobre: " + need + ".\nDesafio: " + selectedProblemText + ".\nPrazo: " + urgency + (name.trim() ? "\nNome: " + name.trim() : "") + "\nPodemos agendar uma conversa?");
-  const cards = orderMode ? orderItems : chaosItems;
+  const [resolved, setResolved] = useState<number[]>([]);
+  const [pillar, setPillar] = useState(0);
+  const [stackOpen, setStackOpen] = useState(false);
+  const [stackCat, setStackCat] = useState("all");
+  const [activeCase, setActiveCase] = useState<keyof typeof cases>("sigav");
+  const [compare, setCompare] = useState(50);
+  const [step, setStep] = useState(0);
+  const [fire, setFire] = useState("Software ou App sob Medida");
+  const [urgency, setUrgency] = useState("Urgente (esta semana!)");
+  const [clientName, setClientName] = useState("");
+  const active = pillars[pillar];
+  const selectedCase = cases[activeCase];
+  const caseProject = projects.find((p) => p.slug === selectedCase.slug);
+  const filteredStack = useMemo(() => stack.filter((item) => stackCat === "all" || item[1] === stackCat), [stackCat]);
+  const message = encodeURIComponent("Olá, equipa Cachiluvia! Gostaria de conversar sobre: " + fire + ".\nUrgência: " + urgency + (clientName.trim() ? "\nNome: " + clientName.trim() : "") + "\nPodemos agendar uma conversa?");
+  const contactHref = company.whatsappHref.includes("?") ? company.whatsappHref + "&text=" + message : company.whatsappHref + "?text=" + message;
 
-  return (
-    <main className="neo-home">
-      <section className="neo-hero" aria-labelledby="neo-hero-title">
-        <div className="neo-hero-grid" aria-hidden="true" />
-        <div className="neo-wrap neo-hero-layout">
-          <div className="neo-hero-copy">
-            <p className="neo-eyebrow"><span className="neo-eyebrow-dot" /> TECNOLOGIA · IA · GESTÃO · ANGOLA</p>
-            <h1 id="neo-hero-title">A sua empresa merece <span>menos confusão</span> e mais controlo.</h1>
-            <p className="neo-lead">Criamos software, automatizamos tarefas e ajudamos organizações a trabalhar melhor. Tecnologia e gestão pensadas para a realidade de cada negócio.</p>
-            <div className="neo-actions">
-              <a className="neo-button neo-button-coral" href="#diagnostico">Vamos organizar isto <ArrowUpRight size={19} /></a>
-              <a className="neo-button neo-button-light" href="#projectos">Conhecer projectos <ArrowDown size={17} /></a>
-            </div>
-            <p className="neo-hand-note">Problemas reais. Soluções com propósito. <span>↘</span></p>
-          </div>
-          <div className="neo-hero-visual">
-            <div className="neo-photo-frame">
-              <div className="neo-photo-topline"><span>POR TRÁS DAS SOLUÇÕES</span><span>CS / AO</span></div>
-              <img src="/cachiluvia-ceo-arms-crossed-slim.png" alt="Directora executiva da Cachiluvia Soluções" width={1024} height={1280} fetchPriority="high" />
-              <div className="neo-photo-caption"><span className="neo-caption-mark" /><span><strong>Cachiluvia Soluções</strong><small>Gestão &amp; Serviços, Lda.</small></span></div>
-            </div>
-            <div className="neo-float-note neo-float-one"><span className="neo-float-icon"><Code2 size={18} /></span><span><strong>Software próprio</strong><small>Ideias que ganham forma</small></span></div>
-            <div className="neo-float-note neo-float-two"><span className="neo-float-icon"><Workflow size={18} /></span><span><strong>Operações organizadas</strong><small>Processos com mais clareza</small></span></div>
-            <span className="neo-hero-sticker">FEITO EM<br />ANGOLA <Sparkles size={17} /></span>
-          </div>
+  return <main className="ref-home">
+    <section className="ref-hero" id="hero">
+      <div className="ref-wrap ref-hero-grid">
+        <div className="ref-hero-copy">
+          <p className="ref-kicker"><span /> TECNOLOGIA, IA & GESTÃO EM ANGOLA · ZERO CORPORATIVÊS</p>
+          <h1>A sua empresa cresceu. A planilha de <em>2019 não.</em></h1>
+          <p className="ref-lead">Criamos <strong>software sob medida</strong>, <strong>automações com IA</strong> e sistemas de gestão para trocar papelada, retrabalho e dor de cabeça por controlo real — com equipa local em Angola e bom humor no processo.</p>
+          <div className="ref-actions"><a className="ref-btn ref-btn-coral" href="#acao">Quero organizar isto <ArrowUpRight size={18}/></a><a className="ref-btn ref-btn-white" href="#projetos">Ver casos reais <ArrowDownRight size={18}/></a></div>
+          <p className="ref-hand">Teste o interruptor ao lado e veja o que fazemos em 2 segundos →</p>
+          <div className="ref-ceo-note"><img src="/cachiluvia-ceo-arms-crossed-slim.png" alt="Directora executiva da Cachiluvia Soluções" /><span><b>Cachiluvia Soluções</b><small>Gestão & Serviços, Lda. · Angola</small></span></div>
         </div>
-        <div className="neo-hero-bottom neo-wrap"><span>UMA EQUIPA · VÁRIAS COMPETÊNCIAS</span><span>CAMACUPA, BIÉ — ANGOLA</span></div>
-      </section>
+        <div className="ref-hero-demo">
+          <div className="ref-demo-head"><span className={orderMode ? "ref-status is-good" : "ref-status"}><i/> Estado atual: {orderMode ? "Modo Cachiluvia Ativo" : "Caos Operacional"}</span><span>DEMONSTRAÇÃO INTERACTIVA</span></div>
+          <button className="ref-toggle" type="button" role="switch" aria-checked={orderMode} onClick={() => setOrderMode(v => !v)}><span>{orderMode ? "Voltar ao Caos" : "Ativar Modo Cachiluvia"}</span><span className={"ref-toggle-track" + (orderMode ? " is-on" : "")}><i/></span></button>
+          <div className={"ref-demo-cards" + (orderMode ? " is-order" : "")}>{(orderMode ? organised : chaos).map((item, i) => { const Icon = item.icon; return <article className={"ref-demo-card tone-" + item.tone} key={item.title}><div><span>{item.tag}</span><Icon size={19}/></div><h3>{item.title}</h3><p>{item.desc}</p><small>0{i+1}</small></article>; })}</div>
+          <div className={"ref-demo-banner" + (orderMode ? " is-good" : "")}><span>{orderMode ? "Paz operacional restaurada · Tudo alinhado em tempo real" : "Stress da equipa: 98% · Tempo perdido em remendos"}</span><button type="button" onClick={() => setOrderMode(v => !v)}>{orderMode ? "Simular caos de novo" : "Arrumar agora!"} <ArrowUpRight size={15}/></button></div>
+        </div>
+      </div>
+      <div className="ref-hero-foot ref-wrap"><span>SOFTWARE · IA · GESTÃO</span><span>CAMACUPA & LUANDA, ANGOLA</span></div>
+    </section>
 
-      <section className="neo-chaos-section" id="problema" aria-labelledby="neo-chaos-title">
-        <div className="neo-wrap">
-          <div className="neo-section-heading neo-chaos-heading">
-            <div><p className="neo-hand-label">Vamos falar do que atrasa o trabalho</p><h2 id="neo-chaos-title">O caos não precisa de fazer parte da rotina.</h2></div>
-            <p>Quando a informação se espalha e os processos dependem demasiado de tarefas manuais, a equipa perde tempo e visibilidade. Reconhece alguma destas situações?</p>
-          </div>
-          <div className="neo-chaos-grid">
-            {problemExamples.map((item, index) => {
-              const Icon = item.icon;
-              const selected = selectedProblems.includes(item.title);
-              return <button type="button" key={item.title} className={"neo-problem-card neo-problem-" + (index + 1) + (selected ? " is-selected" : "")} onClick={() => setSelectedProblems((current) => selected ? current.filter((value) => value !== item.title) : [...current, item.title])} aria-pressed={selected}>
-                <span className="neo-problem-top"><span>0{index + 1} / SITUAÇÃO</span><Icon size={23} /></span>
-                <strong>{item.title}</strong><p>{item.detail}</p>
-                <span className="neo-problem-action">{selected ? <><Check size={15} /> Identificado</> : <>Isto acontece aqui? <ArrowUpRight size={15} /></>}</span>
-              </button>;
-            })}
-          </div>
-          <div className="neo-problem-feedback"><span>{selectedProblems.length ? selectedProblems.length + " situação(ões) identificada(s)" : "Seleccione as situações que reconhece na sua organização."}</span><a href="#diagnostico">Transformar em plano de acção <ArrowRight size={16} /></a></div>
-        </div>
-      </section>
+    <section className="ref-section ref-problem" id="o-caos">
+      <div className="ref-wrap">
+        <div className="ref-heading"><div><p className="ref-act">ATO 1 · A CHAMADA DO PROBLEMA</p><h2>Se algum destes sintomas mora no seu escritório, precisamos de conversar.</h2></div><div className="ref-counter"><b>{resolved.length} / 3</b><span>diagnósticos assinalados</span><i><span style={{width: (resolved.length/3*100)+"%"}}/></i></div></div>
+        <p className="ref-sub">Clique nos cartões para carimbar.</p>
+        <div className="ref-symptoms">{symptoms.map((item,i) => { const done=resolved.includes(i); return <button type="button" key={item.title} onClick={() => setResolved(v => done ? v.filter(x=>x!==i) : [...v,i])} className={"ref-symptom" + (done ? " is-done" : "")}><span className="ref-symptom-num">0{i+1} / SINTOMA</span><span className="ref-stamp">{done ? "RESOLVIDO!" : " "} </span><h3>{item.title}</h3><p>{item.desc}</p><b>{done ? "Carimbado! Clique para desfazer" : item.action} <ArrowUpRight size={15}/></b></button>; })}</div>
+        {resolved.length===3 && <div className="ref-complete"><Sparkles size={20}/><p>Diagnóstico concluído: a sua equipa merece férias do retrabalho! Vamos transformar esses 3 carimbos em software real.</p><a href="#acao">Pedir proposta rápida <ArrowRight size={16}/></a></div>}
+      </div>
+    </section>
 
-      <section className="neo-switch-section" aria-labelledby="neo-switch-title">
-        <div className="neo-wrap neo-switch-layout">
-          <div className="neo-switch-copy">
-            <p className="neo-eyebrow"><span className="neo-eyebrow-dot" /> DA COMPLEXIDADE À CLAREZA</p>
-            <h2 id="neo-switch-title">A diferença está em <span>como o trabalho se organiza.</span></h2>
-            <p>Não existe uma ferramenta que resolva tudo. O primeiro passo é perceber o que está a dificultar a operação e desenhar uma resposta adequada.</p>
-            <button type="button" className="neo-switch-control" role="switch" aria-checked={orderMode} onClick={() => setOrderMode((value) => !value)}>
-              <span>{orderMode ? "Ver situações do dia-a-dia" : "Ver uma operação mais organizada"}</span><span className={"neo-switch-track" + (orderMode ? " is-on" : "")}><i /></span>
-            </button>
-            <p className="neo-switch-disclaimer">Demonstração conceptual: exemplos ilustrativos, não resultados ou métricas de clientes.</p>
-          </div>
-          <div className={"neo-stage neo-stage-" + (orderMode ? "order" : "chaos")}>
-            <div className="neo-stage-head"><span><i />{orderMode ? "CENÁRIO ORGANIZADO" : "SITUAÇÕES A RESOLVER"}</span><span>EXEMPLO ILUSTRATIVO</span></div>
-            <div className="neo-stage-cards">
-              {cards.map((item, index) => {
-                const Icon = item.icon;
-                return <article key={item.title} className={"neo-stage-card tone-" + item.tone}><div className="neo-stage-card-top"><span>{item.tag}</span><Icon size={19} /></div><h3>{item.title}</h3><p>{item.detail}</p><span className="neo-stage-index">0{index + 1}</span></article>;
-              })}
-            </div>
-            <div className="neo-stage-footer"><span>{orderMode ? "O desenho da solução começa pelo contexto." : "Cada organização tem desafios diferentes."}</span><span>{orderMode ? "CLAREZA ↗" : "PONTO DE PARTIDA ↗"}</span></div>
-          </div>
+    <section className="ref-solutions" id="solucoes">
+      <div className="ref-wrap">
+        <p className="ref-act">ATO 2 · A SOLUÇÃO SEM COMPLICAÇÃO</p>
+        <div className="ref-heading ref-heading-dark"><h2>Três formas de devolver horas à sua equipa (e sanidade à direção).</h2><p>Em vez de lhe atirar 16 serviços confusos à cara, organizámos tudo o que fazemos em três frentes diretas — do código sob medida à formação da sua equipa.</p></div>
+        <div className="ref-pillar-layout"><div className="ref-pillar-tabs" role="tablist" aria-label="Áreas de actuação">{pillars.map((p,i)=><button key={p.label} role="tab" aria-selected={pillar===i} onClick={()=>setPillar(i)} className={pillar===i?"is-active":""}><span>0{i+1}</span>{p.label}<ArrowUpRight size={17}/></button>)}</div>
+          <div className="ref-pillar-panel" role="tabpanel"><p className="ref-pillar-kicker">{active.kicker}</p><h3>{active.title}</h3><p>{active.desc}</p><ul>{active.items.map(x=><li key={x}><Check size={16}/>{x}</li>)}</ul><button className="ref-btn ref-btn-coral" onClick={()=>{setFire(active.fire);document.getElementById("acao")?.scrollIntoView({behavior:"smooth"});}}>Quero isto no meu negócio <ArrowDownRight size={17}/></button></div></div>
+        <div className="ref-stack"><button type="button" className="ref-stack-toggle" aria-expanded={stackOpen} onClick={()=>setStackOpen(v=>!v)}><span><b><Code2 size={18}/> Abrir o capô técnico (para CTOs e curiosos de código)</b><small>As 22 tecnologias reais da nossa oficina — escondidas para não assustar ninguém no topo.</small></span><ChevronDown className={stackOpen?"is-open":""}/></button>
+          {stackOpen && <div className="ref-stack-body"><div className="ref-stack-filters">{[["all","Todas (22)"],["backend","Backend & Mobile"],["frontend","Web & Bases de Dados"],["ai","IA, Bots & DevOps"]].map(([id,label])=><button type="button" key={id} className={stackCat===id?"is-active":""} onClick={()=>setStackCat(id)}>{label}</button>)}</div><div className="ref-stack-pills">{filteredStack.map(([name])=><span key={name}>{name}</span>)}</div></div>}
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section className="neo-solutions-section" id="solucoes" aria-labelledby="neo-solutions-title">
-        <div className="neo-wrap">
-          <div className="neo-section-heading"><div><p className="neo-hand-label">O que podemos fazer em conjunto</p><h2 id="neo-solutions-title">Uma resposta integrada para o seu negócio.</h2></div><p>Da tecnologia à gestão, reunimos competências que podem ser combinadas conforme a necessidade de cada projecto.</p></div>
-          <div className="neo-solutions-layout">
-            <div className="neo-pillar-tabs" role="tablist" aria-label="Áreas de actuação">
-              {pillars.map((pillar, index) => {
-                const Icon = pillar.icon;
-                return <button type="button" key={pillar.id} role="tab" aria-selected={activePillar === index} className={"neo-pillar-tab" + (activePillar === index ? " is-active" : "")} onClick={() => setActivePillar(index)}><span className="neo-tab-icon"><Icon size={20} /></span><span><small>0{index + 1}</small><strong>{pillar.label}</strong></span><ArrowUpRight size={18} /></button>;
-              })}
-              <Link to="/servicos" className="neo-all-services">Ver catálogo de serviços <ArrowRight size={16} /></Link>
-            </div>
-            <div className={"neo-pillar-detail pillar-" + active.color} role="tabpanel">
-              <div className="neo-pillar-detail-top"><span>ÁREA DE ACTUAÇÃO</span><span>0{activePillar + 1} / 03</span></div>
-              <h3>{active.title}</h3><p>{active.description}</p>
-              <ul>{active.services.map((item) => <li key={item}><Check size={16} />{item}</li>)}</ul>
-              <Link to="/servicos" className="neo-pillar-link">Explorar esta área <ArrowUpRight size={18} /></Link>
-              <span className="neo-pillar-watermark">0{activePillar + 1}</span>
-            </div>
-          </div>
+    <section className="ref-section ref-projects" id="projetos">
+      <div className="ref-wrap"><p className="ref-act">PROVA REAL EM ANGOLA</p><div className="ref-heading"><h2>Arraste o comparador e veja o Antes e Depois dos nossos projetos.</h2><p>Projectos e produtos com contexto, finalidade e utilização reais.</p></div>
+        <div className="ref-case-tabs">{(Object.keys(cases) as Array<keyof typeof cases>).map(k=><button type="button" key={k} className={activeCase===k?"is-active":""} onClick={()=>{setActiveCase(k);setCompare(50);}}>{k==="sigav"?"SIGAV — CASI Camacupa":k==="kwanzafiscal"?"KwanzaFiscal":"Vendora"}</button>)}</div>
+        <div className="ref-case-intro"><div><h3>{selectedCase.name}</h3><p>{selectedCase.subtitle}</p></div>{caseProject && <Link to="/portfolio/$slug" params={{slug:caseProject.slug}}>Ver projecto <ArrowUpRight size={16}/></Link>}</div>
+        <div className="ref-case-panel">
+          <div className="ref-case-details"><div className="ref-after"><span>DEPOIS · COM A CACHILUVIA</span><b>Solução em funcionamento</b><ul>{selectedCase.after.map(x=><li key={x}><Check size={15}/>{x}</li>)}</ul><p>{selectedCase.impact}</p></div><div className="ref-before"><span>ANTES · O DESAFIO</span><b>O problema real enfrentado</b><p>{selectedCase.before}</p></div></div>
+          <div className="ref-compare" style={{"--compare":compare+"%"} as React.CSSProperties}><div className="ref-compare-after"><img src={caseProject?.img ?? "/project-images/sigav-casi-camacupa.jpg"} alt={caseProject?.imageAlt ?? selectedCase.name}/><span>DEPOIS</span></div><div className="ref-compare-before"><div className="ref-before-art"><FileSpreadsheet size={42}/><b>PROCESSOS MANUAIS</b><small>Informação dispersa · Registos em papel</small></div><span>ANTES</span></div><div className="ref-compare-line"><i><MoveHorizontal size={17}/></i></div><input aria-label="Comparar Antes e Depois do projecto" type="range" min="5" max="95" value={compare} onChange={e=>setCompare(Number(e.target.value))}/></div>
+          <div className="ref-compare-labels"><span>ANTES</span><span>Arraste a barra para comparar</span><span>DEPOIS</span></div>
         </div>
-      </section>
+        <div className="ref-more-projects"><span>TAMBÉM NO PORTFÓLIO</span>{["Aequitas","IPCbook"].map((name)=><Link key={name} to="/portfolio">{name} <ArrowUpRight size={14}/></Link>)}<Link to="/portfolio">Ver todos os projectos <ArrowRight size={15}/></Link></div>
+        <a href="#acao" className="ref-next-case">Quero construir o próximo caso de sucesso <ArrowUpRight size={18}/></a>
+      </div>
+    </section>
 
-      <section className="neo-projects-section" id="projectos" aria-labelledby="neo-projects-title">
-        <div className="neo-wrap">
-          <div className="neo-section-heading neo-projects-heading"><div><p className="neo-hand-label">Trabalho que já tem nome</p><h2 id="neo-projects-title">Produtos e projectos reais.</h2></div><p>Conheça algumas soluções desenvolvidas ou trabalhadas pela Cachiluvia para responder a desafios concretos.</p></div>
-          <div className="neo-projects-grid">
-            {featuredProjects.map((project, index) => <Link key={project.slug} to="/portfolio/$slug" params={{ slug: project.slug }} className={"neo-project-card neo-project-" + (index + 1)}>
-              <div className="neo-project-image"><img src={project.img} alt={project.imageAlt ?? "Imagem do projecto " + project.name} loading="lazy" /><span className="neo-project-open"><ArrowUpRight size={20} /></span><span className="neo-project-count">0{index + 1}</span></div>
-              <div className="neo-project-copy"><div className="neo-project-meta"><span>{project.tag}</span><span>{project.year}</span></div><h3>{project.name}</h3><p>{project.desc}</p><span className="neo-project-link">Conhecer projecto <ArrowRight size={15} /></span></div>
-            </Link>)}
-          </div>
-          <div className="neo-projects-foot"><span>PRODUTOS PRÓPRIOS E PROJECTOS INSTITUCIONAIS</span><Link to="/portfolio">Ver todos os projectos <ArrowUpRight size={17} /></Link></div>
-        </div>
-      </section>
+    <section className="ref-process" id="como-funciona">
+      <div className="ref-wrap"><p className="ref-act">SEM POWERPOINTS DE 80 SLIDES</p><div className="ref-heading"><h2>Do caos ao sistema no ar em 3 passos sem burocracia.</h2><p>Um processo directo, com participação do cliente em cada etapa.</p></div>
+        <div className="ref-steps">{steps.map((s,i)=><button type="button" key={s.title} onClick={()=>setStep(i)} className={"ref-step" + (step===i?" is-active":"")}><span className="ref-step-top"><b>0{i+1}</b><small>{s.time}</small></span><h3>{s.title}</h3><p>{s.desc}</p><span className="ref-step-open">{step===i?"SELECCIONADO":"VER DETALHE"} <ArrowUpRight size={14}/></span></button>)}</div>
+        <div className="ref-step-tip"><Sparkles size={18}/><span>{steps[step].tip}</span></div>
+      </div>
+    </section>
 
-      <section className="neo-process-section" id="processo" aria-labelledby="neo-process-title">
-        <div className="neo-wrap neo-process-layout">
-          <div className="neo-process-intro"><p className="neo-eyebrow"><span className="neo-eyebrow-dot" /> COMO TRABALHAMOS</p><h2 id="neo-process-title">Primeiro compreendemos. Depois construímos.</h2><p>O processo é ajustado ao âmbito de cada trabalho. Mantemos o diálogo com o cliente e procuramos que cada decisão tenha uma razão clara.</p><Link to="/processo" className="neo-process-link">Conhecer o processo completo <ArrowUpRight size={17} /></Link><span className="neo-process-doodle">um passo de cada vez ↗</span></div>
-          <div className="neo-process-list">{processSteps.slice(0, 4).map((step, index) => <Link key={step.id} to="/processo/$id" params={{ id: step.id }} className="neo-process-row"><span className="neo-process-number">0{index + 1}</span><span className="neo-process-content"><strong>{step.title}</strong><small>{step.summary}</small></span><ArrowUpRight size={19} /></Link>)}</div>
-        </div>
-      </section>
-
-      <section className="neo-capacity-section" aria-labelledby="neo-capacity-title">
-        <div className="neo-wrap">
-          <div className="neo-section-heading"><div><p className="neo-hand-label">Conhecimento aplicado</p><h2 id="neo-capacity-title">As ferramentas são meios. O problema é o ponto de partida.</h2></div><p>Trabalhamos com tecnologias actuais e escolhemos a abordagem conforme os requisitos, a equipa e o contexto de utilização.</p></div>
-          <div className="neo-capacity-grid">
-            <div className="neo-capacity-feature"><span className="neo-capacity-icon"><MonitorSmartphone size={25} /></span><h3>Produtos digitais</h3><p>Aplicações web e mobile, plataformas SaaS, integrações e APIs.</p></div>
-            <div className="neo-capacity-feature"><span className="neo-capacity-icon"><Network size={25} /></span><h3>Infraestrutura e suporte</h3><p>Cloud, redes, alojamento, manutenção e apoio técnico.</p></div>
-            <div className="neo-capacity-feature"><span className="neo-capacity-icon"><ShieldCheck size={25} /></span><h3>Segurança e continuidade</h3><p>Boas práticas de acesso, protecção de dados e recuperação.</p></div>
-          </div>
-          <div className="neo-tech-band"><span>TECNOLOGIAS COM QUE TRABALHAMOS</span><div>{technologies.slice(0, 14).map((technology) => <span key={technology}>{technology}</span>)}</div></div>
-        </div>
-      </section>
-
-      <section className="neo-diagnostic-section" id="diagnostico" aria-labelledby="neo-diagnostic-title">
-        <div className="neo-wrap neo-diagnostic-layout">
-          <div className="neo-diagnostic-copy"><p className="neo-hand-label">Comecemos por uma conversa</p><h2 id="neo-diagnostic-title">Qual é o desafio que precisa de resolver?</h2><p>Partilhe o ponto de partida. A nossa equipa poderá perceber melhor o contexto e combinar consigo o próximo passo.</p><div className="neo-diagnostic-contact"><span><MessageCircle size={17} /> Atendimento directo</span><span>{company.location}</span></div></div>
-          <div className="neo-diagnostic-form">
-            <label htmlFor="neo-need">Em que área precisa de apoio?</label>
-            <div className="neo-select-wrap"><select id="neo-need" value={need} onChange={(event) => setNeed(event.target.value)}><option>Software e soluções digitais</option><option>Inteligência artificial e automação</option><option>Gestão e consultoria</option><option>Suporte técnico e equipamentos</option><option>Formação profissional</option><option>Outro desafio</option></select><ArrowDown size={16} /></div>
-            <label htmlFor="neo-urgency">Quando pretende avançar?</label>
-            <div className="neo-select-wrap"><select id="neo-urgency" value={urgency} onChange={(event) => setUrgency(event.target.value)}><option>A avaliar</option><option>O mais breve possível</option><option>Nas próximas semanas</option><option>Nos próximos meses</option></select><ArrowDown size={16} /></div>
-            <label htmlFor="neo-name">Nome ou organização <small>(opcional)</small></label>
-            <input id="neo-name" value={name} onChange={(event) => setName(event.target.value)} placeholder="Como podemos tratar?" />
-            <a className="neo-button neo-button-blue neo-submit" href={"https://wa.me/244936370703?text=" + whatsappMessage} target="_blank" rel="noreferrer">Enviar pedido pelo WhatsApp <ArrowUpRight size={18} /></a>
-            <p className="neo-form-note">A mensagem será preparada com as opções acima. Só será enviada quando confirmar no WhatsApp.</p>
-          </div>
-        </div>
-      </section>
-    </main>
-  );
+    <section className="ref-action" id="acao">
+      <div className="ref-wrap ref-action-grid"><div className="ref-action-copy"><p className="ref-act">ATO 3 · A ACÇÃO (EM 2 CLIQUES)</p><h2>Chega de remendos. Qual é o incêndio de hoje?</h2><p>Escolha o desafio e o ritmo abaixo. Geramos já o resumo pronto para agendar a conversa com a Cachiluvia — sem formulários intermináveis.</p><div className="ref-action-local"><img src="/cachiluvia-ceo-arms-crossed-slim.png" alt="Equipa de liderança da Cachiluvia"/><span>Resposta humana, não robótica:<b> equipa local em Camacupa & Luanda, Angola.</b></span></div></div>
+        <form className="ref-action-form" onSubmit={e=>{e.preventDefault();window.open(contactHref,"_blank","noopener,noreferrer");}}>
+          <label>1. O que quer resolver primeiro?</label><div className="ref-choice-grid">{["Software ou App sob Medida","Automação & IA para a Equipa","Gestão, Processos & Consultoria","Cibersegurança, Cloud ou Formação"].map(x=><button type="button" key={x} className={fire===x?"is-active":""} onClick={()=>setFire(x)}>{x}</button>)}</div>
+          <label>2. Qual é o nível de urgência?</label><div className="ref-urgency">{["Urgente (esta semana!)","Este mês","Só a explorar ideias"].map(x=><button type="button" key={x} className={urgency===x?"is-active":""} onClick={()=>setUrgency(x)}>{x}</button>)}</div>
+          <label htmlFor="ref-client-name">3. Seu nome ou empresa (opcional)</label><input id="ref-client-name" value={clientName} onChange={e=>setClientName(e.target.value)} placeholder="Ex.: Ana · Empresa XYZ em Luanda"/>
+          <button className="ref-submit" type="submit">Marcar conversa agora <ArrowUpRight size={19}/></button>
+          <small>Ao continuar, será aberta uma conversa no WhatsApp com o resumo das escolhas.</small>
+        </form>
+      </div>
+    </section>
+  </main>;
 }
