@@ -30,27 +30,27 @@ export function Header() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="creative-header">
-      <div className="creative-header-inner">
-        <Link to="/" aria-label="Cachiluvia Soluções — Início" className="creative-brand">
-          <Logo className="creative-logo" />
+    <header className="cch-header">
+      <div className="cch-header-inner">
+        <Link to="/" aria-label="Cachiluvia Soluções — Início" className="cch-brand">
+          <Logo className="cch-logo" />
         </Link>
 
-        <nav aria-label="Navegação principal" className="creative-nav">
+        <nav aria-label="Navegação principal" className="cch-nav">
           {nav.map((item) => (
             <Link
               key={item.to}
               to={item.to}
-              className="creative-nav-link"
-              activeProps={{ className: "creative-nav-link is-active" }}
+              className="cch-nav-link"
+              activeProps={{ className: "cch-nav-link is-active" }}
             >
               {item.label}
             </Link>
           ))}
         </nav>
 
-        <div className="creative-header-actions">
-          <Link to="/contacto" className="creative-header-cta">
+        <div className="cch-header-actions">
+          <Link to="/contacto" className="cch-header-cta">
             <span>Solicitar proposta</span>
             <ArrowUpRight aria-hidden="true" />
           </Link>
@@ -58,7 +58,7 @@ export function Header() {
 
         <button
           type="button"
-          className="creative-menu-button"
+          className="cch-menu-button"
           onClick={() => setOpen((value) => !value)}
           aria-label={open ? "Fechar menu" : "Abrir menu"}
           aria-expanded={open}
@@ -69,19 +69,19 @@ export function Header() {
       </div>
 
       {open && (
-        <nav id="mobile-nav" aria-label="Navegação móvel" className="creative-mobile-nav">
+        <nav id="mobile-nav" aria-label="Navegação móvel" className="cch-mobile-nav">
           {nav.map((item) => (
             <Link
               key={item.to}
               to={item.to}
               onClick={() => setOpen(false)}
-              className="creative-mobile-link"
-              activeProps={{ className: "creative-mobile-link is-active" }}
+              className="cch-mobile-link"
+              activeProps={{ className: "cch-mobile-link is-active" }}
             >
               {item.label}
             </Link>
           ))}
-          <Link to="/contacto" onClick={() => setOpen(false)} className="creative-mobile-cta">
+          <Link to="/contacto" onClick={() => setOpen(false)} className="cch-mobile-cta">
             Solicitar proposta <ArrowUpRight aria-hidden="true" />
           </Link>
         </nav>
