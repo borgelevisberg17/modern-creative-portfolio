@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { company } from "@/lib/site-data";
@@ -44,93 +45,99 @@ export function Header() {
   }, [open]);
 
   const closeMenu = () => setOpen(false);
+  const mobileMenu = open && typeof document !== "undefined"
+    ? createPortal(
+        <div id="mobile-nav" className="cch-mobile-overlay is-open" role="dialog" aria-modal="true" aria-label="Menu principal">
+          <div className="cch-mobile-overlay-inner">
+            <div className="cch-mobile-topline">
+              <div className="cch-mobile-identity">
+                <span className="cch-mobile-brand">CACHILUVIA<span>®</span></span>
+                <span className="cch-mobile-brand-sub">GESTÃO &amp; SERVIÇOS</span>
+              </div>
+              <button type="button" className="cch-mobile-close" onClick={closeMenu} aria-label="Fechar menu">
+                <span>FECHAR</span><X aria-hidden="true" />
+              </button>
+            </div>
+            <div className="cch-mobile-intro">
+              <span>O QUE PROCURA?</span>
+              <p>Conheça as nossas soluções.</p>
+            </div>
+            <nav aria-label="Navegação móvel" className="cch-mobile-links">
+              {nav.map((item) => (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  onClick={closeMenu}
+                  className="cch-mobile-link"
+                  activeProps={{ className: "cch-mobile-link is-active" }}
+                >
+                  <span className="cch-mobile-link-label">{item.label}</span>
+                  <ArrowUpRight aria-hidden="true" />
+                </Link>
+              ))}
+            </nav>
+            <div className="cch-mobile-bottom">
+              <div className="cch-mobile-location">
+                <span className="cch-live-dot" />
+                <span>ANGOLA <i>·</i> CAMACUPA, BIÉ</span>
+              </div>
+              <Link to="/contacto" onClick={closeMenu} className="cch-mobile-cta">
+                <span>Vamos conversar sobre o seu projecto</span>
+                <ArrowUpRight aria-hidden="true" />
+              </Link>
+              <p>TECNOLOGIA APLICADA. GESTÃO COM PROPÓSITO.</p>
+            </div>
+          </div>
+        </div>,
+        document.body
+      )
+    : null;
 
   return (
-    <header className={`cch-header${open ? " is-menu-open" : ""}`}>
-      <div className="cch-header-inner">
-        <Link to="/" aria-label="Cachiluvia Soluções — Início" className="cch-brand" onClick={closeMenu}>
-          <Logo className="cch-logo" />
-          <span className="cch-brand-note">GESTÃO <i>·</i> TECNOLOGIA <i>·</i> SERVIÇOS</span>
-        </Link>
-
-        <nav aria-label="Navegação principal" className="cch-nav">
-          {nav.map((item, index) => (
-            <Link
-              key={item.to}
-              to={item.to}
-              className="cch-nav-link"
-              activeProps={{ className: "cch-nav-link is-active" }}
-            >
-              <span className="cch-nav-index">0{index + 1}</span>
-              <span>{item.label}</span>
-            </Link>
-          ))}
-        </nav>
-
-        <div className="cch-header-actions">
-          <span className="cch-header-location">ANGOLA <i>·</i> BIÉ</span>
-          <Link to="/contacto" className="cch-header-cta">
-            <span>Falar com a equipa</span>
-            <ArrowUpRight aria-hidden="true" />
+    <>
+      <header className={`cch-header${open ? " is-menu-open" : ""}`}>
+        <div className="cch-header-inner">
+          <Link to="/" aria-label="Cachiluvia Soluções — Início" className="cch-brand" onClick={closeMenu}>
+            <Logo className="cch-logo" />
+            <span className="cch-brand-note">GESTÃO <i>·</i> TECNOLOGIA <i>·</i> SERVIÇOS</span>
           </Link>
-        </div>
 
-        <button
-          type="button"
-          className={`cch-menu-button${open ? " is-open" : ""}`}
-          onClick={() => setOpen((value) => !value)}
-          aria-label={open ? "Fechar menu" : "Abrir menu"}
-          aria-expanded={open}
-          aria-controls="mobile-nav"
-        >
-          <span className="cch-menu-button-label">{open ? "FECHAR" : "MENU"}</span>
-          <span className="cch-menu-icon" aria-hidden="true">
-            <i />
-            <i />
-          </span>
-        </button>
-      </div>
-
-      <div
-        id="mobile-nav"
-        className={`cch-mobile-overlay${open ? " is-open" : ""}`}
-        aria-hidden={!open}
-        inert={!open}
-      >
-        <div className="cch-mobile-overlay-inner">
-          <div className="cch-mobile-topline">
-            <span className="cch-mobile-kicker">NAVEGAÇÃO PRINCIPAL</span>
-            <span className="cch-mobile-count">01 <i>/</i> 05</span>
-          </div>
-          <nav aria-label="Navegação móvel" className="cch-mobile-links">
-            {nav.map((item, index) => (
+          <nav aria-label="Navegação principal" className="cch-nav">
+            {nav.map((item) => (
               <Link
                 key={item.to}
                 to={item.to}
-                onClick={closeMenu}
-                className="cch-mobile-link"
-                activeProps={{ className: "cch-mobile-link is-active" }}
+                className="cch-nav-link"
+                activeProps={{ className: "cch-nav-link is-active" }}
               >
-                <span className="cch-mobile-link-index">0{index + 1}</span>
-                <span className="cch-mobile-link-label">{item.label}</span>
-                <ArrowUpRight aria-hidden="true" />
+                <span>{item.label}</span>
               </Link>
             ))}
           </nav>
-          <div className="cch-mobile-bottom">
-            <div className="cch-mobile-location">
-              <span className="cch-live-dot" />
-              <span>ANGOLA <i>·</i> CAMACUPA, BIÉ</span>
-            </div>
-            <Link to="/contacto" onClick={closeMenu} className="cch-mobile-cta">
-              <span>Vamos conversar sobre o seu projecto</span>
+
+          <div className="cch-header-actions">
+            <span className="cch-header-location">ANGOLA <i>·</i> BIÉ</span>
+            <Link to="/contacto" className="cch-header-cta">
+              <span>Falar com a equipa</span>
               <ArrowUpRight aria-hidden="true" />
             </Link>
-            <p>TECNOLOGIA APLICADA. GESTÃO COM PROPÓSITO.</p>
           </div>
+
+          <button
+            type="button"
+            className={`cch-menu-button${open ? " is-open" : ""}`}
+            onClick={() => setOpen((value) => !value)}
+            aria-label={open ? "Fechar menu" : "Abrir menu"}
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+          >
+            <span className="cch-menu-button-label">MENU</span>
+            <span className="cch-menu-icon" aria-hidden="true"><i /><i /></span>
+          </button>
         </div>
-      </div>
-    </header>
+      </header>
+      {mobileMenu}
+    </>
   );
 }
 
