@@ -6361,7 +6361,7 @@ body:has(.review-experience) { margin: 0; }
   .cch-header-cta { min-height: 42px; padding-inline: 12px; font-size: 10px; }
 }
 @media (max-width: 940px) {
-  .cch-header { height: 78px; }
+  .cch-header { position: fixed; height: 78px; }
   .cch-header-inner { width: calc(100% - 44px); }
   .cch-logo { width: 166px; }
   .cch-nav,.cch-header-actions { display: none; }
