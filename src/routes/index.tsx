@@ -94,24 +94,36 @@ function Home() {
       </section>
 
       <section className="ch-capabilities" aria-labelledby="ch-capabilities-title">
-        <div className="ch-section-intro">
-          <p className="ch-eyebrow"><span /> O que fazemos</p>
-          <h2 id="ch-capabilities-title">Um parceiro para os desafios que não se resolvem com uma única ferramenta.</h2>
-          <p>Da primeira análise à implementação, reunimos competências que trabalham melhor em conjunto.</p>
+        <div className="ch-capabilities-heading">
+          <div className="ch-section-intro">
+            <p className="ch-eyebrow"><span /> O que fazemos</p>
+            <h2 id="ch-capabilities-title">Competências diferentes. Uma resposta integrada para o seu negócio.</h2>
+          </div>
+          <p className="ch-capabilities-lead">
+            Da tecnologia à gestão, reunimos as áreas necessárias para resolver problemas concretos e acompanhar cada projecto até à sua implementação.
+          </p>
         </div>
         <div className="ch-capability-grid">
           {landingServices.map((item, index) => {
             const Icon = serviceIcons[index] ?? Code2;
             return (
-              <Link key={item.title} to="/servicos" className="ch-capability-card">
+              <Link
+                key={item.title}
+                to="/servicos/$id"
+                params={{ id: item.ids[0] }}
+                className="ch-capability-card"
+              >
                 <div className="ch-capability-top">
-                  <span className="ch-card-number">0{index + 1}</span>
-                  <span className="ch-icon-box"><Icon size={21} strokeWidth={1.8} /></span>
+                  <span className="ch-card-number">0{index + 1} <i>/ 04</i></span>
+                  <span className="ch-icon-box"><Icon size={22} strokeWidth={1.7} /></span>
                 </div>
                 <p className="ch-card-kicker">{serviceKickers[index]}</p>
                 <h3>{item.title}</h3>
                 <p className="ch-card-description">{item.description}</p>
-                <span className="ch-card-arrow" aria-label="Explorar especialidade"><ArrowUpRight size={19} /></span>
+                <div className="ch-capability-footer">
+                  <span>{item.ids.length} {item.ids.length === 1 ? "serviço relacionado" : "serviços relacionados"}</span>
+                  <span className="ch-card-arrow" aria-label="Explorar especialidade"><ArrowUpRight size={19} /></span>
+                </div>
               </Link>
             );
           })}
