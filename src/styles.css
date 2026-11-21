@@ -6519,7 +6519,8 @@ body:has(.review-experience) { margin: 0; }
 
 /* NAVBAR — refinamento de identidade e correcção do menu mobile */
 .cch-header {
-  position: relative;
+  position: absolute;
+  inset: 0 0 auto;
   z-index: 100;
   background: rgba(247,249,250,.94);
   box-shadow: 0 8px 28px rgba(16,24,32,.035);
