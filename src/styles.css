@@ -7507,3 +7507,133 @@ body:has(.review-experience) { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   .ch-method-step, .ch-method-step-arrow, .ch-expertise-area, .ch-expertise-skills a { transition: none !important; }
 }
+
+
+/* Contacto e assinatura institucional — integração com o Calendly existente. */
+.ch-contact {
+  min-height: 330px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(30px, 5vw, 72px);
+  background: #edf2f7;
+}
+.ch-contact-image {
+  inset: 0 0 0 58%;
+  opacity: .16;
+  background:
+    linear-gradient(90deg, #edf2f7 0%, rgb(237 242 247 / 55%) 38%, transparent 100%),
+    url('/process-cta-clean.jpg') center/cover no-repeat;
+}
+.ch-contact-copy h2 { max-width: 650px; }
+.ch-contact-actions { min-width: 220px; gap: 17px; }
+.ch-contact-primary {
+  min-height: 54px;
+  padding-inline: 23px;
+  background: #124eb6;
+  color: #fff;
+}
+.ch-contact-primary:hover { background: #0d3d91; }
+.ch-contact-secondary {
+  color: #43536a;
+  font-size: 11px;
+  line-height: 1.5;
+}
+.ch-contact-secondary:hover { color: #124eb6; }
+
+/* Footer institucional: azul profundo, informação clara e sem efeitos decorativos excessivos. */
+.site-footer-reference {
+  background: #091b31;
+  color: #f5f8fc;
+}
+.site-footer-reference-inner {
+  padding-top: clamp(3rem, 6vw, 5.25rem);
+  padding-bottom: clamp(2rem, 4vw, 3.25rem);
+}
+.site-footer-reference-card {
+  grid-template-columns: minmax(250px, .9fr) minmax(0, 1.5fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  padding: clamp(2rem, 4vw, 3.5rem);
+  border: 1px solid rgb(159 190 224 / 18%);
+  border-radius: 18px;
+  background: #102b4a;
+  box-shadow: none;
+}
+.site-footer-reference-card::before {
+  top: auto;
+  right: -7rem;
+  bottom: -19rem;
+  width: 30rem;
+  height: 30rem;
+  border-color: rgb(67 190 215 / 15%);
+  box-shadow: 0 0 0 2.25rem rgb(67 190 215 / 3%);
+}
+.site-footer-reference-card::after { display: none; }
+.site-footer-card-intro p {
+  max-width: 22rem;
+  color: #b8c8d9;
+  font-size: 12px;
+  line-height: 1.8;
+}
+.site-footer-card-columns h3 {
+  margin-bottom: 8px;
+  color: #fff;
+  font-size: 11px;
+  letter-spacing: .04em;
+}
+.site-footer-reference .site-footer-card-columns .site-footer-link {
+  color: #b8c8d9;
+  font-size: 11px;
+  line-height: 1.55;
+}
+.site-footer-reference .site-footer-card-columns .site-footer-link:hover {
+  color: #5dd6e4;
+}
+.site-footer-reference .site-footer-card-columns .site-footer-booking-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #65d5e2;
+  font-weight: 750;
+}
+.site-footer-reference .site-footer-socials { gap: 9px; }
+.site-footer-reference .site-footer-socials a {
+  width: 35px;
+  height: 35px;
+  border: 1px solid rgb(180 208 231 / 28%);
+  background: transparent;
+  color: #d9e7f4;
+}
+.site-footer-reference .site-footer-socials a:hover {
+  border-color: #5dd6e4;
+  background: #5dd6e4;
+  color: #09213b;
+}
+.site-footer-reference-bottom {
+  min-height: 66px;
+  border-top-color: rgb(190 211 231 / 17%);
+  color: #91a6bb;
+  font-size: 10px;
+}
+.site-footer-reference-bottom > span:first-child,
+.site-footer-reference-bottom .site-footer-link { color: #b4c4d5; }
+.site-footer-reference-bottom .site-footer-link:hover { color: #65d5e2; }
+
+@media (max-width: 760px) {
+  .ch-contact {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    padding: 66px 20px;
+  }
+  .ch-contact-actions { min-width: 0; }
+  .site-footer-reference-card {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    padding: 2rem 1.5rem;
+  }
+}
+@media (max-width: 480px) {
+  .ch-contact-primary { width: 100%; justify-content: space-between; }
+  .site-footer-reference-bottom { gap: 12px 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ch-contact-primary { transition: none; }
+}
