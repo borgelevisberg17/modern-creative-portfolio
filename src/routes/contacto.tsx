@@ -129,110 +129,26 @@ function ContactForm() {
 
 function Contacto() {
   return <>
-    {/* ─── Hero padronizado de Contacto ─── */}
-    <section className="internal-hero" aria-labelledby="contacto-title">
-      <div className="internal-hero-inner mx-auto max-w-6xl px-5">
-        <div className="internal-hero-left">
-          <p className="eyebrow-decorated">Contacto &amp; Atendimento</p>
-          <h1 id="contacto-title" className="internal-hero-title">
-            Vamos conversar?
-            <br />
-            Estamos prontos para
-            <br />
-            <span className="internal-hero-title-accent">o seu próximo passo.</span>
-          </h1>
-          <p className="internal-hero-desc">
-            Conte-nos o que a sua empresa precisa. Respondemos diretamente por WhatsApp, telefone ou e-mail com agilidade e clareza.
-          </p>
-          <a href="#canais-contacto" className="internal-hero-scroll-hint" aria-label="Ver canais de contacto">
-            <ChevronDown aria-hidden="true" />
-            <span>Ver canais de contacto</span>
-          </a>
+    <section className="contact-intro-hero" aria-labelledby="contacto-title">
+      <div className="contact-intro-inner">
+        <div className="contact-intro-copy">
+          <p className="contact-intro-kicker">Contacto · Atendimento</p>
+          <h1 id="contacto-title">Há um desafio?<br/><em>Vamos falar.</em></h1>
+          <p>Explique-nos o que pretende resolver. A conversa inicial ajuda-nos a compreender o contexto e a identificar o próximo passo.</p>
+          <div className="contact-intro-actions">
+            <a href={company.whatsappHref} target="_blank" rel="noreferrer" className="contact-intro-primary"><MessageCircle aria-hidden="true"/> WhatsApp</a>
+            <a href={company.calendlyHref} target="_blank" rel="noreferrer" className="contact-intro-secondary">Agendar conversa <span>↗</span></a>
+          </div>
         </div>
-
-        {/* Composição gráfica SVG específica de Contacto / Conectividade */}
-        <div className="internal-hero-right" aria-hidden="true">
-          <svg
-            viewBox="0 0 480 420"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            className="internal-hero-svg"
-          >
-            {/* Círculos concêntricos de transmissão / radar */}
-            <circle cx="240" cy="200" r="170" stroke="#38bdf8" strokeWidth="1" strokeDasharray="6 6" opacity="0.2" />
-            <circle cx="240" cy="200" r="120" stroke="#0ea5e9" strokeWidth="1.5" strokeDasharray="4 4" opacity="0.35" />
-            <circle cx="240" cy="200" r="70" stroke="#38bdf8" strokeWidth="2" opacity="0.45" />
-
-            {/* Linhas conectoras radiais */}
-            <line x1="240" y1="200" x2="100" y2="100" stroke="#38bdf8" strokeWidth="1.5" strokeDasharray="4 4" opacity="0.4" />
-            <line x1="240" y1="200" x2="380" y2="110" stroke="#38bdf8" strokeWidth="1.5" strokeDasharray="4 4" opacity="0.4" />
-            <line x1="240" y1="200" x2="120" y2="310" stroke="#38bdf8" strokeWidth="1.5" strokeDasharray="4 4" opacity="0.4" />
-            <line x1="240" y1="200" x2="360" y2="290" stroke="#38bdf8" strokeWidth="1.5" strokeDasharray="4 4" opacity="0.4" />
-
-            {/* Cartão Central: Mensagem & Resposta rápida */}
-            <g transform="translate(145, 125)">
-              <rect x="8" y="8" width="190" height="150" rx="16" fill="#000000" opacity="0.35" />
-              <rect width="190" height="150" rx="16" fill="#0f2a5e" stroke="#38bdf8" strokeWidth="2" />
-
-              {/* Balão de conversa verde WhatsApp destaque */}
-              <circle cx="50" cy="50" r="24" fill="#25d366" />
-              <path d="M42 56 L43 51 C41 48 42 44 45 42 C48 40 53 40 56 43 C59 46 59 51 56 54 C53 57 49 57 46 55 Z" fill="#ffffff" />
-
-              {/* Indicador de status online */}
-              <circle cx="68" cy="34" r="5" fill="#10b981" stroke="#0f2a5e" strokeWidth="2" />
-
-              <rect x="86" y="38" width="85" height="10" rx="3" fill="#ffffff" />
-              <rect x="86" y="54" width="60" height="7" rx="2" fill="#7dd3fc" />
-
-              {/* Linhas de chat simuladas */}
-              <rect x="22" y="88" width="146" height="20" rx="6" fill="#124eb6" opacity="0.7" />
-              <rect x="32" y="94" width="90" height="7" rx="2" fill="#ffffff" opacity="0.9" />
-
-              <rect x="22" y="114" width="120" height="18" rx="6" fill="#0369a1" opacity="0.6" />
-              <rect x="32" y="119" width="70" height="7" rx="2" fill="#bae6fd" opacity="0.8" />
-            </g>
-
-            {/* Nó Satélite 1: Telefone / Voz (canto superior esquerdo) */}
-            <g transform="translate(60, 65)">
-              <circle cx="30" cy="30" r="28" fill="#124eb6" stroke="#38bdf8" strokeWidth="1.5" />
-              <circle cx="30" cy="30" r="14" fill="#0284c7" />
-              <path d="M25 24 c0 6 6 12 12 12 l3 -3 c0.5 -0.5 1 -0.5 1.5 0 l3 3 c0.5 0.5 0.5 1 0 1.5 -3 3 -7 2 -11 -2 -4 -4 -5 -8 -2 -11 0.5 -0.5 1 -0.5 1.5 0 l3 3 c0.5 0.5 0.5 1 0 1.5 Z" fill="#ffffff" />
-            </g>
-
-            {/* Nó Satélite 2: E-mail / Formal (canto superior direito) */}
-            <g transform="translate(340, 75)">
-              <circle cx="30" cy="30" r="28" fill="#0a2558" stroke="#0ea5e9" strokeWidth="1.5" />
-              <circle cx="30" cy="30" r="14" fill="#0369a1" />
-              <rect x="21" y="24" width="18" height="13" rx="2" fill="none" stroke="#ffffff" strokeWidth="1.8" />
-              <path d="M21 26 L30 32 L39 26" stroke="#ffffff" strokeWidth="1.8" fill="none" />
-            </g>
-
-            {/* Nó Satélite 3: Localização Camacupa, Bié (canto inferior esquerdo) */}
-            <g transform="translate(60, 275)">
-              <rect width="130" height="42" rx="21" fill="#0f2a5e" stroke="#38bdf8" strokeWidth="1.5" />
-              <circle cx="21" cy="21" r="10" fill="#ef4444" />
-              <circle cx="21" cy="21" r="4" fill="#ffffff" />
-              <text x="38" y="25" fill="#ffffff" fontFamily="sans-serif" fontWeight="bold" fontSize="11">Camacupa, Bié</text>
-            </g>
-
-            {/* Nó Satélite 4: Horário Laboral (canto inferior direito) */}
-            <g transform="translate(300, 260)">
-              <rect width="140" height="42" rx="21" fill="#0369a1" stroke="#7dd3fc" strokeWidth="1.5" />
-              <circle cx="21" cy="21" r="10" fill="#124eb6" />
-              <circle cx="21" cy="21" r="8" fill="none" stroke="#ffffff" strokeWidth="1.5" />
-              <path d="M21 16 v5 h4" stroke="#ffffff" strokeWidth="1.5" strokeLinecap="round" />
-              <text x="38" y="25" fill="#ffffff" fontFamily="sans-serif" fontWeight="bold" fontSize="11">Seg–Sex, 8h30</text>
-            </g>
-          </svg>
-        </div>
+        <aside className="contact-intro-aside">
+          <span className="contact-aside-label">Fale connosco</span>
+          <a href={company.phoneHref}><Phone aria-hidden="true"/><span><small>Telefone</small><strong>+244 {company.phone}</strong></span></a>
+          <a href={`mailto:${company.email}`}><Mail aria-hidden="true"/><span><small>E-mail</small><strong>{company.email}</strong></span></a>
+          <div><MapPin aria-hidden="true"/><span><small>Presença</small><strong>{company.location}</strong></span></div>
+          <div className="contact-aside-hours"><Clock aria-hidden="true"/><span>{company.hours}</span></div>
+        </aside>
       </div>
-
-      {/* Onda de transição para a secção de cartões */}
-      <div className="internal-hero-wave" aria-hidden="true">
-        <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M0,0 C360,60 1080,60 1440,0 L1440,60 L0,60 Z" fill="var(--color-surface, #f8fafc)" />
-        </svg>
-      </div>
+      <div className="contact-intro-bottom"><span>CONVERSA</span><i/><span>CONTEXTO</span><i/><span>PRÓXIMO PASSO</span></div>
     </section>
 
     <section id="canais-contacto" className="mx-auto max-w-6xl px-5 py-16">
