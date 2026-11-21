@@ -91,7 +91,6 @@ export function Header() {
         <div className="cch-header-inner">
           <Link to="/" aria-label="Cachiluvia Soluções — Início" className="cch-brand" onClick={closeMenu}>
             <Logo className="cch-logo" />
-            <span className="cch-brand-note">GESTÃO <i>·</i> TECNOLOGIA <i>·</i> SERVIÇOS</span>
           </Link>
 
           <nav aria-label="Navegação principal" className="cch-nav">
