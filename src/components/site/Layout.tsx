@@ -150,31 +150,35 @@ export function FloatingWhatsApp() {
 }
 
 export function Footer() {
-  const footerProductLinks = [
-    { label: "Serviços", to: "/servicos" },
-    { label: "Projetos", to: "/portfolio" },
-    { label: "Processo", to: "/processo" },
-    { label: "Contacto", to: "/contacto" },
-  ] as const;
-  const footerCompanyLinks = [
-    { label: "Sobre nós", to: "/sobre" },
-    { label: "Valores", to: "/sobre", hash: "valores" },
-    { label: "Preços", to: "/precos" },
-    { label: "Contacto", to: "/contacto" },
+  const footerLinks = [
+    {
+      title: "Explorar",
+      items: [
+        { label: "Serviços", to: "/servicos" },
+        { label: "Projectos", to: "/portfolio" },
+        { label: "Como trabalhamos", to: "/processo" },
+      ],
+    },
+    {
+      title: "Cachiluvia",
+      items: [
+        { label: "Sobre nós", to: "/sobre" },
+        { label: "Contacto", to: "/contacto" },
+      ],
+    },
   ] as const;
 
   return (
     <>
       <footer id="site-footer" className="site-footer site-footer-reference">
         <div className="site-footer-reference-inner mx-auto max-w-6xl px-5">
-          <div className="site-footer-reference-card">
-            <div className="site-footer-card-intro">
+          <div className="site-footer-editorial">
+            <div className="site-footer-editorial-brand">
               <Logo className="site-footer-card-logo" />
               <p>
-                Tecnologia, gestão, suporte e formação para ajudar empresas e instituições a
-                organizar operações, resolver desafios e avançar com confiança.
+                Tecnologia e gestão ao serviço de empresas e instituições.
               </p>
-              <div className="site-footer-socials" aria-label="Contactos rápidos">
+              <div className="site-footer-socials" aria-label="Redes sociais e contacto">
                 <a href="https://www.linkedin.com/company/cachiluvia" target="_blank" rel="noreferrer" aria-label="LinkedIn">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 8.25A1.75 1.75 0 1 0 6.5 4.75a1.75 1.75 0 0 0 0 3.5ZM5 9.75h3v9.5H5v-9.5Zm4.75 0h2.88v1.3h.04c.4-.75 1.38-1.55 2.84-1.55 3.04 0 3.6 2 3.6 4.61v5.14h-3v-4.56c0-1.09-.02-2.49-1.52-2.49s-1.76 1.19-1.76 2.41v4.64h-3v-9.5Z" /></svg>
                 </a>
@@ -189,40 +193,28 @@ export function Footer() {
                 </a>
               </div>
             </div>
-            <div className="site-footer-card-columns">
+            <div className="site-footer-editorial-links">
+              {footerLinks.map((group) => (
+                <div key={group.title}>
+                  <h3>{group.title}</h3>
+                  {group.items.map((item) => (
+                    <Link key={item.label} to={item.to} className={footerLinkClass}>{item.label}</Link>
+                  ))}
+                </div>
+              ))}
               <div>
-                <h3>Serviços</h3>
-                {footerProductLinks.map((item) => (
-                  <Link key={item.label} to={item.to} className={footerLinkClass}>{item.label}</Link>
-                ))}
-              </div>
-              <div>
-                <h3>Empresa</h3>
-                {footerCompanyLinks.map((item) => (
-                  <Link
-                    key={item.label}
-                    to={item.to}
-                    {...("hash" in item ? { hash: item.hash } : {})}
-                    className={footerLinkClass}
-                  >
-                    {item.label}
-                  </Link>
-                ))}
-              </div>
-              <div>
-                <h3>Recursos</h3>
-                <a href={`mailto:${company.email}`} className={footerLinkClass}>Email</a>
+                <h3>Falar connosco</h3>
+                <a href={`mailto:${company.email}`} className={footerLinkClass}>{company.email}</a>
                 <a href={company.phoneHref} className={footerLinkClass}>Telefone</a>
-                <a href={company.calendlyHref} target="_blank" rel="noreferrer" className={`${footerLinkClass} site-footer-booking-link`}>Agendar reunião</a>
-                <Link to="/contacto" className={footerLinkClass}>Ajuda</Link>
+                <a href={company.calendlyHref} target="_blank" rel="noreferrer" className={`${footerLinkClass} site-footer-booking-link`}>Agendar reunião ↗</a>
               </div>
             </div>
           </div>
         </div>
         <div className="site-footer-reference-bottom mx-auto max-w-6xl px-5">
-          <span>© 2026 {company.name}</span>
+          <span>© {new Date().getFullYear()} {company.name}</span>
           <span>{company.location}</span>
-          <a href={`mailto:${company.email}`} className={footerLinkClass}>Privacidade e contacto</a>
+          <Link to="/contacto" className={footerLinkClass}>Contacto</Link>
           <MotionPreferenceControl />
         </div>
       </footer>
