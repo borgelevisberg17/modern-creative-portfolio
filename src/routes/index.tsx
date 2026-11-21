@@ -53,20 +53,20 @@ function Home() {
           <div className="ch-hero-copy">
             <p className="ch-eyebrow"><span /> Tecnologia <i>·</i> Consultoria <i>·</i> Gestão</p>
             <h1 id="ch-hero-title">
-              Transformamos desafios de negócio em <em>soluções que funcionam.</em>
+              Tecnologia e gestão para <em>resolver problemas concretos.</em>
             </h1>
             <p className="ch-hero-lead">
-              Desenvolvemos soluções digitais, estruturamos operações e apoiamos decisões estratégicas para empresas e instituições que precisam de avançar com confiança.
+              Criamos sistemas digitais, apoiamos a organização das operações e prestamos consultoria para empresas e instituições que precisam de trabalhar com mais clareza e controlo.
             </p>
             <div className="ch-hero-actions">
-              <a className="ch-button ch-button-dark" href={company.calendlyHref} target="_blank" rel="noreferrer">
+              <Link className="ch-button ch-button-dark" to="/contacto">
                 Falar sobre o meu projecto <ArrowUpRight size={17} />
-              </a>
+              </Link>
               <Link className="ch-text-link" to="/portfolio">Ver o nosso trabalho <ArrowRight size={16} /></Link>
             </div>
             <div className="ch-hero-note">
               <span className="ch-note-mark"><Check size={14} /></span>
-              <span>Da análise à implementação, trabalhamos lado a lado com a sua equipa.</span>
+              <span>Do diagnóstico à implementação, com acompanhamento ao longo do projecto.</span>
             </div>
           </div>
           <div className="ch-hero-visual">
