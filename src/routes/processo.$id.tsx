@@ -81,7 +81,7 @@ function ProcessDetailPage() {
             <span>ETAPA {step.n} / 06</span>
           </div>
         </div>
-      </section>>
+      </section>
 
       {/* ─── Secção 2: O Essencial — Como Funciona & Entregáveis (Lado a Lado) ─── */}
       <section className="bg-white py-14 sm:py-16">
