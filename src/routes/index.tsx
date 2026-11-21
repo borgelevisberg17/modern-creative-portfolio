@@ -47,56 +47,66 @@ function Home() {
 
   return (
     <main className="ch-home">
-      <section className="ch-hero ch-creative-hero" aria-labelledby="ch-hero-title">
-        <div className="creative-hero-grid" aria-hidden="true" />
-        <div className="creative-hero-orbit creative-hero-orbit-one" aria-hidden="true" />
-        <div className="creative-hero-orbit creative-hero-orbit-two" aria-hidden="true" />
-        <div className="ch-hero-inner creative-hero-inner">
-          <div className="ch-hero-copy creative-hero-copy">
-            <p className="creative-eyebrow"><span className="creative-eyebrow-dot" /> CACHILUVIA SOLUÇÕES <i>—</i> ANGOLA, AO MUNDO</p>
+      <section className="ch-hero cch-hero" aria-labelledby="ch-hero-title">
+        <div className="cch-hero-blueprint" aria-hidden="true" />
+        <div className="cch-hero-inner">
+          <div className="cch-hero-copy">
+            <p className="cch-eyebrow"><span className="cch-live-dot" /> EMPRESA ANGOLANA <span className="cch-eyebrow-divider">/</span> CAMACUPA, BIÉ</p>
             <h1 id="ch-hero-title">
-              Ideias grandes.<br />
-              <span className="creative-title-accent">Sistemas que</span><br />
-              fazem acontecer<span className="creative-title-period">.</span>
+              Tecnologia que resolve.<br />
+              <span>Gestão que faz avançar.</span>
             </h1>
-            <p className="ch-hero-lead creative-hero-lead">
-              Tecnologia, criatividade e gestão a trabalhar juntas para transformar desafios reais em soluções que funcionam. Sem complicar o que já é complicado.
+            <p className="cch-hero-lead">
+              Desenvolvemos software e organizamos operações para empresas e instituições angolanas — da facturação e gestão financeira ao suporte técnico e à capacitação das equipas.
             </p>
-            <div className="ch-hero-actions creative-hero-actions">
-              <Link className="ch-button ch-button-dark creative-primary-cta" to="/contacto">
-                Vamos criar algo <ArrowUpRight size={18} />
-              </Link>
-              <Link className="ch-text-link creative-secondary-cta" to="/portfolio">Ver projectos <ArrowRight size={16} /></Link>
+            <div className="cch-hero-actions">
+              <Link className="cch-primary-action" to="/contacto">Falar sobre o meu projecto <ArrowUpRight size={18} /></Link>
+              <Link className="cch-secondary-action" to="/portfolio">Ver o que já construímos <ArrowRight size={17} /></Link>
             </div>
-            <div className="creative-hero-footnote">
-              <span className="creative-footnote-line" />
-              <span>Da primeira conversa à última linha de código.</span>
+            <div className="cch-hero-proof">
+              <span className="cch-proof-rule" />
+              <span>Da necessidade no terreno à solução em funcionamento.</span>
             </div>
           </div>
-          <div className="ch-hero-visual creative-hero-visual">
-            <div className="creative-photo-stage">
-              <div className="creative-photo-backdrop" />
-              <div className="ch-portrait-frame creative-portrait-frame">
-                <img
-                  src="/cachiluvia-ceo-arms-crossed-slim.png"
-                  alt="Directora executiva da Cachiluvia Soluções"
-                  width={1024}
-                  height={1280}
-                  fetchPriority="high"
-                />
-              </div>
-              <div className="creative-sticker creative-sticker-top"><span>IDEIAS</span><strong>+</strong><span>ACÇÃO</span></div>
-              <div className="creative-photo-note"><span>01</span><div><strong>Visão que constrói.</strong><small>Gestão e Serviços, Lda.</small></div></div>
-              <div className="creative-photo-spark" aria-hidden="true">✳</div>
+
+          <div className="cch-hero-stage">
+            <div className="cch-stage-coordinate cch-coordinate-top">09° 41' S <span>·</span> 16° 46' E</div>
+            <div className="cch-stage-orbit" aria-hidden="true"><span /><span /><span /></div>
+            <div className="cch-stage-monogram" aria-hidden="true">CS</div>
+            <div className="cch-stage-photo">
+              <img
+                src="/cachiluvia-ceo-arms-crossed-slim.png"
+                alt="Directora executiva da Cachiluvia Soluções"
+                width={1024}
+                height={1280}
+                fetchPriority="high"
+              />
             </div>
-            <div className="creative-hero-side-label">ESTRATÉGIA · DESIGN · ENGENHARIA</div>
+            <div className="cch-stage-caption">
+              <span className="cch-caption-mark" />
+              <span><strong>Cachiluvia Soluções</strong><small>Gestão &amp; Serviços, Lda.</small></span>
+            </div>
+            <div className="cch-project-chip cch-chip-one">
+              <span className="cch-chip-index">01</span>
+              <span><strong>KwanzaFiscal</strong><small>Facturação &amp; gestão</small></span>
+              <span className="cch-chip-signal" />
+            </div>
+            <div className="cch-project-chip cch-chip-two">
+              <span className="cch-chip-index">02</span>
+              <span><strong>Aequitas</strong><small>Gestão financeira</small></span>
+              <span className="cch-chip-signal" />
+            </div>
+            <div className="cch-project-chip cch-chip-three">
+              <span className="cch-chip-index">03</span>
+              <span><strong>SIGAV</strong><small>Gestão institucional</small></span>
+              <span className="cch-chip-signal" />
+            </div>
+            <div className="cch-stage-coordinate cch-coordinate-bottom">TECNOLOGIA <span>×</span> OPERAÇÃO <span>×</span> PESSOAS</div>
           </div>
         </div>
-        <div className="creative-hero-marquee" aria-label="Áreas de actuação">
-          <div className="creative-marquee-track">
-            <span>TECNOLOGIA <i>✳</i> ESTRATÉGIA <i>✳</i> CRIATIVIDADE <i>✳</i> EXECUÇÃO <i>✳</i> GESTÃO <i>✳</i></span>
-            <span aria-hidden="true">TECNOLOGIA <i>✳</i> ESTRATÉGIA <i>✳</i> CRIATIVIDADE <i>✳</i> EXECUÇÃO <i>✳</i> GESTÃO <i>✳</i></span>
-          </div>
+        <div className="cch-hero-bottomline">
+          <span>UMA EMPRESA. VÁRIAS COMPETÊNCIAS. UM SÓ COMPROMISSO.</span>
+          <span>ANGOLA <i>—</i> DESDE A REALIDADE LOCAL</span>
         </div>
       </section>
 
