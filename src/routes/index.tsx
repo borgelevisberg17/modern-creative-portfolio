@@ -2,12 +2,9 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowRight,
   ArrowUpRight,
-  BarChart3,
   BriefcaseBusiness,
   Check,
   Code2,
-  GraduationCap,
-  Network,
   Workflow,
 } from "lucide-react";
 import { company, landingServices, projects, processSteps, services, technologies } from "@/lib/site-data";
@@ -37,12 +34,11 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
-const serviceIcons = [Code2, Network, BarChart3, GraduationCap] as const;
 const serviceKickers = ["Software & soluções digitais", "Suporte & tecnologia", "Gestão & consultoria", "Formação & capacitação"];
 const processIcons = [Workflow, BriefcaseBusiness, Code2, Check] as const;
 
 function Home() {
-  const featuredProjects = projects.slice(0, 3);
+  const featuredProjects = projects.slice(0, 4);
   const featuredSteps = processSteps.slice(0, 4);
 
   return (
@@ -114,26 +110,28 @@ function Home() {
             Unimos software, suporte técnico, consultoria e formação numa resposta coordenada.
           </p>
         </div>
-        <div className="ch-capability-grid">
+        <div className="ch-capability-list">
           {landingServices.map((item, index) => {
-            const Icon = serviceIcons[index] ?? Code2;
+            const focusAreas = item.ids.slice(0, 3).map((id) => services.find((service) => service.id === id)?.title).filter(Boolean);
             return (
               <Link
                 key={item.title}
                 to="/servicos/$id"
                 params={{ id: item.ids[0] }}
-                className="ch-capability-card"
+                className="ch-capability-row"
               >
-                <div className="ch-capability-top">
-                  <span className="ch-icon-box"><Icon size={22} strokeWidth={1.7} /></span>
+                <span className="ch-capability-index">0{index + 1}<i> / 04</i></span>
+                <div className="ch-capability-main">
+                  <p className="ch-card-kicker">{serviceKickers[index]}</p>
+                  <h3>{item.title}</h3>
                 </div>
-                <p className="ch-card-kicker">{serviceKickers[index]}</p>
-                <h3>{item.title}</h3>
-                <p className="ch-card-description">{item.description}</p>
-                <div className="ch-capability-footer">
-                  <span>Explorar esta área</span>
-                  <span className="ch-card-arrow" aria-label="Explorar especialidade"><ArrowUpRight size={19} /></span>
+                <div className="ch-capability-detail">
+                  <p>{item.description}</p>
+                  <div className="ch-capability-focus">
+                    {focusAreas.map((area) => <span key={area}>{area}</span>)}
+                  </div>
                 </div>
+                <span className="ch-capability-direction" aria-hidden="true"><ArrowUpRight size={22} /></span>
               </Link>
             );
           })}
@@ -149,47 +147,50 @@ function Home() {
           </div>
           <Link to="/portfolio" className="ch-outline-link">Explorar todos os projectos <ArrowUpRight size={16} /></Link>
         </div>
-        {featuredProjects[0] && (
-          <Link
-            to="/portfolio/$slug"
-            params={{ slug: featuredProjects[0].slug }}
-            className="ch-project-featured"
-          >
-            <div className="ch-project-featured-image">
-              <img src={featuredProjects[0].img} alt={featuredProjects[0].imageAlt ?? `Imagem do projecto ${featuredProjects[0].name}`} loading="lazy" />
-              <span className="ch-project-featured-index">01 / 03</span>
-              <span className="ch-project-open"><ArrowUpRight size={20} /></span>
-            </div>
-            <div className="ch-project-featured-copy">
-              <div className="ch-project-meta"><span>{featuredProjects[0].tag}</span><span>{featuredProjects[0].year}</span></div>
-              <h3>{featuredProjects[0].name}</h3>
-              <p>{featuredProjects[0].desc}</p>
-              <div className="ch-project-tags">
-                {featuredProjects[0].services.slice(0,3).map((service) => <span key={service}>{service}</span>)}
-              </div>
-              <span className="ch-project-cta">Conhecer o projecto <ArrowRight size={16} /></span>
-            </div>
-          </Link>
-        )}
-        <div className="ch-project-grid">
-          {featuredProjects.slice(1).map((project, index) => (
+        <div className="ch-projects-layout">
+          {featuredProjects[0] && (
             <Link
-              key={project.slug}
               to="/portfolio/$slug"
-              params={{ slug: project.slug }}
-              className="ch-project-card"
+              params={{ slug: featuredProjects[0].slug }}
+              className="ch-project-lead"
             >
-              <div className="ch-project-image">
-                <img src={project.img} alt={project.imageAlt ?? `Imagem do projecto ${project.name}`} loading="lazy" />
-                <span className="ch-project-open"><ArrowUpRight size={20} /></span>
-                <span className="ch-project-count">0{index + 2}</span>
+              <div className="ch-project-lead-visual">
+                <img src={featuredProjects[0].img} alt={featuredProjects[0].imageAlt ?? `Imagem do projecto ${featuredProjects[0].name}`} loading="lazy" />
+                <span className="ch-project-lead-label">EM DESTAQUE <i>·</i> 01</span>
+                <span className="ch-project-lead-open"><ArrowUpRight size={21} /></span>
               </div>
-              <div className="ch-project-meta"><span>{project.tag}</span><span>{project.year}</span></div>
-              <h3>{project.name}</h3>
-              <p>{project.desc}</p>
-              <span className="ch-project-cta">Conhecer projecto <ArrowRight size={15} /></span>
+              <div className="ch-project-lead-copy">
+                <div className="ch-project-meta"><span>{featuredProjects[0].tag}</span><span>{featuredProjects[0].year}</span></div>
+                <h3>{featuredProjects[0].name}</h3>
+                <p>{featuredProjects[0].desc}</p>
+                <div className="ch-project-tags">
+                  {featuredProjects[0].services.slice(0, 3).map((service) => <span key={service}>{service}</span>)}
+                </div>
+                <span className="ch-project-cta">Ver estudo de projecto <ArrowRight size={16} /></span>
+              </div>
             </Link>
-          ))}
+          )}
+          <div className="ch-project-list">
+            {featuredProjects.slice(1).map((project, index) => (
+              <Link
+                key={project.slug}
+                to="/portfolio/$slug"
+                params={{ slug: project.slug }}
+                className="ch-project-row"
+              >
+                <div className="ch-project-row-image">
+                  <img src={project.img} alt={project.imageAlt ?? `Imagem do projecto ${project.name}`} loading="lazy" />
+                </div>
+                <div className="ch-project-row-copy">
+                  <span className="ch-project-row-meta">0{index + 2} <i>·</i> {project.tag}</span>
+                  <h3>{project.name}</h3>
+                  <p>{project.desc}</p>
+                  <span className="ch-project-row-link">Conhecer projecto <ArrowRight size={14} /></span>
+                </div>
+                <span className="ch-project-row-open" aria-hidden="true"><ArrowUpRight size={19} /></span>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
