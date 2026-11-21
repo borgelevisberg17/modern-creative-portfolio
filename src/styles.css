@@ -6769,3 +6769,112 @@ body:has(.review-experience) { margin: 0; }
     color: #fff;
   }
 }
+
+
+/* REFINO — navbar, hero mobile e identidade da secção O que fazemos */
+.cch-brand { gap: 0 !important; }
+.cch-brand-note { display: none !important; }
+
+.ch-capabilities {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #edf3fa;
+}
+.ch-capabilities::before {
+  position: absolute;
+  z-index: -1;
+  top: -180px;
+  right: -130px;
+  width: 520px;
+  height: 520px;
+  border: 1px solid rgba(18,86,197,.09);
+  border-radius: 50%;
+  box-shadow: 0 0 0 42px rgba(18,86,197,.025), 0 0 0 84px rgba(18,86,197,.02);
+  content: "";
+  pointer-events: none;
+}
+.ch-capabilities .ch-section-intro h2 { max-width: 620px; color: #101d40; }
+.ch-capabilities .ch-eyebrow { color: #1256c5; }
+.ch-capabilities .ch-eyebrow > span { background: #13b9d0; }
+.ch-capabilities-lead { color: #52627f; }
+.ch-capability-card {
+  position: relative;
+  min-height: 292px;
+  border-color: #d7e1ef;
+  border-radius: 13px;
+  box-shadow: 0 12px 32px rgba(16,40,78,.045);
+}
+.ch-capability-card:first-child {
+  border-color: #1256c5;
+  background: #1256c5;
+  color: #fff;
+  box-shadow: 0 18px 42px rgba(18,86,197,.18);
+}
+.ch-capability-card:first-child .ch-icon-box {
+  border-color: rgba(255,255,255,.2);
+  background: rgba(255,255,255,.1);
+  color: #fff;
+}
+.ch-capability-card:first-child .ch-card-kicker,
+.ch-capability-card:first-child .ch-card-description,
+.ch-capability-card:first-child .ch-capability-footer > span:first-child { color: rgba(255,255,255,.76); }
+.ch-capability-card:first-child .ch-capability-footer { border-color: rgba(255,255,255,.2); }
+.ch-capability-card:first-child .ch-card-arrow {
+  border-color: rgba(255,255,255,.45);
+  background: #fff;
+  color: #1256c5;
+}
+.ch-capability-card:first-child:hover { border-color: #0e449f; background: #0e4cae; }
+.ch-capability-card:not(:first-child) .ch-icon-box { color: #1256c5; background: #edf3fa; border-color: #dbe6f5; }
+.ch-capability-card:not(:first-child) .ch-card-kicker { color: #1256c5; }
+.ch-capability-card:not(:first-child) .ch-card-arrow { color: #1256c5; }
+.ch-capability-card:hover { border-color: #9eb9df; }
+@media (max-width: 700px) {
+  .ch-capabilities { padding: 68px 18px 74px; }
+  .ch-capabilities-heading { gap: 13px; margin-bottom: 25px; }
+  .ch-capabilities .ch-section-intro h2 { text-align: left; }
+  .ch-capabilities-lead { text-align: justify; font-size: 13px; line-height: 1.7; }
+  .ch-capability-grid { gap: 12px; }
+  .ch-capability-card { min-height: 220px; padding: 21px; }
+  .ch-capability-card:first-child { min-height: 235px; }
+  .ch-card-kicker { margin-top: 20px; }
+  .ch-card-description { max-width: none; font-size: 13px; line-height: 1.65; }
+  .ch-capability-footer > span:first-child { font-size: 10px; }
+}
+@media (max-width: 700px) {
+  .cch-hero-copy { text-align: left; }
+  .cch-hero-lead { max-width: 100%; text-align: justify; font-size: 14px; line-height: 1.7; }
+  .cch-hero-actions {
+    display: grid;
+    width: 100%;
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+    align-items: stretch;
+    gap: 9px;
+  }
+  .cch-primary-action,
+  .cch-secondary-action {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    min-height: 52px;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 0 9px;
+    text-align: center;
+    white-space: normal;
+    font-size: clamp(10px,2.8vw,12px);
+    line-height: 1.2;
+  }
+  .cch-primary-action svg,
+  .cch-secondary-action svg { width: 15px; height: 15px; flex: 0 0 auto; }
+  .cch-hero-proof,
+  .cch-hero-bottomline,
+  .cch-stage-coordinate { display: none !important; }
+}
+@media (max-width: 380px) {
+  .cch-hero-actions { gap: 7px; }
+  .cch-primary-action,
+  .cch-secondary-action { padding-inline: 6px; font-size: 10px; }
+}
