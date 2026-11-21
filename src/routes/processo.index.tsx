@@ -35,102 +35,26 @@ export const Route = createFileRoute("/processo/")({
   component: ProcessPage,
 });
 
-const marketComparison = [
-  {
-    risk: "Orçamentos vagos que sofrem aumentos a meio do projecto.",
-    ourFix: "Proposta fechada em Kwanzas com âmbito discriminado e preço fixado.",
-  },
-  {
-    risk: "Meses de silêncio sem ver o software em funcionamento.",
-    ourFix: "Acesso permanente ao ambiente de testes (staging) e demonstrações quinzenais.",
-  },
-  {
-    risk: "Sistemas complexos abandonados sem formação nem suporte.",
-    ourFix: "Formação prática gravada, manuais didácticos e suporte directo via WhatsApp.",
-  },
-  {
-    risk: "Dependência forçada de fornecedores para tarefas simples.",
-    ourFix: "Entrega total do código-fonte, bases de dados e documentação à sua empresa.",
-  },
-];
+
 
 function ProcessPage() {
   return (
     <div className="bg-background text-foreground">
-      {/* ─── Hero padronizado de Processo ─── */}
-      <section className="internal-hero processo-hero" aria-labelledby="processo-title">
-        <div className="internal-hero-inner mx-auto max-w-6xl px-5">
-          {/* Coluna esquerda */}
-          <div className="internal-hero-left">
-            <p className="eyebrow-decorated">Processo &amp; Metodologia</p>
-            <h1 id="processo-title" className="internal-hero-title">
-              Como trabalhamos,
-              <br />
-              etapa a etapa.
-              <br />
-              <span className="internal-hero-title-accent">Estratégia e rigor.</span>
-            </h1>
-            <p className="internal-hero-desc">
-              Da imersão no negócio à entrega assistida e acompanhamento contínuo. Reduzimos a incerteza com âmbito definido, pontos de validação ao longo do trabalho e investimento apresentado com transparência.
-            </p>
-
-            <nav className="process-jump" aria-label="Etapas do processo">
-              {processSteps.map((s) => (
-                <a key={s.id} href={`#${s.id}`}>
-                  <span>{s.n}</span>
-                  {s.title}
-                </a>
-              ))}
-            </nav>
-
-            <a
-              href="#levantamento"
-              className="internal-hero-scroll-hint"
-              aria-label="Explorar etapas do processo"
-            >
-              <ChevronDown aria-hidden="true" />
-              <span>Explorar etapas do processo</span>
-            </a>
+      <section className="process-intro-hero" aria-labelledby="processo-title">
+        <div className="process-intro-inner">
+          <div className="process-intro-copy">
+            <p className="process-intro-kicker">Método de trabalho</p>
+            <h1 id="processo-title">Do primeiro diálogo à <em>solução.</em></h1>
+            <p>Um percurso construído em conjunto: começamos por compreender o contexto, definimos prioridades e avançamos com validação ao longo do trabalho.</p>
+            <a href="#levantamento" className="process-intro-link">Conhecer as etapas <span>↓</span></a>
           </div>
-
-          {/* Coluna direita — Visual moderno sem bordas */}
-          <div className="internal-hero-right" aria-hidden="true">
-            <div className="relative w-full max-w-[420px] rounded-2xl bg-slate-900/50 p-5 shadow-xl backdrop-blur-md">
-              <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-slate-950">
-                <img
-                  src="/process-images/figma-design-cachiluvia.png"
-                  alt="Metodologia e engenharia de software da Cachiluvia Soluções"
-                  className="h-full w-full object-cover object-center"
-                />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
-                <div className="absolute bottom-3 inset-x-3 flex items-center justify-between text-xs text-white">
-                  <span className="font-semibold text-sky-300">Design de UI &amp; Engenharia</span>
-                  <span className="font-mono text-white/80">01 → 06</span>
-                </div>
-              </div>
-
-              <div className="mt-4 grid gap-2">
-                <div className="flex items-center justify-between rounded-lg bg-white/10 px-3 py-2 text-xs text-slate-200">
-                  <span className="font-semibold">Preço Fechado em Kwanzas</span>
-                  <span className="font-mono text-cyan-400 font-bold">100% Kz</span>
-                </div>
-                <div className="flex items-center justify-between rounded-lg bg-white/10 px-3 py-2 text-xs text-slate-200">
-                  <span className="font-semibold">Demonstrações em Staging</span>
-                  <span className="font-mono text-cyan-400 font-bold">1-2 sem</span>
-                </div>
-                <div className="flex items-center justify-between rounded-lg bg-white/10 px-3 py-2 text-xs text-slate-200">
-                  <span className="font-semibold">Garantia Pós-Deploy</span>
-                  <span className="font-mono text-cyan-400 font-bold">30-90 dias</span>
-                </div>
-              </div>
+          <div className="process-intro-map" aria-label="Percurso de trabalho em seis etapas">
+            <div className="process-map-heading"><span>O percurso</span><strong>01 — 06</strong></div>
+            <div className="process-map-track">
+              {processSteps.map((step, i) => <a key={step.id} href={`#${step.id}`} className="process-map-step"><span>{step.n}</span><strong>{step.title}</strong><i>{i === processSteps.length - 1 ? "Entrega" : "Avançar"}</i></a>)}
             </div>
+            <p className="process-map-note">A sequência e o detalhe de cada fase são ajustados ao âmbito de cada projecto.</p>
           </div>
-        </div>
-
-        <div className="internal-hero-wave" aria-hidden="true">
-          <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M0,0 C360,60 1080,60 1440,0 L1440,60 L0,60 Z" fill="var(--background, #ffffff)" />
-          </svg>
         </div>
       </section>
 
@@ -236,42 +160,6 @@ function ProcessPage() {
           );
         })}
       </div>
-
-      {/* ─── Quadro de Proteção do Investimento (Clean & Direto) ─── */}
-      <section className="bg-white py-16 sm:py-20" aria-labelledby="transparencia-title">
-        <div className="mx-auto max-w-6xl px-5">
-          <div className="mx-auto max-w-2xl text-center">
-            <h2 id="transparencia-title" className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-              Transparência em cada etapa
-            </h2>
-            <p className="mt-3 text-sm text-slate-600 sm:text-base">
-              Acordos claros, acompanhamento próximo e entregáveis definidos ajudam a manter o projecto sob controlo.
-            </p>
-          </div>
-
-          <div className="mt-10 grid gap-4 sm:grid-cols-2">
-            {marketComparison.map((item, idx) => (
-              <div
-                key={idx}
-                className="rounded-2xl bg-slate-50/80 p-5 shadow-2xs"
-              >
-                <div className="flex items-start gap-2.5">
-                  <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-rose-500" />
-                  <p className="text-xs text-slate-500">
-                    <span className="font-semibold text-slate-700">Risco comum:</span> {item.risk}
-                  </p>
-                </div>
-                <div className="mt-3 flex items-start gap-2.5 pt-3">
-                  <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
-                  <p className="text-xs font-bold text-slate-900">
-                    <span className="text-emerald-700">Compromisso Cachiluvia:</span> {item.ourFix}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* ─── Faixa de Contacto Final ─── */}
       <section className="relative overflow-hidden bg-gradient-to-r from-blue-700 via-blue-600 to-cyan-600 py-16 text-white sm:py-20">
