@@ -48,7 +48,7 @@ function ContactPage() {
   const whatsappHref = company.whatsappHref + (company.whatsappHref.includes("?") ? "&" : "?") + "text=" + whatsappMessage;
 
   return (
-    <main className="contact-v4">
+    <div className="contact-v4">
       <section className="contact-v4-hero">
         <div className="contact-v4-wrap">
           <div className="contact-v4-topline">
@@ -117,6 +117,6 @@ function ContactPage() {
       <section className="contact-v4-end">
         <div className="contact-v4-wrap"><span>UMA CONVERSA PODE SER O INÍCIO.</span><h2>Estamos prontos<br/>para ouvir.</h2><a href={company.whatsappHref} target="_blank" rel="noreferrer">Falar com a Cachiluvia <ArrowUpRight size={18}/></a></div>
       </section>
-    </main>
+    </div>
   );
 }
