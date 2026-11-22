@@ -1,18 +1,18 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import {
-  ArrowDownRight, ArrowUpRight, CalendarDays, Check, Clock3,
-  Mail, MapPin, MessageCircle, Phone, Send
+  ArrowDown, ArrowUpRight, CalendarDays, Mail, MapPin,
+  MessageCircle, Phone, Send, Sparkles
 } from "lucide-react";
-import { company, services } from "@/lib/site-data";
+import { company } from "@/lib/site-data";
 
 export const Route = createFileRoute("/contacto")({
   head: () => ({
     meta: [
       { title: "Contactos — Cachiluvia Soluções" },
-      { name: "description", content: "Fale com a Cachiluvia Soluções. Contacte a nossa equipa por WhatsApp, telefone ou e-mail, ou envie-nos uma mensagem." },
+      { name: "description", content: "Entre em contacto com a Cachiluvia Soluções para falar sobre tecnologia, gestão, suporte técnico ou formação." },
       { property: "og:title", content: "Contactos — Cachiluvia Soluções" },
-      { property: "og:description", content: "Conte-nos o que pretende resolver. Vamos conversar sobre o próximo passo." },
+      { property: "og:description", content: "Diga-nos o que precisa. A conversa começa aqui." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://cachiluvia.com/contacto" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -22,98 +22,100 @@ export const Route = createFileRoute("/contacto")({
   component: ContactPage,
 });
 
-function ContactForm() {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [organization, setOrganization] = useState("");
-  const [service, setService] = useState("");
-  const [message, setMessage] = useState("");
-
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const subject = encodeURIComponent(`Contacto pelo site — ${service || "Novo pedido"}`);
-    const body = [
-      `Nome: ${name}`, `E-mail: ${email}`,
-      organization ? `Organização: ${organization}` : "",
-      service ? `Área de interesse: ${service}` : "",
-      "", "Mensagem:", message,
-    ].filter(Boolean).join("\n");
-    window.location.href = `mailto:${company.email}?subject=${subject}&body=${encodeURIComponent(body)}`;
-  }
-
-  return (
-    <form className="contact-v3-form" onSubmit={handleSubmit}>
-      <div className="contact-v3-form-head">
-        <div><span className="contact-v3-kicker">02 / ENVIE UMA MENSAGEM</span><h2>Vamos falar do seu projecto.</h2></div>
-        <span className="contact-v3-required">* Campos obrigatórios</span>
-      </div>
-      <div className="contact-v3-fields">
-        <label><span>Nome completo <i>*</i></span><input value={name} onChange={e=>setName(e.target.value)} autoComplete="name" placeholder="O seu nome" required /></label>
-        <label><span>E-mail <i>*</i></span><input type="email" value={email} onChange={e=>setEmail(e.target.value)} autoComplete="email" placeholder="nome@empresa.com" required /></label>
-        <label><span>Empresa ou instituição</span><input value={organization} onChange={e=>setOrganization(e.target.value)} autoComplete="organization" placeholder="Nome da organização (opcional)" /></label>
-        <label><span>Área de interesse</span><select value={service} onChange={e=>setService(e.target.value)}><option value="">Seleccione uma área</option>{services.map(item=><option key={item.id} value={item.title}>{item.title}</option>)}</select></label>
-        <label className="contact-v3-message"><span>Como podemos ajudar? <i>*</i></span><textarea rows={6} value={message} onChange={e=>setMessage(e.target.value)} placeholder="Descreva a necessidade, o desafio ou a ideia que pretende desenvolver..." required /></label>
-      </div>
-      <div className="contact-v3-submit-row"><p>Ao continuar, será aberta a aplicação de e-mail do seu dispositivo com os dados preenchidos.</p><button type="submit">Preparar e-mail <Send size={16}/></button></div>
-    </form>
-  );
-}
+const topics = [
+  "Software e soluções digitais",
+  "Website ou presença digital",
+  "Gestão e consultoria",
+  "Suporte técnico e equipamentos",
+  "Formação",
+  "Ainda estou a explorar",
+];
 
 function ContactPage() {
+  const [topic, setTopic] = useState(topics[0]);
+  const [name, setName] = useState("");
+  const [organization, setOrganization] = useState("");
+  const [details, setDetails] = useState("");
+
+  const whatsappMessage = encodeURIComponent([
+    "Olá, equipa Cachiluvia. Gostaria de falar sobre um pedido.",
+    "",
+    "Área: " + topic,
+    name.trim() ? "Nome: " + name.trim() : "",
+    organization.trim() ? "Empresa/instituição: " + organization.trim() : "",
+    details.trim() ? "O que preciso: " + details.trim() : "",
+  ].filter(Boolean).join("\n"));
+  const whatsappHref = company.whatsappHref + (company.whatsappHref.includes("?") ? "&" : "?") + "text=" + whatsappMessage;
+
   return (
-    <main className="contact-v3">
-      <section className="contact-v3-hero">
-        <div className="contact-v3-wrap">
-          <div className="contact-v3-hero-top"><span className="contact-v3-kicker">CACHILUVIA SOLUÇÕES <b> / </b> CONTACTOS</span><span className="contact-v3-index">FALE CONNOSCO · 2026</span></div>
-          <div className="contact-v3-hero-grid">
-            <div className="contact-v3-hero-copy">
-              <p className="contact-v3-overline"><i/> O primeiro passo é simples</p>
-              <h1>Tem algo para <em>resolver?</em></h1>
-              <p className="contact-v3-lead">Conte-nos o que a sua empresa precisa. Quer seja uma solução digital, apoio técnico, consultoria ou formação, começamos por perceber o contexto.</p>
-              <div className="contact-v3-hero-actions">
-                <a className="contact-v3-btn contact-v3-btn-dark" href={company.whatsappHref} target="_blank" rel="noreferrer"><MessageCircle size={17}/> Conversar pelo WhatsApp <ArrowUpRight size={16}/></a>
-                <a className="contact-v3-text-link" href="#mensagem">Enviar uma mensagem <ArrowDownRight size={16}/></a>
-              </div>
-              <div className="contact-v3-hero-foot"><span>01 — 03</span><p>Escolha o canal mais conveniente. A nossa equipa recebe o seu pedido.</p></div>
+    <main className="contact-v4">
+      <section className="contact-v4-hero">
+        <div className="contact-v4-wrap">
+          <div className="contact-v4-topline">
+            <span> CACHILUVIA SOLUÇÕES <i>/</i> CONTACTOS</span>
+            <span>CAMACUPA · ANGOLA</span>
+          </div>
+          <div className="contact-v4-hero-grid">
+            <div className="contact-v4-copy">
+              <p className="contact-v4-eyebrow"><span/> VAMOS COMEÇAR PELO QUE PRECISA</p>
+              <h1>O que podemos<br/><em>resolver juntos?</em></h1>
+              <p className="contact-v4-intro">Conte-nos o desafio. Pode ser uma ideia por desenvolver, um processo que precisa de organização ou um problema técnico que não pode esperar.</p>
+              <a className="contact-v4-primary" href="#pedido">Começar uma conversa <ArrowDown size={17}/></a>
+              <div className="contact-v4-proofline"><span>TECNOLOGIA</span><b>·</b><span>GESTÃO</span><b>·</b><span>SERVIÇOS</span></div>
             </div>
-            <div className="contact-v3-contact-board">
-              <div className="contact-v3-board-head"><span>CONTACTO DIRECTO</span><span>ANGOLA <i>●</i></span></div>
-              <a href={company.whatsappHref} target="_blank" rel="noreferrer" className="contact-v3-primary-channel">
-                <span className="contact-v3-channel-icon"><MessageCircle size={22}/></span><span><small>WHATSAPP</small><strong>+244 {company.phone}</strong><em>Iniciar conversa</em></span><ArrowUpRight size={19}/>
+            <div className="contact-v4-side">
+              <div className="contact-v4-side-head"><span>CONTACTO DIRECTO</span><span className="contact-v4-live"><i/> DISPONÍVEL</span></div>
+              <a className="contact-v4-whatsapp" href={company.whatsappHref} target="_blank" rel="noreferrer">
+                <span className="contact-v4-wa-icon"><MessageCircle size={23}/></span>
+                <span><small>WHATSAPP</small><strong>+244 {company.phone}</strong><em>Resposta directa da equipa</em></span>
+                <ArrowUpRight size={20}/>
               </a>
-              <a href={company.phoneHref} className="contact-v3-channel"><Phone size={18}/><span><small>TELEFONE</small><strong>+244 {company.phone}</strong></span><ArrowUpRight size={16}/></a>
-              <a href={`mailto:${company.email}`} className="contact-v3-channel"><Mail size={18}/><span><small>E-MAIL</small><strong>{company.email}</strong></span><ArrowUpRight size={16}/></a>
-              <div className="contact-v3-board-note"><span>NOTA</span><p>Se já tiver requisitos, referências ou documentos, pode mencioná-los na primeira mensagem.</p></div>
+              <a className="contact-v4-detail" href={company.phoneHref}><Phone size={18}/><span><small>TELEFONE</small><strong>+244 {company.phone}</strong></span><ArrowUpRight size={16}/></a>
+              <a className="contact-v4-detail" href={`mailto:${company.email}`}><Mail size={18}/><span><small>E-MAIL</small><strong>{company.email}</strong></span><ArrowUpRight size={16}/></a>
+              <div className="contact-v4-side-foot">Não sabe exactamente por onde começar? Não há problema. Ajudamos a enquadrar a necessidade.</div>
             </div>
           </div>
-          <div className="contact-v3-bottomline"><span>TECNOLOGIA · GESTÃO · SERVIÇOS</span><span>CAMACUPA, BIÉ — ANGOLA</span></div>
+          <div className="contact-v4-bottom"><span>01 — FALE CONNOSCO</span><span>SEM FORMALIDADES DESNECESSÁRIAS <Sparkles size={13}/></span></div>
         </div>
       </section>
 
-      <section className="contact-v3-form-section" id="mensagem">
-        <div className="contact-v3-wrap contact-v3-form-layout">
-          <aside className="contact-v3-form-aside">
-            <span className="contact-v3-kicker">01 / CONTEXTO</span>
-            <h2>Uma boa conversa começa por <em>ouvir.</em></h2>
-            <p>Não precisa de chegar com tudo definido. Explique-nos a situação e ajudamos a identificar o enquadramento mais adequado.</p>
-            <div className="contact-v3-aside-rule"/>
-            <div className="contact-v3-aside-detail"><span>ÁREAS DE ACTUAÇÃO</span><p>Tecnologia e software<br/>Gestão e consultoria<br/>Suporte técnico<br/>Formação e capacitação</p></div>
-            <a href={company.calendlyHref} target="_blank" rel="noreferrer" className="contact-v3-calendar"><CalendarDays size={17}/><span><small>PREFERE UMA REUNIÃO?</small><strong>Agendar no Calendly</strong></span><ArrowUpRight size={17}/></a>
-          </aside>
-          <ContactForm/>
+      <section className="contact-v4-request" id="pedido">
+        <div className="contact-v4-wrap contact-v4-request-grid">
+          <div className="contact-v4-request-copy">
+            <span className="contact-v4-section-tag">02 / O SEU PEDIDO</span>
+            <h2>Comece com<br/>uma ideia.</h2>
+            <p>Escolha o assunto e deixe-nos algum contexto. O resumo será enviado directamente para o nosso WhatsApp, já organizado para facilitar a primeira conversa.</p>
+            <a href={company.calendlyHref} target="_blank" rel="noreferrer" className="contact-v4-calendar"><CalendarDays size={18}/><span><small>PREFERE FALAR NUMA REUNIÃO?</small><strong>Agendar uma conversa</strong></span><ArrowUpRight size={17}/></a>
+          </div>
+          <div className="contact-v4-builder">
+            <div className="contact-v4-builder-head"><span>FORMULÁRIO RÁPIDO</span><span>LEVA MENOS DE 1 MINUTO</span></div>
+            <fieldset className="contact-v4-topics">
+              <legend>Sobre o que pretende falar?</legend>
+              <div>{topics.map((item, index) => <button type="button" key={item} className={topic === item ? "is-selected" : ""} onClick={() => setTopic(item)}><span>0{index + 1}</span>{item}{topic === item && <i/>}</button>)}</div>
+            </fieldset>
+            <div className="contact-v4-inputs">
+              <label>O seu nome<input value={name} onChange={e => setName(e.target.value)} placeholder="Como devemos chamar-lhe?" autoComplete="name"/></label>
+              <label>Empresa ou instituição <small>OPCIONAL</small><input value={organization} onChange={e => setOrganization(e.target.value)} placeholder="Nome da organização" autoComplete="organization"/></label>
+              <label className="contact-v4-wide">Conte-nos um pouco mais <small>OPCIONAL</small><textarea rows={4} value={details} onChange={e => setDetails(e.target.value)} placeholder="Qual é a necessidade, o objectivo ou o problema que pretende resolver?"/></label>
+            </div>
+            <div className="contact-v4-send">
+              <p>Ao continuar, será aberta uma conversa no WhatsApp com estas informações preenchidas.</p>
+              <a href={whatsappHref} target="_blank" rel="noreferrer">Enviar pedido pelo WhatsApp <Send size={17}/></a>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section className="contact-v3-location">
-        <div className="contact-v3-wrap contact-v3-location-inner">
-          <div className="contact-v3-location-mark"><MapPin size={25}/><span>ONDE ESTAMOS</span></div>
-          <div className="contact-v3-location-copy"><span className="contact-v3-kicker">03 / PRESENÇA</span><h2>Camacupa, <em>Bié.</em></h2><p>{company.address}</p><div className="contact-v3-hours"><Clock3 size={15}/><span>Horário de atendimento indicado</span><strong>{company.hours}</strong></div></div>
-          <a className="contact-v3-map-link" href="https://maps.google.com/?q=Camacupa,+Bie,+Angola" target="_blank" rel="noreferrer">Abrir no Google Maps <ArrowUpRight size={17}/></a>
+      <section className="contact-v4-presence">
+        <div className="contact-v4-wrap contact-v4-presence-grid">
+          <div className="contact-v4-pin"><MapPin size={23}/><span>ONDE NOS ENCONTRAR</span></div>
+          <div className="contact-v4-address"><span>CAMACUPA · PROVÍNCIA DO BIÉ</span><h2>Estamos por<br/><em>perto.</em></h2><p>{company.address}<br/>Angola</p></div>
+          <div className="contact-v4-hours"><span>HORÁRIO DE ATENDIMENTO</span><strong>{company.hours}</strong><a href="https://maps.google.com/?q=Rua+Nacional+250,+Camacupa,+Bie,+Angola" target="_blank" rel="noreferrer">Ver localização no mapa <ArrowUpRight size={17}/></a></div>
         </div>
       </section>
 
-      <section className="contact-v3-final">
-        <div className="contact-v3-wrap"><p className="contact-v3-kicker">CACHILUVIA SOLUÇÕES · GESTÃO & SERVIÇOS</p><h2>Vamos encontrar o <em>próximo passo.</em></h2><a href={company.whatsappHref} target="_blank" rel="noreferrer">Falar com a equipa <ArrowUpRight size={17}/></a></div>
+      <section className="contact-v4-end">
+        <div className="contact-v4-wrap"><span>UMA CONVERSA PODE SER O INÍCIO.</span><h2>Estamos prontos<br/>para ouvir.</h2><a href={company.whatsappHref} target="_blank" rel="noreferrer">Falar com a Cachiluvia <ArrowUpRight size={18}/></a></div>
       </section>
     </main>
   );
