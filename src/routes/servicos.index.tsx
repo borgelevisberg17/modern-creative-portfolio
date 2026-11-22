@@ -78,7 +78,7 @@ function FaqItem({ q, a }: { q: string; a: string }) {
 
 function Servicos() {
   return (
-    <>
+    <main className="ref-services">
       <section className="services-intro" aria-labelledby="servicos-title">
         <div className="services-intro-inner">
           <div className="services-intro-copy">
@@ -182,6 +182,6 @@ function Servicos() {
       </section>
 
       <CtaBand />
-    </>
+    </main>
   );
 }
