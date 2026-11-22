@@ -1,24 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
-  ArrowRight,
-  Check,
-  Code2,
-  Globe,
-  Palette,
-  Cpu,
-  Zap,
-  Cloud,
-  Shield,
-  Network,
-  BarChart3,
-  TrendingUp,
-  DollarSign,
-  GraduationCap,
-  Megaphone,
-  Wrench,
-  ShoppingCart,
-  ChevronDown,
-  ChevronUp,
+  ArrowDownRight, ArrowRight, ArrowUpRight, Check, Code2, Globe, Palette, Cpu,
+  Zap, Cloud, Shield, Network, BarChart3, TrendingUp, DollarSign, GraduationCap,
+  Megaphone, Wrench, ShoppingCart, ChevronDown, ChevronUp, Sparkles,
 } from "lucide-react";
 import { useState } from "react";
 import { CtaBand } from "@/components/site/Sections";
@@ -28,9 +12,9 @@ export const Route = createFileRoute("/servicos/")({
   head: () => ({
     meta: [
       { title: "Serviços — Cachiluvia Soluções" },
-      { name: "description", content: "Conheça os serviços de tecnologia, suporte, gestão e formação da Cachiluvia Soluções." },
+      { name: "description", content: "Tecnologia, suporte, gestão e formação para empresas e instituições em Angola." },
       { property: "og:title", content: "Serviços — Cachiluvia Soluções" },
-      { property: "og:description", content: "Soluções digitais, suporte técnico, gestão e formação para empresas e instituições." },
+      { property: "og:description", content: "Conheça as áreas de actuação e os serviços da Cachiluvia." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://cachiluvia.com/servicos" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -49,139 +33,115 @@ const serviceIconMap: Record<string, React.ElementType> = {
 };
 
 const faqs = [
-  {
-    q: "Os preços apresentados são fixos?",
-    a: "São valores de referência. O orçamento final depende do âmbito, da complexidade e das necessidades concretas do serviço.",
-  },
-  {
-    q: "Posso contratar serviços de áreas diferentes?",
-    a: "Sim. Podemos combinar tecnologia, suporte, gestão e formação numa proposta ajustada à realidade da sua empresa.",
-  },
-  {
-    q: "Como peço um orçamento?",
-    a: "Escolha o serviço que procura e envie-nos uma mensagem. A equipa fará o levantamento das necessidades antes de apresentar uma proposta.",
-  },
+  { q: "Os preços apresentados são fixos?", a: "São valores de referência. O orçamento final depende do âmbito, da complexidade e das necessidades concretas do serviço." },
+  { q: "Posso contratar serviços de áreas diferentes?", a: "Sim. Podemos combinar tecnologia, suporte, gestão e formação numa proposta ajustada à realidade da sua empresa." },
+  { q: "Como peço um orçamento?", a: "Escolha o serviço que procura e envie-nos uma mensagem. A equipa fará o levantamento das necessidades antes de apresentar uma proposta." },
 ];
 
 function FaqItem({ q, a }: { q: string; a: string }) {
   const [open, setOpen] = useState(false);
-  return (
-    <div className="services-faq-item">
-      <button type="button" className="services-faq-question" onClick={() => setOpen(v => !v)} aria-expanded={open}>
-        <span>{q}</span>
-        {open ? <ChevronUp aria-hidden="true" /> : <ChevronDown aria-hidden="true" />}
-      </button>
-      {open && <p className="services-faq-answer">{a}</p>}
-    </div>
-  );
+  return <article className="svc-faq-item">
+    <button type="button" className="svc-faq-question" onClick={() => setOpen(v => !v)} aria-expanded={open}>
+      <span>{q}</span>{open ? <ChevronUp aria-hidden="true"/> : <ChevronDown aria-hidden="true"/>}
+    </button>
+    {open && <p className="svc-faq-answer">{a}</p>}
+  </article>;
 }
 
 function Servicos() {
-  return (
-    <main className="ref-services">
-      <section className="services-intro" aria-labelledby="servicos-title">
-        <div className="services-intro-inner">
-          <div className="services-intro-copy">
-            <p className="services-kicker">O que fazemos</p>
-            <h1 id="servicos-title">Soluções para o trabalho real das empresas.</h1>
-            <p>Da tecnologia à gestão, ajudamos a resolver necessidades concretas — com serviços que podem ser contratados individualmente ou combinados.</p>
-            <a href="#catalogo-servicos" className="services-intro-link">
-              Explorar serviços <ArrowRight aria-hidden="true" />
-            </a>
+  return <main className="ref-services">
+    <section className="svc-hero">
+      <div className="svc-wrap svc-hero-grid">
+        <div className="svc-hero-copy">
+          <p className="svc-kicker"><i/> SERVIÇOS · CACHILUVIA SOLUÇÕES</p>
+          <h1>O que precisa de <em>funcionar melhor?</em></h1>
+          <p className="svc-hero-lead">Tecnologia, suporte, gestão e formação para resolver problemas concretos do dia-a-dia das empresas e instituições.</p>
+          <div className="svc-hero-actions">
+            <a href="#servicos-catalogo" className="svc-button svc-button-coral">Encontrar um serviço <ArrowDownRight size={18}/></a>
+            <Link to="/contacto" className="svc-button svc-button-light">Conversar com a equipa <ArrowUpRight size={17}/></Link>
           </div>
-          <div className="services-intro-note">
-            <span>Áreas de actuação</span>
-            <strong>04</strong>
-            <p>Tecnologia, suporte, gestão e capacitação.</p>
-          </div>
+          <div className="svc-hero-foot"><span>DA NECESSIDADE À SOLUÇÃO</span><span>CAMACUPA · ANGOLA</span></div>
         </div>
-      </section>
+        <aside className="svc-hero-board">
+          <div className="svc-board-top"><span>AS NOSSAS FRENTES</span><Sparkles size={18}/></div>
+          <strong>04</strong>
+          <p>áreas de actuação que podem trabalhar em conjunto.</p>
+          <div className="svc-board-list"><span>01 <b>Tecnologia</b></span><span>02 <b>Suporte técnico</b></span><span>03 <b>Gestão</b></span><span>04 <b>Formação</b></span></div>
+          <small>UMA EQUIPA · VÁRIAS COMPETÊNCIAS</small>
+        </aside>
+      </div>
+    </section>
 
-      <nav className="services-category-nav" aria-label="Categorias de serviços">
-        <div className="services-category-nav-inner">
-          {landingServices.map((group, i) => (
-            <a key={group.title} href={`#categoria-${i}`}>
-              <span>0{i + 1}</span>{group.title}<ArrowRight aria-hidden="true" />
-            </a>
-          ))}
-        </div>
-      </nav>
+    <nav className="svc-nav" aria-label="Áreas de serviços">
+      <div className="svc-wrap svc-nav-inner">
+        {landingServices.map((group, i) => <a key={group.title} href={"#svc-area-" + i}><span>0{i + 1}</span>{group.title}<ArrowUpRight size={15}/></a>)}
+      </div>
+    </nav>
 
-      <div id="catalogo-servicos" className="services-catalog">
-        {landingServices.map((group, i) => (
-          <section key={group.title} id={`categoria-${i}`} className="services-category">
-            <div className="services-category-heading">
-              <span className="services-category-index">0{i + 1}</span>
-              <div>
-                <h2>{group.title}</h2>
-                <p>{group.description}</p>
-              </div>
+    <section className="svc-catalog" id="servicos-catalogo">
+      <div className="svc-wrap">
+        <header className="svc-section-intro">
+          <p className="svc-kicker"><i/> O QUE PODE CONTRATAR</p>
+          <h2>Competências diferentes. <em>Respostas práticas.</em></h2>
+          <p>Explore cada área e encontre o serviço que corresponde ao que precisa de resolver.</p>
+        </header>
+
+        {landingServices.map((group, i) => {
+          const groupServices = group.ids.map(id => services.find(service => service.id === id)).filter(Boolean);
+          return <section key={group.title} id={"svc-area-" + i} className={"svc-area svc-area-" + (i + 1)}>
+            <div className="svc-area-heading">
+              <span className="svc-area-number">0{i + 1}</span>
+              <div><p>ÁREA DE ACTUAÇÃO</p><h3>{group.title}</h3><span>{group.description}</span></div>
+              <b>{String(groupServices.length).padStart(2, "0")} <small>SERVIÇOS</small></b>
             </div>
-            <div className="services-list">
-              {group.ids.map(id => services.find(service => service.id === id)).filter(Boolean).map(service => {
+            <div className="svc-card-grid">
+              {groupServices.map(service => {
                 if (!service) return null;
                 const Icon = serviceIconMap[service.id] ?? Code2;
-                const message = encodeURIComponent(`Olá, gostaria de pedir um orçamento para: ${service.title}.`);
-                return (
-                  <article key={service.id} className="services-row">
-                    <div className="services-row-main">
-                      <span className="services-row-icon"><Icon aria-hidden="true" /></span>
-                      <div>
-                        <h3>{service.title}</h3>
-                        <p>{service.short}</p>
-                        <ul className="services-row-details">
-                          {service.items.slice(0, 3).map(item => <li key={item}><Check aria-hidden="true" />{item}</li>)}
-                        </ul>
-                      </div>
-                    </div>
-                    <div className="services-row-action">
-                      <span className="services-price-label">{service.unit ? "Preço de referência" : "Orçamento"}</span>
-                      <strong>{service.unit ? `${service.price} Kz` : service.price}</strong>
-                      {service.unit && <small>{service.unit}</small>}
-                      <a href={`${company.whatsappHref}?text=${message}`} target="_blank" rel="noreferrer">Pedir orçamento <ArrowRight aria-hidden="true" /></a>
-                      <Link to="/servicos/$id" params={{ id: service.id }}>Detalhes do serviço</Link>
-                    </div>
-                  </article>
-                );
+                const message = encodeURIComponent("Olá, gostaria de pedir um orçamento para: " + service.title + ".");
+                return <article key={service.id} className="svc-card">
+                  <div className="svc-card-top"><span>{service.n} / SERVIÇO</span><i><Icon size={21}/></i></div>
+                  <h4>{service.title}</h4>
+                  <p className="svc-card-description">{service.short}</p>
+                  <ul>{service.items.slice(0, 3).map(item => <li key={item}><Check size={14}/>{item}</li>)}</ul>
+                  <div className="svc-card-bottom">
+                    <div><small>{service.unit ? "VALOR DE REFERÊNCIA" : "PREÇO SOB CONSULTA"}</small><strong>{service.unit ? service.price + " Kz" : service.price}</strong>{service.unit && <span>{service.unit}</span>}</div>
+                    <a href={company.whatsappHref + "?text=" + message} target="_blank" rel="noreferrer" aria-label={"Pedir orçamento para " + service.title}><ArrowUpRight size={19}/></a>
+                  </div>
+                  <Link className="svc-card-details" to="/servicos/$id" params={{ id: service.id }}>Ver detalhes do serviço <ArrowRight size={15}/></Link>
+                </article>;
               })}
             </div>
-          </section>
-        ))}
+          </section>;
+        })}
       </div>
+    </section>
 
-      <section className="services-plans-section" aria-labelledby="plans-title">
-        <div className="services-section-heading">
-          <p className="services-kicker">Acompanhamento</p>
-          <h2 id="plans-title">Uma relação de trabalho contínua.</h2>
-          <p>Opções de acompanhamento para diferentes necessidades e dimensões de negócio.</p>
+    <section className="svc-plans">
+      <div className="svc-wrap">
+        <header className="svc-section-intro svc-plans-intro">
+          <p className="svc-kicker"><i/> ACOMPANHAMENTO</p>
+          <h2>Não precisa de resolver tudo <em>de uma vez.</em></h2>
+          <p>Opções de acompanhamento para manter tecnologia e operação apoiadas ao longo do tempo.</p>
+        </header>
+        <div className="svc-plan-grid">
+          {plans.map((plan, i) => <article key={plan.name} className={"svc-plan svc-plan-" + (i + 1)}>
+            <div className="svc-plan-top"><span>{plan.name}</span>{plan.highlight && <b>PLANO EM DESTAQUE</b>}</div>
+            <p>{plan.desc}</p>
+            <strong className="svc-plan-price">{/\d/.test(plan.price) ? plan.price + " Kz" : plan.price}{/\d/.test(plan.price) && <small> / mês</small>}</strong>
+            <ul>{plan.features.map(feature => <li key={feature}><Check size={15}/>{feature}</li>)}</ul>
+            <a href={company.whatsappHref + "?text=" + encodeURIComponent("Olá, gostaria de saber mais sobre o plano " + plan.name + ".")} target="_blank" rel="noreferrer">{plan.name === "Enterprise" ? "Falar com a equipa" : "Conhecer o plano"} <ArrowUpRight size={17}/></a>
+          </article>)}
         </div>
-        <div className="services-plans">
-          {plans.map(plan => (
-            <article key={plan.name} className={plan.highlight ? "services-plan services-plan-featured" : "services-plan"}>
-              <div className="services-plan-topline"><span>{plan.name}</span>{plan.highlight && <span>Mais escolhido</span>}</div>
-              <p>{plan.desc}</p>
-              <strong className="services-plan-price">
-                {/\d/.test(plan.price) ? `${plan.price} Kz` : plan.price}
-                {/\d/.test(plan.price) && <small> / mês</small>}
-              </strong>
-              <ul>{plan.features.map(feature => <li key={feature}><Check aria-hidden="true" />{feature}</li>)}</ul>
-              <a href={`${company.whatsappHref}?text=${encodeURIComponent(`Olá, gostaria de saber mais sobre o plano ${plan.name}.`)}`} target="_blank" rel="noreferrer">
-                {plan.name === "Enterprise" ? "Falar com a equipa" : "Conhecer o plano"} <ArrowRight aria-hidden="true" />
-              </a>
-            </article>
-          ))}
-        </div>
-      </section>
+      </div>
+    </section>
 
-      <section className="services-faq-section">
-        <div className="services-faq-heading">
-          <p className="services-kicker">Esclarecimentos</p>
-          <h2>Perguntas frequentes.</h2>
-        </div>
-        <div>{faqs.map(faq => <FaqItem key={faq.q} q={faq.q} a={faq.a} />)}</div>
-      </section>
-
-      <CtaBand />
-    </main>
-  );
+    <section className="svc-faq">
+      <div className="svc-wrap svc-faq-grid">
+        <header><p className="svc-kicker"><i/> ANTES DE COMEÇAR</p><h2>Alguma dúvida? <em>Vamos esclarecer.</em></h2><p>Se não encontrou aqui a resposta, fale directamente connosco.</p><Link to="/contacto">Contactar a Cachiluvia <ArrowUpRight size={16}/></Link></header>
+        <div className="svc-faq-list">{faqs.map(faq => <FaqItem key={faq.q} q={faq.q} a={faq.a}/>)}</div>
+      </div>
+    </section>
+    <CtaBand/>
+  </main>;
 }
