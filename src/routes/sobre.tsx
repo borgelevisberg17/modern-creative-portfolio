@@ -1,17 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  ArrowDownRight, ArrowUpRight, Building2, GraduationCap, Landmark,
-  Lightbulb, Network, ShieldCheck, Sparkles, Target, Users, Workflow,
-} from "lucide-react";
-import { company, values } from "@/lib/site-data";
+import { ArrowDownRight, ArrowUpRight, MapPin, Code2, GraduationCap, Landmark, Sparkles, Target, ExternalLink } from "lucide-react";
+import { company, projects } from "@/lib/site-data";
 
 export const Route = createFileRoute("/sobre")({
   head: () => ({
     meta: [
       { title: "Sobre nós — Cachiluvia Soluções" },
-      { name: "description", content: "Conheça a Cachiluvia Soluções, empresa angolana de tecnologia, gestão e serviços, com base em Camacupa, Bié." },
+      { name: "description", content: "Conheça a Cachiluvia Soluções: tecnologia, gestão e serviços com base em Camacupa, Bié." },
       { property: "og:title", content: "Sobre nós — Cachiluvia Soluções" },
-      { property: "og:description", content: "Tecnologia, gestão e serviços ligados às necessidades reais de empresas e instituições." },
+      { property: "og:description", content: "Uma empresa angolana, cinco áreas de especialidade e soluções ligadas ao trabalho real." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://cachiluvia.com/sobre" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -22,81 +19,91 @@ export const Route = createFileRoute("/sobre")({
 });
 
 const units = [
-  { n: "01", name: "Cachiluvia Dev", area: "Tecnologia & desenvolvimento", desc: "Software, aplicações, websites, plataformas e sistemas digitais construídos para necessidades concretas.", icon: Network, tone: "coral" },
-  { n: "02", name: "Cachiluvia Academia", area: "Formação & capacitação", desc: "Aprendizagem tecnológica e formação profissional para desenvolver competências e autonomia.", icon: GraduationCap, tone: "mango" },
-  { n: "03", name: "Cachiluvia Financeiro", area: "Gestão financeira", desc: "Organização administrativa e financeira, contabilidade e informação para apoiar a gestão.", icon: Landmark, tone: "mint" },
-  { n: "04", name: "Cachiluvia IA", area: "Inteligência artificial", desc: "Automação, assistentes inteligentes e integração de IA nos processos de trabalho.", icon: Sparkles, tone: "blue" },
-  { n: "05", name: "Cachiluvia Consultoria", area: "Gestão & estratégia", desc: "Análise de necessidades, organização de processos e orientação para decisões empresariais.", icon: Target, tone: "lilac" },
+  { n: "01", name: "Cachiluvia Dev", area: "Tecnologia e desenvolvimento", detail: "Websites, aplicações, plataformas e sistemas digitais.", icon: Code2, tone: "coral" },
+  { n: "02", name: "Cachiluvia Academia", area: "Formação e capacitação", detail: "Conhecimento prático e competências para pessoas e equipas.", icon: GraduationCap, tone: "mango" },
+  { n: "03", name: "Cachiluvia Financeiro", area: "Gestão financeira", detail: "Organização financeira e ferramentas para acompanhar o negócio.", icon: Landmark, tone: "mint" },
+  { n: "04", name: "Cachiluvia IA", area: "Inteligência artificial", detail: "Automação e integração de inteligência artificial nos processos.", icon: Sparkles, tone: "blue" },
+  { n: "05", name: "Cachiluvia Consultoria", area: "Gestão e estratégia", detail: "Diagnóstico, organização e orientação para decisões.", icon: Target, tone: "lilac" },
 ];
 
-const valueIcons = [ShieldCheck, Lightbulb, Target, Users];
-const featuredValues = values.slice(0, 4);
+const featuredSlugs = ["kwanzafiscal", "vendora", "aequitas", "sigav-casi-camacupa"];
 
 function Sobre() {
+  const featuredProjects = featuredSlugs
+    .map((slug) => projects.find((project) => project.slug === slug))
+    .filter((project) => project !== undefined);
+
   return (
-    <main className="ref-about">
-      <section className="ref-about-hero">
-        <div className="ref-about-wrap ref-about-hero-grid">
-          <div className="ref-about-copy">
-            <p className="ref-act"><span className="ref-about-dot" /> QUEM SOMOS · ANGOLA</p>
-            <h1 id="sobre-title">Tecnologia com contexto. <em>Trabalho com propósito.</em></h1>
-            <p className="ref-about-lead">{company.description}</p>
-            <div className="ref-about-actions">
-              <a className="ref-btn ref-btn-coral" href="#unidades">Conhecer as unidades <ArrowDownRight size={18}/></a>
-              <Link className="ref-btn ref-btn-white" to="/contacto">Falar connosco <ArrowUpRight size={17}/></Link>
+    <main className="about-v2">
+      <section className="about-v2-hero">
+        <div className="about-v2-wrap about-v2-hero-grid">
+          <div className="about-v2-copy">
+            <p className="about-v2-kicker"><span/> CACHILUVIA SOLUÇÕES · ANGOLA</p>
+            <h1>Somos tecnologia.<br/><em>Mas começamos</em><br/>pelas pessoas.</h1>
+            <p className="about-v2-lead">{company.description}</p>
+            <div className="about-v2-actions">
+              <a href="#estrutura" className="about-v2-button about-v2-button-dark">Conhecer a empresa <ArrowDownRight size={18}/></a>
+              <Link to="/contacto" className="about-v2-text-link">Falar connosco <ArrowUpRight size={17}/></Link>
             </div>
-            <div className="ref-about-location"><span>BASE</span><strong>Camacupa, Bié</strong><i/> <span>ACTUAÇÃO</span><strong>Angola</strong></div>
+            <div className="about-v2-origin"><MapPin size={17}/><span>Com base em <strong>Camacupa, Bié</strong> · Angola</span></div>
           </div>
-          <figure className="ref-about-portrait">
-            <img src="/cachiluvia-ceo-arms-crossed-slim.png" alt="Liderança da Cachiluvia Soluções" width={1024} height={1280}/>
+          <figure className="about-v2-ceo">
+            <img src="/cachiluvia-ceo-arms-crossed-slim.png" alt="CEO da Cachiluvia Soluções" width={1024} height={1280}/>
             <figcaption><span>LIDERANÇA</span><strong>Cachiluvia Soluções</strong><small>Gestão & Serviços, Lda.</small></figcaption>
-            <b className="ref-about-stamp">CS</b>
+            <b className="about-v2-ceo-mark">CS</b>
           </figure>
+          <span className="about-v2-side-note">CONTEXTO LOCAL. SOLUÇÕES REAIS.</span>
         </div>
-        <div className="ref-about-marquee" aria-label="Áreas da empresa"><span>TECNOLOGIA</span><i/><span>GESTÃO</span><i/><span>FORMAÇÃO</span><i/><span>INTELIGÊNCIA ARTIFICIAL</span><i/><span>CONSULTORIA</span></div>
+        <div className="about-v2-ribbon"><span>TECNOLOGIA</span><i/><span>GESTÃO</span><i/><span>FORMAÇÃO</span><i/><span>INTELIGÊNCIA ARTIFICIAL</span><i/><span>CONSULTORIA</span></div>
       </section>
 
-      <section className="ref-about-intro">
-        <div className="ref-about-wrap ref-about-intro-grid">
-          <p className="ref-act">A EMPRESA</p>
-          <div><h2>Uma marca. <em>Várias especialidades.</em></h2>
-            <p>A Cachiluvia reúne competências diferentes sob uma mesma identidade. A tecnologia não é tratada isoladamente: liga-se à gestão, às pessoas e à realidade operacional de cada organização.</p>
-            <p>O nosso trabalho começa por compreender o contexto, identificar o que precisa de melhorar e escolher uma resposta adequada — seja um sistema digital, um processo mais claro ou a capacitação de uma equipa.</p>
+      <section className="about-v2-manifesto" id="estrutura">
+        <div className="about-v2-wrap about-v2-manifesto-grid">
+          <p className="about-v2-kicker">01 / A NOSSA FORMA DE VER</p>
+          <div><h2>A tecnologia só faz sentido quando <em>resolve alguma coisa.</em></h2>
+            <p>Uma empresa precisa de ferramentas que funcionem. Uma equipa precisa de saber utilizá-las. E quem gere precisa de informação para decidir. É nessa ligação entre tecnologia, pessoas e operação que trabalhamos.</p>
           </div>
+          <div className="about-v2-manifesto-note"><b>DA NECESSIDADE</b><ArrowDownRight size={20}/><b>À SOLUÇÃO ADEQUADA</b></div>
         </div>
       </section>
 
-      <section className="ref-about-units" id="unidades">
-        <div className="ref-about-wrap">
-          <div className="ref-about-section-head"><div><p className="ref-act">A NOSSA ESTRUTURA</p><h2>Cinco áreas de especialidade. <em>Uma só direcção.</em></h2></div><p>Especialidades diferentes, ligadas por uma mesma forma de trabalhar.</p></div>
-          <div className="ref-about-unit-list">
-            {units.map((unit) => { const Icon = unit.icon; return <article className={"ref-about-unit tone-" + unit.tone} key={unit.n}>
-              <span className="ref-about-unit-n">{unit.n}</span><div className="ref-about-unit-icon"><Icon size={22}/></div>
-              <div className="ref-about-unit-main"><p>{unit.area}</p><h3>{unit.name}</h3><span>{unit.desc}</span></div><ArrowUpRight className="ref-about-unit-arrow" size={21}/>
+      <section className="about-v2-units">
+        <div className="about-v2-wrap">
+          <div className="about-v2-section-heading"><div><p className="about-v2-kicker">02 / COMO ESTAMOS ORGANIZADOS</p><h2>Uma empresa.<br/><em>Cinco especialidades.</em></h2></div><p>Áreas distintas que trabalham sob a mesma identidade e podem responder a necessidades diferentes.</p></div>
+          <div className="about-v2-unit-grid">
+            {units.map((unit) => { const Icon = unit.icon; return <article key={unit.n} className={"about-v2-unit about-v2-" + unit.tone}>
+              <div className="about-v2-unit-top"><span>{unit.n} / UNIDADE</span><Icon size={23}/></div>
+              <p>{unit.area}</p><h3>{unit.name}</h3><span className="about-v2-unit-detail">{unit.detail}</span>
             </article>; })}
           </div>
         </div>
       </section>
 
-      <section className="ref-about-base">
-        <div className="ref-about-wrap ref-about-base-grid">
-          <div className="ref-about-base-mark"><span>ANGOLA</span><strong>BIÉ</strong><b>Camacupa</b><i>BASE LOCAL · VISÃO ABERTA</i></div>
-          <div><p className="ref-act">DE ONDE PARTIMOS</p><h2>Conhecer a realidade muda a forma de <em>resolver problemas.</em></h2>
-            <p>A nossa base em Camacupa, província do Bié, aproxima-nos das necessidades locais e dá contexto ao trabalho que desenvolvemos. A ambição é construir soluções relevantes para empresas e instituições, em Angola.</p>
-            <p className="ref-about-address">{company.location}</p>
+      <section className="about-v2-work">
+        <div className="about-v2-wrap">
+          <div className="about-v2-section-heading"><div><p className="about-v2-kicker">03 / TRABALHO EM PRÁTICA</p><h2>Não ficamos pelas ideias.<br/><em>Construímos soluções.</em></h2></div><p>Alguns dos produtos e projectos ligados ao trabalho da Cachiluvia.</p></div>
+          <div className="about-v2-project-grid">
+            {featuredProjects.map((project, i) => <article key={project.slug} className={"about-v2-project about-v2-project-" + (i + 1)}>
+              <div className="about-v2-project-index">0{i + 1}</div><p>{project.tag}</p><h3>{project.name}</h3><span>{project.desc}</span>
+              {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noreferrer">Explorar projecto <ExternalLink size={15}/></a>}
+            </article>)}
           </div>
         </div>
       </section>
 
-      <section className="ref-about-values">
-        <div className="ref-about-wrap">
-          <div className="ref-about-section-head"><div><p className="ref-act">O QUE NOS ORIENTA</p><h2>Princípios que aparecem <em>no trabalho.</em></h2></div><p>Mais do que palavras institucionais, são critérios para decidir, colaborar e entregar.</p></div>
-          <div className="ref-about-values-grid">{featuredValues.map(([name, desc], i) => { const Icon = valueIcons[i % valueIcons.length]!; return <article key={name}><Icon size={22}/><h3>{name}</h3><p>{desc}</p></article>; })}</div>
+      <section className="about-v2-roots">
+        <div className="about-v2-wrap about-v2-roots-grid">
+          <div className="about-v2-map-card"><span>ANGOLA</span><strong>BIÉ</strong><b>CAMACUPA</b><small>A NOSSA BASE</small><div className="about-v2-map-pin"><MapPin size={19}/></div></div>
+          <div className="about-v2-roots-copy"><p className="about-v2-kicker">04 / DE ONDE PARTIMOS</p><h2>Conhecer o terreno muda a forma de <em>resolver problemas.</em></h2>
+            <p>A Cachiluvia tem a sua base em Camacupa, província do Bié. É a partir desta realidade que trabalhamos para apoiar empresas e instituições, com soluções adequadas ao contexto e aos objectivos de cada organização.</p>
+            <p className="about-v2-address">{company.address}</p>
+            <Link to="/contacto" className="about-v2-text-link">Onde nos encontrar <ArrowUpRight size={17}/></Link>
+          </div>
         </div>
       </section>
 
-      <section className="ref-about-cta">
-        <div className="ref-about-wrap ref-about-cta-inner"><div><p className="ref-act">PRÓXIMO PASSO</p><h2>Vamos perceber o que a sua organização <em>precisa.</em></h2><p>Conte-nos o desafio. A conversa começa pelo contexto, não por uma solução pré-definida.</p></div><Link to="/contacto" className="ref-btn ref-btn-coral">Falar com a Cachiluvia <ArrowUpRight size={18}/></Link></div>
+      <section className="about-v2-final">
+        <div className="about-v2-wrap about-v2-final-inner"><div><p className="about-v2-kicker">VAMOS CONVERSAR</p><h2>O próximo projecto pode começar <em>com uma conversa.</em></h2><p>Explique-nos o que pretende melhorar. Primeiro compreendemos a necessidade; depois falamos sobre a solução.</p></div><Link to="/contacto" className="about-v2-button about-v2-button-dark">Entrar em contacto <ArrowUpRight size={18}/></Link></div>
       </section>
     </main>
   );
