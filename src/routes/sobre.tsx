@@ -29,7 +29,8 @@ const units = [
   { n: "05", name: "Cachiluvia Consultoria", area: "Gestão & estratégia", desc: "Análise de necessidades, organização de processos e orientação para decisões empresariais.", icon: Target, tone: "lilac" },
 ];
 
-const valueIcons = [ShieldCheck, Lightbulb, Target, Users, Building2, Network, Workflow];
+const valueIcons = [ShieldCheck, Lightbulb, Target, Users];
+const featuredValues = values.slice(0, 4);
 
 function Sobre() {
   return (
@@ -48,7 +49,7 @@ function Sobre() {
           </div>
           <figure className="ref-about-portrait">
             <img src="/cachiluvia-ceo-arms-crossed-slim.png" alt="Liderança da Cachiluvia Soluções" width={1024} height={1280}/>
-            <figcaption><span>01 / LIDERANÇA</span><strong>Cachiluvia Soluções</strong><small>Gestão & Serviços, Lda.</small></figcaption>
+            <figcaption><span>LIDERANÇA</span><strong>Cachiluvia Soluções</strong><small>Gestão & Serviços, Lda.</small></figcaption>
             <b className="ref-about-stamp">CS</b>
           </figure>
         </div>
@@ -67,7 +68,7 @@ function Sobre() {
 
       <section className="ref-about-units" id="unidades">
         <div className="ref-about-wrap">
-          <div className="ref-about-section-head"><div><p className="ref-act">A NOSSA ESTRUTURA</p><h2>Cinco áreas de especialidade. <em>Uma só direcção.</em></h2></div><p>Cada unidade tem um foco próprio. Todas partilham a mesma responsabilidade: criar respostas úteis e coerentes.</p></div>
+          <div className="ref-about-section-head"><div><p className="ref-act">A NOSSA ESTRUTURA</p><h2>Cinco áreas de especialidade. <em>Uma só direcção.</em></h2></div><p>Especialidades diferentes, ligadas por uma mesma forma de trabalhar.</p></div>
           <div className="ref-about-unit-list">
             {units.map((unit) => { const Icon = unit.icon; return <article className={"ref-about-unit tone-" + unit.tone} key={unit.n}>
               <span className="ref-about-unit-n">{unit.n}</span><div className="ref-about-unit-icon"><Icon size={22}/></div>
@@ -82,7 +83,7 @@ function Sobre() {
           <div className="ref-about-base-mark"><span>ANGOLA</span><strong>BIÉ</strong><b>Camacupa</b><i>BASE LOCAL · VISÃO ABERTA</i></div>
           <div><p className="ref-act">DE ONDE PARTIMOS</p><h2>Conhecer a realidade muda a forma de <em>resolver problemas.</em></h2>
             <p>A nossa base em Camacupa, província do Bié, aproxima-nos das necessidades locais e dá contexto ao trabalho que desenvolvemos. A ambição é construir soluções relevantes para empresas e instituições, em Angola.</p>
-            <p className="ref-about-address">{company.location}<br/>{company.address}</p>
+            <p className="ref-about-address">{company.location}</p>
           </div>
         </div>
       </section>
@@ -90,7 +91,7 @@ function Sobre() {
       <section className="ref-about-values">
         <div className="ref-about-wrap">
           <div className="ref-about-section-head"><div><p className="ref-act">O QUE NOS ORIENTA</p><h2>Princípios que aparecem <em>no trabalho.</em></h2></div><p>Mais do que palavras institucionais, são critérios para decidir, colaborar e entregar.</p></div>
-          <div className="ref-about-values-grid">{values.map(([name, desc], i) => { const Icon = valueIcons[i % valueIcons.length]!; return <article key={name}><Icon size={22}/><h3>{name}</h3><p>{desc}</p></article>; })}</div>
+          <div className="ref-about-values-grid">{featuredValues.map(([name, desc], i) => { const Icon = valueIcons[i % valueIcons.length]!; return <article key={name}><Icon size={22}/><h3>{name}</h3><p>{desc}</p></article>; })}</div>
         </div>
       </section>
 
