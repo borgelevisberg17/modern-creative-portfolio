@@ -1,14 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowDownRight, ArrowUpRight, ExternalLink, Layers3, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowUpRight, ExternalLink, Layers3 } from "lucide-react";
 import { projects } from "@/lib/site-data";
 
 export const Route = createFileRoute("/portfolio/")({
   head: () => ({
     meta: [
-      { title: "Projectos — Cachiluvia Soluções" },
-      { name: "description", content: "Conheça produtos digitais, sistemas e websites desenvolvidos pela Cachiluvia Soluções." },
-      { property: "og:title", content: "Projectos — Cachiluvia Soluções" },
-      { property: "og:description", content: "Produtos próprios e projectos desenvolvidos para contextos reais." },
+      { title: "Trabalhos — Cachiluvia Soluções" },
+      { name: "description", content: "Produtos digitais, sistemas institucionais, aplicações e websites desenvolvidos pela Cachiluvia Soluções." },
+      { property: "og:title", content: "Trabalhos — Cachiluvia Soluções" },
+      { property: "og:description", content: "Conheça os produtos e projectos que construímos." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://cachiluvia.com/portfolio" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -19,68 +19,73 @@ export const Route = createFileRoute("/portfolio/")({
 });
 
 function Portfolio() {
-  const own = projects.filter((p) => p.client === "Produto Cachiluvia");
-  const work = projects.filter((p) => p.client !== "Produto Cachiluvia");
+  const products = projects.filter((p) => p.client === "Produto Cachiluvia");
+  const systems = projects.filter((p) => ["sigav-casi-camacupa", "ipcbook"].includes(p.slug));
+  const websites = projects.filter((p) => ["kutala", "fernanda-dezincourt"].includes(p.slug));
+  const featured = projects.find((p) => p.slug === "sigav-casi-camacupa")!;
   return (
-    <main className="projects-v2">
-      <section className="projects-v2-hero">
-        <div className="projects-v2-wrap projects-v2-hero-grid">
-          <div>
-            <p className="projects-v2-kicker"><span/> PORTFÓLIO · CACHILUVIA SOLUÇÕES</p>
-            <h1>Trabalho real.<br/><em>Soluções em uso.</em></h1>
-            <p className="projects-v2-lead">Produtos que desenvolvemos e projectos que construímos para responder a necessidades concretas de empresas e instituições.</p>
-            <a className="projects-v2-button" href="#produtos">Explorar projectos <ArrowDownRight size={18}/></a>
-            <div className="projects-v2-hero-note"><Layers3 size={17}/><span>{projects.length} projectos apresentados <b>·</b> Produtos e trabalho para clientes</span></div>
+    <main className="work-index">
+      <section className="work-hero">
+        <div className="work-wrap work-hero-layout">
+          <div className="work-hero-copy">
+            <p className="work-eyebrow"><span/> CACHILUVIA SOLUÇÕES <i/> TRABALHOS</p>
+            <h1>Ideias que<br/><em>ganham forma.</em></h1>
+            <p className="work-hero-lead">Produtos digitais, sistemas e experiências web construídos para responder a necessidades reais.</p>
+            <a className="work-hero-link" href="#produtos">Explorar trabalhos <ArrowDown size={17}/></a>
+            <div className="work-hero-foot"><Layers3 size={16}/><span>{projects.length} trabalhos apresentados</span><i/> <span>Angola · 2025—2026</span></div>
           </div>
-          <div className="projects-v2-feature">
-            <div className="projects-v2-feature-top"><span>EM DESTAQUE</span><span>01 / 04</span></div>
-            <img src="/project-images/kwanzafiscal.jpg" alt="Interface do KwanzaFiscal" />
-            <div className="projects-v2-feature-caption"><div><small>PRODUTO PRÓPRIO</small><strong>KwanzaFiscal</strong></div><Link to="/portfolio/$slug" params={{slug:"kwanzafiscal"}} aria-label="Explorar KwanzaFiscal"><ArrowUpRight size={21}/></Link></div>
+          <div className="work-hero-art">
+            <div className="work-art-back"><span>01 — PRODUTO</span><img src="/project-images/kwanzafiscal.jpg" alt="Interface do KwanzaFiscal"/></div>
+            <div className="work-art-front"><span>02 — SISTEMA INSTITUCIONAL</span><img src={featured.img} alt={featured.imageAlt ?? featured.name}/><b>{featured.name}</b></div>
+            <div className="work-art-stamp">TRABALHO<br/>COM<br/>PROPÓSITO</div>
           </div>
-          <span className="projects-v2-side">IDEIA → PRODUTO → OPERAÇÃO</span>
         </div>
-        <div className="projects-v2-ribbon"><span>SOFTWARE</span><i/><span>PRODUTOS DIGITAIS</span><i/><span>SISTEMAS DE GESTÃO</span><i/><span>PLATAFORMAS WEB</span><i/><span>TECNOLOGIA APLICADA</span></div>
+        <nav className="work-anchor-nav" aria-label="Categorias de trabalhos">
+          <a href="#produtos">Produtos próprios <span>03</span></a><a href="#sistemas">Sistemas & aplicações <span>02</span></a><a href="#websites">Websites & presença digital <span>02</span></a>
+        </nav>
       </section>
 
-      <section className="projects-v2-intro" id="produtos">
-        <div className="projects-v2-wrap projects-v2-section-head">
-          <div><p className="projects-v2-kicker">01 / PRODUTOS CACHILUVIA</p><h2>Produtos que estamos<br/><em>a desenvolver.</em></h2></div>
-          <p>Soluções próprias com foco em operações, gestão e necessidades do mercado angolano. Explore cada produto para conhecer as suas capacidades.</p>
-        </div>
-        <div className="projects-v2-wrap projects-v2-own-grid">
-          {own.map((p,i)=><article key={p.slug} className={"projects-v2-card projects-v2-own-card projects-v2-card-"+(i+1)}>
-            <Link to="/portfolio/$slug" params={{slug:p.slug}} className="projects-v2-card-image">
-              {p.img && <img src={p.img} alt={p.imageAlt ?? p.name} loading="lazy"/>}
-              <span>0{i+1} / PRODUTO</span><b><ArrowUpRight size={20}/></b>
-            </Link>
-            <div className="projects-v2-card-body"><p>{p.tag}</p><h3>{p.name}</h3><span>{p.desc}</span>
-              <div className="projects-v2-card-foot"><Link to="/portfolio/$slug" params={{slug:p.slug}}>Conhecer produto <ArrowUpRight size={15}/></Link>{p.liveUrl && <a href={p.liveUrl} target="_blank" rel="noreferrer">Website <ExternalLink size={13}/></a>}</div>
-            </div>
-          </article>)}
-        </div>
-      </section>
-
-      <section className="projects-v2-client-work">
-        <div className="projects-v2-wrap projects-v2-section-head">
-          <div><p className="projects-v2-kicker">02 / PROJECTOS DESENVOLVIDOS</p><h2>Trabalho feito para<br/><em>outras realidades.</em></h2></div>
-          <p>Websites, aplicações e plataformas concebidos para organizações e profissionais com objectivos específicos.</p>
-        </div>
-        <div className="projects-v2-wrap projects-v2-client-grid">
-          {work.map((p,i)=><article key={p.slug} className="projects-v2-client-card">
-            <Link to="/portfolio/$slug" params={{slug:p.slug}} className="projects-v2-client-image">
-              {p.img && <img src={p.img} alt={p.imageAlt ?? p.name} loading="lazy"/>}
-              <span>0{i+1}</span><b><ArrowUpRight size={18}/></b>
-            </Link>
-            <div className="projects-v2-client-info"><p>{p.tag}</p><h3>{p.name}</h3><span>{p.desc}</span><Link to="/portfolio/$slug" params={{slug:p.slug}}>Ver projecto <ArrowUpRight size={15}/></Link></div>
-          </article>)}
+      <section className="work-section work-products" id="produtos">
+        <div className="work-wrap">
+          <div className="work-section-head"><div><p className="work-eyebrow">01 / PRODUTOS CACHILUVIA</p><h2>Produtos com<br/><em>uma missão.</em></h2></div><p>Ferramentas que nascem de problemas operacionais e procuram tornar o trabalho mais claro, integrado e acompanhado.</p></div>
+          <div className="work-product-grid">
+            {products.map((p,i)=><article key={p.slug} className={"work-product-card work-product-card-"+(i+1)}>
+              <Link to="/portfolio/$slug" params={{slug:p.slug}} className="work-product-visual">
+                {p.img && <img src={p.img} alt={p.imageAlt ?? p.name} loading="lazy"/>}
+                <span>0{i+1} / PRODUTO PRÓPRIO</span><b><ArrowUpRight size={21}/></b>
+              </Link>
+              <div className="work-product-content"><p>{p.tag}</p><h3>{p.name}</h3><span>{p.desc}</span><div><Link to="/portfolio/$slug" params={{slug:p.slug}}>Explorar produto <ArrowUpRight size={16}/></Link>{p.liveUrl && <a href={p.liveUrl} target="_blank" rel="noreferrer">Visitar site <ExternalLink size={13}/></a>}</div></div>
+            </article>)}
+          </div>
         </div>
       </section>
 
-      <section className="projects-v2-method">
-        <div className="projects-v2-wrap projects-v2-method-inner"><div><p className="projects-v2-kicker">03 / PARA CADA DESAFIO</p><h2>Não partimos de modelos prontos. <em>Partimos do problema.</em></h2></div><p>O contexto define a solução. Analisamos a necessidade, estruturamos a resposta e desenvolvemos tecnologia adequada ao trabalho que precisa de ser feito.</p><Link to="/contacto">Tem um projecto em mente? <ArrowUpRight size={17}/></Link></div>
+      <section className="work-section work-systems" id="sistemas">
+        <div className="work-wrap">
+          <div className="work-section-head"><div><p className="work-eyebrow">02 / SISTEMAS & APLICAÇÕES</p><h2>Tecnologia ao serviço<br/><em>de pessoas e operações.</em></h2></div><p>Plataformas pensadas para contextos específicos: do acompanhamento institucional à experiência de aprendizagem.</p></div>
+          <div className="work-wide-list">
+            {systems.map((p,i)=><article key={p.slug} className={"work-wide-card work-wide-card-"+(i+1)}>
+              <Link to="/portfolio/$slug" params={{slug:p.slug}} className="work-wide-image">{p.img && <img src={p.img} alt={p.imageAlt ?? p.name} loading="lazy"/>}<span>0{i+1}</span><b><ArrowUpRight size={20}/></b></Link>
+              <div className="work-wide-copy"><p>{p.tag}</p><h3>{p.name}</h3><span>{p.desc}</span><div className="work-wide-meta"><small>{p.client}</small><small>{p.year}</small></div><Link to="/portfolio/$slug" params={{slug:p.slug}}>Ver trabalho <ArrowUpRight size={16}/></Link></div>
+            </article>)}
+          </div>
+        </div>
       </section>
 
-      <section className="projects-v2-final"><div className="projects-v2-wrap projects-v2-final-inner"><div><p className="projects-v2-kicker">O PRÓXIMO PODE SER SEU</p><h2>Vamos construir algo que <em>faça sentido.</em></h2><p>Partilhe connosco o desafio da sua empresa ou instituição.</p></div><Link to="/contacto">Falar sobre um projecto <ArrowUpRight size={18}/></Link></div></section>
+      <section className="work-section work-websites" id="websites">
+        <div className="work-wrap">
+          <div className="work-section-head"><div><p className="work-eyebrow">03 / WEBSITES & PRESENÇA DIGITAL</p><h2>Marcas com um lugar<br/><em>próprio na web.</em></h2></div><p>Experiências digitais que apresentam negócios, organizam a oferta e aproximam marcas das pessoas.</p></div>
+          <div className="work-web-grid">
+            {websites.map((p,i)=><article key={p.slug} className={"work-web-card work-web-card-"+(i+1)}>
+              <Link to="/portfolio/$slug" params={{slug:p.slug}} className="work-web-image">{p.img && <img src={p.img} alt={p.imageAlt ?? p.name} loading="lazy"/>}<span>0{i+1} / WEBSITE</span><b><ArrowUpRight size={19}/></b></Link>
+              <div><p>{p.tag}</p><h3>{p.name}</h3><span>{p.desc}</span><Link to="/portfolio/$slug" params={{slug:p.slug}}>Conhecer trabalho <ArrowUpRight size={16}/></Link></div>
+            </article>)}
+          </div>
+        </div>
+      </section>
+
+      <section className="work-approach"><div className="work-wrap work-approach-inner"><p className="work-eyebrow">A NOSSA ABORDAGEM</p><h2>Não é sobre encher um portefólio. É sobre <em>resolver o que importa.</em></h2><div><p>Cada trabalho começa com um contexto diferente. Por isso, a tecnologia, a experiência e a forma de execução são escolhidas em função do problema — não de um modelo pré-fabricado.</p><Link to="/contacto">Tem um desafio para resolver? <ArrowUpRight size={18}/></Link></div></div></section>
+      <section className="work-contact"><div className="work-wrap"><div><p className="work-eyebrow">O PRÓXIMO TRABALHO PODE SER O SEU</p><h2>Vamos dar forma<br/><em>à sua ideia.</em></h2></div><Link to="/contacto">Falar com a equipa <ArrowUpRight size={19}/></Link></div></section>
     </main>
   );
 }
