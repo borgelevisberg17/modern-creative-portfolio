@@ -5,7 +5,6 @@ import {
   Megaphone, Wrench, ShoppingCart, ChevronDown, ChevronUp, Sparkles,
 } from "lucide-react";
 import { useState } from "react";
-import { CtaBand } from "@/components/site/Sections";
 import { landingServices, services, plans, company } from "@/lib/site-data";
 
 export const Route = createFileRoute("/servicos/")({
@@ -142,6 +141,6 @@ function Servicos() {
         <div className="svc-faq-list">{faqs.map(faq => <FaqItem key={faq.q} q={faq.q} a={faq.a}/>)}</div>
       </div>
     </section>
-    <CtaBand/>
+    <section className="svc-final-cta">\n      <div className="svc-wrap svc-final-inner">\n        <div className="svc-final-copy"><p className="svc-kicker"><i/> PRÓXIMO PASSO · SEM COMPLICAÇÕES</p><h2>Já sabe o que precisa de <em>melhorar?</em></h2><p>Conte-nos o desafio da sua empresa. Vamos conversar sobre a necessidade e perceber qual é o caminho mais adequado.</p></div>\n        <div className="svc-final-action"><span>UMA CONVERSA PODE SER O INÍCIO.</span><a href={company.calendlyHref} target="_blank" rel="noreferrer">Marcar uma reunião <ArrowUpRight size={19}/></a><small>Sem compromisso inicial.</small></div>\n      </div>\n    </section>
   </main>;
 }
