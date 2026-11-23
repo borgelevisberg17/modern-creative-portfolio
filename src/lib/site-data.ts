@@ -792,9 +792,7 @@ export const projectStories: Record<string, ProjectStory> = {
     flowTitle: "Da primeira visita ao contacto para uma aula.",
     flow: [{ title: "Conhecer", detail: "Apresentação pessoal e actividade." }, { title: "Explorar", detail: "Formação e experiência profissional." }, { title: "Consultar", detail: "Mais contexto através do CV." }, { title: "Contactar", detail: "Conversar sobre aulas pelo WhatsApp." }],
     outcomes: [{ title: "Presença própria", detail: "Um espaço digital para a marca pessoal." }, { title: "Confiança com contexto", detail: "Percurso profissional antes do contacto." }, { title: "Acção directa", detail: "Uma ligação clara ao agendamento." }],
-  },,
-
-
+  },
 };
 
 /** Como cada serviço funciona: público, etapas, entregáveis, prazo e o que influencia o preço. */
