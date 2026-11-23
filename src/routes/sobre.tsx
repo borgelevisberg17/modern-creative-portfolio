@@ -70,13 +70,15 @@ function Sobre() {
             <div><p className="ap-kicker">02 / COMO ESTAMOS ORGANIZADOS</p><h2>Uma empresa.<br /><em>Cinco especialidades.</em></h2></div>
             <p>Áreas distintas que trabalham sob a mesma identidade e podem responder a necessidades diferentes.</p>
           </div>
-          <div className="ap-unit-grid">
+          <div className="ap-unit-list">
             {units.map((unit) => {
               const Icon = unit.icon;
               return (
-                <article key={unit.n} className="ap-unit">
-                  <div className="ap-unit-top"><span>{unit.n} / UNIDADE</span><Icon size={22} /></div>
-                  <p>{unit.area}</p><h3>{unit.name}</h3><span className="ap-unit-detail">{unit.detail}</span>
+                <article key={unit.n} className="ap-unit-row">
+                  <span className="ap-unit-number">{unit.n}</span>
+                  <div className="ap-unit-name"><h3>{unit.name}</h3><p>{unit.area}</p></div>
+                  <p className="ap-unit-detail">{unit.detail}</p>
+                  <Icon className="ap-unit-icon" size={19} aria-hidden="true" />
                 </article>
               );
             })}
@@ -90,32 +92,26 @@ function Sobre() {
             <div><p className="ap-kicker">03 / TRABALHO EM PRÁTICA</p><h2>Ideias que passam<br /><em>à prática.</em></h2></div>
             <p>Alguns dos produtos e projectos ligados ao trabalho da Cachiluvia.</p>
           </div>
-          <div className="ap-project-grid">
-            {featuredProjects.map((project, index) => (
-              <article key={project.slug} className="ap-project">
-                <span className="ap-project-index">0{index + 1}</span>
-                <p>{project.tag}</p><h3>{project.name}</h3><span className="ap-project-description">{project.desc}</span>
-                {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noreferrer">Explorar projecto <ExternalLink size={15} /></a>}
-              </article>
+          <div className="ap-project-list">
+            {featuredProjects.slice(0, 3).map((project) => (
+              <a key={project.slug} className="ap-project-link" href={project.liveUrl || "/projectos"} target={project.liveUrl ? "_blank" : undefined} rel={project.liveUrl ? "noreferrer" : undefined}>
+                <span>{project.tag}</span><strong>{project.name}</strong><ArrowUpRight size={17} />
+              </a>
             ))}
           </div>
         </div>
       </section>
 
       <section className="ap-location">
-        <div className="ap-wrap ap-location-grid">
-          <div className="ap-location-card">
-            <span>ANGOLA · PROVÍNCIA DO BIÉ</span>
-            <strong>Camacupa</strong>
-            <p>A NOSSA BASE</p>
-            <MapPin size={24} />
-          </div>
-          <div className="ap-location-copy">
-            <p className="ap-kicker">04 / DE ONDE PARTIMOS</p>
-            <h2>Conhecer o terreno muda a forma de <em>resolver problemas.</em></h2>
-            <p>A Cachiluvia tem a sua base em Camacupa, província do Bié. É a partir desta realidade que trabalhamos para apoiar empresas e instituições, com soluções adequadas ao contexto e aos objectivos de cada organização.</p>
-            <p className="ap-address">{company.address}</p>
-            <Link to="/contacto" className="ap-text-link">Onde nos encontrar <ArrowUpRight size={17} /></Link>
+        <div className="ap-wrap ap-location-inner">
+          <p className="ap-kicker">04 / DE ONDE PARTIMOS</p>
+          <div className="ap-location-main">
+            <h2>Camacupa<span>, Bié.</span></h2>
+            <div className="ap-location-copy">
+              <p>A Cachiluvia tem a sua base em Camacupa, província do Bié. É a partir desta realidade que trabalhamos para apoiar empresas e instituições, com soluções adequadas ao contexto e aos objectivos de cada organização.</p>
+              <p className="ap-address"><MapPin size={15} /> {company.address}</p>
+              <Link to="/contacto" className="ap-text-link">Onde nos encontrar <ArrowUpRight size={17} /></Link>
+            </div>
           </div>
         </div>
       </section>
