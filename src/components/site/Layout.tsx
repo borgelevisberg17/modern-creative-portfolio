@@ -6,10 +6,11 @@ import { company } from "@/lib/site-data";
 import "@/styles/cachiluvia-editorial.css";
 
 const nav = [
-  { href: "/#problema", label: "O Problema" },
-  { href: "/#solucoes", label: "Serviços" },
-  { href: "/#projetos", label: "Projetos" },
-  { href: "/#contacto", label: "Contacto" },
+  { href: "/servicos", label: "Serviços" },
+  { href: "/portfolio", label: "Trabalhos" },
+  { href: "/processo", label: "Processo" },
+  { href: "/sobre", label: "Sobre nós" },
+  { href: "/contacto", label: "Contactos" },
 ] as const;
 
 export function Logo({ className = "" }: { className?: string }) {
@@ -58,14 +59,14 @@ export function Header() {
             </div>
             <nav aria-label="Navegação móvel" className="cch-mobile-links">
               {nav.map((item) => (
-                <a key={item.href} href={item.href} onClick={closeMenu} className="cch-mobile-link">
+                <Link key={item.href} to={item.href} onClick={closeMenu} className="cch-mobile-link">
                   <span className="cch-mobile-link-label">{item.label}</span>
                   <ArrowUpRight aria-hidden="true" />
-                </a>
+                </Link>
               ))}
             </nav>
             <div className="cch-mobile-bottom">
-              <a href="/#contacto" onClick={closeMenu} className="cch-mobile-cta">
+              <a href="/contacto" onClick={closeMenu} className="cch-mobile-cta">
                 <span>Marcar conversa de 30 minutos</span>
                 <ArrowUpRight aria-hidden="true" />
               </a>
@@ -85,11 +86,11 @@ export function Header() {
           </Link>
           <nav aria-label="Navegação principal" className="cch-nav">
             {nav.map((item) => (
-              <a key={item.href} href={item.href} className="cch-nav-link">{item.label}</a>
+              <Link key={item.href} to={item.href} className="cch-nav-link">{item.label}</Link>
             ))}
           </nav>
           <div className="cch-header-actions">
-            <a href="/#contacto" className="cch-header-cta">
+            <a href="/contacto" className="cch-header-cta">
               <span>Marcar conversa</span><ArrowUpRight aria-hidden="true" />
             </a>
           </div>
@@ -156,7 +157,7 @@ export function Footer() {
           <div className="editorial-footer-bottom">
             <span>© {new Date().getFullYear()} {company.name}</span>
             <a href={"mailto:" + company.email}>{company.email}</a>
-            <a href="/#contacto">Contacto</a>
+            <a href="/contacto">Contacto</a>
             <span>{company.location}</span>
           </div>
         </div>
