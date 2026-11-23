@@ -1,8 +1,7 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowDownRight, ArrowRight, ArrowUpRight, Check, ChevronDown, Copy } from "lucide-react";
 import { company, projects, technologies } from "@/lib/site-data";
-import "@/styles/cachiluvia-editorial.css";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -153,7 +152,7 @@ function Home() {
     }
     window.setTimeout(() => setToast(""), 2600);
   };
-  const submitContact = (event: React.FormEvent<HTMLFormElement>) => {
+  const submitContact = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const text = [
       "Olá, equipa Cachiluvia Soluções.",
