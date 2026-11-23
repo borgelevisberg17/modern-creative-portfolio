@@ -255,3 +255,26 @@ body:has(.editorial-home){margin:0;background:var(--ed-paper);color:var(--ed-ink
 .editorial-hero-particle-stage>.editorial-hero-grid{position:relative;z-index:2}
 @media(max-width:800px){.editorial-hero-particle-stage>.editorial-hero-particles{opacity:.9}.editorial-hero-particle-stage::before{background:linear-gradient(180deg,rgba(242,239,233,.3),rgba(242,239,233,.58) 72%)}}
 @media(prefers-reduced-motion:reduce){.editorial-hero-particle-stage>.editorial-hero-particles{opacity:.55}}
+
+
+/* Homepage hero: tighter display scale so the headline no longer dominates the fold. */
+.editorial-hero.editorial-hero-particle-stage h1 {
+  max-width: 16ch;
+  font-size: clamp(2.3rem, 4.15vw, 3.65rem) !important;
+  line-height: 1.06 !important;
+  letter-spacing: -0.042em !important;
+  margin-bottom: 22px;
+}
+@media (max-width: 800px) {
+  .editorial-hero.editorial-hero-particle-stage h1 {
+    max-width: 17ch;
+    font-size: clamp(2.05rem, 7.7vw, 2.85rem) !important;
+    line-height: 1.08 !important;
+    margin-bottom: 18px;
+  }
+}
+@media (max-width: 480px) {
+  .editorial-hero.editorial-hero-particle-stage h1 {
+    font-size: clamp(1.95rem, 8vw, 2.5rem) !important;
+  }
+}
