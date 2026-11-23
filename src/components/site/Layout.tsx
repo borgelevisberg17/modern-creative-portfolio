@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, X } from "lucide-react";
 import { company } from "@/lib/site-data";
+import "@/styles/cachiluvia-editorial.css";
 
 const nav = [
   { href: "/#problema", label: "O Problema" },
