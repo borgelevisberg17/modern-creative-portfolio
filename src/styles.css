@@ -9846,3 +9846,125 @@ body:has(.review-experience) { margin: 0; }
 @media(max-width:850px){.contact-v3-hero-grid{grid-template-columns:1fr .85fr;gap:5%}.contact-v3-form-layout{grid-template-columns:.75fr 1.25fr;gap:5%}.contact-v3-location-inner{grid-template-columns:.5fr 1fr}.contact-v3-map-link{grid-column:2;justify-self:start}.contact-v3-final>.contact-v3-wrap{align-items:flex-start;flex-direction:column}}
 @media(max-width:640px){.contact-v3-wrap{width:calc(100% - 36px)}.contact-v3-hero{padding-top:105px}.contact-v3-index{display:none}.contact-v3-hero-grid{grid-template-columns:1fr;gap:34px;padding:55px 0 54px}.contact-v3-hero-copy h1{font-size:clamp(3.8rem,16vw,5.4rem)}.contact-v3-lead{font-size:12px}.contact-v3-hero-actions{align-items:flex-start;flex-direction:column;gap:17px}.contact-v3-hero-foot{margin-top:30px}.contact-v3-contact-board{width:96%;margin-inline:auto;padding:19px;transform:rotate(.4deg)}.contact-v3-bottomline{font-size:7px}.contact-v3-form-section{padding:66px 0}.contact-v3-form-layout{grid-template-columns:1fr;gap:30px}.contact-v3-form-aside{position:static}.contact-v3-form-aside h2{font-size:3rem}.contact-v3-form-aside>p{font-size:11px}.contact-v3-aside-detail{display:none}.contact-v3-calendar{max-width:360px;margin-top:20px}.contact-v3-form{padding:22px 17px;box-shadow:5px 5px 0 var(--cv-ink)}.contact-v3-form-head{align-items:flex-start;flex-direction:column;gap:9px}.contact-v3-form-head h2{font-size:2rem}.contact-v3-fields{grid-template-columns:1fr;gap:16px;padding-top:20px}.contact-v3-message{grid-column:auto}.contact-v3-submit-row{align-items:stretch;flex-direction:column}.contact-v3-submit-row button{justify-content:space-between}.contact-v3-location{padding:55px 0}.contact-v3-location-inner{grid-template-columns:1fr;gap:19px}.contact-v3-location-mark{order:0}.contact-v3-map-link{grid-column:auto}.contact-v3-final{padding:55px 0}.contact-v3-final h2{font-size:3rem}.contact-v3-final a{width:100%;justify-content:space-between}}
 @media(prefers-reduced-motion:reduce){.contact-v3 *{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* HOME / DESKTOP NAV — hierarchy and spacing refinement.
+   The existing mobile overlay is intentionally left untouched. */
+@media (min-width: 941px) {
+  .cch-header {
+    position: fixed;
+    inset: 0 0 auto;
+    height: 88px;
+    background: rgba(250, 250, 248, .96);
+    border-bottom: 1px solid #e7e8e5;
+    box-shadow: 0 4px 18px rgba(20, 32, 42, .035);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+  .cch-header-inner {
+    display: flex;
+    width: min(100% - 72px, 1440px);
+    height: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(24px, 3vw, 48px);
+    margin-inline: auto;
+  }
+  .cch-brand {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    min-width: 190px;
+  }
+  .cch-logo {
+    display: block;
+    width: clamp(170px, 13vw, 190px);
+    height: auto;
+    object-fit: contain;
+  }
+  .cch-nav {
+    display: flex;
+    min-width: 0;
+    height: 100%;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(17px, 2vw, 30px);
+    padding-inline: clamp(12px, 1.8vw, 28px);
+  }
+  .cch-nav-link {
+    position: relative;
+    display: inline-flex;
+    min-height: 100%;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    padding-inline: 1px;
+    color: #59636b;
+    font-size: 12px;
+    font-weight: 650;
+    letter-spacing: -.018em;
+    transition: color .18s ease;
+  }
+  .cch-nav-link:hover,
+  .cch-nav-link.is-active {
+    color: #172a37;
+  }
+  .cch-nav-link::after {
+    bottom: 21px;
+    height: 2px;
+    background: #1769c2;
+  }
+  .cch-nav-link.is-active::after {
+    width: 100%;
+  }
+  .cch-header-actions {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 0;
+  }
+  .cch-header-location {
+    display: none;
+  }
+  .cch-header-cta {
+    display: inline-flex;
+    min-height: 46px;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 0 17px;
+    border: 1px solid #172a37;
+    border-radius: 0;
+    background: #172a37;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: .005em;
+    white-space: nowrap;
+    transition: background .18s ease, border-color .18s ease, transform .18s ease;
+  }
+  .cch-header-cta:hover {
+    border-color: #1769c2;
+    background: #1769c2;
+    transform: translateY(-1px);
+  }
+  .cch-header-cta:focus-visible,
+  .cch-nav-link:focus-visible,
+  .cch-brand:focus-visible {
+    outline: 2px solid #1769c2;
+    outline-offset: 5px;
+  }
+}
+@media (min-width: 941px) and (max-width: 1120px) {
+  .cch-header-inner {
+    width: calc(100% - 48px);
+    gap: 18px;
+  }
+  .cch-brand { min-width: 158px; }
+  .cch-logo { width: 158px; }
+  .cch-nav { gap: 13px; padding-inline: 8px; }
+  .cch-nav-link { font-size: 10px; }
+  .cch-header-cta { min-height: 43px; gap: 10px; padding-inline: 12px; font-size: 10px; }
+}
