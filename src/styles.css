@@ -11424,3 +11424,26 @@ body {
     font-size: clamp(2rem, 8.2vw, 2.65rem) !important;
   }
 }
+
+
+/* Consistent compact typography for every hero title across the site. */
+[class*="hero"] h1,
+h1[class*="hero"] {
+  font-size: clamp(2.25rem, 4.35vw, 3.9rem) !important;
+  line-height: 1.06 !important;
+  letter-spacing: -0.04em !important;
+  text-wrap: balance;
+}
+@media (max-width: 800px) {
+  [class*="hero"] h1,
+  h1[class*="hero"] {
+    font-size: clamp(2.05rem, 7.8vw, 3rem) !important;
+    line-height: 1.07 !important;
+  }
+}
+@media (max-width: 480px) {
+  [class*="hero"] h1,
+  h1[class*="hero"] {
+    font-size: clamp(1.95rem, 8vw, 2.55rem) !important;
+  }
+}
