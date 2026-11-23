@@ -6,7 +6,7 @@ export const Route = createFileRoute("/processo/")({
   head: () => ({
     meta: [
       { title: "Processos de Trabalho — Cachiluvia Soluções" },
-      { name: "description", content: "Conheça como a Cachiluvia estrutura cada projecto: diagnóstico, planeamento, execução, validação, entrega e acompanhamento." },
+      { name: "description", content: "Conheça as seis etapas de trabalho da Cachiluvia: levantamento, planeamento, proposta, execução, entrega e acompanhamento." },
       { property: "og:title", content: "Processos de Trabalho — Cachiluvia Soluções" },
       { property: "og:description", content: "Um método claro, colaborativo e adaptado à realidade de cada projecto." },
       { property: "og:type", content: "website" },
@@ -19,7 +19,7 @@ export const Route = createFileRoute("/processo/")({
 
 function ProcessPage() {
   return (
-    <main className="process-v2">
+    <main className="process-v2 process-index-v3">
       <section className="pv-hero">
         <div className="pv-wrap">
           <p className="pv-kicker"><span /> MÉTODO DE TRABALHO <i /> DA PRIMEIRA CONVERSA À CONTINUIDADE</p>
@@ -28,7 +28,7 @@ function ProcessPage() {
               <h1>Um bom resultado começa <em>com um bom processo.</em></h1>
               <p>Antes de escolher ferramentas ou escrever código, procuramos compreender o contexto. Organizamos o trabalho em etapas claras, com decisões partilhadas e validações ao longo do caminho.</p>
               <a href="#percurso" className="pv-primary">Conhecer o percurso <ArrowDown size={16}/></a>
-              <div className="pv-hero-note"><strong>01—06</strong><span>Etapas que dão orientação ao projecto, sem transformar o método numa fórmula inflexível.</span></div>
+              <div className="pv-hero-note"><strong>01—06</strong><span>Seis etapas de referência, adaptadas ao âmbito e à realidade de cada projecto.</span></div>
             </div>
             <figure className="pv-hero-figure">
               <img src="/process-images/04-execucao-cicd-github.jpg" alt="Ambiente de trabalho técnico durante a execução de um projecto"/>
@@ -41,28 +41,29 @@ function ProcessPage() {
         </div>
       </section>
 
-      <section className="pv-intro" id="percurso">
-        <div className="pv-wrap pv-intro-grid">
-          <p className="pv-label">O NOSSO PERCURSO</p>
-          <div><h2>Seis momentos.<br/><em>Um caminho partilhado.</em></h2><p>Nem todos os projectos exigem o mesmo esforço ou duração. As etapas abaixo funcionam como estrutura de referência: adaptamos actividades, profundidade e ritmo ao serviço contratado.</p></div>
-        </div>
-      </section>
-
-      <section className="pv-steps">
+      <section className="pv-steps pv-journey" id="percurso">
         <div className="pv-wrap">
-          <div className="pv-section-head"><div><p className="pv-label">01 / 06 — 06 / 06</p><h2>Como o trabalho <em>avança.</em></h2></div><p>Explore cada etapa para conhecer os objectivos, as actividades, as responsabilidades e os resultados esperados.</p></div>
-          <div className="pv-step-list">
-            {processSteps.map((step, i) => (
-              <article className="pv-step" key={step.id}>
-                <Link to="/processo/$id" params={{id:step.id}} className="pv-step-image">
-                  <img src={step.image} alt={step.title} loading={i < 2 ? "eager" : "lazy"}/>
-                  <span>ETAPA {step.n}</span><b><ArrowUpRight size={19}/></b>
-                </Link>
-                <div className="pv-step-copy">
-                  <div className="pv-step-top"><span>{step.badge}</span><small>{step.duration}</small></div>
-                  <h3>{step.title}</h3><p className="pv-tagline">{step.tagline}</p><p className="pv-summary">{step.summary}</p>
-                  <ul>{step.deliverables.slice(0,2).map(item=><li key={item}><Check size={14}/>{item}</li>)}</ul>
-                  <Link to="/processo/$id" params={{id:step.id}} className="pv-link">Ver detalhes desta etapa <ArrowRight size={15}/></Link>
+          <header className="pv-journey-intro">
+            <p className="pv-label">O NOSSO PERCURSO · 01—06</p>
+            <div><h2>Seis momentos.<br/><em>Um caminho partilhado.</em></h2><p>Nem todos os projectos exigem o mesmo esforço ou duração. Estas etapas dão uma estrutura comum ao trabalho; ajustamos actividades, profundidade e ritmo ao serviço contratado.</p></div>
+          </header>
+
+          <nav className="pv-journey-nav" aria-label="Navegar pelas etapas do processo">
+            {processSteps.map(step=><a key={step.id} href={`#etapa-${step.id}`}><span>{step.n}</span><b>{step.title}</b><ArrowDown size={13}/></a>)}
+          </nav>
+
+          <div className="pv-journey-list">
+            {processSteps.map((step,i)=>(
+              <article className="pv-journey-step" id={`etapa-${step.id}`} key={step.id}>
+                <div className="pv-journey-index"><span>{step.n}</span><i/></div>
+                <Link to="/processo/$id" params={{id:step.id}} className="pv-journey-image"><img src={step.image} alt={step.title} loading={i<2?"eager":"lazy"}/><span>ETAPA {step.n}</span></Link>
+                <div className="pv-journey-content">
+                  <div className="pv-journey-meta"><span>{step.badge}</span><small>{step.duration}</small></div>
+                  <h3>{step.title}</h3>
+                  <p className="pv-journey-tagline">{step.tagline}</p>
+                  <p className="pv-journey-summary">{step.summary}</p>
+                  <div className="pv-journey-output"><span>O QUE FICA DESTA ETAPA</span><ul>{step.deliverables.slice(0,2).map(item=><li key={item}><Check size={14}/>{item}</li>)}</ul></div>
+                  <Link to="/processo/$id" params={{id:step.id}} className="pv-link">Explorar esta etapa <ArrowRight size={15}/></Link>
                 </div>
               </article>
             ))}
