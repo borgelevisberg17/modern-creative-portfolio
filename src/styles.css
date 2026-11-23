@@ -11447,3 +11447,26 @@ h1[class*="hero"] {
     font-size: clamp(1.95rem, 8vw, 2.55rem) !important;
   }
 }
+
+
+/* Homepage H1: override the generic #main-content heading scale explicitly. */
+#main-content .editorial-hero.editorial-hero-particle-stage h1 {
+  max-width: 16ch !important;
+  font-size: clamp(2.2rem, 3.55vw, 3.35rem) !important;
+  line-height: 1.08 !important;
+  letter-spacing: -0.04em !important;
+  margin: 16px 0 22px !important;
+}
+@media (max-width: 800px) {
+  #main-content .editorial-hero.editorial-hero-particle-stage h1 {
+    max-width: 17ch !important;
+    font-size: clamp(2rem, 7.2vw, 2.75rem) !important;
+    line-height: 1.09 !important;
+    margin: 14px 0 18px !important;
+  }
+}
+@media (max-width: 480px) {
+  #main-content .editorial-hero.editorial-hero-particle-stage h1 {
+    font-size: clamp(1.9rem, 7.7vw, 2.35rem) !important;
+  }
+}
