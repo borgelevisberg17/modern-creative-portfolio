@@ -1,4 +1,4 @@
-import { useMemo, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, ChevronDown, Copy } from "lucide-react";
 import { company, landingServices, projects, services, technologies } from "@/lib/site-data";
@@ -92,6 +92,86 @@ const caseStudies = [
     imageAlt: "Captura da plataforma IPCbook",
   },
 ];
+
+function HeroParticles() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const context = canvas?.getContext("2d");
+    if (!canvas || !context) return;
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const mobile = window.matchMedia("(max-width: 700px)").matches;
+    const count = mobile ? 22 : 42;
+    const particles = Array.from({ length: count }, () => ({
+      x: Math.random(), y: Math.random(),
+      radius: Math.random() * 1.5 + .6,
+      vx: (Math.random() - .5) * .00013,
+      vy: (Math.random() - .5) * .00013,
+      alpha: Math.random() * .26 + .12,
+    }));
+    let width = 0, height = 0, frame = 0, animation = 0;
+
+    const resize = () => {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      width = rect.width; height = rect.height;
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      context.setTransform(dpr, 0, 0, dpr, 0, 0);
+      draw();
+    };
+
+    const draw = () => {
+      context.clearRect(0, 0, width, height);
+      const points = particles.map((p) => ({
+        x: p.x * width, y: p.y * height, radius: p.radius, alpha: p.alpha,
+      }));
+      for (let i = 0; i < points.length; i++) {
+        const a = points[i];
+        context.beginPath();
+        context.arc(a.x, a.y, a.radius, 0, Math.PI * 2);
+        context.fillStyle = `rgba(27,59,245,${a.alpha})`;
+        context.fill();
+        for (let j = i + 1; j < points.length; j++) {
+          const b = points[j];
+          const distance = Math.hypot(a.x - b.x, a.y - b.y);
+          if (distance < 112) {
+            context.beginPath();
+            context.moveTo(a.x, a.y);
+            context.lineTo(b.x, b.y);
+            context.strokeStyle = `rgba(27,59,245,${(1 - distance / 112) * .075})`;
+            context.lineWidth = .7;
+            context.stroke();
+          }
+        }
+      }
+    };
+
+    const tick = () => {
+      particles.forEach((p) => {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > 1) p.vx *= -1;
+        if (p.y < 0 || p.y > 1) p.vy *= -1;
+      });
+      draw();
+      animation = window.requestAnimationFrame(tick);
+    };
+
+    resize();
+    if (!reduced) animation = window.requestAnimationFrame(tick);
+    const observer = new ResizeObserver(resize);
+    observer.observe(canvas);
+    return () => {
+      window.cancelAnimationFrame(animation);
+      observer.disconnect();
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  return <canvas ref={canvasRef} className="editorial-hero-particles" aria-hidden="true" />;
+}
 
 function Home() {
   const [truthIndex, setTruthIndex] = useState(0);
