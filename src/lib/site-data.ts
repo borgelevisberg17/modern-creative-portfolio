@@ -794,48 +794,7 @@ export const projectStories: Record<string, ProjectStory> = {
     outcomes: [{ title: "Presença própria", detail: "Um espaço digital para a marca pessoal." }, { title: "Confiança com contexto", detail: "Percurso profissional antes do contacto." }, { title: "Acção directa", detail: "Uma ligação clara ao agendamento." }],
   },,
 
-  "sigav-casi-camacupa": {
-    promise: "Informação social organizada para apoiar o acompanhamento institucional.",
-    audience: "Equipas técnicas e responsáveis do Centro de Acção Social Integrado de Camacupa.",
-    approach: "O SIGAV foi concebido para reunir registos de beneficiários, atendimentos e apoios sociais num fluxo institucional. A descrição do projecto contempla histórico de acompanhamento e produção de mapas; a área operacional permanece protegida por autenticação, pelo que esta página não presume acesso público aos registos internos.",
-    chapters: [
-      {
-        label: "Registo social",
-        title: "Um histórico organizado para cada acompanhamento.",
-        body: "A estrutura do sistema contempla o registo de pessoas e famílias em situação de vulnerabilidade, com informação que apoia a continuidade do acompanhamento pela equipa.",
-        points: ["Cadastro de beneficiários e famílias", "Histórico de ocorrências e atendimentos", "Consulta por operadores autorizados"],
-      },
-      {
-        label: "Atendimentos e apoios",
-        title: "Do atendimento diário ao registo dos apoios.",
-        body: "O âmbito funcional descrito para o SIGAV inclui o livro diário de atendimentos, denúncias e visitas, bem como o controlo dos apoios sociais e bens entregues.",
-        points: ["Registo diário de atendimentos", "Acompanhamento de denúncias e visitas", "Controlo de entrega de apoios e bens"],
-      },
-      {
-        label: "Consulta institucional",
-        title: "Informação de apoio à gestão e à consulta.",
-        image: {
-          src: projectImage("sigav-leis.jpg"),
-          sourceUrl: "https://casicamacupa.vercel.app/leis",
-          caption: "Acervo de legislação disponível na área pública do SIGAV.",
-        },
-        body: "A área pública permite consultar um acervo de legislação. Os mapas estatísticos e relatórios institucionais fazem parte do âmbito descrito do sistema, mas a área autenticada não é apresentada como publicamente verificável.",
-        points: ["Acervo legal consultável", "Mapas estatísticos previstos no âmbito", "Relatórios em PDF e Word"],
-      },
-    ],
-    flowTitle: "Um percurso de acompanhamento institucional.",
-    flow: [
-      { title: "Registo", detail: "Organização da informação de beneficiários e famílias." },
-      { title: "Atendimento", detail: "Registo de ocorrências, visitas e serviços prestados." },
-      { title: "Acompanhamento", detail: "Histórico de apoios e evolução dos processos." },
-      { title: "Consulta", detail: "Informação estruturada para acompanhamento institucional." },
-    ],
-    outcomes: [
-      { title: "Continuidade do histórico", detail: "Registos organizados para apoiar a consulta ao longo do acompanhamento." },
-      { title: "Processos mais claros", detail: "Atendimentos e apoios enquadrados num fluxo institucional." },
-      { title: "Apoio à gestão", detail: "Informação estruturada para consulta e elaboração de relatórios." },
-    ],
-  },
+
 };
 
 /** Como cada serviço funciona: público, etapas, entregáveis, prazo e o que influencia o preço. */
