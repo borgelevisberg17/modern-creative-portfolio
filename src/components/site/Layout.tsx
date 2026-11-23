@@ -106,7 +106,7 @@ export function Header() {
           <div className="cch-header-actions">
             <span className="cch-header-location">ANGOLA <i>·</i> BIÉ</span>
             <a href="/#acao" className="cch-header-cta">
-              <span>Falar com a equipa</span>
+              <span>Marcar conversa</span>
               <ArrowUpRight aria-hidden="true" />
             </a>
           </div>
@@ -196,7 +196,7 @@ export function Footer() {
                 <div key={group.title}>
                   <h3>{group.title}</h3>
                   {group.items.map((item) => (
-                    <Link key={item.label} to={item.to} className={footerLinkClass}>{item.label}</Link>
+                    <a key={item.label} href={item.to} className={footerLinkClass}>{item.label}</a>
                   ))}
                 </div>
               ))}
