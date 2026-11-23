@@ -111,7 +111,7 @@ function HeroParticles() {
       vy: (Math.random() - .5) * .00013,
       alpha: Math.random() * .26 + .12,
     }));
-    let width = 0, height = 0, frame = 0, animation = 0;
+    let width = 0, height = 0, animation = 0;
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
@@ -166,7 +166,6 @@ function HeroParticles() {
     return () => {
       window.cancelAnimationFrame(animation);
       observer.disconnect();
-      if (frame) window.cancelAnimationFrame(frame);
     };
   }, []);
 
