@@ -214,7 +214,8 @@ function Home() {
 
   return (
     <main className="editorial-home">
-      <section className="editorial-hero editorial-hero-particle-stage" id="topo">\n        <HeroParticles />
+      <section className="editorial-hero editorial-hero-particle-stage" id="topo">
+        <HeroParticles />
         <div className="editorial-container editorial-hero-grid">
           <div className="editorial-hero-copy">
             <p className="editorial-kicker">Tecnologia · Gestão · Serviços</p>
