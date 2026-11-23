@@ -95,83 +95,71 @@ const caseStudies = [
 
 function HeroParticles() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-
   useEffect(() => {
-    const canvas = canvasRef.current;
-    const context = canvas?.getContext("2d");
+    const canvas = canvasRef.current, context = canvas?.getContext("2d");
     if (!canvas || !context) return;
-
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const mobile = window.matchMedia("(max-width: 700px)").matches;
-    const count = mobile ? 22 : 42;
-    const particles = Array.from({ length: count }, () => ({
-      x: Math.random(), y: Math.random(),
-      radius: Math.random() * 1.5 + .6,
-      vx: (Math.random() - .5) * .00013,
-      vy: (Math.random() - .5) * .00013,
-      alpha: Math.random() * .26 + .12,
+    const particles = Array.from({ length: mobile ? 24 : 48 }, () => ({
+      x: Math.random(), y: Math.random(), radius: Math.random() * 1.35 + .55,
+      vx: (Math.random() - .5) * .00019, vy: (Math.random() - .5) * .00016,
+      alpha: Math.random() * .25 + .12, phase: Math.random() * Math.PI * 2,
+      depth: Math.random() * .55 + .45,
     }));
-    let width = 0, height = 0, animation = 0;
-
+    let width = 0, height = 0, animation = 0, frame = 0;
     const resize = () => {
-      const rect = canvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const rect = canvas.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       width = rect.width; height = rect.height;
-      canvas.width = Math.round(width * dpr);
-      canvas.height = Math.round(height * dpr);
-      context.setTransform(dpr, 0, 0, dpr, 0, 0);
-      draw();
+      canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
+      context.setTransform(dpr, 0, 0, dpr, 0, 0); draw();
     };
-
     const draw = () => {
       context.clearRect(0, 0, width, height);
-      const points = particles.map((p) => ({
-        x: p.x * width, y: p.y * height, radius: p.radius, alpha: p.alpha,
-      }));
-      for (let i = 0; i < points.length; i++) {
-        const a = points[i];
-        context.beginPath();
-        context.arc(a.x, a.y, a.radius, 0, Math.PI * 2);
-        context.fillStyle = `rgba(27,59,245,${a.alpha})`;
-        context.fill();
-        for (let j = i + 1; j < points.length; j++) {
-          const b = points[j];
-          const distance = Math.hypot(a.x - b.x, a.y - b.y);
-          if (distance < 112) {
-            context.beginPath();
-            context.moveTo(a.x, a.y);
-            context.lineTo(b.x, b.y);
-            context.strokeStyle = `rgba(27,59,245,${(1 - distance / 112) * .075})`;
-            context.lineWidth = .7;
-            context.stroke();
-          }
+      const points = particles.map(p => ({ x:p.x*width, y:p.y*height, radius:p.radius*p.depth, alpha:p.alpha*p.depth, phase:p.phase }));
+      const edges: Array<{a: typeof points[number]; b: typeof points[number]; distance:number}> = [];
+      for (let i=0;i<points.length;i++) for (let j=i+1;j<points.length;j++) {
+        const a=points[i], b=points[j], distance=Math.hypot(a.x-b.x,a.y-b.y);
+        if (distance < (mobile?92:126)) {
+          edges.push({a,b,distance});
+          context.beginPath(); context.moveTo(a.x,a.y); context.lineTo(b.x,b.y);
+          context.strokeStyle=`rgba(27,59,245,${(1-distance/(mobile?92:126))*.105})`;
+          context.lineWidth=.65; context.stroke();
         }
       }
-    };
-
-    const tick = () => {
-      particles.forEach((p) => {
-        p.x += p.vx; p.y += p.vy;
-        if (p.x < 0 || p.x > 1) p.vx *= -1;
-        if (p.y < 0 || p.y > 1) p.vy *= -1;
+      if (!reduced) edges.forEach((edge,index) => {
+        if(index%13!==0)return;
+        const progress=(frame*.0022+index*.173)%1;
+        const x=edge.a.x+(edge.b.x-edge.a.x)*progress, y=edge.a.y+(edge.b.y-edge.a.y)*progress;
+        context.beginPath(); context.arc(x,y,1.35,0,Math.PI*2);
+        context.fillStyle="rgba(27,59,245,.58)"; context.fill();
       });
-      draw();
-      animation = window.requestAnimationFrame(tick);
+      points.forEach((point,index) => {
+        const pulse=reduced?0:(Math.sin(frame*.025+point.phase)+1)*.5;
+        if(index%7===0){
+          context.beginPath(); context.arc(point.x,point.y,point.radius+2+pulse*2,0,Math.PI*2);
+          context.strokeStyle=`rgba(27,59,245,${.055+pulse*.055})`; context.lineWidth=.7; context.stroke();
+        }
+        context.beginPath(); context.arc(point.x,point.y,point.radius+pulse*.35,0,Math.PI*2);
+        context.fillStyle=`rgba(27,59,245,${point.alpha+pulse*.12})`; context.fill();
+      });
     };
-
+    const tick=()=> {
+      frame++;
+      particles.forEach(p=>{
+        p.x+=p.vx*p.depth; p.y+=p.vy*p.depth;
+        if(p.x<-.015||p.x>1.015)p.vx*=-1;
+        if(p.y<-.015||p.y>1.015)p.vy*=-1;
+        p.x=Math.max(0,Math.min(1,p.x)); p.y=Math.max(0,Math.min(1,p.y));
+      });
+      draw(); animation=window.requestAnimationFrame(tick);
+    };
     resize();
-    if (!reduced) animation = window.requestAnimationFrame(tick);
-    const observer = new ResizeObserver(resize);
-    observer.observe(canvas);
-    return () => {
-      window.cancelAnimationFrame(animation);
-      observer.disconnect();
-    };
-  }, []);
-
+    if(!reduced)animation=window.requestAnimationFrame(tick);
+    const observer=new ResizeObserver(resize); observer.observe(canvas);
+    return ()=>{window.cancelAnimationFrame(animation);observer.disconnect();};
+  },[]);
   return <canvas ref={canvasRef} className="editorial-hero-particles" aria-hidden="true" />;
 }
-
 function Home() {
   const [truthIndex, setTruthIndex] = useState(0);
   const [activeProblem, setActiveProblem] = useState(-1);
@@ -226,7 +214,7 @@ function Home() {
 
   return (
     <main className="editorial-home">
-      <section className="editorial-hero" id="topo">
+      <section className="editorial-hero editorial-hero-particle-stage" id="topo">\n        <HeroParticles />
         <div className="editorial-container editorial-hero-grid">
           <div className="editorial-hero-copy">
             <p className="editorial-kicker">Tecnologia · Gestão · Serviços</p>
