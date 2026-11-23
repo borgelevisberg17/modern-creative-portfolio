@@ -6,11 +6,10 @@ import { company } from "@/lib/site-data";
 import { MotionPreferenceControl } from "@/components/site/MotionPreference";
 
 const nav = [
-  { to: "/", label: "Início" },
-  { to: "/sobre", label: "Sobre Nós" },
-  { to: "/servicos", label: "Serviços" },
-  { to: "/portfolio", label: "Projectos" },
-  { to: "/processo", label: "Como trabalhamos" },
+  { href: "/#o-caos", label: "O problema" },
+  { href: "/#solucoes", label: "Serviços" },
+  { href: "/#projetos", label: "Projectos" },
+  { href: "/#acao", label: "Contacto" },
 ] as const;
 
 export function Logo({ className = "" }: { className?: string }) {
@@ -62,11 +61,10 @@ export function Header() {
             <nav aria-label="Navegação móvel" className="cch-mobile-links">
               {nav.map((item) => (
                 <Link
-                  key={item.to}
-                  to={item.to}
+                  key={item.href}
+                  href={item.href}
                   onClick={closeMenu}
                   className="cch-mobile-link"
-                  activeProps={{ className: "cch-mobile-link is-active" }}
                 >
                   <span className="cch-mobile-link-label">{item.label}</span>
                   <ArrowUpRight aria-hidden="true" />
@@ -74,10 +72,10 @@ export function Header() {
               ))}
             </nav>
             <div className="cch-mobile-bottom">
-              <Link to="/contacto" onClick={closeMenu} className="cch-mobile-cta">
+              <a href="/#acao" onClick={closeMenu} className="cch-mobile-cta">
                 <span>Vamos conversar sobre o seu projecto</span>
                 <ArrowUpRight aria-hidden="true" />
-              </Link>
+              </a>
             </div>
           </div>
         </div>,
@@ -96,10 +94,9 @@ export function Header() {
           <nav aria-label="Navegação principal" className="cch-nav">
             {nav.map((item) => (
               <Link
-                key={item.to}
-                to={item.to}
+                key={item.href}
+                href={item.href}
                 className="cch-nav-link"
-                activeProps={{ className: "cch-nav-link is-active" }}
               >
                 <span>{item.label}</span>
               </Link>
@@ -108,10 +105,10 @@ export function Header() {
 
           <div className="cch-header-actions">
             <span className="cch-header-location">ANGOLA <i>·</i> BIÉ</span>
-            <Link to="/contacto" className="cch-header-cta">
+            <a href="/#acao" className="cch-header-cta">
               <span>Falar com a equipa</span>
               <ArrowUpRight aria-hidden="true" />
-            </Link>
+            </a>
           </div>
 
           <button
@@ -154,16 +151,17 @@ export function Footer() {
     {
       title: "Explorar",
       items: [
-        { label: "Serviços", to: "/servicos" },
-        { label: "Projectos", to: "/portfolio" },
-        { label: "Como trabalhamos", to: "/processo" },
+        { label: "O problema", to: "/#o-caos" },
+        { label: "Serviços", to: "/#solucoes" },
+        { label: "Projectos", to: "/#projetos" },
       ],
     },
     {
       title: "Cachiluvia",
       items: [
+        { label: "Como trabalhamos", to: "/processo" },
         { label: "Sobre nós", to: "/sobre" },
-        { label: "Contacto", to: "/contacto" },
+        { label: "Contacto", to: "/#acao" },
       ],
     },
   ] as const;
@@ -176,7 +174,7 @@ export function Footer() {
             <div className="site-footer-editorial-brand">
               <Logo className="site-footer-card-logo" />
               <p>
-                Tecnologia e gestão ao serviço de empresas e instituições.
+                Software, automação com IA e gestão para organizações em Angola. Menos retrabalho. Mais controlo sobre a operação.
               </p>
               <div className="site-footer-socials" aria-label="Redes sociais e contacto">
                 <a href="https://www.linkedin.com/company/cachiluvia" target="_blank" rel="noreferrer" aria-label="LinkedIn">
@@ -214,7 +212,7 @@ export function Footer() {
         <div className="site-footer-reference-bottom mx-auto max-w-6xl px-5">
           <span>© {new Date().getFullYear()} {company.name}</span>
           <span>{company.location}</span>
-          <Link to="/contacto" className={footerLinkClass}>Contacto</Link>
+          <a href="/#acao" className={footerLinkClass}>Contacto</a>
           <MotionPreferenceControl />
         </div>
       </footer>
