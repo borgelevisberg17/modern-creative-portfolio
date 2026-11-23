@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowDown, ArrowUpRight, ExternalLink } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { projects } from "@/lib/site-data";
 
 export const Route = createFileRoute("/portfolio/")({
@@ -23,14 +23,14 @@ const platforms = projects.filter((project) => ["sigav-casi-camacupa", "ipcbook"
 const websites = projects.filter((project) => ["kutala", "fernanda-dezincourt"].includes(project.slug));
 const featured = projects.find((project) => project.slug === "kwanzafiscal") ?? projects[0];
 
-function ProjectCard({ project, index, kind }: { project: (typeof projects)[number]; index: number; kind: string }) {
+function ProjectCard({ project, kind }: { project: (typeof projects)[number]; kind: string }) {
   return (
     <article className="portfolio-card">
       <Link to="/portfolio/$slug" params={{ slug: project.slug }} className="portfolio-card-media" aria-label={`Ver detalhes de ${project.name}`}>
         {project.img ? <img src={project.img} alt={project.imageAlt ?? `Imagem de ${project.name}`} loading="lazy" /> : <span className="portfolio-card-fallback">{project.name}</span>}
       </Link>
       <div className="portfolio-card-copy">
-        <p className="portfolio-card-tag">{kind} <span>·</span> {project.tag}</p>
+        <p className="portfolio-card-tag">{project.tag}</p>
         <div className="portfolio-card-title-row">
           <h3><Link to="/portfolio/$slug" params={{ slug: project.slug }}>{project.name}</Link></h3>
           <Link className="portfolio-card-open" to="/portfolio/$slug" params={{ slug: project.slug }} aria-label={`Conhecer ${project.name}`}><ArrowUpRight size={17} /></Link>
@@ -76,26 +76,26 @@ function Portfolio() {
       <section className="portfolio-group portfolio-products" id="produtos">
         <div className="portfolio-wrap">
           <div className="portfolio-group-head"><div><p className="portfolio-eyebrow">01 / PRODUTOS CACHILUVIA</p><h2>Produtos com<br /><em>uma missão.</em></h2></div><p>Produtos próprios em desenvolvimento e evolução, com propostas distintas para operações comerciais, gestão e automação.</p></div>
-          <div className="portfolio-grid portfolio-grid-products">{ownProducts.map((project, index) => <ProjectCard key={project.slug} project={project} index={index} kind="PRODUTO" />)}</div>
+          <div className="portfolio-grid portfolio-grid-products">{ownProducts.map((project) => <ProjectCard key={project.slug} project={project} kind="PRODUTO" />)}</div>
         </div>
       </section>
 
       <section className="portfolio-group portfolio-platforms" id="plataformas">
         <div className="portfolio-wrap">
           <div className="portfolio-group-head"><div><p className="portfolio-eyebrow">02 / SISTEMAS & PLATAFORMAS</p><h2>Tecnologia ao serviço<br /><em>de pessoas e operações.</em></h2></div><p>Plataformas criadas para responder a processos institucionais e necessidades específicas de aprendizagem e acompanhamento.</p></div>
-          <div className="portfolio-grid portfolio-grid-platforms">{platforms.map((project, index) => <ProjectCard key={project.slug} project={project} index={index} kind="SISTEMA" />)}</div>
+          <div className="portfolio-grid portfolio-grid-platforms">{platforms.map((project) => <ProjectCard key={project.slug} project={project} kind="SISTEMA" />)}</div>
         </div>
       </section>
 
       <section className="portfolio-group portfolio-websites" id="websites">
         <div className="portfolio-wrap">
           <div className="portfolio-group-head"><div><p className="portfolio-eyebrow">03 / WEBSITES & PRESENÇA DIGITAL</p><h2>Marcas com um lugar<br /><em>próprio na web.</em></h2></div><p>Experiências digitais que organizam a informação, apresentam serviços e ajudam cada marca a comunicar com clareza.</p></div>
-          <div className="portfolio-grid portfolio-grid-websites">{websites.map((project, index) => <ProjectCard key={project.slug} project={project} index={index} kind="WEBSITE" />)}</div>
+          <div className="portfolio-grid portfolio-grid-websites">{websites.map((project) => <ProjectCard key={project.slug} project={project} kind="WEBSITE" />)}</div>
         </div>
       </section>
 
       <section className="portfolio-approach">
-        <div className="portfolio-wrap portfolio-approach-grid"><p className="portfolio-eyebrow">A NOSSA ABORDAGEM</p><h2>Não é sobre encher um portefólio. É sobre <em>resolver o que importa.</em></h2><div><p>Cada trabalho começa com um contexto diferente. A tecnologia, a experiência e a forma de execução são escolhidas em função do problema — não de um modelo pré-fabricado.</p><Link to="/processos">Conhecer o nosso processo <ArrowUpRight size={17} /></Link></div></div>
+        <div className="portfolio-wrap portfolio-approach-grid"><p className="portfolio-eyebrow">A NOSSA ABORDAGEM</p><h2>Não é sobre encher um portefólio. É sobre <em>resolver o que importa.</em></h2><div><p>Cada trabalho começa com um contexto diferente. A tecnologia, a experiência e a forma de execução são escolhidas em função do problema — não de um modelo pré-fabricado.</p><Link to="/processo">Conhecer o nosso processo <ArrowUpRight size={17} /></Link></div></div>
       </section>
       <section className="portfolio-contact"><div className="portfolio-wrap"><div><p className="portfolio-eyebrow">O PRÓXIMO PROJECTO PODE SER O SEU</p><h2>Vamos dar forma<br /><em>à sua ideia.</em></h2></div><Link to="/contacto">Falar com a equipa <ArrowUpRight size={18} /></Link></div></section>
     </main>
