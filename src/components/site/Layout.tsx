@@ -1,15 +1,14 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUpRight, X } from "lucide-react";
 import { company } from "@/lib/site-data";
-import { MotionPreferenceControl } from "@/components/site/MotionPreference";
 
 const nav = [
-  { href: "/#o-caos", label: "O problema" },
+  { href: "/#problema", label: "O Problema" },
   { href: "/#solucoes", label: "Serviços" },
-  { href: "/#projetos", label: "Projectos" },
-  { href: "/#acao", label: "Contacto" },
+  { href: "/#projetos", label: "Projetos" },
+  { href: "/#contacto", label: "Contacto" },
 ] as const;
 
 export function Logo({ className = "" }: { className?: string }) {
@@ -23,8 +22,6 @@ export function Logo({ className = "" }: { className?: string }) {
     />
   );
 }
-
-const footerLinkClass = "site-footer-link";
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -60,20 +57,15 @@ export function Header() {
             </div>
             <nav aria-label="Navegação móvel" className="cch-mobile-links">
               {nav.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  onClick={closeMenu}
-                  className="cch-mobile-link"
-                >
+                <a key={item.href} href={item.href} onClick={closeMenu} className="cch-mobile-link">
                   <span className="cch-mobile-link-label">{item.label}</span>
                   <ArrowUpRight aria-hidden="true" />
                 </a>
               ))}
             </nav>
             <div className="cch-mobile-bottom">
-              <a href="/#acao" onClick={closeMenu} className="cch-mobile-cta">
-                <span>Vamos conversar sobre o seu projecto</span>
+              <a href="/#contacto" onClick={closeMenu} className="cch-mobile-cta">
+                <span>Marcar conversa de 30 minutos</span>
                 <ArrowUpRight aria-hidden="true" />
               </a>
             </div>
@@ -85,35 +77,24 @@ export function Header() {
 
   return (
     <>
-      <header className={`cch-header${open ? " is-menu-open" : ""}`}>
+      <header className="cch-header">
         <div className="cch-header-inner">
           <Link to="/" aria-label="Cachiluvia Soluções — Início" className="cch-brand" onClick={closeMenu}>
             <Logo className="cch-logo" />
           </Link>
-
           <nav aria-label="Navegação principal" className="cch-nav">
             {nav.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="cch-nav-link"
-              >
-                <span>{item.label}</span>
-              </a>
+              <a key={item.href} href={item.href} className="cch-nav-link">{item.label}</a>
             ))}
           </nav>
-
           <div className="cch-header-actions">
-            <span className="cch-header-location">ANGOLA <i>·</i> BIÉ</span>
-            <a href="/#acao" className="cch-header-cta">
-              <span>Marcar conversa</span>
-              <ArrowUpRight aria-hidden="true" />
+            <a href="/#contacto" className="cch-header-cta">
+              <span>Marcar conversa</span><ArrowUpRight aria-hidden="true" />
             </a>
           </div>
-
           <button
             type="button"
-            className={`cch-menu-button${open ? " is-open" : ""}`}
+            className={\`cch-menu-button\${open ? " is-open" : ""}\`}
             onClick={() => setOpen((value) => !value)}
             aria-label={open ? "Fechar menu" : "Abrir menu"}
             aria-expanded={open}
@@ -131,13 +112,7 @@ export function Header() {
 
 export function FloatingWhatsApp() {
   return (
-    <a
-      href={company.whatsappHref}
-      className="whatsapp-fab"
-      aria-label="Falar connosco pelo WhatsApp"
-      target="_blank"
-      rel="noreferrer"
-    >
+    <a href={company.whatsappHref} className="whatsapp-fab" aria-label="Falar connosco pelo WhatsApp" target="_blank" rel="noreferrer">
       <svg viewBox="0 0 24 24" aria-hidden="true" className="whatsapp-fab-icon" fill="currentColor">
         <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.71.306 1.263.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347Z" />
         <path d="M12.05 21.785h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982 1-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.437-9.884 9.89-9.884 2.64 0 5.122 1.03 6.988 2.896a9.825 9.825 0 0 1 2.893 6.995c-.002 5.45-4.437 9.887-9.889 9.887m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.89a11.83 11.83 0 0 0 1.58 5.945L.05 24l6.304-1.654a11.882 11.882 0 0 0 5.69 1.449h.005c6.554 0 11.89-5.335 11.893-11.89a11.821 11.821 0 0 0-3.478-8.417Z" />
@@ -147,73 +122,37 @@ export function FloatingWhatsApp() {
 }
 
 export function Footer() {
-  const footerLinks = [
-    {
-      title: "Explorar",
-      items: [
-        { label: "O problema", to: "/#o-caos" },
-        { label: "Serviços", to: "/#solucoes" },
-        { label: "Projectos", to: "/#projetos" },
-      ],
-    },
-    {
-      title: "Cachiluvia",
-      items: [
-        { label: "Como trabalhamos", to: "/processo" },
-        { label: "Sobre nós", to: "/sobre" },
-        { label: "Contacto", to: "/#acao" },
-      ],
-    },
-  ] as const;
+  const [clock, setClock] = useState("--:--");
+  useEffect(() => {
+    const update = () => setClock(new Intl.DateTimeFormat("pt-PT", { timeZone: "Africa/Luanda", hour: "2-digit", minute: "2-digit" }).format(new Date()));
+    update();
+    const timer = window.setInterval(update, 30000);
+    return () => window.clearInterval(timer);
+  }, []);
 
   return (
     <>
-      <footer id="site-footer" className="site-footer site-footer-reference">
-        <div className="site-footer-reference-inner mx-auto max-w-6xl px-5">
-          <div className="site-footer-editorial">
-            <div className="site-footer-editorial-brand">
-              <Logo className="site-footer-card-logo" />
-              <p>
-                Software, automação com IA e gestão para organizações em Angola. Menos retrabalho. Mais controlo sobre a operação.
-              </p>
-              <div className="site-footer-socials" aria-label="Redes sociais e contacto">
-                <a href="https://www.linkedin.com/company/cachiluvia" target="_blank" rel="noreferrer" aria-label="LinkedIn">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 8.25A1.75 1.75 0 1 0 6.5 4.75a1.75 1.75 0 0 0 0 3.5ZM5 9.75h3v9.5H5v-9.5Zm4.75 0h2.88v1.3h.04c.4-.75 1.38-1.55 2.84-1.55 3.04 0 3.6 2 3.6 4.61v5.14h-3v-4.56c0-1.09-.02-2.49-1.52-2.49s-1.76 1.19-1.76 2.41v4.64h-3v-9.5Z" /></svg>
-                </a>
-                <a href="https://www.facebook.com/cachiluvia" target="_blank" rel="noreferrer" aria-label="Facebook">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.87.24-1.46 1.5-1.46h1.7V3.96c-.3-.04-1.33-.13-2.53-.13-2.5 0-4.22 1.53-4.22 4.35V10H7.1v3h2.85v8h3.55Z" /></svg>
-                </a>
-                <a href="https://www.instagram.com/cachiluvia" target="_blank" rel="noreferrer" aria-label="Instagram">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" fill="none" stroke="currentColor" strokeWidth="2" /><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" strokeWidth="2" /><circle cx="17.4" cy="6.7" r="1" /></svg>
-                </a>
-                <a href={company.whatsappHref} target="_blank" rel="noreferrer" aria-label="WhatsApp">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z" /><path d="M12.05 21.79h-.01a9.88 9.88 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26C2.16 6.45 6.6 2.02 12.05 2.02a9.83 9.83 0 0 1 6.99 2.9 9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88Zm0-21.79C5.5 0 0.16 5.34.16 11.89c0 2.1.55 4.15 1.58 5.95L.05 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.89A11.82 11.82 0 0 0 20.46 3.5 11.82 11.82 0 0 0 12.05 0Z" /></svg>
-                </a>
-              </div>
+      <footer className="editorial-footer" id="site-footer">
+        <div className="editorial-container editorial-footer-inner">
+          <div className="editorial-footer-top">
+            <div className="editorial-footer-meta">
+              <strong>{company.name} — Gestão e Serviços, Lda.</strong>
+              <p>Engenharia de software, automação com IA, gestão e formação para organizações em Angola.</p>
             </div>
-            <div className="site-footer-editorial-links">
-              {footerLinks.map((group) => (
-                <div key={group.title}>
-                  <h3>{group.title}</h3>
-                  {group.items.map((item) => (
-                    <a key={item.label} href={item.to} className={footerLinkClass}>{item.label}</a>
-                  ))}
-                </div>
-              ))}
-              <div>
-                <h3>Falar connosco</h3>
-                <a href={`mailto:${company.email}`} className={footerLinkClass}>{company.email}</a>
-                <a href={company.phoneHref} className={footerLinkClass}>Telefone</a>
-                <a href={company.calendlyHref} target="_blank" rel="noreferrer" className={`${footerLinkClass} site-footer-booking-link`}>Agendar reunião ↗</a>
-              </div>
+            <div className="editorial-footer-clock">
+              <small>Camacupa, Bié · Hora Local (WAT)</small>
+              <strong>{clock}</strong>
             </div>
           </div>
-        </div>
-        <div className="site-footer-reference-bottom mx-auto max-w-6xl px-5">
-          <span>© {new Date().getFullYear()} {company.name}</span>
-          <span>{company.location}</span>
-          <a href="/#acao" className={footerLinkClass}>Contacto</a>
-          <MotionPreferenceControl />
+          <div className="editorial-giant-mark" aria-label="Cachiluvia">
+            {"cachiluvia.".split("").map((letter, index) => <span key={index}>{letter}</span>)}
+          </div>
+          <div className="editorial-footer-bottom">
+            <span>© {new Date().getFullYear()} {company.name}</span>
+            <a href={company.email ? \`mailto:\${company.email}\` : "#contacto"}>{company.email}</a>
+            <a href="/#contacto">Contacto</a>
+            <span>{company.location}</span>
+          </div>
         </div>
       </footer>
       <FloatingWhatsApp />
