@@ -232,7 +232,6 @@ function RootContent() {
       </main>
       {!isReviewRoute && <Footer />}
       <Toaster theme="light" position="bottom-right" />
-}
     </>
   );
 }
