@@ -11084,45 +11084,35 @@ body {
 @media(prefers-reduced-motion:reduce){.contact-reference-page *{transition:none!important}}
 
 
-/* ── Hero spacing normalization: consistent clearance below the navbar ──
-   Keep each page's own composition, but remove oversized vertical padding
-   and content-independent minimum heights inherited from earlier layouts. */
-.reference-hero{
-  min-height:auto!important;
-  height:auto!important;
-  align-items:center;
-}
-.reference-hero-copy{
-  padding-top:clamp(24px,3.2vw,42px)!important;
-  padding-bottom:clamp(28px,4vw,52px)!important;
-}
-.svc-ed-hero{padding-top:clamp(96px,8.2vw,116px)!important;padding-bottom:24px!important}
-.sdetail-hero{padding-top:clamp(96px,8.2vw,116px)!important;padding-bottom:18px!important}
-.sdetail-hero-grid{padding-top:24px!important;padding-bottom:42px!important}
-.pv-hero{padding-top:clamp(96px,8.2vw,116px)!important}
-.pv-hero-grid{padding-top:28px!important;padding-bottom:42px!important}
-.pvd-hero{padding-top:clamp(96px,8.2vw,116px)!important;padding-bottom:38px!important}
-.pvd-hero-grid{margin-top:24px!important}
-.ap-hero{padding-top:clamp(96px,8.2vw,116px)!important;padding-bottom:44px!important}
-.internal-hero{padding-top:clamp(96px,8.2vw,116px)!important;padding-bottom:42px!important}
-.service-detail-hero{padding-top:clamp(96px,8.2vw,116px)!important;padding-bottom:44px!important}
-.project-detail-hero{padding-top:clamp(96px,8.2vw,116px)!important}
-.portfolio-intro-hero{padding-top:clamp(54px,6vw,76px)!important;padding-bottom:48px!important}
-.about-intro-hero{padding-top:clamp(54px,6vw,76px)!important}
-.process-detail-page>section:first-child{padding-top:clamp(96px,8.2vw,116px)!important}
+/* ── Hero spacing normalization: compact clearance below the navbar ──
+   Hero content starts close to navigation; content controls the section height. */
+.reference-hero{min-height:0!important;height:auto!important}
+.reference-hero-copy{padding-top:clamp(18px,2.4vw,30px)!important;padding-bottom:clamp(28px,3.5vw,42px)!important}
+.svc-ed-hero,.sdetail-hero,.pv-hero,.pvd-hero,.ap-hero,.internal-hero,.service-detail-hero,.project-detail-hero{padding-top:clamp(42px,4.2vw,58px)!important}
+.svc-ed-hero{padding-bottom:24px!important}
+.sdetail-hero{padding-bottom:18px!important}
+.sdetail-hero-grid{padding-top:18px!important;padding-bottom:36px!important}
+.pv-hero-grid{padding-top:24px!important;padding-bottom:42px!important}
+.pvd-hero{padding-bottom:34px!important}
+.pvd-hero-grid{margin-top:18px!important}
+.ap-hero{padding-bottom:38px!important}
+.internal-hero,.service-detail-hero,.project-detail-hero{padding-bottom:36px!important}
+.portfolio-intro-hero{padding-top:clamp(34px,4vw,48px)!important;padding-bottom:38px!important}
+.about-intro-hero{padding-top:clamp(34px,4vw,48px)!important}
+.process-detail-page>section:first-child{padding-top:clamp(42px,4.2vw,58px)!important}
 @media(max-width:760px){
   .reference-hero{min-height:0!important}
-  .reference-hero-copy{padding-top:22px!important;padding-bottom:30px!important}
-  .svc-ed-hero,.sdetail-hero,.pv-hero,.pvd-hero,.ap-hero,.internal-hero,.service-detail-hero,.project-detail-hero{padding-top:88px!important}
-  .svc-ed-hero{padding-bottom:18px!important}
+  .reference-hero-copy{padding-top:18px!important;padding-bottom:26px!important}
+  .svc-ed-hero,.sdetail-hero,.pv-hero,.pvd-hero,.ap-hero,.internal-hero,.service-detail-hero,.project-detail-hero{padding-top:34px!important}
+  .svc-ed-hero{padding-bottom:16px!important}
   .sdetail-hero{padding-bottom:12px!important}
-  .sdetail-hero-grid{padding-top:20px!important;padding-bottom:30px!important}
-  .pv-hero-grid{padding-top:22px!important;padding-bottom:32px!important}
-  .pvd-hero{padding-bottom:30px!important}
-  .pvd-hero-grid{margin-top:18px!important}
-  .ap-hero{padding-bottom:34px!important}
-  .internal-hero,.service-detail-hero,.project-detail-hero{padding-bottom:32px!important}
-  .portfolio-intro-hero{padding-top:42px!important;padding-bottom:34px!important}
-  .about-intro-hero{padding-top:42px!important}
-  .process-detail-page>section:first-child{padding-top:88px!important}
+  .sdetail-hero-grid{padding-top:16px!important;padding-bottom:28px!important}
+  .pv-hero-grid{padding-top:18px!important;padding-bottom:30px!important}
+  .pvd-hero{padding-bottom:26px!important}
+  .pvd-hero-grid{margin-top:14px!important}
+  .ap-hero{padding-bottom:30px!important}
+  .internal-hero,.service-detail-hero,.project-detail-hero{padding-bottom:28px!important}
+  .portfolio-intro-hero{padding-top:28px!important;padding-bottom:28px!important}
+  .about-intro-hero{padding-top:28px!important}
+  .process-detail-page>section:first-child{padding-top:34px!important}
 }
