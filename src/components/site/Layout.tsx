@@ -95,7 +95,7 @@ export function Header() {
           </div>
           <button
             type="button"
-            className={\`cch-menu-button\${open ? " is-open" : ""}\`}
+            className={"cch-menu-button" + (open ? " is-open" : "")}
             onClick={() => setOpen((value) => !value)}
             aria-label={open ? "Fechar menu" : "Abrir menu"}
             aria-expanded={open}
