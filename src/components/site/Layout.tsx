@@ -150,7 +150,7 @@ export function Footer() {
           </div>
           <div className="editorial-footer-bottom">
             <span>© {new Date().getFullYear()} {company.name}</span>
-            <a href={company.email ? \`mailto:\${company.email}\` : "#contacto"}>{company.email}</a>
+            <a href={"mailto:" + company.email}>{company.email}</a>
             <a href="/#contacto">Contacto</a>
             <span>{company.location}</span>
           </div>
