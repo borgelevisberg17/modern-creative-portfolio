@@ -15,7 +15,7 @@ import { motion } from "framer-motion";
 import { Header, Footer } from "@/components/site/Layout";
 import { CursorFollower } from "@/components/site/CursorFollower";
 import { MotionPreferenceProvider, useMotionPreference } from "@/components/site/MotionPreference";
-import { entranceInitialState, entranceTransition, motionEase } from "@/lib/motion";
+import { motionEase } from "@/lib/motion";
 import { Toaster } from "sonner";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -205,27 +205,15 @@ function RootContent() {
   const isReviewRoute = pathname === "/avaliar";
   const prefersReducedMotion = useMotionPreference();
   // Remount after the saved/system preference resolves to avoid stale SSR motion styles.
-  const motionPreference = prefersReducedMotion ? "reduced" : "full";
-  const [isHydrated, setIsHydrated] = useState(false);
   const mainRef = useRef<HTMLElement>(null);
   const previousPathname = useRef(pathname);
-  const [transitionPathname, setTransitionPathname] = useState<string | null>(null);
   useContentProtection();
-
-  useEffect(() => {
-    setIsHydrated(true);
-  }, []);
 
   useEffect(() => {
     if (previousPathname.current === pathname) return;
     previousPathname.current = pathname;
     mainRef.current?.focus({ preventScroll: true });
-    setTransitionPathname(pathname);
   }, [pathname]);
-
-  useEffect(() => {
-    if (prefersReducedMotion && transitionPathname !== null) setTransitionPathname(null);
-  }, [prefersReducedMotion, transitionPathname]);
 
   return (
     <>
@@ -234,48 +222,17 @@ function RootContent() {
       {!isReviewRoute && <Header />}
       <main ref={mainRef} id="main-content" tabIndex={-1} aria-label="Conteúdo principal" className={isReviewRoute ? "review-route-main" : undefined}>
         <motion.div
-          key={`${pathname}-${motionPreference}-${isHydrated ? "hydrated" : "ssr"}`}
-          initial={entranceInitialState(prefersReducedMotion, 10)}
+          key={pathname}
+          initial={{ opacity: prefersReducedMotion ? 1 : 0, y: prefersReducedMotion ? 0 : 8 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={entranceTransition(prefersReducedMotion, 0.48)}
+          transition={{ duration: prefersReducedMotion ? 0.01 : 0.34, ease: motionEase.enter }}
         >
           <Outlet />
         </motion.div>
       </main>
       {!isReviewRoute && <Footer />}
       <Toaster theme="light" position="bottom-right" />
-      {transitionPathname && !prefersReducedMotion && (
-        <>
-          <motion.div
-            key={`route-curtain-${transitionPathname}`}
-            aria-hidden="true"
-            className="route-transition-curtain"
-            initial={{ scaleY: 1 }}
-            animate={{ scaleY: 0 }}
-            transition={{ duration: 0.52, ease: motionEase.route }}
-            style={{ transformOrigin: "top" }}
-            onAnimationComplete={() =>
-              setTransitionPathname((current) => (current === transitionPathname ? null : current))
-            }
-          />
-          <motion.div
-            key={`route-accent-curtain-${transitionPathname}`}
-            aria-hidden="true"
-            className="route-transition-accent"
-            initial={{ scaleY: 1 }}
-            animate={{ scaleY: 0 }}
-            transition={{
-              duration: 0.44,
-              delay: 0.05,
-              ease: motionEase.route,
-            }}
-            style={{ transformOrigin: "bottom" }}
-            onAnimationComplete={() =>
-              setTransitionPathname((current) => (current === transitionPathname ? null : current))
-            }
-          />
-        </>
-      )}
+}
     </>
   );
 }
