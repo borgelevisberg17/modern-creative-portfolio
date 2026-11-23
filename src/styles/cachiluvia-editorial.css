@@ -248,3 +248,14 @@ body:has(.editorial-home){margin:0;background:var(--ed-paper);color:var(--ed-ink
  .editorial-price-row small{grid-column:1/-1;margin-top:-8px}
  .editorial-truth-panel{padding:24px 20px}
 }
+
+/* Home hero particle field — quiet, low-contrast and behind the content. */
+.editorial-hero-particle-stage{position:relative;isolation:isolate;overflow:hidden}
+.editorial-hero-particles{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.8}
+.editorial-hero-particle-stage .editorial-hero-grid{position:relative;z-index:1}
+@media(max-width:800px){
+ .editorial-hero-particles{opacity:.55}
+}
+@media(prefers-reduced-motion:reduce){
+ .editorial-hero-particles{opacity:.3}
+}
