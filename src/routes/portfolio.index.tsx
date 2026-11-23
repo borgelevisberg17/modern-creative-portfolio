@@ -28,20 +28,14 @@ function ProjectCard({ project, index, kind }: { project: (typeof projects)[numb
     <article className="portfolio-card">
       <Link to="/portfolio/$slug" params={{ slug: project.slug }} className="portfolio-card-media" aria-label={`Ver detalhes de ${project.name}`}>
         {project.img ? <img src={project.img} alt={project.imageAlt ?? `Imagem de ${project.name}`} loading="lazy" /> : <span className="portfolio-card-fallback">{project.name}</span>}
-        <span className="portfolio-card-index">{String(index + 1).padStart(2, "0")} <i>/</i> {kind}</span>
-        <span className="portfolio-card-open"><ArrowUpRight size={19} /></span>
       </Link>
       <div className="portfolio-card-copy">
-        <p className="portfolio-card-tag">{project.tag}</p>
-        <h3><Link to="/portfolio/$slug" params={{ slug: project.slug }}>{project.name}</Link></h3>
+        <p className="portfolio-card-tag">{kind} <span>·</span> {project.tag}</p>
+        <div className="portfolio-card-title-row">
+          <h3><Link to="/portfolio/$slug" params={{ slug: project.slug }}>{project.name}</Link></h3>
+          <Link className="portfolio-card-open" to="/portfolio/$slug" params={{ slug: project.slug }} aria-label={`Conhecer ${project.name}`}><ArrowUpRight size={17} /></Link>
+        </div>
         <p className="portfolio-card-description">{project.desc}</p>
-        <div className="portfolio-card-foot">
-          <span>{project.client}</span><span>{project.year}</span>
-        </div>
-        <div className="portfolio-card-actions">
-          <Link to="/portfolio/$slug" params={{ slug: project.slug }}>Conhecer projecto <ArrowUpRight size={16} /></Link>
-          {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noreferrer">Abrir site <ExternalLink size={13} /></a>}
-        </div>
       </div>
     </article>
   );
