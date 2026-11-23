@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { useMemo, useState, type FormEvent } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowDownRight, ArrowRight, ArrowUpRight, Check, ChevronDown, Copy } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Copy } from "lucide-react";
 import { company, landingServices, projects, services, technologies } from "@/lib/site-data";
 
 export const Route = createFileRoute("/")({
@@ -203,8 +203,8 @@ function Home() {
       <section className="editorial-section editorial-solutions" id="solucoes">
         <div className="editorial-container">
           <div className="editorial-section-head">
-            <h2 className="editorial-title">Quatro frentes, preços claros em USD.</h2>
-            <p className="editorial-note">Valores de referência reais da Cachiluvia Soluções, sem letras miúdas.</p>
+            <h2 className="editorial-title">Quatro frentes, preços transparentes em Kz.</h2>
+            <p className="editorial-note">Preços publicados no catálogo da Cachiluvia. O orçamento final depende do âmbito de cada projecto.</p>
           </div>
           <div className="editorial-solution-list">
             {solutions.map((solution, index) => (
