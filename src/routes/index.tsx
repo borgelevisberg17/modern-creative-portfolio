@@ -100,10 +100,10 @@ function HeroParticles() {
     if (!canvas || !context) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const mobile = window.matchMedia("(max-width: 700px)").matches;
-    const particles = Array.from({ length: mobile ? 24 : 48 }, () => ({
-      x: Math.random(), y: Math.random(), radius: Math.random() * 1.35 + .55,
+    const particles = Array.from({ length: mobile ? 34 : 68 }, () => ({
+      x: Math.random(), y: Math.random(), radius: Math.random() * 1.35 + 1.05,
       vx: (Math.random() - .5) * .00019, vy: (Math.random() - .5) * .00016,
-      alpha: Math.random() * .25 + .12, phase: Math.random() * Math.PI * 2,
+      alpha: Math.random() * .28 + .38, phase: Math.random() * Math.PI * 2,
       depth: Math.random() * .55 + .45,
     }));
     let width = 0, height = 0, animation = 0, frame = 0;
@@ -119,28 +119,28 @@ function HeroParticles() {
       const edges: Array<{a: typeof points[number]; b: typeof points[number]; distance:number}> = [];
       for (let i=0;i<points.length;i++) for (let j=i+1;j<points.length;j++) {
         const a=points[i], b=points[j], distance=Math.hypot(a.x-b.x,a.y-b.y);
-        if (distance < (mobile?92:126)) {
+        if (distance < (mobile?112:158)) {
           edges.push({a,b,distance});
           context.beginPath(); context.moveTo(a.x,a.y); context.lineTo(b.x,b.y);
-          context.strokeStyle=`rgba(27,59,245,${(1-distance/(mobile?92:126))*.105})`;
+          context.strokeStyle=`rgba(27,59,245,${(1-distance/(mobile?112:158))*.22})`;
           context.lineWidth=.65; context.stroke();
         }
       }
       if (!reduced) edges.forEach((edge,index) => {
-        if(index%13!==0)return;
+        if(index%9!==0)return;
         const progress=(frame*.0022+index*.173)%1;
         const x=edge.a.x+(edge.b.x-edge.a.x)*progress, y=edge.a.y+(edge.b.y-edge.a.y)*progress;
-        context.beginPath(); context.arc(x,y,1.35,0,Math.PI*2);
-        context.fillStyle="rgba(27,59,245,.58)"; context.fill();
+        context.beginPath(); context.arc(x,y,1.8,0,Math.PI*2);
+        context.fillStyle="rgba(27,59,245,.78)"; context.fill();
       });
       points.forEach((point,index) => {
         const pulse=reduced?0:(Math.sin(frame*.025+point.phase)+1)*.5;
         if(index%7===0){
-          context.beginPath(); context.arc(point.x,point.y,point.radius+2+pulse*2,0,Math.PI*2);
-          context.strokeStyle=`rgba(27,59,245,${.055+pulse*.055})`; context.lineWidth=.7; context.stroke();
+          context.beginPath(); context.arc(point.x,point.y,point.radius+2.8+pulse*2.8,0,Math.PI*2);
+          context.strokeStyle=`rgba(27,59,245,${.12+pulse*.10})`; context.lineWidth=.7; context.stroke();
         }
-        context.beginPath(); context.arc(point.x,point.y,point.radius+pulse*.35,0,Math.PI*2);
-        context.fillStyle=`rgba(27,59,245,${point.alpha+pulse*.12})`; context.fill();
+        context.beginPath(); context.arc(point.x,point.y,point.radius+pulse*.55,0,Math.PI*2);
+        context.fillStyle=`rgba(27,59,245,${point.alpha+pulse*.16})`; context.fill();
       });
     };
     const tick=()=> {
