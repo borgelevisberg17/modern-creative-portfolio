@@ -257,10 +257,10 @@ body:has(.editorial-home){margin:0;background:var(--ed-paper);color:var(--ed-ink
 @media(prefers-reduced-motion:reduce){.editorial-hero-particle-stage>.editorial-hero-particles{opacity:.55}}
 
 
-/* Homepage hero: tighter display scale so the headline no longer dominates the fold. */
+/* Homepage hero: restrained headline scale and less space below the sticky navigation. */
 .editorial-hero.editorial-hero-particle-stage h1 {
   max-width: 16ch;
-  font-size: clamp(2.3rem, 4.15vw, 3.65rem) !important;
+  font-size: clamp(2.05rem, 3.65vw, 3.1rem) !important;
   line-height: 1.06 !important;
   letter-spacing: -0.042em !important;
   margin-bottom: 22px;
@@ -268,13 +268,19 @@ body:has(.editorial-home){margin:0;background:var(--ed-paper);color:var(--ed-ink
 @media (max-width: 800px) {
   .editorial-hero.editorial-hero-particle-stage h1 {
     max-width: 17ch;
-    font-size: clamp(2.05rem, 7.7vw, 2.85rem) !important;
+    font-size: clamp(1.85rem, 6.8vw, 2.4rem) !important;
     line-height: 1.08 !important;
     margin-bottom: 18px;
   }
 }
 @media (max-width: 480px) {
   .editorial-hero.editorial-hero-particle-stage h1 {
-    font-size: clamp(1.95rem, 8vw, 2.5rem) !important;
+    font-size: clamp(1.8rem, 7.2vw, 2.2rem) !important;
   }
+}
+
+/* Keep the homepage hero closer to the navigation without changing its composition. */
+.editorial-hero.editorial-hero-particle-stage { padding-top: clamp(22px, 3vw, 38px); }
+@media (max-width: 800px) {
+  .editorial-hero.editorial-hero-particle-stage { padding-top: 18px; }
 }
