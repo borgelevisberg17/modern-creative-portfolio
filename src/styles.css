@@ -10249,3 +10249,204 @@ body {
   .svc-hero-grid,.process-home-wrap,.work-hero-layout { grid-template-columns:1fr!important; }
   .about-v2-hero-grid { grid-template-columns:1fr!important; }
 }
+
+
+/* Final editorial harmonisation: remove legacy colour blocks and hard-shadow UI. */
+.about-v2 {
+  --av-ink:var(--ed-ink);
+  --av-paper:var(--ed-paper);
+  --av-coral:var(--ed-terra);
+  --av-mango:var(--ed-paper-alt);
+  --av-mint:var(--ed-paper-alt);
+  --av-blue:var(--ed-blue);
+  --av-lilac:var(--ed-paper-alt);
+}
+.about-v2 :where(.about-v2-manifesto,.about-v2-units,.about-v2-work,.about-v2-roots) {
+  background:var(--ed-paper)!important;
+}
+.about-v2 .about-v2-ribbon {
+  background:var(--ed-blue)!important;
+  color:#fff!important;
+  border:0!important;
+}
+.about-v2 .about-v2-ribbon i { background:#fff!important; }
+.about-v2 .about-v2-unit,
+.about-v2 .about-v2-project {
+  background:var(--ed-white)!important;
+  color:var(--ed-ink)!important;
+  border:1px solid var(--ed-line)!important;
+  box-shadow:none!important;
+}
+.about-v2 .about-v2-unit-top svg,
+.about-v2 .about-v2-project a,
+.about-v2 .about-v2-roots-copy a { color:var(--ed-blue)!important; }
+.about-v2 .about-v2-final {
+  background:var(--ed-blue)!important;
+  color:#fff!important;
+}
+.about-v2 .about-v2-final :where(h2,p,a) { color:#fff!important; }
+.about-v2 .about-v2-final .about-v2-button-dark {
+  background:#fff!important;
+  color:var(--ed-blue)!important;
+}
+.about-v2 .about-v2-final .about-v2-button-dark * { color:var(--ed-blue)!important; }
+
+.svc-hero { border:0!important; }
+.svc-hero-board {
+  background:var(--ed-white)!important;
+  color:var(--ed-ink)!important;
+  border:1px solid var(--ed-line)!important;
+  transform:none!important;
+}
+.svc-hero-board :where(strong,b,svg) { color:var(--ed-blue)!important; }
+.svc-nav {
+  background:var(--ed-paper-alt)!important;
+  border:0!important;
+}
+.svc-nav a {
+  color:var(--ed-ink)!important;
+  border-color:var(--ed-line)!important;
+}
+.svc-catalog,.svc-faq { background:var(--ed-paper)!important; }
+.svc-area { border-top:0!important; }
+.svc-card {
+  background:var(--ed-white)!important;
+  border:1px solid var(--ed-line)!important;
+  border-radius:16px!important;
+  box-shadow:none!important;
+}
+.svc-card:nth-child(n) { background:var(--ed-white)!important; }
+.svc-card:hover { transform:translateY(-3px)!important; box-shadow:none!important; }
+.svc-card h4,.svc-area-heading h3,.svc-section-intro h2,.svc-faq-grid header h2 {
+  color:var(--ed-ink)!important;
+  font-family:"Fraunces",Georgia,serif!important;
+  font-weight:600!important;
+  letter-spacing:-.035em!important;
+}
+.svc-card-top>i,.svc-card-bottom>a,.svc-area-number {
+  border:0!important;
+  border-radius:999px!important;
+  background:var(--ed-blue)!important;
+  color:#fff!important;
+  box-shadow:none!important;
+}
+.svc-card-top>i svg,.svc-card-bottom>a svg { color:#fff!important; }
+.svc-card-bottom { border-top:1px solid var(--ed-line)!important; }
+.svc-card-bottom strong,.svc-card-details,.svc-faq-grid header>a { color:var(--ed-blue)!important; }
+.svc-plans { background:var(--ed-ink)!important; border:0!important; }
+.svc-plan,.svc-plan-2 {
+  border:1px solid rgba(255,255,255,.2)!important;
+  border-radius:16px!important;
+  box-shadow:none!important;
+}
+.svc-plan-2 { background:var(--ed-paper-alt)!important; }
+.svc-plan-2 :where(p,li,strong,a) { color:var(--ed-ink)!important; }
+.svc-faq { border:0!important; }
+.svc-faq-list { border-top:0!important; }
+.svc-faq-item { border-color:var(--ed-line)!important; }
+
+.process-page,.process-detail { background:var(--ed-paper)!important; }
+.process-home-hero,.process-detail-hero { background:var(--ed-paper)!important; }
+.process-home-visual,.process-detail-image { border-radius:18px!important; overflow:hidden; }
+.process-home-visual img,.process-detail-image img { border-radius:16px!important; }
+.process-overview,.process-steps-section,.process-detail-context,
+.process-detail-timeline,.process-detail-deliverables,
+.process-detail-practices,.process-detail-faq { background:var(--ed-paper)!important; }
+.process-collaboration { background:var(--ed-paper-alt)!important; }
+.process-overview-item,.process-step-card,.process-practice-grid article,
+.process-faq-list details,.process-detail-context aside {
+  background:var(--ed-white)!important;
+  color:var(--ed-ink)!important;
+  border:1px solid var(--ed-line)!important;
+  border-radius:16px!important;
+  box-shadow:none!important;
+}
+.process-step-card { overflow:hidden; }
+.process-step-image img { border-radius:16px!important; }
+.process-step-content h3,.process-detail-heading h2,.process-section-heading h2,
+.process-context-grid h2,.process-deliverables-grid h2 {
+  color:var(--ed-ink)!important;
+  font-family:"Fraunces",Georgia,serif!important;
+  font-weight:600!important;
+}
+.process-home-primary,.process-step-link,.process-detail-back,
+.process-detail-pagination a { color:var(--ed-blue)!important; }
+.process-home-cta,.process-detail-cta {
+  background:var(--ed-blue)!important;
+  color:#fff!important;
+  border:0!important;
+  border-radius:18px!important;
+  box-shadow:none!important;
+}
+.process-home-cta :where(h2,p,a),.process-detail-cta :where(h2,p,a) { color:#fff!important; }
+
+.work-index,.work-detail { background:var(--ed-paper)!important; }
+.work-hero,.work-section,.wd-context,.wd-chapters,.wd-flow,
+.wd-outcomes,.wd-capabilities,.wd-related { background:var(--ed-paper)!important; }
+.work-anchor-nav { background:var(--ed-paper-alt)!important; border:0!important; }
+.work-anchor-nav a { color:var(--ed-ink)!important; border-color:var(--ed-line)!important; }
+.work-product-card,.work-wide-card,.work-web-card,
+.wd-chapter,.wd-outcomes-grid article,.wd-related-grid>a {
+  background:var(--ed-white)!important;
+  border:1px solid var(--ed-line)!important;
+  border-radius:16px!important;
+  box-shadow:none!important;
+}
+:where(.work-product-visual,.work-wide-image,.work-web-image,.wd-hero-image,.wd-chapter-image) {
+  overflow:hidden;
+  border-radius:16px!important;
+}
+:where(.work-product-visual,.work-wide-image,.work-web-image) img {
+  border-radius:16px!important;
+  transition:transform .45s cubic-bezier(.22,1,.36,1);
+}
+:where(.work-product-visual,.work-wide-image,.work-web-image):hover img { transform:scale(1.035); }
+.work-approach { background:var(--ed-paper-alt)!important; }
+.work-contact,.wd-final,.wd-live-strip {
+  background:var(--ed-blue)!important;
+  color:#fff!important;
+  border:0!important;
+}
+.work-contact :where(h2,p,a),.wd-final :where(h2,p,a),
+.wd-live-strip :where(h2,p,a) { color:#fff!important; }
+.wd-hero { border:0!important; }
+.wd-context aside { border-radius:16px!important; }
+.wd-hero-image>span { border-radius:999px!important; }
+.work-eyebrow,.wd-tag { color:var(--ed-terra)!important; }
+
+.service-detail-hero { background:var(--ed-paper)!important; }
+.service-detail-quote {
+  background:var(--ed-white)!important;
+  border:1px solid var(--ed-line)!important;
+  border-radius:18px!important;
+  box-shadow:none!important;
+}
+.service-detail-price { color:var(--ed-blue)!important; }
+.service-detail-action {
+  background:var(--ed-blue)!important;
+  color:#fff!important;
+  border-radius:999px!important;
+}
+.service-detail-action * { color:#fff!important; }
+.service-detail-hero:after { display:none!important; }
+#main-content .service-detail-hero~section.border-y { border-top:0!important; border-bottom:0!important; }
+
+.review-experience {
+  background:var(--ed-paper)!important;
+  color:var(--ed-ink)!important;
+}
+.review-experience .review-topbar,
+.review-experience .review-bottomline { border-color:var(--ed-line)!important; }
+.review-experience .review-send,
+.review-experience .review-thanks-back {
+  background:var(--ed-blue)!important;
+  color:#fff!important;
+  border-radius:999px!important;
+}
+.review-experience .review-send * { color:#fff!important; }
+
+@media (max-width: 760px) {
+  .svc-nav-inner { gap:0; }
+  .process-home-cta,.process-detail-cta { border-radius:16px!important; }
+  .work-product-card,.work-wide-card,.work-web-card { border-radius:16px!important; }
+}
