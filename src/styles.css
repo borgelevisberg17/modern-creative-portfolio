@@ -11082,3 +11082,47 @@ body {
 @media(max-width:900px){.contact-reference-grid{grid-template-columns:1fr;gap:36px}.contact-reference-copy h1{max-width:20ch}.contact-reference-direct{margin-top:22px}}
 @media(max-width:600px){.contact-reference-section{padding:54px 0 64px}.contact-reference-container{padding:0 22px}.contact-reference-grid{gap:32px}.contact-reference-copy h1{font-size:clamp(2.25rem,10vw,3.2rem)}.contact-reference-fields{grid-template-columns:1fr;gap:20px}.contact-reference-form{gap:22px}.contact-reference-topics{gap:7px}.contact-reference-topics button{font-size:.78rem;padding:8px 13px}.contact-reference-submit{align-items:flex-start;flex-direction:column;gap:12px}.contact-reference-submit .cta-primary{width:100%;justify-content:center}}
 @media(prefers-reduced-motion:reduce){.contact-reference-page *{transition:none!important}}
+
+
+/* ── Hero spacing normalization: consistent clearance below the navbar ──
+   Keep each page's own composition, but remove oversized vertical padding
+   and content-independent minimum heights inherited from earlier layouts. */
+.reference-hero{
+  min-height:auto!important;
+  height:auto!important;
+  align-items:center;
+}
+.reference-hero-copy{
+  padding-top:clamp(24px,3.2vw,42px)!important;
+  padding-bottom:clamp(28px,4vw,52px)!important;
+}
+.svc-ed-hero{padding-top:clamp(96px,8.2vw,116px)!important;padding-bottom:24px!important}
+.sdetail-hero{padding-top:clamp(96px,8.2vw,116px)!important;padding-bottom:18px!important}
+.sdetail-hero-grid{padding-top:24px!important;padding-bottom:42px!important}
+.pv-hero{padding-top:clamp(96px,8.2vw,116px)!important}
+.pv-hero-grid{padding-top:28px!important;padding-bottom:42px!important}
+.pvd-hero{padding-top:clamp(96px,8.2vw,116px)!important;padding-bottom:38px!important}
+.pvd-hero-grid{margin-top:24px!important}
+.ap-hero{padding-top:clamp(96px,8.2vw,116px)!important;padding-bottom:44px!important}
+.internal-hero{padding-top:clamp(96px,8.2vw,116px)!important;padding-bottom:42px!important}
+.service-detail-hero{padding-top:clamp(96px,8.2vw,116px)!important;padding-bottom:44px!important}
+.project-detail-hero{padding-top:clamp(96px,8.2vw,116px)!important}
+.portfolio-intro-hero{padding-top:clamp(54px,6vw,76px)!important;padding-bottom:48px!important}
+.about-intro-hero{padding-top:clamp(54px,6vw,76px)!important}
+.process-detail-page>section:first-child{padding-top:clamp(96px,8.2vw,116px)!important}
+@media(max-width:760px){
+  .reference-hero{min-height:0!important}
+  .reference-hero-copy{padding-top:22px!important;padding-bottom:30px!important}
+  .svc-ed-hero,.sdetail-hero,.pv-hero,.pvd-hero,.ap-hero,.internal-hero,.service-detail-hero,.project-detail-hero{padding-top:88px!important}
+  .svc-ed-hero{padding-bottom:18px!important}
+  .sdetail-hero{padding-bottom:12px!important}
+  .sdetail-hero-grid{padding-top:20px!important;padding-bottom:30px!important}
+  .pv-hero-grid{padding-top:22px!important;padding-bottom:32px!important}
+  .pvd-hero{padding-bottom:30px!important}
+  .pvd-hero-grid{margin-top:18px!important}
+  .ap-hero{padding-bottom:34px!important}
+  .internal-hero,.service-detail-hero,.project-detail-hero{padding-bottom:32px!important}
+  .portfolio-intro-hero{padding-top:42px!important;padding-bottom:34px!important}
+  .about-intro-hero{padding-top:42px!important}
+  .process-detail-page>section:first-child{padding-top:88px!important}
+}
