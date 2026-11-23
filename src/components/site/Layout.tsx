@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, X } from "lucide-react";
+import { ArrowUpRight, Facebook, Instagram, Linkedin, X } from "lucide-react";
 import { company } from "@/lib/site-data";
 import "@/styles/cachiluvia-editorial.css";
 
@@ -147,6 +147,11 @@ export function Footer() {
           </div>
           <div className="editorial-giant-mark" aria-label="Cachiluvia">
             {"cachiluvia.".split("").map((letter, index) => <span key={index}>{letter}</span>)}
+          </div>
+          <div className="editorial-footer-social" aria-label="Redes sociais">
+            <a href="https://www.facebook.com/cachiluvia" target="_blank" rel="noreferrer" aria-label="Facebook"><Facebook size={19} /></a>
+            <a href="https://www.instagram.com/cachiluvia" target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram size={19} /></a>
+            <a href="https://www.linkedin.com/company/cachiluvia" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={19} /></a>
           </div>
           <div className="editorial-footer-bottom">
             <span>© {new Date().getFullYear()} {company.name}</span>
