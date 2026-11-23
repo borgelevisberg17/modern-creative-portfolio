@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowDownRight, ArrowRight, ArrowUpRight, Check, ChevronDown, Copy } from "lucide-react";
-import { company, projects, technologies } from "@/lib/site-data";
+import { company, landingServices, projects, services, technologies } from "@/lib/site-data";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -31,28 +31,14 @@ const problems = [
   { name: "Equipa presa no repetitivo", pain: "Horas perdidas a copiar dados que uma automação resolve em segundos.", fix: "IA & Automação", solution: 2 },
 ];
 
-const solutions = [
-  {
-    roman: "I.", title: "Software & Plataformas SaaS", price: "Desde $8 500", topic: "Software & SaaS",
-    body: "Aplicações web e mobile, gestão de stock, facturação, APIs e plataformas SaaS multi-empresa (desde $18 000) desenhadas para a sua operação real.",
-    action: "Quero falar sobre Software",
-  },
-  {
-    roman: "II.", title: "Websites, UI/UX & Marca", price: "Desde $1 800", topic: "Websites & Marca",
-    body: "Websites institucionais rápidos, UI/UX ($2 900+) e identidade visual ($2 200+) construídos com personalidade própria para converter visitantes em reuniões.",
-    action: "Quero falar sobre Website & Marca",
-  },
-  {
-    roman: "III.", title: "IA, Automação & MVPs Rápidos", price: "Desde $2 500", topic: "IA & MVPs",
-    body: "MVPs funcionais em semanas (Vibe Coding com revisão técnica), assistentes digitais, automação de fluxos e painéis de indicadores ($4 500+).",
-    action: "Quero falar sobre IA & MVPs",
-  },
-  {
-    roman: "IV.", title: "Gestão, Cloud, Segurança & Formação", price: "Desde $990/mês", topic: "Gestão & Planos",
-    body: "Planos de acompanhamento Start ($990/mês), Growth ($2 900/mês) e Enterprise, além de consultoria de gestão, cibersegurança e formação prática para equipas.",
-    action: "Quero falar sobre Acompanhamento",
-  },
-];
+const solutions = landingServices.map((group, index) => ({
+  roman: ["I.", "II.", "III.", "IV."][index],
+  title: group.title,
+  body: group.description,
+  topic: ["Software & SaaS", "Websites & Marca", "IA & MVPs", "Gestão & Planos"][index],
+  action: "Falar sobre " + group.title,
+  items: services.filter((service) => group.ids.includes(service.id)),
+}));
 
 const caseStudies = [
   {
@@ -118,17 +104,7 @@ function Home() {
   const [name, setName] = useState("");
   const [organisation, setOrganisation] = useState("");
   const [challenge, setChallenge] = useState("");
-  const [clock, setClock] = useState("--:--");
   const [toast, setToast] = useState("");
-
-  useEffect(() => {
-    const updateClock = () => {
-      setClock(new Intl.DateTimeFormat("pt-PT", { timeZone: "Africa/Luanda", hour: "2-digit", minute: "2-digit" }).format(new Date()));
-    };
-    updateClock();
-    const timer = window.setInterval(updateClock, 30000);
-    return () => window.clearInterval(timer);
-  }, []);
 
   const visibleCases = useMemo(
     () => caseStudies.filter((item) => filter === "Todos" || item.category === filter),
@@ -172,29 +148,30 @@ function Home() {
   return (
     <main className="editorial-home">
       <section className="editorial-hero" id="topo">
-        <div className="editorial-container">
-          <h1>Fazemos software e marcas que <em>ninguém fecha</em> em três segundos.</h1>
-          <div className="editorial-hero-strip">
-            <div>
-              <p className="editorial-lead">Desenvolvimento de software, automação com IA e presença digital em Angola — com equipa local e zero teatro corporativo.</p>
-              <a className="editorial-cta" href="#contacto">Marcar conversa de 30 min <ArrowUpRight size={17} /></a>
-            </div>
-            <button className="editorial-truth" type="button" onClick={() => setTruthIndex((value) => (value + 1) % truths.length)}>
-              <span className="editorial-truth-label">Verdade de escritório</span>
-              <p className="editorial-truth-quote">{truths[truthIndex]}</p>
-              <span className="editorial-truth-hint">Clique para ver outro sintoma →</span>
-            </button>
-            <div className="editorial-coords">
-              <strong>Camacupa, Bié · Angola</strong>
-              <span>+244 936 370 703</span>
-              <span>Hora local: {clock}</span>
-            </div>
+        <div className="editorial-container editorial-hero-grid">
+          <div className="editorial-hero-copy">
+            <p className="editorial-kicker">Tecnologia · Gestão · Serviços</p>
+            <h1>Fazemos software e marcas que <em>ninguém fecha</em> em três segundos.</h1>
+            <p className="editorial-lead">Desenvolvimento de software, automação com IA e presença digital em Angola — com equipa local e zero teatro corporativo.</p>
+            <a className="editorial-cta" href="#contacto">Marcar conversa de 30 min <ArrowUpRight size={17} /></a>
           </div>
+          <figure className="editorial-hero-portrait">
+            <img src="/cachiluvia-ceo-arms-crossed-slim.png" alt="CEO da Cachiluvia Soluções" width={1024} height={1280} />
+            <figcaption><span>Liderança</span><strong>Cachiluvia Soluções</strong><small>Gestão & Serviços, Lda.</small></figcaption>
+          </figure>
         </div>
-        <div className="editorial-container">
-          <div className="editorial-art">
-            <img src="/cachiluvia-hero.png" alt="Composição visual da Cachiluvia Soluções" />
+      </section>
+
+      <section className="editorial-truth-section" aria-labelledby="editorial-truth-title">
+        <div className="editorial-container editorial-truth-panel">
+          <div>
+            <p className="editorial-kicker">Verdade de escritório</p>
+            <h2 id="editorial-truth-title">Há sinais de que a operação já precisa de outro nível.</h2>
           </div>
+          <button className="editorial-truth" type="button" onClick={() => setTruthIndex((value) => (value + 1) % truths.length)}>
+            <p className="editorial-truth-quote">{truths[truthIndex]}</p>
+            <span className="editorial-truth-hint">Clique para ver outro sintoma →</span>
+          </button>
         </div>
       </section>
 
@@ -245,6 +222,15 @@ function Home() {
                 </button>
                 <div className="editorial-solution-body">
                   <p>{solution.body}</p>
+                  <div className="editorial-price-list">
+                    {solution.items.map((service) => (
+                      <div className="editorial-price-row" key={service.id}>
+                        <span>{service.title}</span>
+                        <strong>{service.unit ? "A partir de " + service.price + " Kz" : service.price}</strong>
+                        {service.unit && <small>{service.unit}</small>}
+                      </div>
+                    ))}
+                  </div>
                   <button type="button" className="editorial-solution-link" onClick={() => { setTopic(solution.topic); document.getElementById("contacto")?.scrollIntoView({ behavior: "smooth" }); }}>
                     {solution.action} →
                   </button>
