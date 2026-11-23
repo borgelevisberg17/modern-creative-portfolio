@@ -5086,6 +5086,7 @@ body:has(.review-experience){margin:0}
 .review-pitch h1{margin:18px 0 15px;color:#171717;font-size:clamp(2.7rem,4.4vw,4.7rem);font-weight:780;letter-spacing:-.078em;line-height:1.01}
 .review-pitch h1 em{color:#8a78f5;font-style:normal}
 .review-pitch>p{max-width:440px;margin:0;color:#777;font-size:.88rem;line-height:1.85}
+.review-pitch>.review-sample-note{max-width:440px;margin:10px 0 0;color:#999;font-size:.63rem;line-height:1.45}
 .review-pitch-foot{display:flex;align-items:center;gap:12px;margin-top:22px;color:#777;font-size:.7rem}
 .review-pitch-stars{color:#f0b94d;font-size:1rem;letter-spacing:.1em}
 .review-marquees{position:relative;display:flex;gap:14px;width:min(100%,600px);height:clamp(210px,31vh,310px);overflow:hidden;mask-image:linear-gradient(transparent,black 9%,black 91%,transparent)}
@@ -10029,6 +10030,7 @@ body {
 .editorial-home .editorial-cta { border-radius:999px!important; }
 .editorial-home .editorial-art,
 .editorial-home .editorial-case-media { border-radius:18px!important; }
+.editorial-home .editorial-case-client { margin:10px 0; color:#666b75; font-size:9px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
 .editorial-home .editorial-case-badge,
 .editorial-home .editorial-filter,
 .editorial-home .editorial-tech-pills span { border-radius:999px!important; }
@@ -10517,6 +10519,9 @@ body {
 .portfolio-detail-actions a{display:inline-flex;align-items:center;gap:9px;padding:13px 16px;border-radius:999px;background:var(--pe-blue);color:#fff;font-size:10px;font-weight:800;text-decoration:none}
 .portfolio-detail-actions a.portfolio-detail-live{border:1px solid var(--pe-line);background:transparent;color:var(--pe-ink)}
 .portfolio-detail-meta{display:flex;align-items:center;gap:11px;margin-top:30px;color:#727681;font-size:8px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.portfolio-detail-meta>span{display:grid;gap:4px}
+.portfolio-detail-meta small{color:var(--pe-terra);font-size:7px;letter-spacing:.1em}
+.portfolio-detail-meta strong{color:var(--pe-ink);font-size:9px;letter-spacing:.03em}
 .portfolio-detail-meta i{width:4px;height:4px;border-radius:50%;background:var(--pe-terra)}
 .portfolio-detail-visual{min-width:0;margin:0;padding:11px;border-radius:18px;background:var(--pe-white)}
 .portfolio-detail-visual img{display:block;width:100%;aspect-ratio:16/11;object-fit:cover;object-position:top;border-radius:12px}
@@ -10625,6 +10630,9 @@ body {
 .portfolio-card-tag{font-size:8px}
 .portfolio-card h3{font-size:clamp(1.25rem,1.8vw,1.75rem)}
 .portfolio-card-description{font-size:11px;line-height:1.7;-webkit-line-clamp:3}
+.portfolio-card-client{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 7px;margin:8px 0 0;color:var(--pe-ink);font-size:9px;line-height:1.45}
+.portfolio-card-client span{color:var(--pe-terra);font-size:7px;font-weight:850;letter-spacing:.1em;text-transform:uppercase}
+.portfolio-card-client strong{font-weight:700}
 @media(max-width:900px){.portfolio-card{grid-template-columns:minmax(145px,.72fr) minmax(0,1fr);gap:15px}}
 @media(max-width:680px){.portfolio-grid,.portfolio-grid-platforms,.portfolio-grid-websites{grid-template-columns:1fr;gap:20px}.portfolio-card{grid-template-columns:124px minmax(0,1fr);gap:14px}.portfolio-card-media img,.portfolio-card-fallback{aspect-ratio:1/1}.portfolio-card h3{font-size:1.12rem}.portfolio-card-description{font-size:10px;-webkit-line-clamp:3}}
 

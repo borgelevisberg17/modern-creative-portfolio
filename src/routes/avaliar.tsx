@@ -70,6 +70,7 @@ function ReviewPage() {
           <h1>O que construímos juntos <em>merece a sua opinião.</em></h1>
           <p>A sua experiência pode inspirar o próximo projecto — e ajudar-nos a ser ainda melhores. Conte-nos, com sinceridade, como foi trabalhar connosco.</p>
           <div className="review-pitch-foot"><span className="review-pitch-stars">★★★★★</span><span>A sua opinião faz a diferença.</span></div>
+          <p className="review-sample-note">Os cartões em movimento são exemplos visuais, não avaliações reais de clientes.</p>
         </motion.div>
       <div className="review-marquees" aria-hidden="true">
         {columns.map((items, column) => <div className={"review-marquee-column " + (column === 1 ? "reverse" : "")} key={column}>
@@ -97,9 +98,9 @@ function ReviewPage() {
               <label className="review-service-field">Que serviço utilizou?<select required value={service} onChange={e=>setService(e.target.value)}><option value="" disabled>Escolha o serviço</option><option>Desenvolvimento de software</option><option>Websites e soluções digitais</option><option>Inteligência artificial e automação</option><option>Consultoria e gestão</option><option>Formação e capacitação</option><option>Assistência técnica</option><option>Outro serviço</option></select></label>
             </div>
             <label className="review-comment-field">Conte-nos um pouco da sua experiência<textarea required minLength={12} maxLength={600} rows={3} value={comment} onChange={e=>setComment(e.target.value)} placeholder="O que mais valorizou? O que poderíamos ter feito melhor?"/></label>
-            <div className="review-form-bottom"><label className="review-publish-consent"><input type="checkbox" checked={allowPublish} onChange={e=>setAllowPublish(e.target.checked)}/><span>Autorizo a publicação do meu testemunho com o meu nome.</span></label><span className="review-counter">{comment.length}/600</span></div>
+            <div className="review-form-bottom"><label className="review-publish-consent"><input type="checkbox" checked={allowPublish} onChange={e=>setAllowPublish(e.target.checked)}/><span>Autorizo a publicação deste testemunho no site com o meu nome.</span></label><span className="review-counter">{comment.length}/600</span></div>
             <button className="review-send" type="submit" disabled={!rating}>Enviar avaliação <Send size={16}/></button>
-            <p className="review-form-privacy">A avaliação será enviada por email. A publicação do testemunho só acontece com a sua autorização.</p>
+            <p className="review-form-privacy">Ao enviar, o seu aplicativo de email será aberto com a avaliação pronta. Ela só chega depois de confirmar o envio; o site não a guarda nem a publica automaticamente.</p>
           </motion.form> : <motion.div key="thanks" className="review-thanks-card" initial={{opacity:0, y:22, scale:.94}} animate={{opacity:1,y:0,scale:1}} transition={{duration:.55}}>
             <motion.div className="review-success-icon" initial={{scale:0,rotate:-25}} animate={{scale:1,rotate:0}} transition={{type:"spring",stiffness:180,damping:12,delay:.15}}><Check size={34}/></motion.div>
             <span className="review-overline">OBRIGADO POR PARTILHAR A SUA OPINIÃO</span>

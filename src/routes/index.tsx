@@ -348,6 +348,7 @@ function Home() {
                       <button type="button" className={mode === "antes" ? "is-active" : ""} onClick={() => setCaseMode(item.slug, "antes")}>Antes</button>
                     </div>
                   </div>
+                  {project?.client && <p className="editorial-case-client">{project.client === "Produto Cachiluvia" ? "Produto próprio · Cachiluvia Soluções" : `Feito para · ${project.client}`}</p>}
                   <h3>{title}</h3>
                   <p>{description}</p>
                   <div className="editorial-case-kpis">
@@ -364,13 +365,16 @@ function Home() {
           {visibleCases.filter((item) => ["aequitas", "ipcbook"].includes(item.slug)).length > 0 && (
             <div className="editorial-more-cases">
               <p className="editorial-more-label">Outros sistemas entregues</p>
-              {visibleCases.filter((item) => ["aequitas", "ipcbook"].includes(item.slug)).map((item) => (
+              {visibleCases.filter((item) => ["aequitas", "ipcbook"].includes(item.slug)).map((item) => {
+                const project = projectFor(item.slug);
+                return (
                 <Link to="/portfolio/$slug" params={{ slug: item.slug }} className="editorial-more-row" key={item.slug}>
                   <span className="editorial-more-name">{item.name}</span>
-                  <span className="editorial-more-summary">{item.afterCopy}</span>
+                  <span className="editorial-more-summary">{project?.client ? `${project.client === "Produto Cachiluvia" ? "Produto próprio · Cachiluvia Soluções" : `Feito para · ${project.client}`} — ${item.afterCopy}` : item.afterCopy}</span>
                   <span className="editorial-more-cta">Ver caso →</span>
                 </Link>
-              ))}
+                );
+              })}
             </div>
           )}
         </div>

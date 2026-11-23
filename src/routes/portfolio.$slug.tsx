@@ -51,7 +51,14 @@ function ProjectDetail() {
                 <a href={contactHref} target="_blank" rel="noreferrer"><MessageCircle size={16} /> Pedir informações <ArrowUpRight size={15} /></a>
                 {project.liveUrl && <a className="portfolio-detail-live" href={project.liveUrl} target="_blank" rel="noreferrer"><ExternalLink size={15} /> Abrir projecto</a>}
               </div>
-              <div className="portfolio-detail-meta"><span>{project.client}</span><i /><span>{project.year}</span></div>
+              <div className="portfolio-detail-meta">
+                <span>
+                  <small>{project.client === "Produto Cachiluvia" ? "Produto próprio" : "Feito para"}</small>
+                  <strong>{project.client === "Produto Cachiluvia" ? "Cachiluvia Soluções" : project.client}</strong>
+                </span>
+                <i />
+                <span><small>Ano</small><strong>{project.year}</strong></span>
+              </div>
             </div>
             <figure className="portfolio-detail-visual">
               {project.img ? <img src={project.img} alt={project.imageAlt ?? `Imagem de ${project.name}`} /> : <div>{project.name}</div>}
@@ -64,7 +71,7 @@ function ProjectDetail() {
       <section className="portfolio-context">
         <div className="portfolio-wrap portfolio-context-grid">
           <div><p className="portfolio-eyebrow">01 / CONTEXTO</p><h2>O ponto de partida<br /><em>foi uma necessidade.</em></h2><p>{story?.approach ?? project.problem ?? project.desc}</p>{story?.audience && <div className="portfolio-audience"><small>PARA QUEM</small><span>{story.audience}</span></div>}</div>
-          <aside><p className="portfolio-eyebrow">O DESAFIO</p><h3>{project.problem ?? "Transformar uma necessidade concreta numa experiência digital clara e funcional."}</h3><div className="portfolio-context-meta"><small>CLIENTE / TIPO</small><strong>{project.client}</strong><small>ANO</small><strong>{project.year}</strong></div></aside>
+          <aside><p className="portfolio-eyebrow">O DESAFIO</p><h3>{project.problem ?? "Transformar uma necessidade concreta numa experiência digital clara e funcional."}</h3><div className="portfolio-context-meta"><small>{project.client === "Produto Cachiluvia" ? "PRODUTO PRÓPRIO" : "FEITO PARA"}</small><strong>{project.client === "Produto Cachiluvia" ? "Cachiluvia Soluções" : project.client}</strong><small>ANO</small><strong>{project.year}</strong></div></aside>
         </div>
       </section>
 

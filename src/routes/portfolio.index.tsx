@@ -33,6 +33,10 @@ function ProjectCard({ project, kind }: { project: (typeof projects)[number]; ki
       </Link>
       <div className="portfolio-card-copy">
         <p className="portfolio-card-tag">{project.tag}</p>
+        <p className="portfolio-card-client">
+          <span>{project.client === "Produto Cachiluvia" ? "Produto próprio" : "Feito para"}</span>
+          <strong>{project.client === "Produto Cachiluvia" ? "Cachiluvia Soluções" : project.client}</strong>
+        </p>
         <div className="portfolio-card-title-row">
           <h3><Link to="/portfolio/$slug" params={{ slug: project.slug }}>{project.name}</Link></h3>
           <Link className="portfolio-card-open" to="/portfolio/$slug" params={{ slug: project.slug }} aria-label={`Conhecer ${project.name}`}><ArrowUpRight size={17} /></Link>
@@ -58,7 +62,7 @@ function Portfolio() {
           {featured && <Link to="/portfolio/$slug" params={{ slug: featured.slug }} className="portfolio-feature">
             <img src={featured.img} alt={featured.imageAlt ?? featured.name} />
             <span className="portfolio-feature-label">EM DESTAQUE <i>·</i> {featured.tag}</span>
-            <div><small>PRODUTO CACHILUVIA</small><strong>{featured.name}</strong><ArrowUpRight size={22} /></div>
+            <div><small>{featured.client === "Produto Cachiluvia" ? "PRODUTO PRÓPRIO · CACHILUVIA" : `FEITO PARA · ${featured.client}`}</small><strong>{featured.name}</strong><ArrowUpRight size={22} /></div>
           </Link>}
         </div>
         <nav className="portfolio-nav" aria-label="Categorias de projectos">
