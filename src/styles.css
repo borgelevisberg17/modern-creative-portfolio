@@ -11399,3 +11399,28 @@ body {
     font-size: clamp(1.8rem, 8vw, 2.5rem);
   }
 }
+
+
+/* One compact title scale for every page hero, regardless of legacy hero variant. */
+#main-content [class*="hero"] h1,
+#main-content h1[class*="hero"] {
+  font-size: clamp(2.35rem, 4.6vw, 4.15rem) !important;
+  line-height: 1.04 !important;
+  letter-spacing: -0.04em !important;
+  max-width: 18ch;
+  text-wrap: balance;
+}
+@media (max-width: 800px) {
+  #main-content [class*="hero"] h1,
+  #main-content h1[class*="hero"] {
+    font-size: clamp(2.15rem, 8.5vw, 3.2rem) !important;
+    line-height: 1.06 !important;
+    letter-spacing: -0.035em !important;
+  }
+}
+@media (max-width: 480px) {
+  #main-content [class*="hero"] h1,
+  #main-content h1[class*="hero"] {
+    font-size: clamp(2rem, 8.2vw, 2.65rem) !important;
+  }
+}
