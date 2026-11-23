@@ -70,15 +70,15 @@ function Sobre() {
             <div><p className="ap-kicker">02 / COMO ESTAMOS ORGANIZADOS</p><h2>Uma empresa.<br /><em>Cinco especialidades.</em></h2></div>
             <p>Áreas distintas que trabalham sob a mesma identidade e podem responder a necessidades diferentes.</p>
           </div>
-          <div className="ap-unit-list">
+          <div className="ap-unit-grid">
             {units.map((unit) => {
               const Icon = unit.icon;
               return (
-                <article key={unit.n} className="ap-unit-row">
-                  <span className="ap-unit-number">{unit.n}</span>
-                  <div className="ap-unit-name"><h3>{unit.name}</h3><p>{unit.area}</p></div>
+                <article key={unit.n} className="ap-unit-item">
+                  <div className="ap-unit-topline"><span>{unit.n}</span><Icon size={20} aria-hidden="true" /></div>
+                  <h3>{unit.name}</h3>
+                  <p className="ap-unit-area">{unit.area}</p>
                   <p className="ap-unit-detail">{unit.detail}</p>
-                  <Icon className="ap-unit-icon" size={19} aria-hidden="true" />
                 </article>
               );
             })}
@@ -92,10 +92,14 @@ function Sobre() {
             <div><p className="ap-kicker">03 / TRABALHO EM PRÁTICA</p><h2>Ideias que passam<br /><em>à prática.</em></h2></div>
             <p>Alguns dos produtos e projectos ligados ao trabalho da Cachiluvia.</p>
           </div>
-          <div className="ap-project-list">
-            {featuredProjects.slice(0, 3).map((project) => (
-              <a key={project.slug} className="ap-project-link" href={project.liveUrl || "/projectos"} target={project.liveUrl ? "_blank" : undefined} rel={project.liveUrl ? "noreferrer" : undefined}>
-                <span>{project.tag}</span><strong>{project.name}</strong><ArrowUpRight size={17} />
+          <div className="ap-project-grid">
+            {featuredProjects.slice(0, 3).map((project, index) => (
+              <a key={project.slug} className="ap-project-item" href={project.liveUrl || "/projectos"} target={project.liveUrl ? "_blank" : undefined} rel={project.liveUrl ? "noreferrer" : undefined}>
+                <div className="ap-project-image">
+                  {project.img ? <img src={project.img} alt={project.name} loading="lazy" /> : <span>{String(index + 1).padStart(2, "0")}</span>}
+                  <ArrowUpRight size={18} />
+                </div>
+                <div className="ap-project-meta"><span>{project.tag}</span><strong>{project.name}</strong></div>
               </a>
             ))}
           </div>
@@ -104,9 +108,15 @@ function Sobre() {
 
       <section className="ap-location">
         <div className="ap-wrap ap-location-inner">
-          <p className="ap-kicker">04 / DE ONDE PARTIMOS</p>
-          <div className="ap-location-main">
-            <h2>Camacupa<span>, Bié.</span></h2>
+          <div className="ap-location-heading">
+            <p className="ap-kicker">04 / DE ONDE PARTIMOS</p>
+            <h2>Uma base local.<br /><em>Uma visão aberta.</em></h2>
+          </div>
+          <div className="ap-location-panel">
+            <div className="ap-location-place">
+              <MapPin size={20} />
+              <h3>Camacupa<span>, Bié.</span></h3>
+            </div>
             <div className="ap-location-copy">
               <p>A Cachiluvia tem a sua base em Camacupa, província do Bié. É a partir desta realidade que trabalhamos para apoiar empresas e instituições, com soluções adequadas ao contexto e aos objectivos de cada organização.</p>
               <p className="ap-address"><MapPin size={15} /> {company.address}</p>
