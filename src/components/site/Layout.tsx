@@ -60,7 +60,7 @@ export function Header() {
             </div>
             <nav aria-label="Navegação móvel" className="cch-mobile-links">
               {nav.map((item) => (
-                <Link
+                <a
                   key={item.href}
                   href={item.href}
                   onClick={closeMenu}
@@ -68,7 +68,7 @@ export function Header() {
                 >
                   <span className="cch-mobile-link-label">{item.label}</span>
                   <ArrowUpRight aria-hidden="true" />
-                </Link>
+                </a>
               ))}
             </nav>
             <div className="cch-mobile-bottom">
@@ -93,13 +93,13 @@ export function Header() {
 
           <nav aria-label="Navegação principal" className="cch-nav">
             {nav.map((item) => (
-              <Link
+              <a
                 key={item.href}
                 href={item.href}
                 className="cch-nav-link"
               >
                 <span>{item.label}</span>
-              </Link>
+              </a>
             ))}
           </nav>
 
