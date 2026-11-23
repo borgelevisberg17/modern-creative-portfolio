@@ -11346,16 +11346,16 @@ body {
   text-wrap: balance;
 }
 #main-content h1 {
-  font-size: clamp(2.8rem, 6.2vw, 5.6rem);
-  line-height: 0.98;
+  font-size: clamp(2.45rem, 4.8vw, 4.5rem);
+  line-height: 1.02;
 }
 #main-content h2 {
-  font-size: clamp(2.1rem, 4.1vw, 3.65rem);
-  line-height: 1.04;
+  font-size: clamp(1.85rem, 3.3vw, 2.85rem);
+  line-height: 1.08;
 }
 #main-content h3 {
-  font-size: clamp(1.45rem, 2.3vw, 2rem);
-  line-height: 1.14;
+  font-size: clamp(1.3rem, 2vw, 1.75rem);
+  line-height: 1.18;
 }
 #main-content h4 {
   font-size: 1.2rem;
@@ -11370,11 +11370,32 @@ body {
 @media (max-width: 640px) {
   body { font-size: 15px; }
   #main-content h1 {
-    font-size: clamp(2.65rem, 12vw, 4rem);
-    line-height: 1;
+    font-size: clamp(2.2rem, 9vw, 3.35rem);
+    line-height: 1.04;
   }
   #main-content h2 {
-    font-size: clamp(1.9rem, 9vw, 2.8rem);
-    line-height: 1.08;
+    font-size: clamp(1.75rem, 7vw, 2.45rem);
+    line-height: 1.1;
+  }
+}
+
+
+/* Keep homepage display titles expressive without letting them dominate the layout. */
+#main-content .editorial-hero h1 {
+  max-width: 17ch;
+  font-size: clamp(2.55rem, 5.25vw, 4.65rem);
+  line-height: 1.02;
+}
+#main-content .editorial-title {
+  font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+  line-height: 1.08;
+}
+@media (max-width: 640px) {
+  #main-content .editorial-hero h1 {
+    font-size: clamp(2.35rem, 10vw, 3.45rem);
+    line-height: 1.04;
+  }
+  #main-content .editorial-title {
+    font-size: clamp(1.8rem, 8vw, 2.5rem);
   }
 }
