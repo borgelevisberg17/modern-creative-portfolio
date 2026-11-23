@@ -11231,3 +11231,76 @@ body {
  .process-index-v4 .pv-collaboration{padding:46px 0}
  .process-index-v4 .pv-cta{padding:46px 0}
 }
+
+
+/* Portfolio page refinement — project references first, case-study detail on inner pages. */
+.portfolio-editorial .portfolio-hero{padding-top:clamp(38px,4.2vw,58px)!important}
+.portfolio-editorial .portfolio-hero-grid{padding-bottom:48px!important;gap:clamp(36px,6vw,76px)}
+.portfolio-editorial .portfolio-hero-copy h1{font-size:clamp(3.8rem,6.8vw,6.3rem);max-width:680px}
+.portfolio-editorial .portfolio-lead{max-width:530px;margin-top:18px;font-size:13px;line-height:1.75}
+.portfolio-editorial .portfolio-primary{margin-top:22px;padding:13px 17px}
+.portfolio-editorial .portfolio-proof{margin-top:28px}
+.portfolio-editorial .portfolio-feature{max-width:470px;margin-left:auto;padding:9px;border-radius:15px}
+.portfolio-editorial .portfolio-feature>img{aspect-ratio:4/3;border-radius:10px;object-fit:cover}
+.portfolio-editorial .portfolio-feature>div{padding-top:10px}
+.portfolio-editorial .portfolio-nav a{padding-block:15px}
+.portfolio-editorial .portfolio-intro{padding:54px 0 58px}
+.portfolio-editorial .portfolio-intro-grid{grid-template-columns:.55fr 1fr;gap:7%;align-items:start}
+.portfolio-editorial .portfolio-intro-grid h2{font-size:clamp(2.8rem,4.8vw,4.5rem)}
+.portfolio-editorial .portfolio-intro-grid>div>p:last-child{max-width:590px;margin-top:13px;font-size:11px;line-height:1.75}
+.portfolio-editorial .portfolio-group{padding:68px 0 76px}
+.portfolio-editorial .portfolio-group-head{grid-template-columns:1fr .55fr;gap:6%;align-items:end;margin-bottom:30px}
+.portfolio-editorial .portfolio-group-head h2{font-size:clamp(2.8rem,4.7vw,4.5rem)}
+.portfolio-editorial .portfolio-group-head>p{max-width:390px;font-size:11px;line-height:1.75}
+
+/* Own products: three equal previews, no orphaned third card. */
+.portfolio-editorial .portfolio-grid-products{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.portfolio-editorial .portfolio-grid-products .portfolio-card{display:flex;flex-direction:column;align-items:stretch;gap:13px;min-width:0}
+.portfolio-editorial .portfolio-grid-products .portfolio-card-media{display:block;border-radius:12px}
+.portfolio-editorial .portfolio-grid-products .portfolio-card-media img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.portfolio-editorial .portfolio-grid-products .portfolio-card-copy{padding:0}
+.portfolio-editorial .portfolio-grid-products .portfolio-card-tag{margin-bottom:6px}
+.portfolio-editorial .portfolio-grid-products .portfolio-card h3{font-size:clamp(1.2rem,1.65vw,1.55rem)}
+.portfolio-editorial .portfolio-grid-products .portfolio-card-description{max-width:390px;margin-top:7px;font-size:10px;line-height:1.65;-webkit-line-clamp:3}
+
+/* Client systems and websites: compact horizontal references with a consistent rhythm. */
+.portfolio-editorial .portfolio-grid-platforms,.portfolio-editorial .portfolio-grid-websites{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 26px}
+.portfolio-editorial .portfolio-grid-platforms .portfolio-card,.portfolio-editorial .portfolio-grid-websites .portfolio-card{grid-template-columns:minmax(135px,.72fr) minmax(0,1fr);gap:15px;align-items:center}
+.portfolio-editorial .portfolio-grid-platforms .portfolio-card-media img,.portfolio-editorial .portfolio-grid-websites .portfolio-card-media img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top}
+.portfolio-editorial .portfolio-grid-platforms .portfolio-card h3,.portfolio-editorial .portfolio-grid-websites .portfolio-card h3{font-size:clamp(1.15rem,1.55vw,1.5rem)}
+.portfolio-editorial .portfolio-grid-platforms .portfolio-card-description,.portfolio-editorial .portfolio-grid-websites .portfolio-card-description{font-size:10px;line-height:1.65;-webkit-line-clamp:3}
+.portfolio-editorial .portfolio-approach{padding:66px 0}
+.portfolio-editorial .portfolio-approach h2{font-size:clamp(2.8rem,4.7vw,4.5rem)}
+.portfolio-editorial .portfolio-contact{padding:64px 0}
+@media(max-width:900px){
+ .portfolio-editorial .portfolio-hero{padding-top:34px!important}
+ .portfolio-editorial .portfolio-hero-grid{grid-template-columns:minmax(0,1fr) minmax(250px,.78fr);gap:5%;padding-bottom:36px!important}
+ .portfolio-editorial .portfolio-hero-copy h1{font-size:clamp(3.3rem,7vw,5rem)}
+ .portfolio-editorial .portfolio-grid-products{gap:16px}
+ .portfolio-editorial .portfolio-grid-platforms,.portfolio-editorial .portfolio-grid-websites{gap:18px}
+ .portfolio-editorial .portfolio-grid-platforms .portfolio-card,.portfolio-editorial .portfolio-grid-websites .portfolio-card{grid-template-columns:115px minmax(0,1fr);gap:12px}
+}
+@media(max-width:680px){
+ .portfolio-editorial .portfolio-hero{padding-top:28px!important}
+ .portfolio-editorial .portfolio-hero-grid{grid-template-columns:1fr;gap:25px;padding-bottom:28px!important}
+ .portfolio-editorial .portfolio-hero-copy h1{font-size:clamp(3.2rem,13vw,4.6rem)}
+ .portfolio-editorial .portfolio-feature{max-width:none;margin:0}
+ .portfolio-editorial .portfolio-feature>img{aspect-ratio:16/10}
+ .portfolio-editorial .portfolio-intro{padding:42px 0}
+ .portfolio-editorial .portfolio-intro-grid{grid-template-columns:1fr;gap:12px}
+ .portfolio-editorial .portfolio-intro-grid h2{font-size:clamp(2.7rem,11vw,3.7rem)}
+ .portfolio-editorial .portfolio-group{padding:48px 0 54px}
+ .portfolio-editorial .portfolio-group-head{grid-template-columns:1fr;gap:13px;margin-bottom:23px}
+ .portfolio-editorial .portfolio-group-head h2{font-size:clamp(2.65rem,10.5vw,3.6rem)}
+ .portfolio-editorial .portfolio-grid-products{grid-template-columns:1fr;gap:24px}
+ .portfolio-editorial .portfolio-grid-products .portfolio-card{display:grid;grid-template-columns:124px minmax(0,1fr);gap:14px;align-items:center}
+ .portfolio-editorial .portfolio-grid-products .portfolio-card-media img{aspect-ratio:1/1}
+ .portfolio-editorial .portfolio-grid-products .portfolio-card h3{font-size:1.2rem}
+ .portfolio-editorial .portfolio-grid-products .portfolio-card-description{font-size:10px;-webkit-line-clamp:3}
+ .portfolio-editorial .portfolio-grid-platforms,.portfolio-editorial .portfolio-grid-websites{grid-template-columns:1fr;gap:22px}
+ .portfolio-editorial .portfolio-grid-platforms .portfolio-card,.portfolio-editorial .portfolio-grid-websites .portfolio-card{grid-template-columns:124px minmax(0,1fr);gap:14px}
+ .portfolio-editorial .portfolio-grid-platforms .portfolio-card-media img,.portfolio-editorial .portfolio-grid-websites .portfolio-card-media img{aspect-ratio:1/1}
+ .portfolio-editorial .portfolio-approach{padding:48px 0}
+ .portfolio-editorial .portfolio-approach h2{font-size:clamp(2.65rem,10.5vw,3.6rem)}
+ .portfolio-editorial .portfolio-contact{padding:48px 0}
+}
