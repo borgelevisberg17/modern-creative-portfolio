@@ -475,6 +475,50 @@ export const projects: Project[] = [
     demoHref: wa("Olá, gostaria de ver uma demonstração do IPCbook."),
   },
   {
+    slug: "mawete-arte",
+    name: "Mawete-Arte",
+    tag: "Comércio artesanal · Website",
+    client: "Mawete-Arte",
+    year: "2026",
+    img: projectImage("mawete-arte.webp"),
+    imageSourceUrl: "https://mawete-arte.vercel.app/",
+    imageAlt: "Captura da homepage oficial da Mawete-Arte.",
+    brand: { bg: "#f3eee5", fg: "#261f1a", accent: "#c27536" },
+    desc: "Website e catálogo digital para apresentar peças artesanais, renovação de bolsas e sapatos e encomendas por WhatsApp.",
+    stack: ["Website", "Catálogo digital", "WhatsApp"],
+    services: ["Website", "UX/UI", "Catálogo digital"],
+    problem:
+      "Apresentar a oferta artesanal e tornar claro como explorar peças e serviços e como encomendar.",
+    benefits: [
+      "Peças e serviços apresentados por categorias",
+      "Descrições e preços publicados no catálogo",
+      "Contacto e encomenda por WhatsApp",
+    ],
+    liveUrl: "https://mawete-arte.vercel.app/",
+  },
+  {
+    slug: "gabriel-inaculo",
+    name: "Gabriel Chitumba Inaculo",
+    tag: "Psicologia clínica · Website",
+    client: "Gabriel Chitumba Inaculo",
+    year: "2026",
+    img: projectImage("gabriel-inaculo.webp"),
+    imageSourceUrl: "https://gabrielinaculo.vercel.app/",
+    imageAlt: "Captura da homepage oficial de Gabriel Chitumba Inaculo.",
+    brand: { bg: "#211d1b", fg: "#f4eee7", accent: "#c3ad97" },
+    desc: "Website profissional que apresenta o acompanhamento psicológico, as áreas clínicas e os caminhos de contacto e agendamento.",
+    stack: ["Website", "Calendly", "Contacto directo"],
+    services: ["Website", "UX/UI", "Agendamento online"],
+    problem:
+      "Apresentar as áreas de acompanhamento e as modalidades de consulta presencial e online.",
+    benefits: [
+      "Áreas clínicas organizadas no site",
+      "Consultas online e presenciais no Huambo descritas",
+      "Contacto e agendamento via Calendly",
+    ],
+    liveUrl: "https://gabrielinaculo.vercel.app/",
+  },
+  {
     slug: "kutala",
     name: "Kutala Business Corporation",
     tag: "Identidade digital · Website",
@@ -793,6 +837,126 @@ export const projectStories: Record<string, ProjectStory> = {
     flow: [{ title: "Conhecer", detail: "Apresentação pessoal e actividade." }, { title: "Explorar", detail: "Formação e experiência profissional." }, { title: "Consultar", detail: "Mais contexto através do CV." }, { title: "Contactar", detail: "Conversar sobre aulas pelo WhatsApp." }],
     outcomes: [{ title: "Presença própria", detail: "Um espaço digital para a marca pessoal." }, { title: "Confiança com contexto", detail: "Percurso profissional antes do contacto." }, { title: "Acção directa", detail: "Uma ligação clara ao agendamento." }],
   },
+  "mawete-arte": {
+    promise: "Artesanato, catálogo e encomendas reunidos numa presença digital.",
+    audience:
+      "Pessoas interessadas em acessórios artesanais, renovação de bolsas e sapatos ou peças por encomenda.",
+    approach:
+      "O site apresenta a Mawete-Arte como uma marca de artesanato contemporâneo feito em Angola. A página organiza a apresentação da marca, o catálogo de peças e os caminhos para encomendar.",
+    chapters: [
+      {
+        label: "Marca",
+        title: "A identidade artesanal abre a experiência.",
+        body: "A homepage destaca o artesanato contemporâneo feito em Angola e explica o uso de tecidos africanos, o trabalho artesanal e a criação por encomenda.",
+        points: [
+          "Artesanato contemporâneo feito em Angola",
+          "Peças com tecidos africanos",
+          "Renovação de bolsas e sapatos",
+        ],
+      },
+      {
+        label: "Catálogo",
+        title: "Peças e serviços organizados para explorar.",
+        body: "A secção de produtos apresenta categorias de acessórios, bolsas e sapatos, com descrição e preço nos itens publicados.",
+        points: [
+          "Categorias de acessórios, bolsas e sapatos",
+          "Descrições e preços publicados",
+          "Opção de peças personalizadas",
+        ],
+      },
+      {
+        label: "Encomendas",
+        title: "Um caminho directo para iniciar o pedido.",
+        body: "A página disponibiliza chamadas para encomendar, contacto por WhatsApp e um formulário para pedidos.",
+        points: [
+          "Encomendas por WhatsApp",
+          "Formulário de pedido no site",
+          "Contactos e Instagram publicados",
+        ],
+      },
+    ],
+    flowTitle: "Da descoberta ao pedido.",
+    flow: [
+      { title: "Conhecer", detail: "A apresentação contextualiza a marca e o trabalho artesanal." },
+      { title: "Explorar", detail: "O catálogo organiza peças e serviços por categorias." },
+      { title: "Escolher", detail: "As descrições ajudam a identificar os itens publicados." },
+      { title: "Contactar", detail: "O site encaminha o pedido para os canais indicados." },
+    ],
+    outcomes: [
+      {
+        title: "Identidade visível",
+        detail: "A homepage apresenta a Mawete-Arte e o artesanato feito em Angola.",
+      },
+      {
+        title: "Oferta organizada",
+        detail: "Peças e serviços aparecem com categorias, descrições e preços publicados.",
+      },
+      {
+        title: "Contacto directo",
+        detail: "Os caminhos de encomenda por WhatsApp e formulário estão disponíveis no site.",
+      },
+    ],
+  },
+  "gabriel-inaculo": {
+    promise:
+      "Um espaço digital para apresentar o acompanhamento psicológico e facilitar o primeiro contacto.",
+    audience: "Pessoas que procuram acompanhamento psicológico presencial no Huambo ou online.",
+    approach:
+      "O site organiza o perfil profissional, as áreas clínicas e as modalidades de consulta, com opções de contacto e uma ligação para agendamento via Calendly.",
+    chapters: [
+      {
+        label: "Apresentação",
+        title: "Conhecer o profissional e a sua abordagem.",
+        body: "A homepage apresenta Gabriel Chitumba Inaculo e inclui informação pessoal, formação e actividade profissional publicada no site.",
+        points: [
+          "Perfil profissional apresentado",
+          "Formação e associação profissional informadas",
+          "Contacto visível na página",
+        ],
+      },
+      {
+        label: "Áreas clínicas",
+        title: "Acompanhamento organizado por temas.",
+        body: "O site apresenta áreas como burnout e exaustão, ansiedade e stress, depressão e desmotivação, além de outras dificuldades.",
+        points: [
+          "Burnout e exaustão",
+          "Ansiedade e stress",
+          "Depressão, pânico, PHDA, luto e outras dificuldades",
+        ],
+      },
+      {
+        label: "Consulta",
+        title: "Opções de consulta e agendamento no mesmo percurso.",
+        body: "A página informa que há consultas online ou presenciais no Huambo e disponibiliza uma ligação para marcar pelo Calendly.",
+        points: [
+          "Consultas online e presenciais no Huambo",
+          "Agendamento via Calendly",
+          "Email, telefone e WhatsApp publicados",
+        ],
+      },
+    ],
+    flowTitle: "Do primeiro contacto ao agendamento.",
+    flow: [
+      { title: "Conhecer", detail: "A página apresenta o profissional e a sua prática." },
+      { title: "Explorar", detail: "As áreas clínicas estão organizadas para consulta." },
+      { title: "Escolher", detail: "As modalidades de atendimento são explicadas no site." },
+      { title: "Agendar", detail: "A ligação abre o calendário de marcação indicado." },
+    ],
+    outcomes: [
+      {
+        title: "Informação reunida",
+        detail: "Perfil, áreas clínicas e contactos estão na mesma presença digital.",
+      },
+      {
+        title: "Opções claras",
+        detail: "O site informa sobre atendimento presencial no Huambo e online.",
+      },
+      {
+        title: "Agendamento ligado",
+        detail: "A página encaminha para o Calendly indicado pelo profissional.",
+      },
+    ],
+  },
 };
 
 /** Como cada serviço funciona: público, etapas, entregáveis, prazo e o que influencia o preço. */
@@ -808,8 +972,8 @@ export type ServiceDetail = {
 export const serviceProjects: Record<string, string[]> = {
   software: ["kwanzafiscal", "sigav-casi-camacupa", "aequitas"],
   saas: ["kwanzafiscal", "aequitas", "vendora"],
-  web: ["kutala", "fernanda-dezincourt", "ipcbook"],
-  design: ["kutala", "ipcbook", "fernanda-dezincourt"],
+  web: ["mawete-arte", "gabriel-inaculo", "kutala", "fernanda-dezincourt", "ipcbook"],
+  design: ["mawete-arte", "gabriel-inaculo", "kutala", "ipcbook", "fernanda-dezincourt"],
   ia: ["vendora", "kwanzafiscal"],
   vibe: ["vendora", "ipcbook"],
   cloud: ["kwanzafiscal", "aequitas"],

@@ -20,7 +20,9 @@ export const Route = createFileRoute("/portfolio/")({
 
 const ownProducts = projects.filter((project) => project.client === "Produto Cachiluvia");
 const platforms = projects.filter((project) => ["sigav-casi-camacupa", "ipcbook"].includes(project.slug));
-const websites = projects.filter((project) => ["kutala", "fernanda-dezincourt"].includes(project.slug));
+const websites = projects.filter((project) =>
+  ["mawete-arte", "gabriel-inaculo", "kutala", "fernanda-dezincourt"].includes(project.slug),
+);
 const featured = projects.find((project) => project.slug === "kwanzafiscal") ?? projects[0];
 
 function ProjectCard({ project, kind }: { project: (typeof projects)[number]; kind: string }) {
