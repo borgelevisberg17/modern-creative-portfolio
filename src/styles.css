@@ -11304,3 +11304,25 @@ body {
  .portfolio-editorial .portfolio-approach h2{font-size:clamp(2.65rem,10.5vw,3.6rem)}
  .portfolio-editorial .portfolio-contact{padding:48px 0}
 }
+
+/* Cachiluvia custom cursor — restrained cobalt marker with a responsive halo. */
+.cursor-follower-dot,
+.cursor-follower-ring{
+  position:fixed;top:0;left:0;pointer-events:none;border-radius:50%;
+  will-change:transform;transform-origin:center;z-index:9999;
+}
+.cursor-follower-dot{
+  width:6px;height:6px;background:#1B3BF5;z-index:10000;
+  box-shadow:0 0 0 2px rgba(250,248,244,.82);
+  mix-blend-mode:normal;
+}
+.cursor-follower-ring{
+  width:34px;height:34px;border:1px solid rgba(27,59,245,.42);
+  background:transparent;z-index:9999;mix-blend-mode:normal;
+}
+@media(hover:none),(pointer:coarse){
+  .cursor-follower-dot,.cursor-follower-ring{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .cursor-follower-dot,.cursor-follower-ring{display:none!important}
+}
