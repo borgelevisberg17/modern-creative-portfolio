@@ -89,6 +89,20 @@ function ProjectDetail() {
 
       {story?.outcomes?.length ? <section className="portfolio-outcomes"><div className="portfolio-wrap"><div className="portfolio-section-head"><div><p className="portfolio-eyebrow">04 / VALOR DE UTILIZAÇÃO</p><h2>O valor está<br /><em>na utilização.</em></h2></div><p>Capacidades e benefícios descritos para este trabalho. Não acrescentamos métricas nem resultados que não estejam confirmados.</p></div><div className="portfolio-outcomes-grid">{story.outcomes.map((item, index) => <article key={item.title}><b>{String(index + 1).padStart(2, "0")}</b><h3>{item.title}</h3><p>{item.detail}</p></article>)}</div></div></section> : null}
 
+      {project.slug === "mawete-arte" && <section className="portfolio-outcomes portfolio-client-review" aria-label="Testemunho do cliente">
+        <div className="portfolio-wrap">
+          <p className="portfolio-eyebrow">TESTEMUNHO DO CLIENTE</p>
+          <div className="portfolio-section-head">
+            <div><h2>Uma experiência<br /><em>partilhada.</em></h2></div>
+            <p>Websites e soluções digitais</p>
+          </div>
+          <blockquote>
+            <p>“Gostei do atendimento, foram excelentes em atendimento e super pacientes recomendo.”</p>
+            <footer><strong>Mawete arte</strong><span>Cliente · Mawete-Arte</span><span aria-label="4 de 5 estrelas">★★★★☆ <small>4/5</small></span></footer>
+          </blockquote>
+        </div>
+      </section>}
+
       <section className="portfolio-capabilities"><div className="portfolio-wrap portfolio-capabilities-grid"><div><p className="portfolio-eyebrow">TECNOLOGIA & EXECUÇÃO</p><h2>O que está<br /><em>por trás.</em></h2><p>Serviços e tecnologias associados ao projecto.</p></div><div><div className="portfolio-services">{project.services.map((service) => <span key={service}>{service}</span>)}</div><div className="portfolio-stack">{project.stack.map((technology) => <span key={technology}>{technology}</span>)}</div></div></div></section>
 
       {project.liveUrl && <section className="portfolio-live"><div className="portfolio-wrap"><div><p className="portfolio-eyebrow">CONSULTAR A FONTE PÚBLICA</p><h2>Veja o projecto<br /><em>no seu contexto.</em></h2></div><a href={project.liveUrl} target="_blank" rel="noreferrer">Visitar projecto <ExternalLink size={16} /></a></div></section>}
