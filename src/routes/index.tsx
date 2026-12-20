@@ -1,4 +1,5 @@
 import { useMemo, useState, type FormEvent } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, ChevronDown, Copy } from "lucide-react";
 import { company, landingServices, projects, services, technologies } from "@/lib/site-data";
@@ -86,7 +87,7 @@ const caseStudies = [
   },
 ];
 
-function Home() {
+function ScrollScene({ className, id, children }: { className?: string; id?: string; children: React.ReactNode }) {\n  const reduceMotion = useReducedMotion();\n  return (\n    <motion.section\n      id={id}\n      className={className}\n      initial={reduceMotion ? false : { opacity: 0, y: 56, filter: "blur(8px)" }}\n      whileInView={reduceMotion ? undefined : { opacity: 1, y: 0, filter: "blur(0px)" }}\n      viewport={{ once: true, amount: 0.12, margin: "0px 0px -8% 0px" }}\n      transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}\n    >\n      {children}\n    </motion.section>\n  );\n}\n\nfunction Home() {
   const [activeProblem, setActiveProblem] = useState(-1);
   const [openSolution, setOpenSolution] = useState(0);
   const [techOpen, setTechOpen] = useState(false);
@@ -152,7 +153,7 @@ function Home() {
         </div>
       </section>
 
-      <section className="editorial-truth-section" aria-labelledby="editorial-truth-title">
+      <ScrollScene className="editorial-truth-section" >
         <div className="editorial-container editorial-truth-panel">
           <div>
             <p className="editorial-kicker">Como trabalhamos</p>
@@ -250,7 +251,7 @@ function Home() {
           {visibleCases.filter((item) => ["sigav-casi-camacupa", "kwanzafiscal", "vendora"].includes(item.slug)).map((item, index) => {
             const project = projectFor(item.slug);
             return (
-              <article className={"editorial-case" + (index % 2 ? " is-reverse" : "")} key={item.slug}>
+              <motion.article className={"editorial-case" + (index % 2 ? " is-reverse" : "")} key={item.slug} initial={{ opacity: 0, y: 38 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.7, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}>
                 <Link to="/portfolio/$slug" params={{ slug: item.slug }} className="editorial-case-media" aria-label={"Abrir estudo de " + item.name}>
                   <img src={project?.img ?? "/og-cover.jpg"} alt={project?.imageAlt ?? item.imageAlt} />
                   <span className="editorial-case-badge">{item.name}</span>
