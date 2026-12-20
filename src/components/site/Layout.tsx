@@ -27,6 +27,14 @@ export function Logo({ className = "" }: { className?: string }) {
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const updateHeader = () => setScrolled(window.scrollY > 32);
+    updateHeader();
+    window.addEventListener("scroll", updateHeader, { passive: true });
+    return () => window.removeEventListener("scroll", updateHeader);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -79,7 +87,7 @@ export function Header() {
 
   return (
     <>
-      <header className="cch-header">
+      <header className={"cch-header" + (scrolled ? " is-scrolled" : "")}>
         <div className="cch-header-inner">
           <Link to="/" aria-label="Cachiluvia Soluções — Início" className="cch-brand" onClick={closeMenu}>
             <Logo className="cch-logo" />
