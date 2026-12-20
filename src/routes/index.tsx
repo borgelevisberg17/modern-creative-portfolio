@@ -275,7 +275,8 @@ function Home() {
                 </Link>
               );
             })}
-          </div>       </div>
+          </div>
+        </div>
       </section>
 
       <section className="editorial-section editorial-contact" id="contacto">
