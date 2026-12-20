@@ -1281,9 +1281,9 @@ body:has(.editorial-home), .editorial-home { background: var(--cch-paper); color
 }
 
 
-/* How we work — restrained editorial scale, words resolve as they enter the viewport. */
+/* How we work — scroll-linked word resolution, adapted from the KwanzaFiscal kinetic statement. */
 .editorial-home .editorial-truth-section {
-  padding: clamp(88px, 11vw, 156px) 0 !important;
+  padding: clamp(84px, 10vw, 144px) 0 !important;
   background: var(--cch-paper-light) !important;
 }
 .editorial-home .editorial-truth-panel {
@@ -1293,44 +1293,38 @@ body:has(.editorial-home), .editorial-home { background: var(--cch-paper); color
   text-align: center !important;
 }
 .editorial-home .editorial-truth-panel > .editorial-kicker {
-  margin: 0 0 clamp(24px, 3vw, 38px) !important;
+  margin: 0 0 clamp(22px, 2.8vw, 34px) !important;
+  text-align: center !important;
 }
 .editorial-home .editorial-truth-quote {
-  max-width: 26ch !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  gap: .08em .28em !important;
+  max-width: 920px !important;
   margin: 0 auto !important;
   text-align: center !important;
-  font-size: clamp(2rem, 4.25vw, 4.65rem) !important;
+  font-size: clamp(1.9rem, 4vw, 3.65rem) !important;
   font-weight: 540 !important;
-  line-height: 1.12 !important;
-  letter-spacing: -.058em !important;
-  color: #c7c9ce !important;
+  line-height: 1.18 !important;
+  letter-spacing: -.045em !important;
+  color: #17191d !important;
 }
-.editorial-home .editorial-truth-quote > span {
+.editorial-home .editorial-truth-word {
   display: inline-block;
-  color: #c7c9ce;
-  animation: truth-word-reveal 1s linear both;
-  animation-timeline: view(block);
-  animation-range: entry 0% entry 100%;
+  color: #17191d;
 }
-.editorial-home .editorial-truth-quote > span.is-emphasis {
+.editorial-home .editorial-truth-word.is-emphasis {
   color: var(--cch-blue);
 }
-@keyframes truth-word-reveal {
-  from { color: #c7c9ce; }
-  to { color: #15171b; }
-}
 @media (prefers-reduced-motion: reduce) {
-  .editorial-home .editorial-truth-quote > span {
-    animation: none;
-    color: #15171b;
-  }
-  .editorial-home .editorial-truth-quote > span.is-emphasis { color: var(--cch-blue); }
-}
-@supports not (animation-timeline: view()) {
-  .editorial-home .editorial-truth-quote > span { color: #15171b; }
-  .editorial-home .editorial-truth-quote > span.is-emphasis { color: var(--cch-blue); }
+  .editorial-home .editorial-truth-word { opacity: 1 !important; }
 }
 @media (max-width: 700px) {
   .editorial-home .editorial-truth-section { padding: 76px 0 !important; }
-  .editorial-home .editorial-truth-quote { max-width: 28ch !important; font-size: clamp(1.8rem, 7.2vw, 3rem) !important; line-height: 1.16 !important; }
+  .editorial-home .editorial-truth-quote {
+    max-width: 560px !important;
+    font-size: clamp(1.75rem, 7.4vw, 2.7rem) !important;
+    line-height: 1.2 !important;
+  }
 }
