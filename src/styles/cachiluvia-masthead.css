@@ -408,3 +408,9 @@
     top: 0 !important;
   }
 }
+
+
+/* Override the older :has() selector with equal-or-greater specificity. */
+body:has(.editorial-home) .cch-header.is-scrolled {
+  backdrop-filter: none !important;
+}
