@@ -135,7 +135,7 @@ function Home() {
 
   return (
     <main className="editorial-home">
-      <section className="editorial-hero editorial-hero--signature" id="topo">
+      <section className="editorial-hero editorial-hero--signature" id="topo" data-site-hero>
         <div className="editorial-container editorial-hero-grid">
           <div className="editorial-hero-copy">
             <h1>Transformamos desafios em <em>soluções digitais.</em></h1>
