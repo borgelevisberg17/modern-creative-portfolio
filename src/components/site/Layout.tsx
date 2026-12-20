@@ -33,6 +33,7 @@ export function Header() {
   const isHome = pathname === "/";
   const [open, setOpen] = useState(false);
   const [overHero, setOverHero] = useState(true);
+  const [onDarkSurface, setOnDarkSurface] = useState(true);
 
   useEffect(() => {
     let hero: HTMLElement | null = null;
@@ -48,6 +49,7 @@ export function Header() {
 
       if (!hero) {
         setOverHero(false);
+        setOnDarkSurface(false);
         return;
       }
 
@@ -60,7 +62,26 @@ export function Header() {
     const updateState = () => {
       frame = 0;
       const headerHeight = document.querySelector<HTMLElement>(".cch-header")?.offsetHeight ?? 86;
-      setOverHero(Boolean(hero && hero.getBoundingClientRect().bottom > headerHeight));
+      const isOverHero = Boolean(hero && hero.getBoundingClientRect().bottom > headerHeight);
+      setOverHero(isOverHero);
+      const points = document.elementsFromPoint(
+        Math.min(window.innerWidth - 12, Math.max(12, window.innerWidth * 0.5)),
+        Math.min(window.innerHeight - 1, headerHeight + 18),
+      );
+      const surface = points.find((element) => !element.closest(".cch-header, .cch-nav, #mobile-nav"));
+      let node: Element | null = surface ?? null;
+      let dark = false;
+      while (node && node !== document.documentElement) {
+        const background = window.getComputedStyle(node).backgroundColor;
+        const match = background.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);
+        if (match && Number(match[4] ?? 1) > 0.12) {
+          const r = Number(match[1]), g = Number(match[2]), b = Number(match[3]);
+          dark = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 < 0.43;
+          break;
+        }
+        node = node.parentElement;
+      }
+      setOnDarkSurface(dark);
     };
 
     const scheduleUpdate = () => {
@@ -137,7 +158,7 @@ export function Header() {
 
   return (
     <>
-      <header className={"cch-header" + (isHome ? " is-home" : "") + (overHero ? " is-over-hero" : " is-scrolled")}>
+      <header className={"cch-header" + (isHome ? " is-home" : "") + (overHero ? " is-over-hero" : " is-scrolled") + (onDarkSurface ? " is-on-dark-surface" : "")}>
         <div className="cch-header-inner">
           <Link to="/" aria-label="Cachiluvia Soluções — Início" className="cch-brand" onClick={closeMenu}>
             <Logo className="cch-logo" />
