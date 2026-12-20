@@ -154,13 +154,45 @@ function Home() {
 
       <section className="editorial-truth-section" aria-labelledby="editorial-truth-title">
         <div className="editorial-container editorial-truth-panel">
-          <div>
-            <p className="editorial-kicker">Como trabalhamos</p>
-            <h2 id="editorial-truth-title">Tecnologia útil começa por compreender a realidade de cada operação.</h2>
-          </div>
-          <div className="editorial-truth">
-            <p className="editorial-truth-quote">Analisamos o contexto, definimos o âmbito e construímos soluções que respondem a necessidades concretas.</p>
-          </div>
+          <p className="editorial-kicker">Como trabalhamos</p>
+          <p className="editorial-truth-quote" id="editorial-truth-title" aria-label="Começamos por compreender o contexto, as pessoas e os desafios de cada negócio. A partir daí, identificamos oportunidades, definimos uma direcção clara e desenvolvemos soluções digitais que simplificam operações, aproximam marcas dos seus públicos e transformam tecnologia em resultados concretos.">
+            <span>Começamos</span>{" "}
+            <span>por</span>{" "}
+            <span className="is-emphasis">compreender</span>{" "}
+            <span>o</span>{" "}
+            <span>contexto,</span>{" "}
+            <span>as</span>{" "}
+            <span>pessoas</span>{" "}
+            <span>e</span>{" "}
+            <span>os</span>{" "}
+            <span>desafios</span>{" "}
+            <span>de</span>{" "}
+            <span>cada</span>{" "}
+            <span>negócio.</span>{" "}
+            <span>A</span>{" "}
+            <span>partir</span>{" "}
+            <span>daí,</span>{" "}
+            <span>identificamos</span>{" "}
+            <span>oportunidades,</span>{" "}
+            <span>definimos</span>{" "}
+            <span className="is-emphasis">uma direcção clara</span>{" "}
+            <span>e</span>{" "}
+            <span>desenvolvemos</span>{" "}
+            <span className="is-emphasis">soluções digitais</span>{" "}
+            <span>que</span>{" "}
+            <span>simplificam</span>{" "}
+            <span>operações,</span>{" "}
+            <span>aproximam</span>{" "}
+            <span>marcas</span>{" "}
+            <span>dos</span>{" "}
+            <span>seus</span>{" "}
+            <span>públicos</span>{" "}
+            <span>e</span>{" "}
+            <span>transformam</span>{" "}
+            <span>tecnologia</span>{" "}
+            <span>em</span>{" "}
+            <span className="is-emphasis">resultados concretos.</span>
+          </p>
         </div>
       </section>
 
