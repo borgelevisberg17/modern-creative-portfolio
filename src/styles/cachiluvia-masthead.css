@@ -414,3 +414,9 @@
 body:has(.editorial-home) .cch-header.is-scrolled {
   backdrop-filter: none !important;
 }
+
+
+/* Scrolled masthead is a solid surface on every route, not a blurred glass layer. */
+body .cch-header.is-scrolled {
+  backdrop-filter: none !important;
+}
