@@ -1,4 +1,5 @@
-import { useMemo, useState, type FormEvent } from "react";
+import { useMemo, useRef, useState, type FormEvent } from "react";
+import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, ChevronDown, Copy } from "lucide-react";
 import { company, landingServices, projects, services, technologies } from "@/lib/site-data";
@@ -86,7 +87,49 @@ const caseStudies = [
   },
 ];
 
+function KineticWord({
+  word,
+  highlight,
+  progress,
+  start,
+  end,
+}: {
+  word: string;
+  highlight: boolean;
+  progress: MotionValue<number>;
+  start: number;
+  end: number;
+}) {
+  const opacity = useTransform(progress, [start, end], [0.18, 1]);
+  return (
+    <motion.span
+      style={{ opacity }}
+      className={highlight ? "editorial-truth-word is-emphasis" : "editorial-truth-word"}
+    >
+      {word}
+    </motion.span>
+  );
+}
+
+const truthWords = [
+  { text: "Entendemos" },
+  { text: "o" },
+  { text: "contexto," },
+  { text: "definimos", highlight: true },
+  { text: "o" },
+  { text: "caminho" },
+  { text: "e" },
+  { text: "construímos" },
+  { text: "soluções", highlight: true },
+  { text: "digitais" },
+  { text: "com" },
+  { text: "impacto.", highlight: true },
+];
+
 function Home() {
+  const truthRef = useRef<HTMLElement>(null);
+  const reduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: truthRef, offset: ["start 0.85", "end 0.45"] });
   const [activeProblem, setActiveProblem] = useState(-1);
   const [openSolution, setOpenSolution] = useState(0);
   const [techOpen, setTechOpen] = useState(false);
@@ -152,15 +195,19 @@ function Home() {
         </div>
       </section>
 
-      <section className="editorial-truth-section" aria-labelledby="editorial-truth-title">
+      <section ref={truthRef} className="editorial-truth-section" aria-labelledby="editorial-truth-title">
         <div className="editorial-container editorial-truth-panel">
-          <div>
-            <p className="editorial-kicker">Como trabalhamos</p>
-            <h2 id="editorial-truth-title">Tecnologia útil começa por compreender a realidade de cada operação.</h2>
-          </div>
-          <div className="editorial-truth">
-            <p className="editorial-truth-quote">Analisamos o contexto, definimos o âmbito e construímos soluções que respondem a necessidades concretas.</p>
-          </div>
+          <p className="editorial-kicker">Como trabalhamos</p>
+          <p className="editorial-truth-quote" id="editorial-truth-title">
+            {truthWords.map((item, index) => {
+              if (reduceMotion) {
+                return <span key={index} className={item.highlight ? "editorial-truth-word is-emphasis" : "editorial-truth-word"}>{item.text}</span>;
+              }
+              const start = index / truthWords.length;
+              const end = Math.min(1, start + 1.8 / truthWords.length);
+              return <KineticWord key={index} word={item.text} highlight={Boolean(item.highlight)} progress={scrollYProgress} start={start} end={end} />;
+            })}
+          </p>
         </div>
       </section>
 
