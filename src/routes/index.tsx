@@ -1,4 +1,5 @@
-import { useMemo, useState, type FormEvent } from "react";
+import { useMemo, useState, type FormEvent, type ReactNode } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, ChevronDown, Copy } from "lucide-react";
 import { company, landingServices, projects, services, technologies } from "@/lib/site-data";
@@ -86,6 +87,22 @@ const caseStudies = [
   },
 ];
 
+function ScrollScene({ className, id, children }: { className?: string; id?: string; children: ReactNode }) {
+  const reduceMotion = useReducedMotion();
+  return (
+    <motion.section
+      id={id}
+      className={className}
+      initial={reduceMotion ? false : { opacity: 0, y: 56, filter: "blur(8px)" }}
+      whileInView={reduceMotion ? undefined : { opacity: 1, y: 0, filter: "blur(0px)" }}
+      viewport={{ once: true, amount: 0.12, margin: "0px 0px -8% 0px" }}
+      transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+    >
+      {children}
+    </motion.section>
+  );
+}
+
 function Home() {
   const [activeProblem, setActiveProblem] = useState(-1);
   const [openSolution, setOpenSolution] = useState(0);
@@ -129,7 +146,8 @@ function Home() {
       challenge.trim(),
       "",
       "Gostaria de agendar uma conversa de 30 minutos.",
-    ].filter(Boolean).join("\n");
+    ].filter(Boolean).join("
+");
     window.open(company.whatsappHref + "?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
   };
 
@@ -152,7 +170,7 @@ function Home() {
         </div>
       </section>
 
-      <section className="editorial-truth-section" aria-labelledby="editorial-truth-title">
+      <ScrollScene className="editorial-truth-section">
         <div className="editorial-container editorial-truth-panel">
           <div>
             <p className="editorial-kicker">Como trabalhamos</p>
@@ -162,9 +180,9 @@ function Home() {
             <p className="editorial-truth-quote">Analisamos o contexto, definimos o âmbito e construímos soluções que respondem a necessidades concretas.</p>
           </div>
         </div>
-      </section>
+      </ScrollScene>
 
-      <section className="editorial-section" id="problema">
+      <ScrollScene className="editorial-section editorial-problem-scene" id="problema">
         <div className="editorial-container">
           <div className="editorial-section-head">
             <h2 className="editorial-title">O que costuma travar quem já cresceu.</h2>
@@ -187,9 +205,9 @@ function Home() {
             ))}
           </div>
         </div>
-      </section>
+      </ScrollScene>
 
-      <section className="editorial-section editorial-solutions" id="solucoes">
+      <ScrollScene className="editorial-section editorial-solutions" id="solucoes">
         <div className="editorial-container">
           <div className="editorial-section-head">
             <h2 className="editorial-title">Quatro áreas de actuação. Um trabalho orientado ao contexto.</h2>
@@ -232,9 +250,9 @@ function Home() {
             {techOpen && <div className="editorial-tech-pills">{technologies.map((technology) => <span key={technology}>{technology}</span>)}</div>}
           </div>
         </div>
-      </section>
+      </ScrollScene>
 
-      <section className="editorial-section editorial-projects" id="projetos">
+      <ScrollScene className="editorial-section editorial-projects" id="projetos">
         <div className="editorial-container">
           <div className="editorial-section-head">
             <h2 className="editorial-title">Projectos e soluções desenvolvidas.</h2>
@@ -250,7 +268,7 @@ function Home() {
           {visibleCases.filter((item) => ["sigav-casi-camacupa", "kwanzafiscal", "vendora"].includes(item.slug)).map((item, index) => {
             const project = projectFor(item.slug);
             return (
-              <article className={"editorial-case" + (index % 2 ? " is-reverse" : "")} key={item.slug}>
+              <motion.article className={"editorial-case" + (index % 2 ? " is-reverse" : "")} key={item.slug} initial={{ opacity: 0, y: 38 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.7, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}>
                 <Link to="/portfolio/$slug" params={{ slug: item.slug }} className="editorial-case-media" aria-label={"Abrir estudo de " + item.name}>
                   <img src={project?.img ?? "/og-cover.jpg"} alt={project?.imageAlt ?? item.imageAlt} />
                   <span className="editorial-case-badge">{item.name}</span>
@@ -267,7 +285,7 @@ function Home() {
                     {project?.liveUrl && <a href={project.liveUrl} target="_blank" rel="noreferrer" className="editorial-text-link">Visitar projecto ↗</a>}
                   </div>
                 </div>
-              </article>
+              </motion.article>
             );
           })}
           {visibleCases.filter((item) => ["aequitas", "ipcbook"].includes(item.slug)).length > 0 && (
@@ -286,9 +304,9 @@ function Home() {
             </div>
           )}
         </div>
-      </section>
+      </ScrollScene>
 
-      <section className="editorial-section editorial-contact" id="contacto">
+      <ScrollScene className="editorial-section editorial-contact" id="contacto">
         <div className="editorial-container editorial-contact-grid">
           <div>
             <h2 className="editorial-title">Uma conversa de 30 minutos. Sem PowerPoints infinitos.</h2>
@@ -316,7 +334,7 @@ function Home() {
             <button className="editorial-submit" type="submit">Enviar pedido de conversa <ArrowUpRight size={17} /></button>
           </form>
         </div>
-      </section>
+      </ScrollScene>
       {toast && <div className="editorial-toast" role="status">{toast}</div>}
     </main>
   );
