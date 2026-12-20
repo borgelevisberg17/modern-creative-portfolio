@@ -345,3 +345,49 @@
 @media (prefers-reduced-motion: reduce) {
   .cch-nav-link, .editorial-home .editorial-hero--signature .editorial-hero-project-link { transition: none !important; }
 }
+
+
+/* Overlay navigation: keep it outside the fixed masthead stacking context so
+   the blend is calculated against the actual page surface behind each glyph. */
+.cch-header.is-over-hero {
+  background: transparent !important;
+  border-bottom-color: transparent !important;
+}
+
+.cch-nav {
+  position: fixed !important;
+  inset: 0 max(var(--cch-masthead-gutter), calc((100vw - 1440px) / 2)) auto auto !important;
+  z-index: 1001 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  height: var(--cch-masthead-height) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  gap: clamp(24px, 3.4vw, 52px) !important;
+  transform: none !important;
+  white-space: nowrap !important;
+  background: transparent !important;
+  isolation: auto !important;
+  mix-blend-mode: difference !important;
+  pointer-events: auto !important;
+}
+
+.cch-nav-link {
+  color: #fff !important;
+  mix-blend-mode: normal !important;
+  transition: opacity .2s ease !important;
+}
+
+@media (min-width: 941px) and (max-width: 1180px) {
+  .cch-nav { gap: 20px !important; }
+  .cch-nav-link { font-size: 12px !important; }
+}
+
+@media (max-width: 940px) {
+  .cch-nav { display: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cch-nav, .cch-nav-link { transition: none !important; }
+}
