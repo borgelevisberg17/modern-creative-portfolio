@@ -18,13 +18,6 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
-const truths = [
-  '"O vosso Excel já tem mais abas do que a empresa tem departamentos?"',
-  '"O vosso website atual parece ter sido feito quando o 3G era novidade?"',
-  '"Ainda imprimem relatórios só para confirmar o que já devia estar num ecrã?"',
-  '"A equipa perde metade da manhã a copiar dados do WhatsApp para o sistema?"',
-];
-
 const problems = [
   { name: "Operação em papel", pain: "Registos dispersos atrasam relatórios e decisões da direcção.", fix: "Software sob medida", solution: 0 },
   { name: "Presença digital invisível", pain: "Um site genérico não mostra o valor real do que a empresa faz.", fix: "Websites & Marca", solution: 1 },
