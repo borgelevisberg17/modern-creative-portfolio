@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { ArrowUpRight, Facebook, Instagram, Linkedin, X } from "lucide-react";
 import { company } from "@/lib/site-data";
 import "@/styles/cachiluvia-editorial.css";
@@ -26,6 +26,8 @@ export function Logo({ className = "" }: { className?: string }) {
 }
 
 export function Header() {
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const isHome = pathname === "/";
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -87,7 +89,7 @@ export function Header() {
 
   return (
     <>
-      <header className={"cch-header" + (scrolled ? " is-scrolled" : "")}>
+      <header className={"cch-header" + (isHome ? " is-home" : "") + (scrolled ? " is-scrolled" : "")}>
         <div className="cch-header-inner">
           <Link to="/" aria-label="Cachiluvia Soluções — Início" className="cch-brand" onClick={closeMenu}>
             <Logo className="cch-logo" />
