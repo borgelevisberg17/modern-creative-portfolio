@@ -127,68 +127,6 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
-function useContentProtection() {
-  useEffect(() => {
-    // Bloquear clique direito (menu de contexto) para impedir descarregar imagens e copiar
-    const handleContextMenu = (e: MouseEvent) => {
-      e.preventDefault();
-    };
-
-    // Bloquear atalhos de teclado (Ctrl+C, Ctrl+A, Ctrl+U, Ctrl+S, Ctrl+P)
-    const handleKeyDown = (e: KeyboardEvent) => {
-      const target = e.target as HTMLElement;
-      const isInput =
-        target?.tagName === "INPUT" || target?.tagName === "TEXTAREA" || target?.isContentEditable;
-      if (isInput) return;
-
-      if (
-        (e.ctrlKey || e.metaKey) &&
-        (e.key === "c" ||
-          e.key === "C" ||
-          e.key === "a" ||
-          e.key === "A" ||
-          e.key === "s" ||
-          e.key === "S" ||
-          e.key === "u" ||
-          e.key === "U" ||
-          e.key === "p" ||
-          e.key === "P")
-      ) {
-        e.preventDefault();
-      }
-    };
-
-    // Bloquear evento de cópia
-    const handleCopy = (e: ClipboardEvent) => {
-      const target = e.target as HTMLElement;
-      const isInput =
-        target?.tagName === "INPUT" || target?.tagName === "TEXTAREA" || target?.isContentEditable;
-      if (!isInput) {
-        e.preventDefault();
-      }
-    };
-
-    // Bloquear arrasto de imagens (drag to download)
-    const handleDragStart = (e: DragEvent) => {
-      if ((e.target as HTMLElement)?.tagName === "IMG") {
-        e.preventDefault();
-      }
-    };
-
-    document.addEventListener("contextmenu", handleContextMenu);
-    document.addEventListener("keydown", handleKeyDown);
-    document.addEventListener("copy", handleCopy);
-    document.addEventListener("dragstart", handleDragStart);
-
-    return () => {
-      document.removeEventListener("contextmenu", handleContextMenu);
-      document.removeEventListener("keydown", handleKeyDown);
-      document.removeEventListener("copy", handleCopy);
-      document.removeEventListener("dragstart", handleDragStart);
-    };
-  }, []);
-}
-
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   return (
@@ -207,7 +145,6 @@ function RootContent() {
   // Remount after the saved/system preference resolves to avoid stale SSR motion styles.
   const mainRef = useRef<HTMLElement>(null);
   const previousPathname = useRef(pathname);
-  useContentProtection();
 
   useEffect(() => {
     if (previousPathname.current === pathname) return;
