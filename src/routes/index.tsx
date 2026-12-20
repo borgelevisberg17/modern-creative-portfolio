@@ -180,7 +180,7 @@ function Home() {
                 onFocus={() => setActiveProblem(index)}
                 onClick={() => chooseSolution(problem.solution)}
               >
-                <span className="editorial-problem-name">{problem.name}</span>
+                <span className="editorial-problem-index">0{index + 1}</span>\n                <span className="editorial-problem-name">{problem.name}</span>
                 <span className="editorial-problem-pain">{problem.pain}</span>
                 <span className="editorial-problem-fix">→ {problem.fix}</span>
               </button>
@@ -250,7 +250,7 @@ function Home() {
           {visibleCases.filter((item) => ["sigav-casi-camacupa", "kwanzafiscal", "vendora"].includes(item.slug)).map((item, index) => {
             const project = projectFor(item.slug);
             return (
-              <article className={"editorial-case" + (index % 2 ? " is-reverse" : "")} key={item.slug}>
+              <article className={"editorial-case" + (index % 2 ? " is-reverse" : "")} key={item.slug} data-case-index={"0" + (index + 1)}>
                 <Link to="/portfolio/$slug" params={{ slug: item.slug }} className="editorial-case-media" aria-label={"Abrir estudo de " + item.name}>
                   <img src={project?.img ?? "/og-cover.jpg"} alt={project?.imageAlt ?? item.imageAlt} />
                   <span className="editorial-case-badge">{item.name}</span>
