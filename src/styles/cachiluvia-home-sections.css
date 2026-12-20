@@ -10,17 +10,17 @@
 /* Monogram: increase the C behind the CEO without enlarging the portrait. */
 @media (min-width: 941px) {
   .editorial-home .editorial-hero--signature .editorial-hero-monogram {
-    font-size: clamp(31rem, 55vw, 50rem) !important;
+    font-size: clamp(34rem, 62vw, 56rem) !important;
   }
 }
 @media (min-width: 641px) and (max-width: 940px) {
   .editorial-home .editorial-hero--signature .editorial-hero-monogram {
-    font-size: clamp(27rem, 60vw, 43rem) !important;
+    font-size: clamp(30rem, 70vw, 48rem) !important;
   }
 }
 @media (max-width: 640px) {
   .editorial-home .editorial-hero--signature .editorial-hero-monogram {
-    font-size: clamp(23rem, 108vw, 34rem) !important;
+    font-size: clamp(25rem, 155vw, 40rem) !important;
   }
 }
 
@@ -204,7 +204,7 @@
 .editorial-home .editorial-solution.is-open .editorial-solution-plus {
   transform: rotate(45deg) !important;
   border-color: var(--ed-blue) !important;
-  background: var(--ed-blue) !important;
+  background: var(--cch-section-ink) !important;
   color: white !important;
 }
 .editorial-home .editorial-solution-body {
