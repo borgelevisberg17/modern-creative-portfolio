@@ -4,6 +4,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { ArrowUpRight, Facebook, Instagram, Linkedin, X } from "lucide-react";
 import { company } from "@/lib/site-data";
 import "@/styles/cachiluvia-editorial.css";
+import "@/styles/cachiluvia-masthead.css";
 
 const nav = [
   { href: "/servicos", label: "Serviços" },
@@ -32,35 +33,54 @@ export function Header() {
   const [overHero, setOverHero] = useState(false);
 
   useEffect(() => {
-    let observer: IntersectionObserver | undefined;
+    let hero: HTMLElement | null = null;
     let frame = 0;
+    let resizeObserver: ResizeObserver | undefined;
+
     const findHero = () => {
-      const candidates = Array.from(document.querySelectorAll<HTMLElement>(
-        "main [class*='hero'], main [data-site-hero]"
-      ));
-      const hero = candidates.find((element) =>
-        !Array.from(element.parentElement?.classList ?? []).some((name) => name.toLowerCase().includes("hero"))
-      ) ?? candidates[0];
-      if (observer) observer.disconnect();
+      const explicit = document.querySelector<HTMLElement>("main [data-site-hero]");
+      const candidates = Array.from(document.querySelectorAll<HTMLElement>("main [class*='hero']"));
+      hero = explicit ?? candidates
+        .filter((element) => !element.parentElement?.closest("[class*='hero']"))
+        .sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top)[0] ?? null;
+
       if (!hero) {
         setOverHero(false);
         return;
       }
-      observer = new IntersectionObserver(([entry]) => {
-        setOverHero(Boolean(entry?.isIntersecting && entry.boundingClientRect.bottom > 86));
-      }, { threshold: 0, rootMargin: "-1px 0px 0px 0px" });
-      observer.observe(hero);
+
+      updateState();
+      resizeObserver?.disconnect();
+      resizeObserver = new ResizeObserver(scheduleUpdate);
+      resizeObserver.observe(hero);
     };
-    const schedule = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(findHero);
+
+    const updateState = () => {
+      frame = 0;
+      const headerHeight = document.querySelector<HTMLElement>(".cch-header")?.offsetHeight ?? 86;
+      setOverHero(Boolean(hero && hero.getBoundingClientRect().bottom > headerHeight));
     };
-    schedule();
-    window.addEventListener("popstate", schedule);
+
+    const scheduleUpdate = () => {
+      if (frame) cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(updateState);
+    };
+
+    const observer = new MutationObserver(() => {
+      if (!hero?.isConnected) findHero();
+    });
+
+    findHero();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate, { passive: true });
+    observer.observe(document.querySelector("main") ?? document.body, { childList: true, subtree: true });
+
     return () => {
-      cancelAnimationFrame(frame);
-      observer?.disconnect();
-      window.removeEventListener("popstate", schedule);
+      if (frame) cancelAnimationFrame(frame);
+      resizeObserver?.disconnect();
+      observer.disconnect();
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
     };
   }, [pathname]);
 
