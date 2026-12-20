@@ -465,3 +465,36 @@ body:has(.editorial-home){margin:0;background:var(--ed-paper);color:var(--ed-ink
     line-height:.94;
   }
 }
+
+
+/* Definitive homepage hero scale — outranks legacy global hero rules in styles.css. */
+#main-content .editorial-home .editorial-hero--signature .editorial-hero-copy h1{
+  width:100%;
+  max-width:10ch;
+  margin:0;
+  font-size:clamp(5.1rem,7.2vw,6.8rem) !important;
+  line-height:.91 !important;
+  letter-spacing:-.087em !important;
+  font-weight:600;
+  text-wrap:pretty;
+}
+@media(min-width:941px){
+  #main-content .editorial-home .editorial-hero--signature .editorial-hero-grid{
+    grid-template-columns:minmax(0,1.18fr) minmax(370px,.82fr);
+    gap:clamp(10px,1.5vw,24px);
+  }
+}
+@media(max-width:940px){
+  #main-content .editorial-home .editorial-hero--signature .editorial-hero-copy h1{
+    max-width:10ch;
+    font-size:clamp(3.8rem,10.5vw,5.7rem) !important;
+    line-height:.94 !important;
+  }
+}
+@media(max-width:640px){
+  #main-content .editorial-home .editorial-hero--signature .editorial-hero-copy h1{
+    max-width:10ch;
+    font-size:clamp(3.15rem,12.5vw,4.4rem) !important;
+    line-height:.94 !important;
+  }
+}
