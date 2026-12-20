@@ -284,3 +284,13 @@ body:has(.editorial-home){margin:0;background:var(--ed-paper);color:var(--ed-ink
 @media (max-width: 800px) {
   .editorial-hero.editorial-hero-particle-stage { padding-top: 18px; }
 }
+
+
+/* Service links on the homepage: clear navigation, without displaying individual prices. */
+.editorial-service-list{display:grid;gap:0;margin:22px 0 20px;padding:0;border-top:1px solid var(--ed-line);list-style:none}
+.editorial-service-list li{border-bottom:1px solid var(--ed-line)}
+.editorial-service-list a{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;color:var(--ed-ink);font-size:.92rem;font-weight:600;text-decoration:none;transition:color .18s,padding-left .18s}
+.editorial-service-list a:hover{padding-left:5px;color:var(--ed-blue)}
+.editorial-service-list a svg{flex:none;color:var(--ed-blue)}
+.editorial-truth{cursor:default}
+@media(max-width:600px){.editorial-service-list a{padding:14px 0}}
