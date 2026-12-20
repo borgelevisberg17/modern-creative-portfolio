@@ -170,7 +170,7 @@ function Home() {
         </div>
       </section>
 
-      <ScrollScene className="editorial-truth-section" >
+      <ScrollScene className="editorial-truth-section">
         <div className="editorial-container editorial-truth-panel">
           <div>
             <p className="editorial-kicker">Como trabalhamos</p>
@@ -180,9 +180,9 @@ function Home() {
             <p className="editorial-truth-quote">Analisamos o contexto, definimos o âmbito e construímos soluções que respondem a necessidades concretas.</p>
           </div>
         </div>
-      </section>
+      </ScrollScene>
 
-      <section className="editorial-section" id="problema">
+      <ScrollScene className="editorial-section editorial-problem-scene" id="problema">
         <div className="editorial-container">
           <div className="editorial-section-head">
             <h2 className="editorial-title">O que costuma travar quem já cresceu.</h2>
@@ -205,9 +205,9 @@ function Home() {
             ))}
           </div>
         </div>
-      </section>
+      </ScrollScene>
 
-      <section className="editorial-section editorial-solutions" id="solucoes">
+      <ScrollScene className="editorial-section editorial-solutions" id="solucoes">
         <div className="editorial-container">
           <div className="editorial-section-head">
             <h2 className="editorial-title">Quatro áreas de actuação. Um trabalho orientado ao contexto.</h2>
@@ -250,9 +250,9 @@ function Home() {
             {techOpen && <div className="editorial-tech-pills">{technologies.map((technology) => <span key={technology}>{technology}</span>)}</div>}
           </div>
         </div>
-      </section>
+      </ScrollScene>
 
-      <section className="editorial-section editorial-projects" id="projetos">
+      <ScrollScene className="editorial-section editorial-projects" id="projetos">
         <div className="editorial-container">
           <div className="editorial-section-head">
             <h2 className="editorial-title">Projectos e soluções desenvolvidas.</h2>
@@ -285,7 +285,7 @@ function Home() {
                     {project?.liveUrl && <a href={project.liveUrl} target="_blank" rel="noreferrer" className="editorial-text-link">Visitar projecto ↗</a>}
                   </div>
                 </div>
-              </article>
+              </motion.article>
             );
           })}
           {visibleCases.filter((item) => ["aequitas", "ipcbook"].includes(item.slug)).length > 0 && (
@@ -304,9 +304,9 @@ function Home() {
             </div>
           )}
         </div>
-      </section>
+      </ScrollScene>
 
-      <section className="editorial-section editorial-contact" id="contacto">
+      <ScrollScene className="editorial-section editorial-contact" id="contacto">
         <div className="editorial-container editorial-contact-grid">
           <div>
             <h2 className="editorial-title">Uma conversa de 30 minutos. Sem PowerPoints infinitos.</h2>
@@ -334,7 +334,7 @@ function Home() {
             <button className="editorial-submit" type="submit">Enviar pedido de conversa <ArrowUpRight size={17} /></button>
           </form>
         </div>
-      </section>
+      </ScrollScene>
       {toast && <div className="editorial-toast" role="status">{toast}</div>}
     </main>
   );
