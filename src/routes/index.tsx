@@ -93,7 +93,7 @@ function ScrollScene({ className, id, children }: { className?: string; id?: str
     <motion.section
       id={id}
       className={className}
-      initial={reduceMotion ? false : { opacity: 0, y: 56, filter: "blur(8px)" }}
+      initial={false}
       whileInView={reduceMotion ? undefined : { opacity: 1, y: 0, filter: "blur(0px)" }}
       viewport={{ once: true, amount: 0.12, margin: "0px 0px -8% 0px" }}
       transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
@@ -267,7 +267,7 @@ function Home() {
           {visibleCases.filter((item) => ["sigav-casi-camacupa", "kwanzafiscal", "vendora"].includes(item.slug)).map((item, index) => {
             const project = projectFor(item.slug);
             return (
-              <motion.article className={"editorial-case" + (index % 2 ? " is-reverse" : "")} key={item.slug} initial={{ opacity: 0, y: 38 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.7, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}>
+              <motion.article className={"editorial-case" + (index % 2 ? " is-reverse" : "")} key={item.slug} initial={false} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.7, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}>
                 <Link to="/portfolio/$slug" params={{ slug: item.slug }} className="editorial-case-media" aria-label={"Abrir estudo de " + item.name}>
                   <img src={project?.img ?? "/og-cover.jpg"} alt={project?.imageAlt ?? item.imageAlt} />
                   <span className="editorial-case-badge">{item.name}</span>
