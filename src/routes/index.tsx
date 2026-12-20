@@ -203,7 +203,7 @@ function Home() {
               const visual = projectFor(visualSlug);
               return (
                 <article className={"editorial-service-feature editorial-service-feature--" + (index + 1)} key={solution.roman}>
-                  <Link to="/portfolio/$slug" params={{ slug: visualSlug }} className="editorial-service-visual" aria-label={"Explorar " + solution.title}>
+                  <Link to="/servicos" className="editorial-service-visual" aria-label={"Explorar " + solution.title}>
                     {visual?.img && <img src={visual.img} alt={visual.imageAlt ?? visual.name} loading="lazy" />}
                     <span className="editorial-service-visual-shade" />
                     <span className="editorial-service-number">{solution.roman}</span>
