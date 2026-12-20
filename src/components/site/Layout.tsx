@@ -30,7 +30,7 @@ export function Header() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const isHome = pathname === "/";
   const [open, setOpen] = useState(false);
-  const [overHero, setOverHero] = useState(false);
+  const [overHero, setOverHero] = useState(isHome);
 
   useEffect(() => {
     let hero: HTMLElement | null = null;
@@ -140,11 +140,6 @@ export function Header() {
           <Link to="/" aria-label="Cachiluvia Soluções — Início" className="cch-brand" onClick={closeMenu}>
             <Logo className="cch-logo" />
           </Link>
-          <nav aria-label="Navegação principal" className="cch-nav">
-            {nav.map((item) => (
-              <Link key={item.href} to={item.href} className="cch-nav-link">{item.label}</Link>
-            ))}
-          </nav>
           <button
             type="button"
             className={"cch-menu-button" + (open ? " is-open" : "")}
@@ -158,6 +153,14 @@ export function Header() {
           </button>
         </div>
       </header>
+      <nav
+        aria-label="Navegação principal"
+        className={"cch-nav" + (overHero ? " is-over-hero" : " is-scrolled")}
+      >
+        {nav.map((item) => (
+          <Link key={item.href} to={item.href} className="cch-nav-link">{item.label}</Link>
+        ))}
+      </nav>
       {mobileMenu}
     </>
   );
