@@ -30,7 +30,7 @@ export function Header() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const isHome = pathname === "/";
   const [open, setOpen] = useState(false);
-  const [overHero, setOverHero] = useState(isHome);
+  const [overHero, setOverHero] = useState(true);
 
   useEffect(() => {
     let hero: HTMLElement | null = null;
