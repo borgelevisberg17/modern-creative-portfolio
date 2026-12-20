@@ -138,10 +138,7 @@ function Home() {
       <section className="editorial-hero editorial-hero--signature" id="topo">
         <div className="editorial-container editorial-hero-grid">
           <div className="editorial-hero-copy">
-            <p className="editorial-kicker">Tecnologia · Gestão · Serviços</p>
             <h1>Transformamos desafios em <em>soluções digitais.</em></h1>
-            <p className="editorial-lead">Software, automação e presença digital para empresas e instituições em Angola. Tecnologia pensada para resolver problemas reais e melhorar a forma como o trabalho acontece.</p>
-            <a className="editorial-cta" href="#contacto">Falar sobre o seu projecto <ArrowUpRight size={17} /></a>
           </div>
           <figure className="editorial-hero-portrait">
             <span className="editorial-hero-monogram" aria-hidden="true">C</span>
