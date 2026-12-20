@@ -203,7 +203,7 @@ function Home() {
               <article className={"editorial-service-feature editorial-service-feature--" + (index + 1)} key={solution.roman}>
                 <Link to="/servicos" className="editorial-service-visual" aria-label={"Explorar " + solution.title}>
                   <span className="editorial-service-number">{solution.roman} / 0{index + 1}</span>
-                  <span className="editorial-service-art editorial-service-art--{index}" aria-hidden="true">
+                  <span className={"editorial-service-art editorial-service-art--" + (index + 1)} aria-hidden="true">
                     <span className="editorial-service-art-orbit" />
                     <span className="editorial-service-art-core">{["01", "02", "03", "04"][index]}</span>
                     <span className="editorial-service-art-line editorial-service-art-line--a" />
