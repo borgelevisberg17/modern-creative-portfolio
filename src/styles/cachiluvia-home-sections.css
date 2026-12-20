@@ -363,7 +363,7 @@
 /* 05 — Contact: a decisive close, without a form card. */
 .editorial-home #contacto {
   padding: clamp(88px, 9vw, 132px) 0 !important;
-  background: var(--ed-blue) !important;
+  background: var(--cch-section-ink) !important;
   color: white !important;
 }
 .editorial-home #contacto .editorial-title {
