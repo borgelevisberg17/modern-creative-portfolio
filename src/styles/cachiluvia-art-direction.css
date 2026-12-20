@@ -1279,3 +1279,55 @@ body:has(.editorial-home), .editorial-home { background: var(--cch-paper); color
   .editorial-home .editorial-project-caption { grid-template-columns: 1fr auto !important; gap: 8px 16px !important; }
   .editorial-home .editorial-project-caption p { grid-column: 1 / -1; }
 }
+
+
+/* How we work — one editorial statement revealed word by word on scroll. */
+.editorial-home .editorial-truth-section {
+  padding: clamp(120px, 18vw, 260px) 0 !important;
+  background: var(--cch-paper-light) !important;
+}
+.editorial-home .editorial-truth-panel {
+  display: block !important;
+  max-width: 1120px !important;
+}
+.editorial-home .editorial-truth-panel > .editorial-kicker {
+  margin: 0 0 clamp(34px, 5vw, 66px) !important;
+}
+.editorial-home .editorial-truth-quote {
+  max-width: 22ch !important;
+  margin: 0 !important;
+  font-size: clamp(2.6rem, 6.3vw, 6.9rem) !important;
+  font-weight: 550 !important;
+  line-height: 1.04 !important;
+  letter-spacing: -.075em !important;
+  color: #c7c9ce !important;
+}
+.editorial-home .editorial-truth-quote > span {
+  display: inline;
+  color: #c7c9ce;
+  animation: truth-word-reveal linear both;
+  animation-timeline: view();
+  animation-range: entry 8% cover 34%;
+}
+.editorial-home .editorial-truth-quote > span.is-emphasis {
+  color: var(--cch-blue);
+}
+@keyframes truth-word-reveal {
+  from { color: #c7c9ce; }
+  to { color: #15171b; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .editorial-home .editorial-truth-quote > span {
+    animation: none;
+    color: #15171b;
+  }
+  .editorial-home .editorial-truth-quote > span.is-emphasis { color: var(--cch-blue); }
+}
+@supports not (animation-timeline: view()) {
+  .editorial-home .editorial-truth-quote > span { color: #15171b; }
+  .editorial-home .editorial-truth-quote > span.is-emphasis { color: var(--cch-blue); }
+}
+@media (max-width: 700px) {
+  .editorial-home .editorial-truth-section { padding: 104px 0 !important; }
+  .editorial-home .editorial-truth-quote { max-width: 17ch !important; font-size: clamp(2.35rem, 10vw, 4rem) !important; }
+}
