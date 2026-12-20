@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { useMemo, useState, type FormEvent } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, ChevronDown, Copy } from "lucide-react";
 import { company, landingServices, projects, services, technologies } from "@/lib/site-data";
@@ -7,7 +7,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Cachiluvia Soluções — Engenharia de Software, IA e Marca em Angola" },
-      { name: "description", content: "Desenvolvimento de software, automação com IA e presença digital em Angola — com equipa local e zero teatro corporativo." },
+      { name: "description", content: "Desenvolvimento de software, automação com IA e presença digital para empresas e instituições em Angola, com acompanhamento próximo e foco na execução." },
       { property: "og:title", content: "Cachiluvia Soluções — Engenharia de Software, IA e Marca em Angola" },
       { property: "og:description", content: "Software, automação com IA e presença digital em Angola." },
       { property: "og:type", content: "website" },
@@ -93,80 +93,11 @@ const caseStudies = [
   },
 ];
 
-function HeroParticles() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  useEffect(() => {
-    const canvas = canvasRef.current, context = canvas?.getContext("2d");
-    if (!canvas || !context) return;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const mobile = window.matchMedia("(max-width: 700px)").matches;
-    const particles = Array.from({ length: mobile ? 34 : 68 }, () => ({
-      x: Math.random(), y: Math.random(), radius: Math.random() * 1.35 + 1.05,
-      vx: (Math.random() - .5) * .00019, vy: (Math.random() - .5) * .00016,
-      alpha: Math.random() * .28 + .38, phase: Math.random() * Math.PI * 2,
-      depth: Math.random() * .55 + .45,
-    }));
-    let width = 0, height = 0, animation = 0, frame = 0;
-    const resize = () => {
-      const rect = canvas.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      width = rect.width; height = rect.height;
-      canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
-      context.setTransform(dpr, 0, 0, dpr, 0, 0); draw();
-    };
-    const draw = () => {
-      context.clearRect(0, 0, width, height);
-      const points = particles.map(p => ({ x:p.x*width, y:p.y*height, radius:p.radius*p.depth, alpha:p.alpha*p.depth, phase:p.phase }));
-      const edges: Array<{a: typeof points[number]; b: typeof points[number]; distance:number}> = [];
-      for (let i=0;i<points.length;i++) for (let j=i+1;j<points.length;j++) {
-        const a=points[i], b=points[j], distance=Math.hypot(a.x-b.x,a.y-b.y);
-        if (distance < (mobile?112:158)) {
-          edges.push({a,b,distance});
-          context.beginPath(); context.moveTo(a.x,a.y); context.lineTo(b.x,b.y);
-          context.strokeStyle=`rgba(27,59,245,${(1-distance/(mobile?112:158))*.22})`;
-          context.lineWidth=.65; context.stroke();
-        }
-      }
-      if (!reduced) edges.forEach((edge,index) => {
-        if(index%9!==0)return;
-        const progress=(frame*.0022+index*.173)%1;
-        const x=edge.a.x+(edge.b.x-edge.a.x)*progress, y=edge.a.y+(edge.b.y-edge.a.y)*progress;
-        context.beginPath(); context.arc(x,y,1.8,0,Math.PI*2);
-        context.fillStyle="rgba(27,59,245,.78)"; context.fill();
-      });
-      points.forEach((point,index) => {
-        const pulse=reduced?0:(Math.sin(frame*.025+point.phase)+1)*.5;
-        if(index%7===0){
-          context.beginPath(); context.arc(point.x,point.y,point.radius+2.8+pulse*2.8,0,Math.PI*2);
-          context.strokeStyle=`rgba(27,59,245,${.12+pulse*.10})`; context.lineWidth=.7; context.stroke();
-        }
-        context.beginPath(); context.arc(point.x,point.y,point.radius+pulse*.55,0,Math.PI*2);
-        context.fillStyle=`rgba(27,59,245,${point.alpha+pulse*.16})`; context.fill();
-      });
-    };
-    const tick=()=> {
-      frame++;
-      particles.forEach(p=>{
-        p.x+=p.vx*p.depth; p.y+=p.vy*p.depth;
-        if(p.x<-.015||p.x>1.015)p.vx*=-1;
-        if(p.y<-.015||p.y>1.015)p.vy*=-1;
-        p.x=Math.max(0,Math.min(1,p.x)); p.y=Math.max(0,Math.min(1,p.y));
-      });
-      draw(); animation=window.requestAnimationFrame(tick);
-    };
-    resize();
-    if(!reduced)animation=window.requestAnimationFrame(tick);
-    const observer=new ResizeObserver(resize); observer.observe(canvas);
-    return ()=>{window.cancelAnimationFrame(animation);observer.disconnect();};
-  },[]);
-  return <canvas ref={canvasRef} className="editorial-hero-particles" aria-hidden="true" />;
-}
 function Home() {
-  const [truthIndex, setTruthIndex] = useState(0);
   const [activeProblem, setActiveProblem] = useState(-1);
   const [openSolution, setOpenSolution] = useState(0);
   const [techOpen, setTechOpen] = useState(false);
   const [filter, setFilter] = useState("Todos");
-  const [caseModes, setCaseModes] = useState<Record<string, "depois" | "antes">>({});
   const [topic, setTopic] = useState("Software & SaaS");
   const [name, setName] = useState("");
   const [organisation, setOrganisation] = useState("");
@@ -182,9 +113,6 @@ function Home() {
   const chooseSolution = (index: number) => {
     setOpenSolution(index);
     document.getElementById("solucoes")?.scrollIntoView({ behavior: "smooth" });
-  };
-  const setCaseMode = (slug: string, mode: "depois" | "antes") => {
-    setCaseModes((current) => ({ ...current, [slug]: mode }));
   };
   const copyPhone = async () => {
     try {
@@ -214,14 +142,13 @@ function Home() {
 
   return (
     <main className="editorial-home">
-      <section className="editorial-hero editorial-hero-particle-stage" id="topo">
-        <HeroParticles />
+      <section className="editorial-hero" id="topo">
         <div className="editorial-container editorial-hero-grid">
           <div className="editorial-hero-copy">
             <p className="editorial-kicker">Tecnologia · Gestão · Serviços</p>
-            <h1>Fazemos software e marcas que <em>ninguém fecha</em> em três segundos.</h1>
+            <h1>Transformamos desafios operacionais em <em>soluções digitais</em> que fazem sentido para o seu negócio.</h1>
             <p className="editorial-lead">Desenvolvimento de software, automação com IA e presença digital em Angola — com equipa local e zero teatro corporativo.</p>
-            <a className="editorial-cta" href="#contacto">Marcar conversa de 30 min <ArrowUpRight size={17} /></a>
+            <a className="editorial-cta" href="#contacto">Falar sobre o seu projecto <ArrowUpRight size={17} /></a>
           </div>
           <figure className="editorial-hero-portrait">
             <img src="/cachiluvia-ceo-arms-crossed-slim.png" alt="CEO da Cachiluvia Soluções" width={1024} height={1280} />
@@ -233,13 +160,12 @@ function Home() {
       <section className="editorial-truth-section" aria-labelledby="editorial-truth-title">
         <div className="editorial-container editorial-truth-panel">
           <div>
-            <p className="editorial-kicker">Verdade de escritório</p>
-            <h2 id="editorial-truth-title">Há sinais de que a operação já precisa de outro nível.</h2>
+            <p className="editorial-kicker">Como trabalhamos</p>
+            <h2 id="editorial-truth-title">Tecnologia útil começa por compreender a realidade de cada operação.</h2>
           </div>
-          <button className="editorial-truth" type="button" onClick={() => setTruthIndex((value) => (value + 1) % truths.length)}>
-            <p className="editorial-truth-quote">{truths[truthIndex]}</p>
-            <span className="editorial-truth-hint">Clique para ver outro sintoma →</span>
-          </button>
+          <div className="editorial-truth">
+            <p className="editorial-truth-quote">Analisamos o contexto, definimos o âmbito e construímos soluções que respondem a necessidades concretas.</p>
+          </div>
         </div>
       </section>
 
@@ -271,8 +197,8 @@ function Home() {
       <section className="editorial-section editorial-solutions" id="solucoes">
         <div className="editorial-container">
           <div className="editorial-section-head">
-            <h2 className="editorial-title">Quatro frentes, preços transparentes em Kz.</h2>
-            <p className="editorial-note">Preços publicados no catálogo da Cachiluvia. O orçamento final depende do âmbito de cada projecto.</p>
+            <h2 className="editorial-title">Quatro áreas de actuação. Um trabalho orientado ao contexto.</h2>
+            <p className="editorial-note">Conheça as nossas áreas de trabalho. Cada proposta é preparada depois de compreendermos os requisitos e prioridades do projecto.</p>
           </div>
           <div className="editorial-solution-list">
             {solutions.map((solution, index) => (
@@ -285,20 +211,17 @@ function Home() {
                 >
                   <span className="editorial-roman">{solution.roman}</span>
                   <span className="editorial-solution-name">{solution.title}</span>
-                  <span className="editorial-solution-price">{solution.price}</span>
                   <span className="editorial-solution-plus">+</span>
                 </button>
                 <div className="editorial-solution-body">
                   <p>{solution.body}</p>
-                  <div className="editorial-price-list">
+                  <ul className="editorial-service-list">
                     {solution.items.map((service) => (
-                      <div className="editorial-price-row" key={service.id}>
-                        <span>{service.title}</span>
-                        <strong>{service.unit ? "A partir de " + service.price + " Kz" : service.price}</strong>
-                        {service.unit && <small>{service.unit}</small>}
-                      </div>
+                      <li key={service.id}>
+                        <Link to="/servicos/$id" params={{ id: service.id }}>{service.title} <ArrowUpRight size={15} /></Link>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
                   <button type="button" className="editorial-solution-link" onClick={() => { setTopic(solution.topic); document.getElementById("contacto")?.scrollIntoView({ behavior: "smooth" }); }}>
                     {solution.action} →
                   </button>
@@ -319,8 +242,8 @@ function Home() {
       <section className="editorial-section editorial-projects" id="projetos">
         <div className="editorial-container">
           <div className="editorial-section-head">
-            <h2 className="editorial-title">Casos de sucesso em produção.</h2>
-            <p className="editorial-note">Sistemas reais desenvolvidos em Angola — alterne entre Antes e Depois ou abra o estudo completo.</p>
+            <h2 className="editorial-title">Projectos e soluções desenvolvidas.</h2>
+            <p className="editorial-note">Conheça alguns trabalhos e produtos desenvolvidos pela equipa, com o respectivo contexto e âmbito.</p>
           </div>
           <div className="editorial-filters" role="group" aria-label="Filtrar projectos">
             {["Todos", "Setor Público", "Finanças", "Automação & IA"].map((category) => (
@@ -331,9 +254,6 @@ function Home() {
           </div>
           {visibleCases.filter((item) => ["sigav-casi-camacupa", "kwanzafiscal", "vendora"].includes(item.slug)).map((item, index) => {
             const project = projectFor(item.slug);
-            const mode = caseModes[item.slug] ?? "depois";
-            const title = mode === "antes" ? item.beforeTitle : item.afterTitle;
-            const description = mode === "antes" ? item.beforeCopy : item.afterCopy;
             return (
               <article className={"editorial-case" + (index % 2 ? " is-reverse" : "")} key={item.slug}>
                 <Link to="/portfolio/$slug" params={{ slug: item.slug }} className="editorial-case-media" aria-label={"Abrir estudo de " + item.name}>
@@ -343,17 +263,10 @@ function Home() {
                 <div className="editorial-case-info">
                   <div className="editorial-case-meta">
                     <span className="editorial-case-sector">{item.sector}</span>
-                    <div className="editorial-case-switch" role="group" aria-label={"Comparar antes e depois de " + item.name}>
-                      <button type="button" className={mode === "depois" ? "is-active" : ""} onClick={() => setCaseMode(item.slug, "depois")}>Depois</button>
-                      <button type="button" className={mode === "antes" ? "is-active" : ""} onClick={() => setCaseMode(item.slug, "antes")}>Antes</button>
-                    </div>
                   </div>
                   {project?.client && <p className="editorial-case-client">{project.client === "Produto Cachiluvia" ? "Produto próprio · Cachiluvia Soluções" : `Feito para · ${project.client}`}</p>}
-                  <h3>{title}</h3>
-                  <p>{description}</p>
-                  <div className="editorial-case-kpis">
-                    {item.kpis.map(([metric, label]) => <div className="editorial-case-kpi" key={metric}><strong>{metric}</strong><span>{label}</span></div>)}
-                  </div>
+                  <h3>{item.afterTitle}</h3>
+                  <p>{item.afterCopy}</p>
                   <div className="editorial-case-actions">
                     <Link to="/portfolio/$slug" params={{ slug: item.slug }} className="editorial-text-link">Ler estudo completo →</Link>
                     {project?.liveUrl && <a href={project.liveUrl} target="_blank" rel="noreferrer" className="editorial-text-link">Visitar projecto ↗</a>}
