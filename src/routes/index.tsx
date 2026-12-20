@@ -1,4 +1,4 @@
-import { useMemo, useState, type FormEvent } from "react";
+import { useMemo, useState, type FormEvent, type ReactNode } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, ChevronDown, Copy } from "lucide-react";
@@ -87,7 +87,21 @@ const caseStudies = [
   },
 ];
 
-function ScrollScene({ className, id, children }: { className?: string; id?: string; children: React.ReactNode }) {\n  const reduceMotion = useReducedMotion();\n  return (\n    <motion.section\n      id={id}\n      className={className}\n      initial={reduceMotion ? false : { opacity: 0, y: 56, filter: "blur(8px)" }}\n      whileInView={reduceMotion ? undefined : { opacity: 1, y: 0, filter: "blur(0px)" }}\n      viewport={{ once: true, amount: 0.12, margin: "0px 0px -8% 0px" }}\n      transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}\n    >\n      {children}\n    </motion.section>\n  );\n}\n\nfunction Home() {
+function ScrollScene({ className, id, children }: { className?: string; id?: string; children: ReactNode }) {
+  const reduceMotion = useReducedMotion();
+  return (
+    <motion.section
+      id={id}
+      className={className}
+      initial={reduceMotion ? false : { opacity: 0, y: 56, filter: "blur(8px)" }}
+      whileInView={reduceMotion ? undefined : { opacity: 1, y: 0, filter: "blur(0px)" }}
+      viewport={{ once: true, amount: 0.12, margin: "0px 0px -8% 0px" }}
+      transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+    >
+      {children}
+    </motion.section>
+  );
+}\n\nfunction Home() {
   const [activeProblem, setActiveProblem] = useState(-1);
   const [openSolution, setOpenSolution] = useState(0);
   const [techOpen, setTechOpen] = useState(false);
