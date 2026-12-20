@@ -408,3 +408,9 @@
     top: 0 !important;
   }
 }
+
+
+/* The old homepage :has() selector has higher specificity than the base state. */
+body:has(.editorial-home) .cch-header.is-scrolled {
+  backdrop-filter: none !important;
+}
