@@ -245,7 +245,7 @@ function Home() {
             <p className="editorial-note">Conheça alguns trabalhos e produtos desenvolvidos pela equipa, com o respectivo contexto e âmbito.</p>
           </div>
           <div className="editorial-filters" role="group" aria-label="Filtrar projectos">
-            {["Todos", "Setor Público", "Finanças", "Automação & IA"].map((category) => (
+            {["Todos", "Setor Público", "Finanças", "Automação & IA", "Educação"].map((category) => (
               <button type="button" key={category} className={"editorial-filter" + (filter === category ? " is-active" : "")} onClick={() => setFilter(category)}>
                 {category === "Todos" ? "Todos (5)" : category}
               </button>
@@ -274,7 +274,6 @@ function Home() {
               </article>
             );
           })}
-}
         </div>
       </section>
 
