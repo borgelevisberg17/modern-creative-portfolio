@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;650;700&display=swap');
 
 :root {
   --ed-paper:#F2EFE9; --ed-paper-alt:#EAE5DC; --ed-white:#FAF8F4;
@@ -497,4 +497,28 @@ body:has(.editorial-home){margin:0;background:var(--ed-paper);color:var(--ed-ink
     font-size:clamp(3.15rem,12.5vw,4.4rem) !important;
     line-height:.94 !important;
   }
+}
+
+
+/* DK&A reference typography: neutral grotesk for the hero and primary navigation. */
+.editorial-home .editorial-hero--signature h1,
+.editorial-home .editorial-hero--signature h1 em,
+.editorial-home .cch-nav,
+.editorial-home .cch-nav-link{
+  font-family:"Inter", "Helvetica Neue", Arial, sans-serif;
+}
+.editorial-home .editorial-hero--signature h1{
+  font-weight:400;
+  letter-spacing:-.065em;
+}
+.editorial-home .editorial-hero--signature h1 em{
+  font-weight:700;
+}
+.editorial-home .cch-nav-link{
+  font-size:clamp(13px,.98vw,15px);
+  font-weight:600;
+  letter-spacing:-.025em;
+}
+@media(max-width:1180px){
+  .editorial-home .cch-nav-link{font-size:12px}
 }
