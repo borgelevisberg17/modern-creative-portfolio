@@ -23,7 +23,7 @@ const serviceIconMap: Record<string, React.ElementType> = {
   marketing: Megaphone, assistencia: Wrench, comercio: ShoppingCart,
 };
 const faqs = [
-  { q: "Os preços apresentados são fixos?", a: "São valores de referência. O orçamento final depende do âmbito, da complexidade e das necessidades concretas do serviço." },
+  { q: "Como é definido o orçamento de cada serviço?", a: "Cada proposta é preparada após o levantamento das necessidades, do âmbito, da complexidade e dos recursos necessários." },
   { q: "Posso contratar serviços de áreas diferentes?", a: "Sim. Podemos combinar tecnologia, suporte, gestão e formação numa proposta ajustada à realidade da sua empresa." },
   { q: "Como peço um orçamento?", a: "Escolha o serviço que procura e envie-nos uma mensagem. A equipa fará o levantamento das necessidades antes de apresentar uma proposta." },
 ];
@@ -43,14 +43,14 @@ function Servicos() {
       </aside>
     </div><div className="svc-ed-hero-bottom svc-ed-wrap"><span>DA NECESSIDADE À SOLUÇÃO</span><span>GESTÃO & SERVIÇOS · ANGOLA</span></div></section>
     <section className="svc-ed-catalog" id="catalogo-servicos"><div className="svc-ed-wrap">
-      <header className="svc-ed-section-head"><p className="svc-ed-eyebrow"><span/> PORTFÓLIO DE COMPETÊNCIAS</p><h2>Quatro frentes.<br/><em>Um parceiro para executar.</em></h2><p>Explore as áreas de actuação e consulte o âmbito de cada serviço. Os valores publicados são referências em kwanzas; a proposta final é definida após o levantamento.</p></header>
+      <header className="svc-ed-section-head"><p className="svc-ed-eyebrow"><span/> PORTFÓLIO DE COMPETÊNCIAS</p><h2>Quatro frentes.<br/><em>Um parceiro para executar.</em></h2><p>Explore as áreas de actuação e conheça o âmbito de cada serviço. Para cada necessidade, preparamos uma proposta ajustada ao contexto e aos objectivos do seu negócio.</p></header>
       <div>{landingServices.map((group,i)=>{
         const groupServices=group.ids.map(id=>services.find(s=>s.id===id)).filter((s):s is typeof services[number]=>Boolean(s));
         return <section key={group.title} id={"area-"+i} className="svc-ed-area"><header className="svc-ed-area-head"><span className="svc-ed-area-no">0{i+1}</span><div><p>FRENTE {String(i+1).padStart(2,"0")}</p><h3>{group.title}</h3><span>{group.description}</span></div><strong>{String(groupServices.length).padStart(2,"0")}<small> SERVIÇOS</small></strong></header>
           <div className="svc-ed-service-grid">{groupServices.map(s=>{const Icon=serviceIconMap[s.id]??Code2;return <article key={s.id} className="svc-ed-service">
             <div className="svc-ed-service-top"><span>{s.n} <i>/</i> {s.category}</span><Icon size={21}/></div><h4>{s.title}</h4><p>{s.short}</p>
             <ul>{s.items.slice(0,3).map(item=><li key={item}><Check size={14}/>{item}</li>)}</ul>
-            <div className="svc-ed-service-bottom"><div><small>{s.unit?"VALOR DE REFERÊNCIA":"PREÇO"}</small><strong>{s.unit?s.price+" Kz":s.price}</strong>{s.unit&&<span>{s.unit}</span>}</div><Link to="/servicos/$id" params={{id:s.id}} aria-label={"Ver detalhes de "+s.title}><ArrowUpRight size={19}/></Link></div>
+            <div className="svc-ed-service-bottom"><div><small>INVESTIMENTO</small><strong>Peça seu orçamento</strong></div><Link to="/servicos/$id" params={{id:s.id}} aria-label={"Ver detalhes de "+s.title}><ArrowUpRight size={19}/></Link></div>
             <Link className="svc-ed-detail-link" to="/servicos/$id" params={{id:s.id}}>Ver âmbito e detalhes <ArrowRight size={15}/></Link>
           </article>;})}</div>
         </section>;
