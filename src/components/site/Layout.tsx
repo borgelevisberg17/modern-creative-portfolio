@@ -178,7 +178,7 @@ export function Header() {
       </header>
       <nav
         aria-label="Navegação principal"
-        className={"cch-nav" + (overHero ? " is-over-hero" : " is-scrolled")}
+        className={"cch-nav" + (overHero ? " is-over-hero" : " is-scrolled") + (onDarkSurface ? " is-on-dark-surface" : "")}
       >
         {nav.map((item) => (
           <Link key={item.href} to={item.href} className="cch-nav-link">{item.label}</Link>
