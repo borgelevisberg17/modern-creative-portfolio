@@ -29,21 +29,40 @@ export function Header() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const isHome = pathname === "/";
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [overHero, setOverHero] = useState(false);
 
   useEffect(() => {
-    const updateHeader = () => {
-      const scrollTop = Math.max(window.scrollY, document.documentElement.scrollTop, document.body.scrollTop);
-      setScrolled(scrollTop > 24);
+    let observer: IntersectionObserver | undefined;
+    let frame = 0;
+    const findHero = () => {
+      const candidates = Array.from(document.querySelectorAll<HTMLElement>(
+        "main [class*='hero'], main [data-site-hero]"
+      ));
+      const hero = candidates.find((element) =>
+        !Array.from(element.parentElement?.classList ?? []).some((name) => name.toLowerCase().includes("hero"))
+      ) ?? candidates[0];
+      if (observer) observer.disconnect();
+      if (!hero) {
+        setOverHero(false);
+        return;
+      }
+      observer = new IntersectionObserver(([entry]) => {
+        setOverHero(Boolean(entry?.isIntersecting && entry.boundingClientRect.bottom > 86));
+      }, { threshold: 0, rootMargin: "-1px 0px 0px 0px" });
+      observer.observe(hero);
     };
-    updateHeader();
-    window.addEventListener("scroll", updateHeader, { passive: true, capture: true });
-    document.addEventListener("scroll", updateHeader, { passive: true, capture: true });
+    const schedule = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(findHero);
+    };
+    schedule();
+    window.addEventListener("popstate", schedule);
     return () => {
-      window.removeEventListener("scroll", updateHeader, true);
-      document.removeEventListener("scroll", updateHeader, true);
+      cancelAnimationFrame(frame);
+      observer?.disconnect();
+      window.removeEventListener("popstate", schedule);
     };
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     if (!open) return;
@@ -96,7 +115,7 @@ export function Header() {
 
   return (
     <>
-      <header className={"cch-header" + (isHome ? " is-home" : "") + (scrolled ? " is-scrolled" : "")}>
+      <header className={"cch-header" + (isHome ? " is-home" : "") + (overHero ? " is-over-hero" : " is-scrolled")}>
         <div className="cch-header-inner">
           <Link to="/" aria-label="Cachiluvia Soluções — Início" className="cch-brand" onClick={closeMenu}>
             <Logo className="cch-logo" />
