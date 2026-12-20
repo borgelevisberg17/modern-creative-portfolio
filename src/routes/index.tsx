@@ -251,7 +251,7 @@ function Home() {
               </button>
             ))}
           </div>
-          {visibleCases.filter((item) => ["sigav-casi-camacupa", "kwanzafiscal", "vendora"].includes(item.slug)).map((item, index) => {
+          {visibleCases.map((item, index) => {
             const project = projectFor(item.slug);
             return (
               <article className={"editorial-case" + (index % 2 ? " is-reverse" : "")} key={item.slug} data-case-index={"0" + (index + 1)}>
@@ -274,21 +274,7 @@ function Home() {
               </article>
             );
           })}
-          {visibleCases.filter((item) => ["aequitas", "ipcbook"].includes(item.slug)).length > 0 && (
-            <div className="editorial-more-cases">
-              <p className="editorial-more-label">Outros sistemas entregues</p>
-              {visibleCases.filter((item) => ["aequitas", "ipcbook"].includes(item.slug)).map((item) => {
-                const project = projectFor(item.slug);
-                return (
-                <Link to="/portfolio/$slug" params={{ slug: item.slug }} className="editorial-more-row" key={item.slug}>
-                  <span className="editorial-more-name">{item.name}</span>
-                  <span className="editorial-more-summary">{project?.client ? `${project.client === "Produto Cachiluvia" ? "Produto próprio · Cachiluvia Soluções" : `Feito para · ${project.client}`} — ${item.afterCopy}` : item.afterCopy}</span>
-                  <span className="editorial-more-cta">Ver caso →</span>
-                </Link>
-                );
-              })}
-            </div>
-          )}
+}
         </div>
       </section>
 
