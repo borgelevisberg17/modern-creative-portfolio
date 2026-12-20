@@ -6,6 +6,7 @@ import { company } from "@/lib/site-data";
 import "@/styles/cachiluvia-editorial.css";
 import "@/styles/cachiluvia-masthead.css";
 import "@/styles/cachiluvia-home-sections.css";
+import "@/styles/cachiluvia-art-direction.css";
 
 const nav = [
   { href: "/servicos", label: "Serviços" },
