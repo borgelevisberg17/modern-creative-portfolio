@@ -103,7 +103,8 @@ function Home() {
 
   const projectFor = (slug: string) => projects.find((project) => project.slug === slug);
   const chooseSolution = (index: number) => {
-    setOpenSolution(index);
+    const topics = ["Software & SaaS", "Websites & Marca", "IA & MVPs", "Gestão & Planos"];
+    setTopic(topics[index] ?? topics[0]);
     document.getElementById("solucoes")?.scrollIntoView({ behavior: "smooth" });
   };
   const copyPhone = async () => {
@@ -198,32 +199,33 @@ function Home() {
             <p className="editorial-note">Conheça as nossas áreas de trabalho. Cada proposta é preparada depois de compreendermos os requisitos e prioridades do projecto.</p>
           </div>
           <div className="editorial-service-showcase">
-            {solutions.map((solution, index) => {
-              const visualSlug = ["kwanzafiscal", "mawete-arte", "vendora", "aequitas"][index];
-              const visual = projectFor(visualSlug);
-              return (
-                <article className={"editorial-service-feature editorial-service-feature--" + (index + 1)} key={solution.roman}>
-                  <Link to="/servicos" className="editorial-service-visual" aria-label={"Explorar " + solution.title}>
-                    {visual?.img && <img src={visual.img} alt={visual.imageAlt ?? visual.name} loading="lazy" />}
-                    <span className="editorial-service-visual-shade" />
-                    <span className="editorial-service-number">{solution.roman}</span>
-                    <span className="editorial-service-visual-title">{solution.title}</span>
-                    <span className="editorial-service-explore">Explorar área <ArrowUpRight size={18} /></span>
-                  </Link>
-                  <div className="editorial-service-feature-copy">
-                    <p>{solution.body}</p>
-                    <div className="editorial-service-feature-links">
-                      {solution.items.map((service) => (
-                        <Link key={service.id} to="/servicos/$id" params={{ id: service.id }}>{service.title}<ArrowUpRight size={14} /></Link>
-                      ))}
-                    </div>
-                    <button type="button" className="editorial-solution-link" onClick={() => { setTopic(solution.topic); document.getElementById("contacto")?.scrollIntoView({ behavior: "smooth" }); }}>
-                      {solution.action} →
-                    </button>
+            {solutions.map((solution, index) => (
+              <article className={"editorial-service-feature editorial-service-feature--" + (index + 1)} key={solution.roman}>
+                <Link to="/servicos" className="editorial-service-visual" aria-label={"Explorar " + solution.title}>
+                  <span className="editorial-service-number">{solution.roman} / 0{index + 1}</span>
+                  <span className="editorial-service-art editorial-service-art--{index}" aria-hidden="true">
+                    <span className="editorial-service-art-orbit" />
+                    <span className="editorial-service-art-core">{["01", "02", "03", "04"][index]}</span>
+                    <span className="editorial-service-art-line editorial-service-art-line--a" />
+                    <span className="editorial-service-art-line editorial-service-art-line--b" />
+                    <span className="editorial-service-art-caption">{["ENGINEERING", "DIGITAL CRAFT", "INTELLIGENCE", "OPERATIONS"][index]}</span>
+                  </span>
+                  <span className="editorial-service-visual-title">{solution.title}</span>
+                  <span className="editorial-service-explore">Explorar área <ArrowUpRight size={18} /></span>
+                </Link>
+                <div className="editorial-service-feature-copy">
+                  <p>{solution.body}</p>
+                  <div className="editorial-service-feature-links">
+                    {solution.items.map((service) => (
+                      <Link key={service.id} to="/servicos/$id" params={{ id: service.id }}>{service.title}<ArrowUpRight size={14} /></Link>
+                    ))}
                   </div>
-                </article>
-              );
-            })}
+                  <button type="button" className="editorial-solution-link" onClick={() => { setTopic(solution.topic); document.getElementById("contacto")?.scrollIntoView({ behavior: "smooth" }); }}>
+                    {solution.action} →
+                  </button>
+                </div>
+              </article>
+            ))}
           </div>
           <div className="editorial-tech">
             <button type="button" className="editorial-tech-toggle" aria-expanded={techOpen} onClick={() => setTechOpen((value) => !value)}>
@@ -262,24 +264,18 @@ function Home() {
                 >
                   <div className="editorial-project-image">
                     <img src={project?.img ?? "/og-cover.jpg"} alt={project?.imageAlt ?? item.imageAlt} loading="lazy" />
-                    <span className="editorial-project-image-shade" />
-                    <span className="editorial-project-index">0{index + 1}</span>
+                    <span className="editorial-project-index">0{index + 1} <i>—</i> {item.sector}</span>
                     <span className="editorial-project-open"><ArrowUpRight size={22} /></span>
-                    <div className="editorial-project-caption">
-                      <span className="editorial-project-category">{item.sector}</span>
-                      <h3>{item.name}</h3>
-                      <p>{item.afterTitle}</p>
-                    </div>
                   </div>
-                  <div className="editorial-project-meta">
-                    <span>{project?.tag ?? item.category}</span>
-                    <span>{project?.year ?? "Projecto"} <ArrowUpRight size={14} /></span>
+                  <div className="editorial-project-caption">
+                    <div><span>{project?.tag ?? item.category}</span><h3>{item.name}</h3></div>
+                    <p>{item.afterTitle}</p>
+                    <span className="editorial-project-year">{project?.year ?? "Projecto"}</span>
                   </div>
                 </Link>
               );
             })}
-          </div>
-        </div>
+          </div>       </div>
       </section>
 
       <section className="editorial-section editorial-contact" id="contacto">
