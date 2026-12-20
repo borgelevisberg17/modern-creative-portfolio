@@ -146,8 +146,7 @@ function Home() {
       challenge.trim(),
       "",
       "Gostaria de agendar uma conversa de 30 minutos.",
-    ].filter(Boolean).join("
-");
+    ].filter(Boolean).join("\n");
     window.open(company.whatsappHref + "?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
   };
 
