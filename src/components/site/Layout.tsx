@@ -5,6 +5,7 @@ import { ArrowUpRight, Facebook, Instagram, Linkedin, X } from "lucide-react";
 import { company } from "@/lib/site-data";
 import "@/styles/cachiluvia-editorial.css";
 import "@/styles/cachiluvia-masthead.css";
+import "@/styles/cachiluvia-home-sections.css";
 
 const nav = [
   { href: "/servicos", label: "Serviços" },
