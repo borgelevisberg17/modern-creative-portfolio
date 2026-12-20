@@ -165,8 +165,9 @@ function Home() {
       </section>
 
       <section className="editorial-section" id="problema">
-        <div className="editorial-container">
+        <div className="editorial-container editorial-problem-layout">
           <div className="editorial-section-head">
+            <p className="editorial-kicker">01 / Diagnóstico</p>
             <h2 className="editorial-title">O que costuma travar quem já cresceu.</h2>
             <p className="editorial-note">Passe o rato (ou toque) em cada linha para ver onde entramos.</p>
           </div>
@@ -180,7 +181,8 @@ function Home() {
                 onFocus={() => setActiveProblem(index)}
                 onClick={() => chooseSolution(problem.solution)}
               >
-                <span className="editorial-problem-index">0{index + 1}</span>\n                <span className="editorial-problem-name">{problem.name}</span>
+                <span className="editorial-problem-index">0{index + 1}</span>
+                <span className="editorial-problem-name">{problem.name}</span>
                 <span className="editorial-problem-pain">{problem.pain}</span>
                 <span className="editorial-problem-fix">→ {problem.fix}</span>
               </button>
@@ -190,8 +192,9 @@ function Home() {
       </section>
 
       <section className="editorial-section editorial-solutions" id="solucoes">
-        <div className="editorial-container">
+        <div className="editorial-container editorial-solutions-layout">
           <div className="editorial-section-head">
+            <p className="editorial-kicker">02 / O que fazemos</p>
             <h2 className="editorial-title">Quatro áreas de actuação. Um trabalho orientado ao contexto.</h2>
             <p className="editorial-note">Conheça as nossas áreas de trabalho. Cada proposta é preparada depois de compreendermos os requisitos e prioridades do projecto.</p>
           </div>
@@ -235,8 +238,9 @@ function Home() {
       </section>
 
       <section className="editorial-section editorial-projects" id="projetos">
-        <div className="editorial-container">
+        <div className="editorial-container editorial-projects-layout">
           <div className="editorial-section-head">
+            <p className="editorial-kicker">03 / Trabalho seleccionado</p>
             <h2 className="editorial-title">Projectos e soluções desenvolvidas.</h2>
             <p className="editorial-note">Conheça alguns trabalhos e produtos desenvolvidos pela equipa, com o respectivo contexto e âmbito.</p>
           </div>
@@ -291,6 +295,7 @@ function Home() {
       <section className="editorial-section editorial-contact" id="contacto">
         <div className="editorial-container editorial-contact-grid">
           <div>
+            <p className="editorial-kicker">04 / Próximo passo</p>
             <h2 className="editorial-title">Uma conversa de 30 minutos. Sem PowerPoints infinitos.</h2>
             <p className="editorial-note">Conte-nos o que quer construir ou organizar. Respondemos com clareza sobre prazo, âmbito e orçamento.</p>
             <div className="editorial-direct-line">
