@@ -32,10 +32,17 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const updateHeader = () => setScrolled(window.scrollY > 32);
+    const updateHeader = () => {
+      const scrollTop = Math.max(window.scrollY, document.documentElement.scrollTop, document.body.scrollTop);
+      setScrolled(scrollTop > 24);
+    };
     updateHeader();
-    window.addEventListener("scroll", updateHeader, { passive: true });
-    return () => window.removeEventListener("scroll", updateHeader);
+    window.addEventListener("scroll", updateHeader, { passive: true, capture: true });
+    document.addEventListener("scroll", updateHeader, { passive: true, capture: true });
+    return () => {
+      window.removeEventListener("scroll", updateHeader, true);
+      document.removeEventListener("scroll", updateHeader, true);
+    };
   }, []);
 
   useEffect(() => {
@@ -99,11 +106,6 @@ export function Header() {
               <Link key={item.href} to={item.href} className="cch-nav-link">{item.label}</Link>
             ))}
           </nav>
-          <div className="cch-header-actions">
-            <a href="/contacto" className="cch-header-cta">
-              <span>Marcar conversa</span><ArrowUpRight aria-hidden="true" />
-            </a>
-          </div>
           <button
             type="button"
             className={"cch-menu-button" + (open ? " is-open" : "")}
