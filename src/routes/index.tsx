@@ -113,21 +113,16 @@ function KineticTruthWord({
 
 const truthWords = [
   { text: "Compreendemos" },
+  { text: "cada" },
+  { text: "negócio." },
+  { text: "Definimos", highlight: true },
   { text: "o" },
-  { text: "seu" },
-  { text: "negócio," },
-  { text: "definimos", highlight: true },
-  { text: "o" },
-  { text: "caminho" },
-  { text: "e" },
-  { text: "criamos" },
+  { text: "caminho." },
+  { text: "Criamos" },
   { text: "soluções", highlight: true },
   { text: "digitais" },
-  { text: "que" },
-  { text: "transformam" },
-  { text: "desafios" },
-  { text: "em" },
-  { text: "resultados.", highlight: true },
+  { text: "com" },
+  { text: "impacto.", highlight: true },
 ];
 
 function Home() {
