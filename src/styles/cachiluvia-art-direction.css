@@ -1289,13 +1289,16 @@ body:has(.editorial-home), .editorial-home { background: var(--cch-paper); color
 .editorial-home .editorial-truth-panel {
   display: block !important;
   max-width: 1120px !important;
+  margin-inline: auto !important;
+  text-align: center !important;
 }
 .editorial-home .editorial-truth-panel > .editorial-kicker {
   margin: 0 0 clamp(24px, 3vw, 38px) !important;
 }
 .editorial-home .editorial-truth-quote {
   max-width: 26ch !important;
-  margin: 0 !important;
+  margin: 0 auto !important;
+  text-align: center !important;
   font-size: clamp(2rem, 4.25vw, 4.65rem) !important;
   font-weight: 540 !important;
   line-height: 1.12 !important;
