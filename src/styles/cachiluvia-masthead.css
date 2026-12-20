@@ -399,3 +399,12 @@
 @media (prefers-reduced-motion: reduce) {
   .cch-nav, .cch-nav-link { transition: none !important; }
 }
+
+
+/* Keep the mobile masthead fixed over the hero; legacy mobile rules used sticky. */
+@media (max-width: 940px) {
+  .cch-header.is-home {
+    position: fixed !important;
+    top: 0 !important;
+  }
+}
