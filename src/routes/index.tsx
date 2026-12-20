@@ -1,4 +1,5 @@
-import { useMemo, useState, type FormEvent } from "react";
+import { useMemo, useRef, useState, type FormEvent } from "react";
+import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, ChevronDown, Copy } from "lucide-react";
 import { company, landingServices, projects, services, technologies } from "@/lib/site-data";
@@ -86,7 +87,56 @@ const caseStudies = [
   },
 ];
 
+function KineticTruthWord({
+  word,
+  highlight,
+  progress,
+  start,
+  end,
+}: {
+  word: string;
+  highlight?: boolean;
+  progress: MotionValue<number>;
+  start: number;
+  end: number;
+}) {
+  const opacity = useTransform(progress, [start, end], [0.2, 1]);
+  return (
+    <motion.span
+      style={{ opacity }}
+      className={highlight ? "editorial-truth-word is-emphasis" : "editorial-truth-word"}
+    >
+      {word}
+    </motion.span>
+  );
+}
+
+const truthWords = [
+  { text: "Compreendemos" },
+  { text: "o" },
+  { text: "seu" },
+  { text: "negócio," },
+  { text: "definimos", highlight: true },
+  { text: "o" },
+  { text: "caminho" },
+  { text: "e" },
+  { text: "criamos" },
+  { text: "soluções", highlight: true },
+  { text: "digitais" },
+  { text: "que" },
+  { text: "transformam" },
+  { text: "desafios" },
+  { text: "em" },
+  { text: "resultados.", highlight: true },
+];
+
 function Home() {
+  const truthRef = useRef<HTMLElement>(null);
+  const reduceMotion = useReducedMotion();
+  const { scrollYProgress: truthProgress } = useScroll({
+    target: truthRef,
+    offset: ["start 0.85", "end 0.45"],
+  });
   const [activeProblem, setActiveProblem] = useState(-1);
   const [techOpen, setTechOpen] = useState(false);
   const [filter, setFilter] = useState("Todos");
@@ -152,46 +202,32 @@ function Home() {
         </div>
       </section>
 
-      <section className="editorial-truth-section" aria-labelledby="editorial-truth-title">
+      <section ref={truthRef} className="editorial-truth-section" aria-labelledby="editorial-truth-title">
         <div className="editorial-container editorial-truth-panel">
           <p className="editorial-kicker">Como trabalhamos</p>
-          <p className="editorial-truth-quote" id="editorial-truth-title" aria-label="Começamos por compreender o contexto, as pessoas e os desafios de cada negócio. A partir daí, identificamos oportunidades, definimos uma direcção clara e desenvolvemos soluções digitais que simplificam operações, aproximam marcas dos seus públicos e transformam tecnologia em resultados concretos.">
-            <span>Começamos</span>{" "}
-            <span>por</span>{" "}
-            <span className="is-emphasis">compreender</span>{" "}
-            <span>o</span>{" "}
-            <span>contexto,</span>{" "}
-            <span>as</span>{" "}
-            <span>pessoas</span>{" "}
-            <span>e</span>{" "}
-            <span>os</span>{" "}
-            <span>desafios</span>{" "}
-            <span>de</span>{" "}
-            <span>cada</span>{" "}
-            <span>negócio.</span>{" "}
-            <span>A</span>{" "}
-            <span>partir</span>{" "}
-            <span>daí,</span>{" "}
-            <span>identificamos</span>{" "}
-            <span>oportunidades,</span>{" "}
-            <span>definimos</span>{" "}
-            <span className="is-emphasis">uma direcção clara</span>{" "}
-            <span>e</span>{" "}
-            <span>desenvolvemos</span>{" "}
-            <span className="is-emphasis">soluções digitais</span>{" "}
-            <span>que</span>{" "}
-            <span>simplificam</span>{" "}
-            <span>operações,</span>{" "}
-            <span>aproximam</span>{" "}
-            <span>marcas</span>{" "}
-            <span>dos</span>{" "}
-            <span>seus</span>{" "}
-            <span>públicos</span>{" "}
-            <span>e</span>{" "}
-            <span>transformam</span>{" "}
-            <span>tecnologia</span>{" "}
-            <span>em</span>{" "}
-            <span className="is-emphasis">resultados concretos.</span>
+          <p className="editorial-truth-quote" id="editorial-truth-title">
+            {truthWords.map((item, index) => {
+              if (reduceMotion) {
+                return (
+                  <span key={index} className={item.highlight ? "editorial-truth-word is-emphasis" : "editorial-truth-word"}>
+                    {item.text}
+                  </span>
+                );
+              }
+              const total = truthWords.length;
+              const wordStart = index / total;
+              const wordEnd = Math.min(1, wordStart + 1.8 / total);
+              return (
+                <KineticTruthWord
+                  key={index}
+                  word={item.text}
+                  highlight={item.highlight}
+                  progress={truthProgress}
+                  start={wordStart}
+                  end={wordEnd}
+                />
+              );
+            })}
           </p>
         </div>
       </section>
