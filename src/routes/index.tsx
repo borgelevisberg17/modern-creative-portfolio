@@ -198,34 +198,33 @@ function Home() {
             <h2 className="editorial-title">Quatro áreas de actuação. Um trabalho orientado ao contexto.</h2>
             <p className="editorial-note">Conheça as nossas áreas de trabalho. Cada proposta é preparada depois de compreendermos os requisitos e prioridades do projecto.</p>
           </div>
-          <div className="editorial-solution-list">
-            {solutions.map((solution, index) => (
-              <article className={"editorial-solution" + (openSolution === index ? " is-open" : "")} key={solution.roman}>
-                <button
-                  type="button"
-                  className="editorial-solution-trigger"
-                  aria-expanded={openSolution === index}
-                  onClick={() => setOpenSolution((current) => current === index ? -1 : index)}
-                >
-                  <span className="editorial-roman">{solution.roman}</span>
-                  <span className="editorial-solution-name">{solution.title}</span>
-                  <span className="editorial-solution-plus">+</span>
-                </button>
-                <div className="editorial-solution-body">
-                  <p>{solution.body}</p>
-                  <ul className="editorial-service-list">
-                    {solution.items.map((service) => (
-                      <li key={service.id}>
-                        <Link to="/servicos/$id" params={{ id: service.id }}>{service.title} <ArrowUpRight size={15} /></Link>
-                      </li>
-                    ))}
-                  </ul>
-                  <button type="button" className="editorial-solution-link" onClick={() => { setTopic(solution.topic); document.getElementById("contacto")?.scrollIntoView({ behavior: "smooth" }); }}>
-                    {solution.action} →
-                  </button>
-                </div>
-              </article>
-            ))}
+          <div className="editorial-service-showcase">
+            {solutions.map((solution, index) => {
+              const visualSlug = ["kwanzafiscal", "mawete-arte", "vendora", "aequitas"][index];
+              const visual = projectFor(visualSlug);
+              return (
+                <article className={"editorial-service-feature editorial-service-feature--" + (index + 1)} key={solution.roman}>
+                  <Link to={visual ? "/portfolio/$slug" : "/servicos"} params={visual ? { slug: visualSlug } : undefined} className="editorial-service-visual" aria-label={"Explorar " + solution.title}>
+                    {visual?.img && <img src={visual.img} alt={visual.imageAlt ?? visual.name} loading="lazy" />}
+                    <span className="editorial-service-visual-shade" />
+                    <span className="editorial-service-number">{solution.roman}</span>
+                    <span className="editorial-service-visual-title">{solution.title}</span>
+                    <span className="editorial-service-explore">Explorar área <ArrowUpRight size={18} /></span>
+                  </Link>
+                  <div className="editorial-service-feature-copy">
+                    <p>{solution.body}</p>
+                    <div className="editorial-service-feature-links">
+                      {solution.items.map((service) => (
+                        <Link key={service.id} to="/servicos/$id" params={{ id: service.id }}>{service.title}<ArrowUpRight size={14} /></Link>
+                      ))}
+                    </div>
+                    <button type="button" className="editorial-solution-link" onClick={() => { setTopic(solution.topic); document.getElementById("contacto")?.scrollIntoView({ behavior: "smooth" }); }}>
+                      {solution.action} →
+                    </button>
+                  </div>
+                </article>
+              );
+            })}
           </div>
           <div className="editorial-tech">
             <button type="button" className="editorial-tech-toggle" aria-expanded={techOpen} onClick={() => setTechOpen((value) => !value)}>
@@ -251,29 +250,36 @@ function Home() {
               </button>
             ))}
           </div>
-          {visibleCases.map((item, index) => {
-            const project = projectFor(item.slug);
-            return (
-              <article className={"editorial-case" + (index % 2 ? " is-reverse" : "")} key={item.slug} data-case-index={"0" + (index + 1)}>
-                <Link to="/portfolio/$slug" params={{ slug: item.slug }} className="editorial-case-media" aria-label={"Abrir estudo de " + item.name}>
-                  <img src={project?.img ?? "/og-cover.jpg"} alt={project?.imageAlt ?? item.imageAlt} />
-                  <span className="editorial-case-badge">{item.name}</span>
+          <div className="editorial-project-gallery">
+            {visibleCases.map((item, index) => {
+              const project = projectFor(item.slug);
+              return (
+                <Link
+                  to="/portfolio/$slug"
+                  params={{ slug: item.slug }}
+                  className={"editorial-project-tile editorial-project-tile--" + (index + 1)}
+                  key={item.slug}
+                  aria-label={"Ver projecto " + item.name}
+                >
+                  <div className="editorial-project-image">
+                    <img src={project?.img ?? "/og-cover.jpg"} alt={project?.imageAlt ?? item.imageAlt} loading="lazy" />
+                    <span className="editorial-project-image-shade" />
+                    <span className="editorial-project-index">0{index + 1}</span>
+                    <span className="editorial-project-open"><ArrowUpRight size={22} /></span>
+                    <div className="editorial-project-caption">
+                      <span className="editorial-project-category">{item.sector}</span>
+                      <h3>{item.name}</h3>
+                      <p>{item.afterTitle}</p>
+                    </div>
+                  </div>
+                  <div className="editorial-project-meta">
+                    <span>{project?.tag ?? item.category}</span>
+                    <span>{project?.year ?? "Projecto"} <ArrowUpRight size={14} /></span>
+                  </div>
                 </Link>
-                <div className="editorial-case-info">
-                  <div className="editorial-case-meta">
-                    <span className="editorial-case-sector">{item.sector}</span>
-                  </div>
-                  {project?.client && <p className="editorial-case-client">{project.client === "Produto Cachiluvia" ? "Produto próprio · Cachiluvia Soluções" : `Feito para · ${project.client}`}</p>}
-                  <h3>{item.afterTitle}</h3>
-                  <p>{item.afterCopy}</p>
-                  <div className="editorial-case-actions">
-                    <Link to="/portfolio/$slug" params={{ slug: item.slug }} className="editorial-text-link">Ler estudo completo →</Link>
-                    {project?.liveUrl && <a href={project.liveUrl} target="_blank" rel="noreferrer" className="editorial-text-link">Visitar projecto ↗</a>}
-                  </div>
-                </div>
-              </article>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
       </section>
 
