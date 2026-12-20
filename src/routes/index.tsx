@@ -101,7 +101,9 @@ function ScrollScene({ className, id, children }: { className?: string; id?: str
       {children}
     </motion.section>
   );
-}\n\nfunction Home() {
+}
+
+function Home() {
   const [activeProblem, setActiveProblem] = useState(-1);
   const [openSolution, setOpenSolution] = useState(0);
   const [techOpen, setTechOpen] = useState(false);
@@ -144,7 +146,8 @@ function ScrollScene({ className, id, children }: { className?: string; id?: str
       challenge.trim(),
       "",
       "Gostaria de agendar uma conversa de 30 minutos.",
-    ].filter(Boolean).join("\n");
+    ].filter(Boolean).join("
+");
     window.open(company.whatsappHref + "?text=" + encodeURIComponent(text), "_blank", "noopener,noreferrer");
   };
 
