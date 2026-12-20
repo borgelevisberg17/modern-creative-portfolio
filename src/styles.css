@@ -11663,3 +11663,53 @@ h1[class*="hero"] {
 }
 /* The masthead sits on top of the hero, not in the document flow. */
 #main-content .editorial-home .editorial-hero--signature { padding-top: 0 !important; }
+
+
+/* Como trabalhamos — kinetic word reveal, using the KwanzaFiscal scroll model. */
+.editorial-home .editorial-truth-section {
+  padding: clamp(76px, 8vw, 112px) 20px !important;
+  background: var(--cch-paper-light, #f8f7f3) !important;
+}
+.editorial-home .editorial-truth-panel {
+  display: block !important;
+  width: 100% !important;
+  max-width: 1000px !important;
+  margin-inline: auto !important;
+  text-align: center !important;
+}
+.editorial-home .editorial-truth-panel > .editorial-kicker {
+  margin: 0 0 18px !important;
+  text-align: center !important;
+}
+.editorial-home .editorial-truth-quote {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  gap: 4px .28em !important;
+  width: 100% !important;
+  max-width: 1000px !important;
+  margin: 0 auto !important;
+  text-align: center !important;
+  font-size: clamp(1.65rem, 3vw, 2.6rem) !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  letter-spacing: -.035em !important;
+}
+.editorial-home .editorial-truth-word {
+  display: inline-block;
+  color: #17191d;
+}
+.editorial-home .editorial-truth-word.is-emphasis {
+  color: var(--cch-blue, #2563eb);
+}
+@media (prefers-reduced-motion: reduce) {
+  .editorial-home .editorial-truth-word { opacity: 1 !important; }
+}
+@media (max-width: 700px) {
+  .editorial-home .editorial-truth-section { padding: 64px 20px !important; }
+  .editorial-home .editorial-truth-quote {
+    max-width: 560px !important;
+    font-size: clamp(1.55rem, 6.6vw, 2.15rem) !important;
+    line-height: 1.22 !important;
+  }
+}
