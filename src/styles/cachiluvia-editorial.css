@@ -563,3 +563,81 @@ body:has(.editorial-home){margin:0;background:var(--ed-paper);color:var(--ed-ink
     backdrop-filter:blur(14px);
   }
 }
+
+
+/* FINAL: DK&A-like homepage masthead. Explicit page class avoids :has() dependency. */
+@media (min-width: 941px) {
+  .cch-header.is-home {
+    position: fixed !important;
+    inset: 0 0 auto 0 !important;
+    z-index: 999 !important;
+    display: block !important;
+    width: 100% !important;
+    height: 88px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    overflow: visible !important;
+    transition: background .22s ease, box-shadow .22s ease, border-color .22s ease !important;
+  }
+  .cch-header.is-home .cch-header-inner {
+    display: grid !important;
+    grid-template-columns: minmax(170px, 1fr) auto minmax(56px, 1fr) !important;
+    align-items: center !important;
+    width: calc(100% - 112px) !important;
+    max-width: 1440px !important;
+    height: 100% !important;
+    margin: 0 auto !important;
+    gap: 24px !important;
+  }
+  .cch-header.is-home .cch-brand { justify-self: start !important; }
+  .cch-header.is-home .cch-logo { width: clamp(145px, 11vw, 176px) !important; }
+  .cch-header.is-home .cch-nav {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: clamp(28px, 4.4vw, 68px) !important;
+    padding: 0 !important;
+    white-space: nowrap !important;
+  }
+  .cch-header.is-home .cch-nav-link {
+    color: #111 !important;
+    font-family: Inter, "Helvetica Neue", Arial, sans-serif !important;
+    font-size: clamp(14px, 1.12vw, 17px) !important;
+    font-weight: 600 !important;
+    letter-spacing: -.035em !important;
+    text-decoration: none !important;
+  }
+  .cch-header.is-home .cch-header-actions { justify-self: end !important; }
+  .cch-header.is-home .cch-header-cta {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 58px !important;
+    height: 58px !important;
+    min-height: 58px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 50% !important;
+    background: rgba(255,255,255,.72) !important;
+    color: #111 !important;
+    box-shadow: none !important;
+  }
+  .cch-header.is-home .cch-header-cta span { display: none !important; }
+  .cch-header.is-home .cch-header-cta svg { width: 25px !important; height: 25px !important; }
+  .cch-header.is-home.is-scrolled {
+    background: rgba(250,248,244,.97) !important;
+    border-bottom: 1px solid rgba(17,21,33,.10) !important;
+    box-shadow: 0 5px 24px rgba(17,21,33,.07) !important;
+    backdrop-filter: blur(14px) !important;
+  }
+  #main-content .editorial-home .editorial-hero--signature { padding-top: 104px !important; }
+}
+@media (max-width: 940px) {
+  .cch-header.is-home { position: sticky !important; top: 0 !important; width: 100% !important; margin: 0 !important; border-radius: 0 !important; }
+  .cch-header.is-home.is-scrolled { background: rgba(250,248,244,.98) !important; box-shadow: 0 5px 24px rgba(17,21,33,.08) !important; backdrop-filter: blur(14px) !important; }
+}
