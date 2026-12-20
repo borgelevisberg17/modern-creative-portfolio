@@ -135,17 +135,22 @@ function Home() {
 
   return (
     <main className="editorial-home">
-      <section className="editorial-hero" id="topo">
+      <section className="editorial-hero editorial-hero--signature" id="topo">
         <div className="editorial-container editorial-hero-grid">
           <div className="editorial-hero-copy">
             <p className="editorial-kicker">Tecnologia · Gestão · Serviços</p>
-            <h1>Transformamos desafios operacionais em <em>soluções digitais</em> que fazem sentido para o seu negócio.</h1>
-            <p className="editorial-lead">Desenvolvimento de software, automação com IA e presença digital em Angola — com equipa local e zero teatro corporativo.</p>
+            <h1>Transformamos desafios em <em>soluções digitais.</em></h1>
+            <p className="editorial-lead">Software, automação e presença digital para empresas e instituições em Angola. Tecnologia pensada para resolver problemas reais e melhorar a forma como o trabalho acontece.</p>
             <a className="editorial-cta" href="#contacto">Falar sobre o seu projecto <ArrowUpRight size={17} /></a>
           </div>
           <figure className="editorial-hero-portrait">
+            <span className="editorial-hero-monogram" aria-hidden="true">C</span>
             <img src="/cachiluvia-ceo-arms-crossed-slim.png" alt="CEO da Cachiluvia Soluções" width={1024} height={1280} />
-            <figcaption><span>Liderança</span><strong>Cachiluvia Soluções</strong><small>Gestão & Serviços, Lda.</small></figcaption>
+            <a className="editorial-hero-project-link" href="/portfolio">
+              <span>PROJECTOS</span>
+              <strong>Conheça o nosso trabalho</strong>
+              <ArrowUpRight size={22} aria-hidden="true" />
+            </a>
           </figure>
         </div>
       </section>
