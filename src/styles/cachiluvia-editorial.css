@@ -248,8 +248,6 @@ body:has(.editorial-home){margin:0;background:var(--ed-paper);color:var(--ed-ink
  .editorial-price-row small{grid-column:1/-1;margin-top:-8px}
  .editorial-truth-panel{padding:24px 20px}
 }
-  .editorial-hero.editorial-hero-particle-stage { padding-top: 18px; }
-}
 
 
 /* Service links on the homepage: clear navigation, without displaying individual prices. */
