@@ -1,5 +1,4 @@
 import { useMemo, useState, type FormEvent, type ReactNode } from "react";
-import { motion, useReducedMotion } from "framer-motion";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, ChevronDown, Copy } from "lucide-react";
 import { company, landingServices, projects, services, technologies } from "@/lib/site-data";
@@ -88,18 +87,10 @@ const caseStudies = [
 ];
 
 function ScrollScene({ className, id, children }: { className?: string; id?: string; children: ReactNode }) {
-  const reduceMotion = useReducedMotion();
   return (
-    <motion.section
-      id={id}
-      className={className}
-      initial={false}
-      whileInView={reduceMotion ? undefined : { opacity: 1, y: 0, filter: "blur(0px)" }}
-      viewport={{ once: true, amount: 0.12, margin: "0px 0px -8% 0px" }}
-      transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-    >
+    <section id={id} className={className}>
       {children}
-    </motion.section>
+    </section>
   );
 }
 
@@ -284,7 +275,7 @@ function Home() {
                     {project?.liveUrl && <a href={project.liveUrl} target="_blank" rel="noreferrer" className="editorial-text-link">Visitar projecto ↗</a>}
                   </div>
                 </div>
-              </motion.article>
+              </article>
             );
           })}
           {visibleCases.filter((item) => ["aequitas", "ipcbook"].includes(item.slug)).length > 0 && (
