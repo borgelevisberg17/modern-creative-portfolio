@@ -106,6 +106,30 @@ export function ScrollThreadStage() {
       return;
     }
 
+    // Mobile uses ordinary viewport-based reveals; the decorative thread is desktop-only.
+    const isMobile = window.matchMedia("(max-width: 768px)").matches;
+    if (isMobile) {
+      const revealTargets = document.querySelectorAll<HTMLElement>("[data-thread-reveal]");
+      if (!("IntersectionObserver" in window)) {
+        revealTargets.forEach((el) => el.classList.add("is-thread-revealed"));
+        return;
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("is-thread-revealed");
+            observer.unobserve(entry.target);
+          });
+        },
+        { root: null, rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
+      );
+
+      revealTargets.forEach((el) => observer.observe(el));
+      return () => observer.disconnect();
+    }
+
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
