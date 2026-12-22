@@ -14583,6 +14583,7 @@ textarea {
 
 /* Mobile: reveal content from viewport scroll, without the decorative thread line. */
 @media (max-width: 768px) {
+  .cch-scroll-thread-canvas,
   .has-scroll-thread > .cch-scroll-thread-canvas,
   .has-scroll-thread canvas[data-scroll-thread],
   .has-scroll-thread .cch-thread-canvas {
