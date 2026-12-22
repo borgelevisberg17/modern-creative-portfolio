@@ -125,10 +125,10 @@ export function PageTransitionPortal() {
         void navigate({ to: detail.to });
         window.scrollTo({ top: 0, behavior: "auto" });
         setBrandPortal((prev) => (prev ? { ...prev, phase: "dive" } : null));
-      }, 380);
+      }, 420);
       t2 = window.setTimeout(() => {
         setBrandPortal(null);
-      }, 940);
+      }, 1260);
     };
 
     window.addEventListener(PROJECT_EVENT, onProject);
