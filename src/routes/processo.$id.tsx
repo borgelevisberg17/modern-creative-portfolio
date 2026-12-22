@@ -1,6 +1,10 @@
+import { useState } from "react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check, MessageCircle } from "lucide-react";
-import { company, processSteps } from "@/lib/site-data";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from "lucide-react";
+import { projects, processSteps } from "@/lib/site-data";
+import { WebGLMediaPlane } from "@/components/webgl/WebGLMediaPlane";
+import { ContactSection } from "@/components/site/ContactSection";
+import { triggerProjectPortal } from "@/components/site/PageTransitionPortal";
 
 export const Route = createFileRoute("/processo/$id")({
   loader: ({ params }) => {
@@ -10,12 +14,15 @@ export const Route = createFileRoute("/processo/$id")({
   },
   head: ({ loaderData }) => {
     const step = processSteps[loaderData?.index ?? 0];
-    if (!step) return { meta: [{ title: "Etapa não encontrada — Cachiluvia Soluções" }] };
+    if (!step) return { meta: [{ title: "Etapa não encontrada · Cachiluvia Soluções" }] };
     return {
       meta: [
-        { title: `${step.n} — ${step.title} | Processos — Cachiluvia` },
-        { name: "description", content: `${step.title}: ${step.tagline}. Objectivos, actividades, responsabilidades e entregáveis.` },
-        { property: "og:title", content: `${step.title} — Cachiluvia Soluções` },
+        { title: `${step.n} · ${step.title} | Processos · Cachiluvia` },
+        {
+          name: "description",
+          content: `${step.title}: ${step.tagline}. Objectivos, actividades, responsabilidades e entregáveis.`,
+        },
+        { property: "og:title", content: `${step.title} · Cachiluvia Soluções` },
         { property: "og:description", content: step.summary },
         { property: "og:type", content: "article" },
         { property: "og:url", content: `https://cachiluvia.com/processo/${step.id}` },
@@ -31,71 +38,336 @@ function ProcessDetailPage() {
   const step = processSteps[index]!;
   const previous = processSteps[index - 1];
   const next = processSteps[index + 1];
+  const [contactTopic, setContactTopic] = useState("Software & SaaS");
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+
+  const featuredWork = projects.slice(0, 3);
 
   return (
-    <main className="process-v2 pv-detail">
-      <section className="pvd-hero">
-        <div className="pv-wrap">
-          <Link to="/processo" className="pvd-back"><ArrowLeft size={15}/> Todos os processos</Link>
-          <div className="pvd-hero-grid">
-            <div className="pvd-copy">
-              <p className="pv-label">ETAPA {step.n} DE 06 <i/> {step.badge}</p>
-              <h1>{step.title}<em>.</em></h1>
-              <p className="pvd-tagline">{step.tagline}</p>
-              <p className="pvd-description">{step.description}</p>
-              <div className="pvd-duration"><span>DURAÇÃO INDICATIVA</span><strong>{step.duration}</strong></div>
+    <div className="svc-lusion-page has-scroll-thread">
+      {/* 1. LIGHT LUSION CASE-DETAIL HERO */}
+      <section
+        className="port-lu-detail-hero"
+        data-scroll-band="true"
+        data-theme="light"
+      >
+        <div className="lusion-container">
+          <Link to="/processo" className="svc-lu-back-link">
+            <ArrowLeft size={15} />
+            <span>Todos os processos</span>
+          </Link>
+
+          <div className="port-lu-detail-hero-grid">
+            <div className="port-lu-detail-copy">
+              <span className="svc-lu-detail-code">
+                {step.n} / 0{processSteps.length} · {step.badge}
+              </span>
+              <h1 className="svc-bench-title">{step.title}</h1>
+              <p className="svc-bench-lead">{step.description}</p>
+
+              <div className="port-lu-detail-meta-strip">
+                <div>
+                  <small>Duração indicativa</small>
+                  <strong>{step.duration}</strong>
+                </div>
+                <div>
+                  <small>Foco principal</small>
+                  <strong>{step.tagline}</strong>
+                </div>
+              </div>
+
+              <div className="svc-lu-detail-actions">
+                <a href="#contacto" className="svc-bench-pill-cta">
+                  <span>Aplicar no meu projecto</span>
+                  <ArrowUpRight size={15} />
+                </a>
+                {next && (
+                  <Link
+                    to="/processo/$id"
+                    params={{ id: next.id }}
+                    className="svc-lu-ghost-link"
+                  >
+                    Próxima: {next.title} <ArrowRight size={14} />
+                  </Link>
+                )}
+              </div>
             </div>
-            <figure className="pvd-image"><img src={step.image} alt={step.title}/><figcaption><span>FASE {step.n} / 06</span><strong>{step.title}</strong></figcaption></figure>
+
+            <div className="port-lu-detail-media">
+              <WebGLMediaPlane
+                src={step.image}
+                alt={step.title}
+                className="lusion-featured-media-plane"
+                tint={[0.1, 0.19, 0.98]}
+                loading="eager"
+              />
+            </div>
           </div>
-          <nav className="pvd-progress" aria-label="Etapas do processo">
-            {processSteps.map((item,i)=><Link key={item.id} to="/processo/$id" params={{id:item.id}} data-active={i===index} aria-label={`Etapa ${item.n}: ${item.title}`}><span>{item.n}</span></Link>)}
+
+          {/* Step Switcher Strip */}
+          <nav className="proc-lu-step-strip" aria-label="Etapas do processo">
+            {processSteps.map((item, i) => (
+              <Link
+                key={item.id}
+                to="/processo/$id"
+                params={{ id: item.id }}
+                className={`proc-lu-step-pill ${i === index ? "is-active" : ""}`}
+              >
+                <strong>{item.n}</strong>
+                <span>{item.title}</span>
+              </Link>
+            ))}
           </nav>
         </div>
       </section>
 
-      <section className="pvd-context">
-        <div className="pv-wrap pvd-context-grid">
-          <div><p className="pv-label">OBJECTIVO DA ETAPA</p><h2>O que procuramos <em>alcançar.</em></h2><p>{step.summary}</p><p>{step.highlight}</p></div>
-          <aside><span>RESPONSABILIDADES PARTILHADAS</span><div><b>Cachiluvia</b><p>{step.ourRole}</p></div><div><b>Cliente</b><p>{step.clientRole}</p></div></aside>
+      {/* 2. DARK DEEP-DIVE: OBJECTIVE, ROLES, TIMELINE, DELIVERABLES, CRITERIA & FAQ */}
+      <section
+        className="svc-lu-detail-dark is-overview-dark"
+        data-scroll-band="true"
+        data-theme="dark"
+      >
+        <div className="lusion-container">
+          <div className="port-lu-context-grid">
+            <div>
+              <h2>O que procuramos alcançar.</h2>
+              <p>{step.summary}</p>
+              <p style={{ marginTop: 14 }}>{step.highlight}</p>
+            </div>
+            <div className="proc-lu-roles-col">
+              <div className="proc-lu-role-box">
+                <small>Cachiluvia</small>
+                <p>{step.ourRole}</p>
+              </div>
+              <div className="proc-lu-role-box">
+                <small>Cliente</small>
+                <p>{step.clientRole}</p>
+              </div>
+            </div>
+          </div>
+
+          {/* Timeline */}
+          <div className="port-lu-flow-block">
+            <h2 style={{ marginBottom: 28 }}>Como acontece na prática.</h2>
+            <div className="svc-lu-practice-grid">
+              {step.timeline.map((item) => (
+                <div key={item.phase} className="svc-lu-practice-col">
+                  <span>
+                    {item.phase}
+                    {item.duration ? ` · ${item.duration}` : ""}
+                  </span>
+                  <h3 style={{ margin: "6px 0 8px", fontSize: "1.12rem", fontWeight: 500 }}>
+                    {item.title}
+                  </h3>
+                  <p>{item.detail}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Deliverables */}
+          <div className="port-lu-flow-block">
+            <h2 style={{ marginBottom: 24 }}>O que fica definido ou entregue.</h2>
+            <ul className="port-lu-benefits-grid">
+              {step.deliverables.map((item) => (
+                <li key={item}>
+                  <Check size={16} />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {step.secondaryImage && (
+            <figure className="proc-lu-secondary-fig">
+              <img src={step.secondaryImage.url} alt={step.secondaryImage.caption} loading="lazy" />
+              <figcaption>{step.secondaryImage.caption}</figcaption>
+            </figure>
+          )}
+
+          {/* Execution Criteria & Tools */}
+          <div className="port-lu-flow-block">
+            <h2 style={{ marginBottom: 28 }}>Critérios de execução.</h2>
+            <div className="svc-lu-practice-grid">
+              {step.practices.map((item, i) => (
+                <div key={item.title} className="svc-lu-practice-col">
+                  <span>0{i + 1}</span>
+                  <h3 style={{ margin: "6px 0 8px", fontSize: "1.12rem", fontWeight: 500 }}>
+                    {item.title}
+                  </h3>
+                  <p>{item.detail}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="port-lu-tech-row" style={{ marginBottom: 64 }}>
+            <h3>Ferramentas e meios</h3>
+            <div className="port-lu-tech-pills">
+              {step.tools.map((tool) => (
+                <span key={tool} className="is-service">
+                  {tool}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          {/* Step FAQs */}
+          {step.faqs.length > 0 && (
+            <div className="proc-lu-faq-block">
+              <h2>O que importa saber.</h2>
+              <div className="proc-lu-faq-list">
+                {step.faqs.map((faq, idx) => {
+                  const isOpen = openFaq === idx;
+                  return (
+                    <div key={faq.q} className={`proc-lu-faq-item ${isOpen ? "is-open" : ""}`}>
+                      <button
+                        type="button"
+                        className="proc-lu-faq-trigger"
+                        onClick={() => setOpenFaq(isOpen ? null : idx)}
+                        aria-expanded={isOpen}
+                      >
+                        <span>{faq.q}</span>
+                        <strong>{isOpen ? "-" : "+"}</strong>
+                      </button>
+                      {isOpen && <p className="proc-lu-faq-answer">{faq.a}</p>}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {/* Previous / Next Phase Pagination */}
+          <nav className="proc-lu-pagination" aria-label="Navegação entre etapas">
+            {previous ? (
+              <Link to="/processo/$id" params={{ id: previous.id }} className="proc-lu-page-link">
+                <small>Etapa anterior</small>
+                <strong>
+                  <ArrowLeft size={16} /> {previous.n} · {previous.title}
+                </strong>
+              </Link>
+            ) : (
+              <span />
+            )}
+
+            {next ? (
+              <Link
+                to="/processo/$id"
+                params={{ id: next.id }}
+                className="proc-lu-page-link is-next"
+              >
+                <small>Próxima etapa</small>
+                <strong>
+                  {next.n} · {next.title} <ArrowRight size={16} />
+                </strong>
+              </Link>
+            ) : (
+              <a href="#contacto" className="proc-lu-page-link is-next">
+                <small>Próximo passo</small>
+                <strong>
+                  Iniciar projecto <ArrowUpRight size={16} />
+                </strong>
+              </a>
+            )}
+          </nav>
         </div>
       </section>
 
-      <section className="pvd-timeline">
-        <div className="pv-wrap">
-          <header className="pvd-heading"><p className="pv-label">ACTIVIDADES E MARCOS</p><h2>Como acontece <em>na prática.</em></h2><p>Os principais momentos desta fase. A sequência exacta é ajustada ao âmbito acordado.</p></header>
-          <ol>{step.timeline.map((item,i)=><li key={item.phase}><span>{item.phase}</span><div><h3>{item.title}</h3><p>{item.detail}</p></div>{item.duration&&<small>{item.duration}</small>}</li>)}</ol>
+      {/* 3. LIGHT RELATED PROJECTS - IDENTICAL TO HOME WEBGL SHOWCASE */}
+      <section
+        id="projetos"
+        className="lusion-featured-section is-light-band"
+        data-scroll-band="true"
+        data-theme="light"
+      >
+        <div className="lusion-container">
+          <div className="lusion-featured-head">
+            <div className="lusion-featured-left">
+              <h2 className="lusion-featured-title">Projectos reais</h2>
+            </div>
+            <div className="lusion-featured-right">
+              <p className="lusion-featured-note">
+                Soluções entregues com este mesmo rigor de processo, do levantamento à operação.
+              </p>
+              <Link to="/portfolio" className="lusion-pill-link">
+                <span className="lusion-pill-dot" aria-hidden="true" />
+                <span>Ver portfólio</span>
+              </Link>
+            </div>
+          </div>
+
+          <div className="lusion-featured-grid">
+            {featuredWork.map((project, idx) => (
+              <article
+                key={project.slug}
+                className={`lusion-featured-card ${idx % 2 === 1 ? "is-offset" : ""}`}
+              >
+                <Link
+                  to="/portfolio/$slug"
+                  params={{ slug: project.slug }}
+                  className="lusion-featured-media"
+                  data-cursor-label="VER"
+                  onClick={(e) =>
+                    triggerProjectPortal(e, {
+                      to: `/portfolio/${project.slug}`,
+                      image: project.img,
+                      title: project.name,
+                    })
+                  }
+                >
+                  <WebGLMediaPlane
+                    src={project.img ?? "/og-cover.jpg"}
+                    alt={project.imageAlt ?? project.name}
+                    className="lusion-featured-media-plane"
+                    tint={idx % 2 === 0 ? [0.1, 0.19, 0.98] : [0.06, 0.12, 0.34]}
+                  />
+                </Link>
+                <div className="lusion-featured-meta">
+                  <div>
+                    <span className="lusion-featured-sector">
+                      {project.tag} · {project.year}
+                    </span>
+                    <h3>
+                      <Link
+                        to="/portfolio/$slug"
+                        params={{ slug: project.slug }}
+                        onClick={(e) =>
+                          triggerProjectPortal(e, {
+                            to: `/portfolio/${project.slug}`,
+                            image: project.img,
+                            title: project.name,
+                          })
+                        }
+                      >
+                        {project.name}
+                      </Link>
+                    </h3>
+                  </div>
+                  <Link
+                    to="/portfolio/$slug"
+                    params={{ slug: project.slug }}
+                    className="lusion-featured-arrow"
+                    aria-label={`Abrir ${project.name}`}
+                    onClick={(e) =>
+                      triggerProjectPortal(e, {
+                        to: `/portfolio/${project.slug}`,
+                        image: project.img,
+                        title: project.name,
+                      })
+                    }
+                  >
+                    <ArrowUpRight size={18} />
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
-      <section className="pvd-deliverables">
-        <div className="pv-wrap pvd-deliverables-grid">
-          <div><p className="pv-label">RESULTADOS DA FASE</p><h2>O que fica <em>definido ou entregue.</em></h2><p>Os elementos são confirmados no âmbito de cada projecto. Nem todos se aplicam da mesma forma a todos os serviços.</p></div>
-          <ul>{step.deliverables.map(item=><li key={item}><Check size={17}/><span>{item}</span></li>)}</ul>
-        </div>
-        {step.secondaryImage&&<figure className="pv-wrap pvd-secondary"><img src={step.secondaryImage.url} alt={step.secondaryImage.caption}/><figcaption>{step.secondaryImage.caption}</figcaption></figure>}
-      </section>
-
-      <section className="pvd-practices">
-        <div className="pv-wrap">
-          <header className="pvd-heading"><p className="pv-label">CRITÉRIOS DE EXECUÇÃO</p><h2>O que orienta <em>as decisões.</em></h2></header>
-          <div className="pvd-practice-grid">{step.practices.map((item,i)=><article key={item.title}><span>0{i+1}</span><h3>{item.title}</h3><p>{item.detail}</p></article>)}</div>
-          <div className="pvd-tools"><span>FERRAMENTAS E MEIOS</span><div>{step.tools.map(tool=><b key={tool}>{tool}</b>)}</div></div>
-        </div>
-      </section>
-
-      <section className="pvd-faq">
-        <div className="pv-wrap pvd-faq-grid">
-          <header><p className="pv-label">PERGUNTAS FREQUENTES</p><h2>O que importa <em>saber.</em></h2></header>
-          <div>{step.faqs.map(faq=><details key={faq.q}><summary>{faq.q}<span>+</span></summary><p>{faq.a}</p></details>)}</div>
-        </div>
-      </section>
-
-      <nav className="pvd-pagination" aria-label="Navegação entre etapas"><div className="pv-wrap">
-        {previous?<Link to="/processo/$id" params={{id:previous.id}}><small>ETAPA ANTERIOR</small><strong><ArrowLeft size={16}/>{previous.title}</strong></Link>:<span/>}
-        {next?<Link to="/processo/$id" params={{id:next.id}}><small>PRÓXIMA ETAPA</small><strong>{next.title}<ArrowRight size={16}/></strong></Link>:<Link to="/contacto"><small>SEGUINTE</small><strong>Falar connosco<ArrowUpRight size={16}/></strong></Link>}
-      </div></nav>
-
-      <section className="pvd-cta"><div className="pv-wrap"><div><p className="pv-label">O PRÓXIMO PASSO</p><h2>Quer aplicar este método <em>ao seu projecto?</em></h2><p>Conte-nos o que precisa. A equipa ajuda a identificar o ponto de partida adequado.</p></div><a href={company.whatsappHref} target="_blank" rel="noreferrer"><MessageCircle size={17}/> Conversar com a equipa <ArrowUpRight size={16}/></a></div></section>
-    </main>
+      {/* 4. GLOBAL FULL-BLEED BRAND CONTACT */}
+      <ContactSection topic={contactTopic} onTopicChange={setContactTopic} />
+    </div>
   );
 }

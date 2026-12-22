@@ -1,14 +1,27 @@
+import { useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { motion } from "framer-motion";
+import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { projects } from "@/lib/site-data";
+import { WebGLMediaPlane } from "@/components/webgl/WebGLMediaPlane";
+import { ProjectHeroScanner3D } from "@/components/webgl/ProjectHeroScanner3D";
+import { triggerProjectPortal } from "@/components/site/PageTransitionPortal";
+import { ContactSection } from "@/components/site/ContactSection";
 
 export const Route = createFileRoute("/portfolio/")({
   head: () => ({
     meta: [
-      { title: "Projectos — Cachiluvia Soluções" },
-      { name: "description", content: "Projectos, produtos digitais e experiências web desenvolvidos pela Cachiluvia Soluções." },
-      { property: "og:title", content: "Projectos — Cachiluvia Soluções" },
-      { property: "og:description", content: "Conheça produtos, sistemas e experiências digitais desenvolvidos pela Cachiluvia." },
+      { title: "Projectos · Cachiluvia Soluções" },
+      {
+        name: "description",
+        content:
+          "Projectos, produtos digitais e experiências web desenvolvidos pela Cachiluvia Soluções.",
+      },
+      { property: "og:title", content: "Projectos · Cachiluvia Soluções" },
+      {
+        property: "og:description",
+        content: "Conheça produtos, sistemas e experiências digitais desenvolvidos pela Cachiluvia.",
+      },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://cachiluvia.com/portfolio" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -18,92 +31,181 @@ export const Route = createFileRoute("/portfolio/")({
   component: Portfolio,
 });
 
-const ownProducts = projects.filter((project) => project.client === "Produto Cachiluvia");
-const platforms = projects.filter((project) => ["sigav-casi-camacupa", "ipcbook"].includes(project.slug));
-const websites = projects.filter((project) =>
-  ["mawete-arte", "gabriel-inaculo", "kutala", "fernanda-dezincourt"].includes(project.slug),
-);
-const featured = projects.find((project) => project.slug === "kwanzafiscal") ?? projects[0];
+type PortfolioFilter = "todos" | "produtos" | "plataformas" | "websites";
 
-function ProjectCard({ project, kind }: { project: (typeof projects)[number]; kind: string }) {
-  return (
-    <article className="portfolio-card">
-      <Link to="/portfolio/$slug" params={{ slug: project.slug }} className="portfolio-card-media" aria-label={`Ver detalhes de ${project.name}`}>
-        {project.img ? <img src={project.img} alt={project.imageAlt ?? `Imagem de ${project.name}`} loading="lazy" /> : <span className="portfolio-card-fallback">{project.name}</span>}
-      </Link>
-      <div className="portfolio-card-copy">
-        <p className="portfolio-card-tag">{project.tag}</p>
-        <p className="portfolio-card-client">
-          <span>{project.client === "Produto Cachiluvia" ? "Produto próprio" : "Feito para"}</span>
-          <strong>{project.client === "Produto Cachiluvia" ? "Cachiluvia Soluções" : project.client}</strong>
-        </p>
-        <div className="portfolio-card-title-row">
-          <h3><Link to="/portfolio/$slug" params={{ slug: project.slug }}>{project.name}</Link></h3>
-          <Link className="portfolio-card-open" to="/portfolio/$slug" params={{ slug: project.slug }} aria-label={`Conhecer ${project.name}`}><ArrowUpRight size={17} /></Link>
-        </div>
-        <p className="portfolio-card-description">{project.desc}</p>
-      </div>
-    </article>
-  );
-}
+const ownProductSlugs = new Set(
+  projects.filter((p) => p.client === "Produto Cachiluvia").map((p) => p.slug),
+);
+const platformSlugs = new Set(["sigav-casi-camacupa", "ipcbook"]);
+const websiteSlugs = new Set(["mawete-arte", "gabriel-inaculo", "kutala", "fernanda-dezincourt"]);
+
+const FILTER_TABS: Array<{ id: PortfolioFilter; label: string }> = [
+  { id: "todos", label: `Todos (${projects.length})` },
+  { id: "produtos", label: "Produtos próprios" },
+  { id: "plataformas", label: "Sistemas & plataformas" },
+  { id: "websites", label: "Websites & marcas" },
+];
 
 function Portfolio() {
+  const [activeFilter, setActiveFilter] = useState<PortfolioFilter>("todos");
+  const [contactTopic, setContactTopic] = useState<string>("Software & SaaS");
+
+  const visibleProjects = useMemo(() => {
+    if (activeFilter === "produtos") {
+      return projects.filter((p) => ownProductSlugs.has(p.slug));
+    }
+    if (activeFilter === "plataformas") {
+      return projects.filter((p) => platformSlugs.has(p.slug));
+    }
+    if (activeFilter === "websites") {
+      return projects.filter((p) => websiteSlugs.has(p.slug));
+    }
+    return projects;
+  }, [activeFilter]);
+
   return (
-    <main className="portfolio-editorial">
-      <section className="portfolio-hero">
-        <div className="portfolio-wrap portfolio-hero-grid">
-          <div className="portfolio-hero-copy">
-            <p className="portfolio-eyebrow"><span /> CACHILUVIA SOLUÇÕES <i /> PROJECTOS</p>
-            <h1>Ideias reais.<br /><em>Trabalho com propósito.</em></h1>
-            <p className="portfolio-lead">Produtos digitais, sistemas e experiências web concebidos para responder a necessidades concretas de empresas, instituições e pessoas.</p>
-            <a className="portfolio-primary" href="#projectos">Explorar projectos <ArrowDown size={16} /></a>
-            <div className="portfolio-proof"><strong>{projects.length.toString().padStart(2, "0")}</strong><span>projectos apresentados</span><i /><span>Angola · 2025—2026</span></div>
+    <main className="svc-lusion-page port-lusion-page">
+      {/* 1. 3D ANIMATED PROJECT PREVIEW SCANNER HERO (Blueprint Halftone -> Full Color Reality) */}
+      <ProjectHeroScanner3D projects={projects} />
+
+      {/* 2. DARK WEBGL GALLERY SHOWCASE (Unified with Home WebGLMediaPlane cards) */}
+      <section
+        className="port-lu-gallery is-dark-band"
+        id="galeria-projectos"
+        data-scroll-band="true"
+        data-theme="dark"
+      >
+        <div className="lusion-container">
+          <div className="port-lu-gallery-head">
+            <div>
+              <h2>O que construímos.</h2>
+            </div>
+            <div className="port-lu-gallery-right">
+              <p>
+                Cada estudo documenta o contexto real, a arquitectura escolhida e os elementos
+                entregues em produção.
+              </p>
+              <div className="svc-lu-filter-bar" role="tablist" aria-label="Filtrar projectos">
+                {FILTER_TABS.map((tab) => {
+                  const isActive = activeFilter === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      className={`svc-lu-filter-pill ${isActive ? "is-active" : ""}`}
+                      onClick={() => setActiveFilter(tab.id)}
+                    >
+                      {isActive && (
+                        <motion.span
+                          layoutId="port-filter-bg"
+                          className="svc-lu-filter-bg"
+                          transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                        />
+                      )}
+                      <span>{tab.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
           </div>
-          {featured && <Link to="/portfolio/$slug" params={{ slug: featured.slug }} className="portfolio-feature">
-            <img src={featured.img} alt={featured.imageAlt ?? featured.name} />
-            <span className="portfolio-feature-label">EM DESTAQUE <i>·</i> {featured.tag}</span>
-            <div><small>{featured.client === "Produto Cachiluvia" ? "PRODUTO PRÓPRIO · CACHILUVIA" : `FEITO PARA · ${featured.client}`}</small><strong>{featured.name}</strong><ArrowUpRight size={22} /></div>
-          </Link>}
+
+          <div className="lusion-featured-grid port-lu-grid">
+            {visibleProjects.map((project) => (
+              <article className="lusion-featured-card is-dark-card" key={project.slug}>
+                <Link
+                  to="/portfolio/$slug"
+                  params={{ slug: project.slug }}
+                  className="lusion-featured-media"
+                  aria-label={`Abrir estudo de ${project.name}`}
+                  data-cursor-label="VER CASO"
+                  onClick={(e) =>
+                    triggerProjectPortal(e, {
+                      to: `/portfolio/${project.slug}`,
+                      image: project.img,
+                      title: project.name,
+                    })
+                  }
+                >
+                  <WebGLMediaPlane
+                    src={project.img ?? "/og-cover.jpg"}
+                    alt={project.imageAlt ?? project.name}
+                  />
+                </Link>
+                <div className="lusion-featured-meta">
+                  <div>
+                    <span className="lusion-featured-sector">
+                      {project.tag} · {project.year}
+                    </span>
+                    <h3>
+                      <Link
+                        to="/portfolio/$slug"
+                        params={{ slug: project.slug }}
+                        onClick={(e) =>
+                          triggerProjectPortal(e, {
+                            to: `/portfolio/${project.slug}`,
+                            image: project.img,
+                            title: project.name,
+                          })
+                        }
+                      >
+                        {project.name}
+                      </Link>
+                    </h3>
+                  </div>
+                  <Link
+                    to="/portfolio/$slug"
+                    params={{ slug: project.slug }}
+                    className="lusion-featured-arrow"
+                    aria-label={`Ver ${project.name}`}
+                    onClick={(e) =>
+                      triggerProjectPortal(e, {
+                        to: `/portfolio/${project.slug}`,
+                        image: project.img,
+                        title: project.name,
+                      })
+                    }
+                  >
+                    <ArrowUpRight size={18} />
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
-        <nav className="portfolio-nav" aria-label="Categorias de projectos">
-          <a href="#produtos">Produtos próprios <span>{String(ownProducts.length).padStart(2, "0")}</span></a>
-          <a href="#plataformas">Sistemas & plataformas <span>{String(platforms.length).padStart(2, "0")}</span></a>
-          <a href="#websites">Websites & marcas <span>{String(websites.length).padStart(2, "0")}</span></a>
-        </nav>
       </section>
 
-      <section className="portfolio-intro" id="projectos">
-        <div className="portfolio-wrap portfolio-intro-grid">
-          <p className="portfolio-eyebrow">O QUE CONSTRUÍMOS</p>
-          <div><h2>Contextos diferentes.<br /><em>O mesmo cuidado.</em></h2><p>Não apresentamos soluções genéricas como se fossem casos de sucesso. Cada página documenta o contexto conhecido, a proposta de solução e os elementos disponíveis para consulta.</p></div>
+      {/* 3. LIGHT EDITORIAL APPROACH BAND */}
+      <section
+        className="port-lu-approach is-light-band"
+        data-scroll-band="true"
+        data-theme="light"
+      >
+        <div className="lusion-container port-lu-approach-grid">
+          <h2>Não é sobre encher um portefólio. É sobre resolver o que importa.</h2>
+          <div className="port-lu-approach-copy">
+            <p>
+              Cada trabalho começa com um contexto diferente. A tecnologia, a experiência e o ritmo
+              de execução são escolhidos em função do problema real, sem modelos pré-fabricados.
+            </p>
+            <div className="port-lu-approach-links">
+              <Link to="/processo" className="svc-lu-inline-link">
+                <span>Conhecer o nosso processo</span>
+                <ArrowUpRight size={16} />
+              </Link>
+              <a href="#contacto" className="svc-lu-inline-link">
+                <span>Iniciar projecto</span>
+                <ArrowDownRight size={16} />
+              </a>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section className="portfolio-group portfolio-products" id="produtos">
-        <div className="portfolio-wrap">
-          <div className="portfolio-group-head"><div><p className="portfolio-eyebrow">01 / PRODUTOS CACHILUVIA</p><h2>Produtos com<br /><em>uma missão.</em></h2></div><p>Produtos próprios em desenvolvimento e evolução, com propostas distintas para operações comerciais, gestão e automação.</p></div>
-          <div className="portfolio-grid portfolio-grid-products">{ownProducts.map((project) => <ProjectCard key={project.slug} project={project} kind="PRODUTO" />)}</div>
-        </div>
-      </section>
-
-      <section className="portfolio-group portfolio-platforms" id="plataformas">
-        <div className="portfolio-wrap">
-          <div className="portfolio-group-head"><div><p className="portfolio-eyebrow">02 / SISTEMAS & PLATAFORMAS</p><h2>Tecnologia ao serviço<br /><em>de pessoas e operações.</em></h2></div><p>Plataformas criadas para responder a processos institucionais e necessidades específicas de aprendizagem e acompanhamento.</p></div>
-          <div className="portfolio-grid portfolio-grid-platforms">{platforms.map((project) => <ProjectCard key={project.slug} project={project} kind="SISTEMA" />)}</div>
-        </div>
-      </section>
-
-      <section className="portfolio-group portfolio-websites" id="websites">
-        <div className="portfolio-wrap">
-          <div className="portfolio-group-head"><div><p className="portfolio-eyebrow">03 / WEBSITES & PRESENÇA DIGITAL</p><h2>Marcas com um lugar<br /><em>próprio na web.</em></h2></div><p>Experiências digitais que organizam a informação, apresentam serviços e ajudam cada marca a comunicar com clareza.</p></div>
-          <div className="portfolio-grid portfolio-grid-websites">{websites.map((project) => <ProjectCard key={project.slug} project={project} kind="WEBSITE" />)}</div>
-        </div>
-      </section>
-
-      <section className="portfolio-approach">
-        <div className="portfolio-wrap portfolio-approach-grid"><p className="portfolio-eyebrow">A NOSSA ABORDAGEM</p><h2>Não é sobre encher um portefólio. É sobre <em>resolver o que importa.</em></h2><div><p>Cada trabalho começa com um contexto diferente. A tecnologia, a experiência e a forma de execução são escolhidas em função do problema — não de um modelo pré-fabricado.</p><Link to="/processo">Conhecer o nosso processo <ArrowUpRight size={17} /></Link></div></div>
-      </section>
-      <section className="portfolio-contact"><div className="portfolio-wrap"><div><p className="portfolio-eyebrow">O PRÓXIMO PROJECTO PODE SER O SEU</p><h2>Vamos dar forma<br /><em>à sua ideia.</em></h2></div><Link to="/contacto">Falar com a equipa <ArrowUpRight size={18} /></Link></div></section>
+      {/* 4. GLOBAL FULL-BLEED BLUE-TO-WHITE BRAND CONTACT */}
+      <ContactSection topic={contactTopic} onTopicChange={setContactTopic} />
     </main>
   );
 }

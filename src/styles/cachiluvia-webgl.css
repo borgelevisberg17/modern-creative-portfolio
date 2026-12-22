@@ -1,0 +1,1082 @@
+/* ==========================================================================
+   CACHILUVIA SOLUÇÕES — AWWWARDS SOTD / LUSION DARK IMERSIVO + 3D WEBGL
+   High-specificity overrides so ZERO light legacy sections leak through,
+   exposing the real-time 3D raymarched WebGL sculpture behind translucent
+   obsidian glass surfaces.
+   ========================================================================== */
+
+:root,
+html.cch-immersive-dark {
+  --ed-paper: #05070d;
+  --ed-paper-alt: #0b101d;
+  --ed-white: rgba(14, 20, 36, 0.72);
+  --ed-ink: #f5f2ec;
+  --ed-muted: #9da8be;
+  --ed-line: rgba(245, 242, 236, 0.12);
+  --ed-blue: #3b5bff;
+  --ed-blue-deep: #1b3bf5;
+  --ed-terra: #ea5b33;
+  --ed-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --cch-section-ink: #f5f2ec;
+  --cch-section-paper: transparent;
+  --cch-section-line: rgba(245, 242, 236, 0.12);
+  --cch-masthead-paper: rgba(5, 7, 13, 0.78);
+  --cch-masthead-ink: #f5f2ec;
+
+  --background: 224 45% 4%;
+  --foreground: 40 24% 94%;
+  --card: 223 36% 8%;
+  --card-foreground: 40 24% 94%;
+  --muted: 223 26% 14%;
+  --muted-foreground: 221 16% 68%;
+  --border: 222 22% 18%;
+}
+
+html.cch-immersive-dark,
+html:has(.editorial-home),
+body.cch-immersive-body,
+body:has(.editorial-home) {
+  background: #05070d !important;
+  color: #f5f2ec !important;
+  color-scheme: dark;
+  scroll-behavior: auto !important;
+}
+
+.cch-immersive-main,
+#main-content {
+  position: relative;
+  z-index: 2;
+}
+
+/* ==========================================================================
+   1. PERSISTENT 3D WEBGL STAGE
+   ========================================================================== */
+.cch-webgl-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: #05070d;
+}
+
+.cch-webgl-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cch-webgl-fallback {
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(58% 50% at 72% 36%, rgba(29, 66, 252, 0.38), transparent 68%),
+    radial-gradient(46% 42% at 22% 76%, rgba(234, 91, 51, 0.22), transparent 65%),
+    linear-gradient(180deg, #05070d 0%, #091024 55%, #05070d 100%);
+}
+
+.cch-webgl-grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(245, 242, 236, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 242, 236, 0.02) 1px, transparent 1px);
+  background-size: 96px 96px;
+  mask-image: radial-gradient(circle at 50% 42%, rgba(0, 0, 0, 0.7), transparent 84%);
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   2. SCROLL PROGRESS HAIRLINE
+   ========================================================================== */
+.cch-scroll-rail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 1200;
+  background: rgba(245, 242, 236, 0.06);
+  pointer-events: none;
+}
+
+.cch-scroll-rail-fill {
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #1b3bf5 0%, #7394ff 55%, #ea5b33 100%);
+  box-shadow: 0 0 14px rgba(59, 91, 255, 0.8);
+}
+
+/* ==========================================================================
+   3. EDITORIAL PRELOADER CURTAIN
+   ========================================================================== */
+.cch-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: #04060b;
+  color: #f5f2ec;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 0.74s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.55s ease;
+}
+
+.cch-preloader.is-exiting {
+  clip-path: inset(0 0 100% 0);
+  pointer-events: none;
+}
+
+.cch-preloader-inner {
+  width: 100%;
+  max-width: 1240px;
+  padding: clamp(24px, 4vw, 48px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.cch-preloader-top,
+.cch-preloader-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(245, 242, 236, 0.56);
+}
+
+.cch-preloader-center {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+}
+
+.cch-preloader-count {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(4.8rem, 15vw, 12rem);
+  font-weight: 500;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(180deg, #ffffff 0%, rgba(245, 242, 236, 0.72) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.cch-preloader-symbol {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(1.5rem, 3.2vw, 2.8rem);
+  color: #ea5b33;
+  font-style: italic;
+}
+
+.cch-preloader-bar {
+  flex: 1;
+  max-width: 340px;
+  height: 1px;
+  background: rgba(245, 242, 236, 0.16);
+  overflow: hidden;
+}
+
+.cch-preloader-bar span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  background: linear-gradient(90deg, #1b3bf5, #ea5b33);
+}
+
+/* ==========================================================================
+   4. HEADER, MASTHEAD & MOBILE MENU
+   ========================================================================== */
+html.cch-immersive-dark .cch-header,
+html.cch-immersive-dark .cch-header.is-home,
+html.cch-immersive-dark .cch-header.is-over-hero {
+  background: transparent !important;
+  border-bottom-color: transparent !important;
+  backdrop-filter: none !important;
+}
+
+html.cch-immersive-dark .cch-header.is-scrolled {
+  background: rgba(5, 7, 13, 0.76) !important;
+  border-bottom: 1px solid rgba(245, 242, 236, 0.08) !important;
+  backdrop-filter: blur(18px) saturate(140%) !important;
+}
+
+html.cch-immersive-dark .cch-logo,
+html.cch-immersive-dark .cch-mobile-logo {
+  filter: brightness(0) invert(1) drop-shadow(0 2px 10px rgba(0, 0, 0, 0.35));
+}
+
+html.cch-immersive-dark .cch-nav {
+  mix-blend-mode: normal !important;
+}
+
+html.cch-immersive-dark .cch-nav-link {
+  color: rgba(245, 242, 236, 0.78) !important;
+  transition: color 0.25s ease !important;
+}
+
+html.cch-immersive-dark .cch-nav-link:hover,
+html.cch-immersive-dark .cch-nav-link.is-active,
+html.cch-immersive-dark .cch-nav-link[aria-current="page"] {
+  color: #ffffff !important;
+  opacity: 1 !important;
+}
+
+html.cch-immersive-dark .cch-menu-button {
+  background: rgba(10, 14, 26, 0.65) !important;
+  border: 1px solid rgba(245, 242, 236, 0.18) !important;
+  color: #f5f2ec !important;
+  backdrop-filter: blur(12px);
+}
+
+html.cch-immersive-dark .cch-menu-icon i {
+  background: #f5f2ec !important;
+}
+
+html.cch-immersive-dark .cch-mobile-overlay,
+html.cch-immersive-dark .cch-mobile-overlay-inner {
+  background: rgba(5, 7, 13, 0.96) !important;
+  color: #f5f2ec !important;
+  backdrop-filter: blur(22px);
+}
+
+html.cch-immersive-dark .cch-mobile-link {
+  color: #f5f2ec !important;
+  border-bottom-color: rgba(245, 242, 236, 0.12) !important;
+}
+
+html.cch-immersive-dark .cch-mobile-close {
+  color: #f5f2ec !important;
+  border-color: rgba(245, 242, 236, 0.2) !important;
+}
+
+html.cch-immersive-dark .cch-mobile-cta {
+  background: #1b3bf5 !important;
+  color: #ffffff !important;
+}
+
+/* ==========================================================================
+   5. HERO — AWWWARDS SOTD SCULPTURAL COMPOSITION (ZERO OVERLAP / ZERO CLIP)
+   ========================================================================== */
+html.cch-immersive-dark .editorial-home,
+html.cch-immersive-dark .cch-immersive-home {
+  background: transparent !important;
+  color: #f5f2ec !important;
+}
+
+html.cch-immersive-dark .editorial-home .editorial-hero--signature.cch-sotd-hero {
+  background: transparent !important;
+  min-height: 100svh !important;
+  padding: calc(var(--cch-masthead-height, 86px) + clamp(24px, 4vw, 52px)) 0 clamp(76px, 9vh, 110px) !important;
+  display: flex !important;
+  align-items: center !important;
+  overflow: visible !important;
+}
+
+html.cch-immersive-dark .editorial-home .cch-sotd-hero-grid {
+  align-items: center !important;
+  min-height: auto !important;
+}
+
+.cch-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 26px;
+  padding: 7px 14px;
+  border: 1px solid rgba(245, 242, 236, 0.14);
+  border-radius: 999px;
+  background: rgba(8, 12, 24, 0.52);
+  backdrop-filter: blur(14px);
+  color: rgba(245, 242, 236, 0.86);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.cch-hero-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #ea5b33;
+  box-shadow: 0 0 12px #ea5b33;
+}
+
+/* Crisp editorial headline with masked kinetic lines — ZERO cheesy neon blur */
+html.cch-immersive-dark .editorial-home .editorial-hero--signature h1.cch-sotd-headline {
+  max-width: 11.5ch !important;
+  margin: 0 !important;
+  font-family: "Inter", "DM Sans", system-ui, sans-serif !important;
+  font-size: clamp(3.3rem, 6.2vw, 6.25rem) !important;
+  font-weight: 600 !important;
+  line-height: 0.96 !important;
+  letter-spacing: -0.055em !important;
+  color: #f5f2ec !important;
+  text-shadow: none !important;
+}
+
+.cch-mask-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.cch-mask-line > span,
+.cch-mask-line > em {
+  display: block;
+}
+
+html.cch-immersive-dark .editorial-home .editorial-hero--signature h1.cch-sotd-headline em {
+  font-family: "Fraunces", Georgia, serif !important;
+  font-style: italic !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.03em !important;
+  background: linear-gradient(115deg, #7494ff 0%, #c8d6ff 52%, #ff8762 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  text-shadow: none !important;
+}
+
+.cch-hero-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+  margin-top: 34px;
+}
+
+.cch-hero-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 26px;
+  border-radius: 999px;
+  background: #f5f2ec;
+  color: #05070d !important;
+  font-size: 0.92rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  transition: transform 0.3s var(--ed-ease), background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cch-hero-primary-btn:hover {
+  background: #3b5bff;
+  color: #ffffff !important;
+  box-shadow: 0 14px 36px rgba(27, 59, 245, 0.45);
+}
+
+.cch-hero-ghost-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 4px;
+  color: rgba(245, 242, 236, 0.78) !important;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border-bottom: 1px solid rgba(245, 242, 236, 0.22);
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.cch-hero-ghost-link:hover {
+  color: #ffffff !important;
+  border-color: #7494ff;
+}
+
+.cch-hero-meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 36px;
+  color: rgba(245, 242, 236, 0.5);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Remove flat PowerPoint solid-blue "C" — let the 3D WebGL sculpture be the star */
+html.cch-immersive-dark .editorial-home .editorial-hero--signature .editorial-hero-monogram {
+  color: transparent !important;
+  -webkit-text-stroke: 1px rgba(245, 242, 236, 0.06) !important;
+  opacity: 0.55 !important;
+  pointer-events: none !important;
+}
+
+.cch-sotd-portrait {
+  position: relative;
+}
+
+.cch-portrait-halo {
+  position: absolute;
+  inset: 14% 10% 8%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(29, 66, 252, 0.26) 0%, rgba(234, 91, 51, 0.1) 48%, transparent 72%);
+  filter: blur(44px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Seamless dark studio blend on CEO portrait (removes hard bottom edge & bright halo) */
+html.cch-immersive-dark .editorial-home .cch-sotd-portrait img {
+  position: relative;
+  z-index: 1;
+  filter: contrast(1.04) saturate(0.94) brightness(0.96) drop-shadow(0 28px 60px rgba(0, 0, 0, 0.72));
+  -webkit-mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
+}
+
+html.cch-immersive-dark .cch-hero-cta-magnet {
+  position: absolute !important;
+  right: 12px !important;
+  bottom: 28px !important;
+  z-index: 5 !important;
+}
+
+html.cch-immersive-dark .editorial-home .editorial-hero-project-link {
+  position: relative !important;
+  inset: auto !important;
+  width: 148px !important;
+  height: 148px !important;
+  padding: 18px !important;
+  border-radius: 50% !important;
+  background: rgba(8, 12, 26, 0.72) !important;
+  border: 1px solid rgba(245, 242, 236, 0.22) !important;
+  color: #f5f2ec !important;
+  backdrop-filter: blur(18px) !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 32px rgba(27, 59, 245, 0.26) !important;
+  transition: transform 0.35s var(--ed-ease), background 0.3s ease, border-color 0.3s ease !important;
+}
+
+html.cch-immersive-dark .editorial-home .editorial-hero-project-link span {
+  color: #ea5b33 !important;
+  font-size: 9.5px !important;
+  letter-spacing: 0.16em !important;
+}
+
+html.cch-immersive-dark .editorial-home .editorial-hero-project-link strong {
+  color: #ffffff !important;
+  font-size: 0.84rem !important;
+  line-height: 1.2 !important;
+}
+
+html.cch-immersive-dark .editorial-home .editorial-hero-project-link:hover {
+  background: #1b3bf5 !important;
+  border-color: rgba(255, 255, 255, 0.45) !important;
+}
+
+/* ==========================================================================
+   6. KINETIC MARQUEE BAND
+   ========================================================================== */
+.cch-marquee {
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid rgba(245, 242, 236, 0.1);
+  border-bottom: 1px solid rgba(245, 242, 236, 0.1);
+  background: rgba(5, 8, 18, 0.48);
+  backdrop-filter: blur(12px);
+  padding: 18px 0;
+}
+
+.cch-marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 44px;
+  animation: cch-marquee-scroll 30s linear infinite;
+}
+
+.cch-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  font-family: "DM Sans", system-ui, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(245, 242, 236, 0.72);
+  white-space: nowrap;
+}
+
+.cch-marquee-item i {
+  font-style: normal;
+  font-size: 0.65rem;
+  color: #ea5b33;
+}
+
+@keyframes cch-marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ==========================================================================
+   7. HIGH-SPECIFICITY DARK GLASS SECTIONS (NO LIGHT LEAKS!)
+   ========================================================================== */
+html.cch-immersive-dark .editorial-home .editorial-truth-section,
+html.cch-immersive-dark .editorial-home #problema,
+html.cch-immersive-dark .editorial-home #solucoes,
+html.cch-immersive-dark .editorial-home #projetos,
+html.cch-immersive-dark .editorial-home #contacto,
+html.cch-immersive-dark .editorial-home .editorial-section {
+  background: rgba(5, 8, 16, 0.44) !important;
+  border-top: 1px solid rgba(245, 242, 236, 0.09) !important;
+  backdrop-filter: blur(10px);
+  color: #f5f2ec !important;
+}
+
+html.cch-immersive-dark .editorial-home #problema,
+html.cch-immersive-dark .editorial-home #projetos {
+  background: rgba(7, 11, 22, 0.56) !important;
+}
+
+.cch-section-index-note {
+  margin: 0;
+  max-width: 28ch;
+  color: rgba(245, 242, 236, 0.6);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+html.cch-immersive-dark .editorial-home .editorial-kicker {
+  color: #ea5b33 !important;
+  font-size: 0.72rem !important;
+  letter-spacing: 0.16em !important;
+  margin-bottom: 16px !important;
+}
+
+html.cch-immersive-dark .editorial-home .editorial-title {
+  color: #f5f2ec !important;
+}
+
+html.cch-immersive-dark .editorial-home .editorial-note {
+  color: #9da8be !important;
+}
+
+html.cch-immersive-dark .editorial-home .editorial-truth-quote {
+  color: #f5f2ec !important;
+}
+
+html.cch-immersive-dark .editorial-home .editorial-truth-word.is-emphasis {
+  color: #7494ff !important;
+}
+
+/* Problem rows */
+html.cch-immersive-dark .editorial-home .editorial-problem-list {
+  border-top-color: rgba(245, 242, 236, 0.14) !important;
+}
+
+html.cch-immersive-dark .editorial-home .editorial-problem-row {
+  color: #f5f2ec !important;
+  border-bottom-color: rgba(245, 242, 236, 0.12) !important;
+  background: transparent !important;
+}
+
+html.cch-immersive-dark .editorial-home .editorial-problem-pain {
+  color: #9da8be !important;
+}
+
+html.cch-immersive-dark .editorial-home .editorial-problem-fix {
+  color: #ff7f57 !important;
+}
+
+html.cch-immersive-dark .editorial-home .editorial-problem-row:hover,
+html.cch-immersive-dark .editorial-home .editorial-problem-row.is-active {
+  background: linear-gradient(90deg, rgba(27, 59, 245, 0.34), rgba(27, 59, 245, 0.06)) !important;
+  border-left-color: #7494ff !important;
+  color: #ffffff !important;
+}
+
+html.cch-immersive-dark .editorial-home .editorial-problem-row:hover .editorial-problem-pain,
+html.cch-immersive-dark .editorial-home .editorial-problem-row.is-active .editorial-problem-pain {
+  color: rgba(245, 242, 236, 0.88) !important;
+}
+
+/* Solutions accordion */
+html.cch-immersive-dark .editorial-home .editorial-solution-list,
+html.cch-immersive-dark .editorial-home .editorial-solution {
+  border-color: rgba(245, 242, 236, 0.12) !important;
+}
+
+html.cch-immersive-dark .editorial-home .editorial-solution-trigger {
+  color: #f5f2ec !important;
+}
+
+html.cch-immersive-dark .editorial-home .editorial-roman {
+  color: #ea5b33 !important;
+}
+
+html.cch-immersive-dark .editorial-home .editorial-solution-plus {
+  border-color: rgba(245, 242, 236, 0.22) !important;
+  color: #f5f2ec !important;
+}
+
+html.cch-immersive-dark .editorial-home .editorial-solution-body p {
+  color: #9da8be !important;
+}
+
+html.cch-immersive-dark .editorial-home .editorial-service-list a {
+  color: #f5f2ec !important;
+  border-color: rgba(245, 242, 236, 0.14) !important;
+  background: rgba(12, 18, 34, 0.62) !important;
+}
+
+html.cch-immersive-dark .editorial-home .editorial-service-list a:hover {
+  border-color: rgba(116, 148, 255, 0.7) !important;
+  background: rgba(27, 59, 245, 0.28) !important;
+}
+
+html.cch-immersive-dark .editorial-home .editorial-solution-link,
+html.cch-immersive-dark .editorial-home .editorial-text-link,
+html.cch-immersive-dark .editorial-home .editorial-more-cta,
+html.cch-immersive-dark .editorial-home .editorial-copy {
+  color: #84a1ff !important;
+}
+
+html.cch-immersive-dark .editorial-home .editorial-tech {
+  border-top-color: rgba(245, 242, 236, 0.12) !important;
+}
+
+html.cch-immersive-dark .editorial-home .editorial-tech-toggle {
+  color: rgba(245, 242, 236, 0.8) !important;
+}
+
+html.cch-immersive-dark .editorial-home .editorial-tech-pills span {
+  background: rgba(12, 18, 34, 0.66) !important;
+  border-color: rgba(245, 242, 236, 0.14) !important;
+  color: rgba(245, 242, 236, 0.86) !important;
+}
+
+/* ==========================================================================
+   8. CASE STUDIES, WEBGL MEDIA PLANES & FLOATING PREVIEW
+   ========================================================================== */
+html.cch-immersive-dark .editorial-home .editorial-filter {
+  border-color: rgba(245, 242, 236, 0.18) !important;
+  color: rgba(245, 242, 236, 0.78) !important;
+  background: rgba(8, 12, 24, 0.55) !important;
+  border-radius: 999px !important;
+  padding: 9px 18px !important;
+}
+
+html.cch-immersive-dark .editorial-home .editorial-filter.is-active {
+  background: #1b3bf5 !important;
+  border-color: #6b8cff !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 26px rgba(27, 59, 245, 0.48);
+}
+
+html.cch-immersive-dark .editorial-home .editorial-case {
+  border-top-color: rgba(245, 242, 236, 0.12) !important;
+}
+
+html.cch-immersive-dark .editorial-home .editorial-case-media {
+  background: #090e1b !important;
+  border: 1px solid rgba(245, 242, 236, 0.14) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.58) !important;
+}
+
+.cch-webgl-media-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.cch-webgl-media-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.35s ease, transform 0.6s var(--ed-ease);
+}
+
+.cch-webgl-media-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.cch-webgl-media-wrap.is-gl-ready .cch-webgl-media-canvas {
+  opacity: 1;
+}
+
+.cch-webgl-media-wrap.is-gl-ready .cch-webgl-media-img {
+  opacity: 0;
+}
+
+html.cch-immersive-dark .editorial-home .editorial-case-badge {
+  z-index: 3;
+  background: rgba(5, 7, 13, 0.84) !important;
+  border: 1px solid rgba(245, 242, 236, 0.2) !important;
+  border-radius: 999px !important;
+  color: #f5f2ec !important;
+  backdrop-filter: blur(12px);
+}
+
+html.cch-immersive-dark .editorial-home .editorial-case-sector {
+  color: #ea5b33 !important;
+}
+
+html.cch-immersive-dark .editorial-home .editorial-case-info h3 {
+  color: #f5f2ec !important;
+}
+
+html.cch-immersive-dark .editorial-home .editorial-case-info > p,
+html.cch-immersive-dark .editorial-home .editorial-case-client {
+  color: #9da8be !important;
+}
+
+html.cch-immersive-dark .editorial-home .editorial-more-cases {
+  border-top-color: rgba(245, 242, 236, 0.12) !important;
+}
+
+html.cch-immersive-dark .editorial-home .editorial-more-label {
+  color: rgba(245, 242, 236, 0.56) !important;
+}
+
+html.cch-immersive-dark .editorial-home .editorial-more-row {
+  color: #f5f2ec !important;
+  border-bottom-color: rgba(245, 242, 236, 0.12) !important;
+  background: transparent !important;
+}
+
+html.cch-immersive-dark .editorial-home .editorial-more-row:hover {
+  background: rgba(27, 59, 245, 0.18) !important;
+}
+
+html.cch-immersive-dark .editorial-home .editorial-more-summary {
+  color: #9da8be !important;
+}
+
+/* Lusion-style floating hover preview on "Outros sistemas" */
+.cch-floating-preview {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 950;
+  width: 240px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(245, 242, 236, 0.22);
+  background: #080c18;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.68);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.cch-floating-preview img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.cch-floating-preview span {
+  display: block;
+  padding: 8px 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #f5f2ec;
+}
+
+/* ==========================================================================
+   9. CONTACT FORM & FOOTER
+   ========================================================================== */
+html.cch-immersive-dark .editorial-home .editorial-direct-line {
+  border-top-color: rgba(245, 242, 236, 0.12) !important;
+  color: #9da8be !important;
+}
+
+html.cch-immersive-dark .editorial-home .editorial-direct-line strong {
+  color: #ffffff !important;
+}
+
+html.cch-immersive-dark .editorial-home .editorial-field label {
+  color: rgba(245, 242, 236, 0.86) !important;
+}
+
+html.cch-immersive-dark .editorial-home .editorial-field input,
+html.cch-immersive-dark .editorial-home .editorial-field textarea {
+  background: rgba(10, 15, 28, 0.72) !important;
+  border: 1px solid rgba(245, 242, 236, 0.16) !important;
+  border-radius: 10px !important;
+  color: #ffffff !important;
+  padding: 14px 16px !important;
+}
+
+html.cch-immersive-dark .editorial-home .editorial-field input:focus,
+html.cch-immersive-dark .editorial-home .editorial-field textarea:focus {
+  outline: none;
+  border-color: #6b8cff !important;
+  box-shadow: 0 0 0 3px rgba(59, 91, 255, 0.24) !important;
+}
+
+html.cch-immersive-dark .editorial-home .editorial-topic-chip {
+  background: rgba(10, 15, 28, 0.65) !important;
+  border: 1px solid rgba(245, 242, 236, 0.16) !important;
+  border-radius: 999px !important;
+  color: rgba(245, 242, 236, 0.82) !important;
+}
+
+html.cch-immersive-dark .editorial-home .editorial-topic-chip.is-active {
+  background: #1b3bf5 !important;
+  border-color: #6b8cff !important;
+  color: #ffffff !important;
+}
+
+html.cch-immersive-dark .editorial-home .editorial-submit {
+  background: #f5f2ec !important;
+  color: #05070d !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  padding: 15px 28px !important;
+  font-weight: 700 !important;
+}
+
+html.cch-immersive-dark .editorial-home .editorial-submit:hover {
+  background: #3b5bff !important;
+  color: #ffffff !important;
+  box-shadow: 0 16px 42px rgba(27, 59, 245, 0.5) !important;
+}
+
+html.cch-immersive-dark .editorial-footer {
+  position: relative;
+  z-index: 2;
+  background: rgba(4, 6, 13, 0.82) !important;
+  border-top: 1px solid rgba(245, 242, 236, 0.12) !important;
+  color: #f5f2ec !important;
+  backdrop-filter: blur(18px);
+}
+
+html.cch-immersive-dark .editorial-footer-meta p,
+html.cch-immersive-dark .editorial-footer-clock small,
+html.cch-immersive-dark .editorial-footer-bottom {
+  color: #9da8be !important;
+}
+
+html.cch-immersive-dark .editorial-giant-mark {
+  color: rgba(245, 242, 236, 0.94) !important;
+}
+
+html.cch-immersive-dark .editorial-giant-mark span:last-child {
+  color: #ea5b33 !important;
+}
+
+html.cch-immersive-dark .editorial-footer-social a {
+  border-color: rgba(245, 242, 236, 0.18) !important;
+  color: #f5f2ec !important;
+  background: rgba(10, 15, 28, 0.65) !important;
+}
+
+/* ==========================================================================
+   10. REFINED HUD CONTROLS (ZERO COLLISION WITH HERO COPY OR CTA)
+   ========================================================================== */
+html.cch-immersive-dark .whatsapp-fab {
+  right: 22px !important;
+  bottom: 22px !important;
+  width: 48px !important;
+  height: 48px !important;
+  background: rgba(8, 12, 24, 0.78) !important;
+  border: 1px solid rgba(245, 242, 236, 0.18) !important;
+  color: #4ade80 !important;
+  backdrop-filter: blur(14px) !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45) !important;
+}
+
+html.cch-immersive-dark .whatsapp-fab:hover {
+  background: #16a34a !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.35) !important;
+}
+
+.cch-sound-toggle {
+  position: fixed;
+  left: 22px;
+  bottom: 22px;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 14px;
+  border: 1px solid rgba(245, 242, 236, 0.16);
+  border-radius: 999px;
+  background: rgba(8, 12, 24, 0.72);
+  color: rgba(245, 242, 236, 0.84);
+  backdrop-filter: blur(14px);
+  font-family: "DM Sans", system-ui, sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.25s ease, background 0.25s ease, color 0.25s ease, transform 0.25s var(--ed-ease);
+}
+
+.cch-sound-toggle:hover {
+  border-color: rgba(116, 148, 255, 0.65);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.cch-sound-toggle.is-active {
+  border-color: rgba(116, 148, 255, 0.78);
+  background: rgba(27, 59, 245, 0.36);
+  color: #ffffff;
+  box-shadow: 0 0 24px rgba(27, 59, 245, 0.35);
+}
+
+.cch-sound-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2.5px;
+  height: 11px;
+}
+
+.cch-sound-bars i {
+  display: block;
+  width: 2px;
+  height: 4px;
+  background: currentColor;
+  border-radius: 2px;
+}
+
+.cch-sound-toggle.is-active .cch-sound-bars i {
+  animation: cch-eq 0.9s ease-in-out infinite alternate;
+}
+.cch-sound-toggle.is-active .cch-sound-bars i:nth-child(2) { animation-delay: 0.18s; }
+.cch-sound-toggle.is-active .cch-sound-bars i:nth-child(3) { animation-delay: 0.36s; }
+.cch-sound-toggle.is-active .cch-sound-bars i:nth-child(4) { animation-delay: 0.54s; }
+
+@keyframes cch-eq {
+  0% { height: 3px; }
+  100% { height: 11px; }
+}
+
+.cursor-follower-dot {
+  background: #f5f2ec !important;
+  box-shadow: 0 0 12px rgba(245, 242, 236, 0.7);
+}
+
+.cursor-follower-ring {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(6px);
+}
+
+.cursor-follower-label {
+  font-family: "DM Sans", system-ui, sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.cch-magnetic {
+  display: inline-block;
+  will-change: transform;
+}
+
+@media (max-width: 768px) {
+  .cch-floating-preview {
+    display: none;
+  }
+  html.cch-immersive-dark .cch-hero-cta-magnet {
+    right: 8px !important;
+    bottom: 10px !important;
+  }
+  html.cch-immersive-dark .editorial-home .editorial-hero-project-link {
+    width: 120px !important;
+    height: 120px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cch-marquee-track {
+    animation: none;
+  }
+  .cch-preloader {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   11. ID-SPECIFICITY LOCKS FOR #contacto, OPEN ACCORDION & INTERNAL PAGES
+   ========================================================================== */
+html.cch-immersive-dark .editorial-home .editorial-solution.is-open .editorial-solution-plus {
+  background: #1b3bf5 !important;
+  border-color: #6b8cff !important;
+  color: #ffffff !important;
+}
+
+html.cch-immersive-dark .editorial-home #contacto {
+  background: rgba(5, 8, 18, 0.66) !important;
+  color: #f5f2ec !important;
+}
+
+html.cch-immersive-dark .editorial-home #contacto .editorial-field input,
+html.cch-immersive-dark .editorial-home #contacto .editorial-field textarea {
+  background: rgba(10, 15, 28, 0.72) !important;
+  border: 1px solid rgba(245, 242, 236, 0.16) !important;
+  border-radius: 10px !important;
+  color: #ffffff !important;
+  padding: 14px 16px !important;
+}
+
+html.cch-immersive-dark .editorial-home #contacto .editorial-topic-chip {
+  background: rgba(10, 15, 28, 0.68) !important;
+  border: 1px solid rgba(245, 242, 236, 0.18) !important;
+  border-radius: 999px !important;
+  color: rgba(245, 242, 236, 0.84) !important;
+}
+
+html.cch-immersive-dark .editorial-home #contacto .editorial-topic-chip.is-active {
+  background: #1b3bf5 !important;
+  border-color: #6b8cff !important;
+  color: #ffffff !important;
+}
+
+html.cch-immersive-dark .editorial-home #contacto .editorial-submit {
+  background: #f5f2ec !important;
+  color: #05070d !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  padding: 15px 28px !important;
+}
+
+html.cch-immersive-dark .editorial-home #contacto .editorial-submit:hover {
+  background: #3b5bff !important;
+  color: #ffffff !important;
+}
+
+/* Harmonize all internal routes (/portfolio, /servicos, /processo, /sobre, /contacto) */
+html.cch-immersive-dark main:not(.review-route-main) > div > section,
+html.cch-immersive-dark main:not(.review-route-main) > div > div > section,
+html.cch-immersive-dark .page-shell,
+html.cch-immersive-dark .editorial-page {
+  background-color: transparent !important;
+  color: #f5f2ec !important;
+}

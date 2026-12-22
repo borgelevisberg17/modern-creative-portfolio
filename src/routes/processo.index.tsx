@@ -1,14 +1,24 @@
+import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowDown, ArrowUpRight, MessageCircle } from "lucide-react";
-import { company, processSteps } from "@/lib/site-data";
+import { ArrowUpRight } from "lucide-react";
+import { processSteps } from "@/lib/site-data";
+import { ProcessSolarHero } from "@/components/webgl/ProcessSolarHero";
+import { ContactSection } from "@/components/site/ContactSection";
 
 export const Route = createFileRoute("/processo/")({
   head: () => ({
     meta: [
-      { title: "Processos de Trabalho — Cachiluvia Soluções" },
-      { name: "description", content: "Conheça as seis etapas de trabalho da Cachiluvia: levantamento, planeamento, proposta, execução, entrega e acompanhamento." },
-      { property: "og:title", content: "Processos de Trabalho — Cachiluvia Soluções" },
-      { property: "og:description", content: "Como organizamos e conduzimos os projectos, da primeira conversa à entrega." },
+      { title: "Processos de Trabalho · Cachiluvia Soluções" },
+      {
+        name: "description",
+        content:
+          "Conheça as seis etapas de trabalho da Cachiluvia: levantamento, planeamento, proposta, execução, entrega e acompanhamento.",
+      },
+      { property: "og:title", content: "Processos de Trabalho · Cachiluvia Soluções" },
+      {
+        property: "og:description",
+        content: "Como organizamos e conduzimos os projectos, da primeira conversa à entrega.",
+      },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://cachiluvia.com/processo" },
     ],
@@ -18,79 +28,110 @@ export const Route = createFileRoute("/processo/")({
 });
 
 function ProcessPage() {
+  const [contactTopic, setContactTopic] = useState("Software & SaaS");
+
   return (
-    <main className="process-v2 process-index-v4">
-      <section className="pv-hero">
-        <div className="pv-wrap">
-          <p className="pv-kicker"><span /> COMO TRABALHAMOS <i /> DO PRIMEIRO CONTACTO À ENTREGA</p>
-          <div className="pv-hero-grid">
-            <div className="pv-hero-copy">
-              <h1>Um bom resultado começa <em>com um bom processo.</em></h1>
-              <p>Antes de começar, precisamos de perceber o que é necessário, quem vai usar a solução e o que o projecto deve resolver. A partir daí, definimos o trabalho em conjunto.</p>
-              <a href="#percurso" className="pv-primary">Ver as etapas <ArrowDown size={16}/></a>
-            </div>
-            <figure className="pv-hero-figure">
-              <img src="/process-images/04-execucao-cicd-github.jpg" alt="Ambiente de trabalho durante o desenvolvimento de um projecto"/>
-              <figcaption><span>O TRABALHO, PASSO A PASSO</span><strong>Da ideia à solução em funcionamento.</strong></figcaption>
-            </figure>
+    <div className="svc-lusion-page has-scroll-thread" data-process-thread="true">
+      {/* 1. SOLAR SYSTEM HERO: Bright White Cachiluvia CS Core + 6 Orbiting Connected Steps */}
+      <ProcessSolarHero steps={processSteps} />
+
+      {/* 2. DARK FRAMELESS PROCESS STRIPS WITH DEDICATED SPINE HOOK EYELETS FOR THE SCROLL THREAD */}
+      <section
+        id="percurso"
+        className="proc-lu-ribbons"
+        data-scroll-band="true"
+        data-theme="dark"
+      >
+        <div className="lusion-container">
+          <div className="proc-lu-ribbons-head">
+            <h2>Como conduzimos um projecto.</h2>
+            <p>
+              Cada fase engata na linha contínua através de um ponto próprio, conduzindo o projecto sem surpresas no prazo nem no orçamento.
+            </p>
           </div>
-        </div>
-      </section>
 
-      <section className="pv-steps pv-journey" id="percurso">
-        <div className="pv-wrap">
-          <header className="pv-journey-intro">
-            <p className="pv-label">AS ETAPAS</p>
-            <div>
-              <h2>Como conduzimos <em>um projecto.</em></h2>
-              <p>O percurso pode variar conforme o trabalho. Estas são as etapas que usamos para manter o projecto organizado e todos a par do que está a acontecer.</p>
-            </div>
-          </header>
+          <div className="proc-ribbon-track">
+            {processSteps.map((step, i) => {
+              const isLeft = i % 2 === 0;
+              return (
+                <div
+                  key={step.id}
+                  id={`etapa-${step.id}`}
+                  className={`proc-ribbon-row ${isLeft ? "is-left" : "is-right"}`}
+                >
+                  <Link
+                    to="/processo/$id"
+                    params={{ id: step.id }}
+                    className={`proc-ribbon-card is-silk-ribbon ${isLeft ? "is-left-tail" : "is-right-tail"}`}
+                  >
+                    {/* Dedicated Physical Thread Hook / Eyelet outside text & thumbnail */}
+                    <span
+                      className={`proc-step-hook ${isLeft ? "is-right-hook" : "is-left-hook"}`}
+                      data-thread-hook="true"
+                      aria-hidden="true"
+                    >
+                      <span className="proc-step-hook-arm" />
+                      <span className="proc-step-hook-ring">
+                        <span className="proc-step-hook-core" />
+                      </span>
+                    </span>
 
-          <div className="pv-journey-list">
-            {processSteps.map((step,i)=>(
-              <article className="pv-journey-step" id={`etapa-${step.id}`} key={step.id}>
-                <div className="pv-journey-count">{step.n}</div>
-                <Link to="/processo/$id" params={{id:step.id}} className="pv-journey-image">
-                  <img src={step.image} alt={step.title} loading={i<2?"eager":"lazy"}/>
-                </Link>
-                <div className="pv-journey-content">
-                  <div className="pv-journey-meta"><span>{step.badge}</span><small>{step.duration}</small></div>
-                  <h3>{step.title}</h3>
-                  <p className="pv-journey-tagline">{step.tagline}</p>
-                  <p className="pv-journey-summary">{step.summary}</p>
-                  <Link to="/processo/$id" params={{id:step.id}} className="pv-link">Ver esta etapa <ArrowUpRight size={15}/></Link>
+                    <div className="proc-ribbon-thumb">
+                      <img
+                        src={step.image}
+                        alt={step.title}
+                        loading={i < 2 ? "eager" : "lazy"}
+                      />
+                      <span className="proc-ribbon-num">{step.n}</span>
+                    </div>
+
+                    <div className="proc-ribbon-body">
+                      <div className="proc-ribbon-meta">
+                        <span className="proc-ribbon-badge">{step.badge}</span>
+                        <span className="proc-ribbon-dur">{step.duration}</span>
+                      </div>
+                      <h3>{step.title}</h3>
+                      <p className="proc-ribbon-summary">{step.summary}</p>
+                      <span className="proc-ribbon-link">
+                        Explorar etapa <ArrowUpRight size={14} />
+                      </span>
+                    </div>
+                  </Link>
                 </div>
-              </article>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
 
-      <section className="pv-collaboration">
-        <div className="pv-wrap pv-collab-grid">
-          <p className="pv-label">TRABALHAMOS EM CONJUNTO</p>
-          <h2>O projecto é acompanhado <em>consigo.</em></h2>
-          <div>
-            <p>Partilhamos o progresso, mostramos o trabalho em curso e pedimos validação nos momentos importantes. Assim, as decisões não ficam para o fim.</p>
-            <p>Se surgir uma alteração ao que foi combinado, conversamos sobre o impacto no prazo e no investimento antes de a integrar.</p>
+      {/* 3. LIGHT COLLABORATION BAND (Thread flows smoothly through into #contacto) */}
+      <section
+        className="port-lu-approach"
+        data-scroll-band="true"
+        data-theme="light"
+      >
+        <div className="lusion-container">
+          <div className="port-lu-approach-grid">
+            <h2>O projecto é acompanhado consigo.</h2>
+            <div className="port-lu-approach-copy">
+              <p>
+                Partilhamos o progresso, mostramos o trabalho em curso e pedimos validação nos momentos certos. Se surgir uma mudança ao que foi combinado, alinhamos o impacto no prazo e no investimento antes de a integrar.
+              </p>
+              <div className="port-lu-approach-links">
+                <Link to="/servicos" className="svc-lu-ghost-link" style={{ color: "#08090e" }}>
+                  Ver serviços <ArrowUpRight size={15} />
+                </Link>
+                <Link to="/portfolio" className="svc-lu-ghost-link" style={{ color: "#08090e" }}>
+                  Explorar portfólio <ArrowUpRight size={15} />
+                </Link>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="pv-cta">
-        <div className="pv-wrap pv-cta-grid">
-          <div>
-            <p className="pv-label">TEM UM PROJECTO EM MENTE?</p>
-            <h2>Vamos conversar sobre <em>o que precisa.</em></h2>
-            <p>Conte-nos o que pretende fazer. Ajudamos a perceber o trabalho necessário e os próximos passos.</p>
-          </div>
-          <div className="pv-cta-actions">
-            <a href={company.whatsappHref} target="_blank" rel="noreferrer"><MessageCircle size={17}/> Falar com a equipa</a>
-            <a href={company.calendlyHref} target="_blank" rel="noreferrer">Agendar reunião <ArrowUpRight size={16}/></a>
-          </div>
-        </div>
-      </section>
-    </main>
+      {/* 4. GLOBAL FULL-BLEED BRAND CONTACT */}
+      <ContactSection topic={contactTopic} onTopicChange={setContactTopic} />
+    </div>
   );
 }
