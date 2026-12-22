@@ -13928,7 +13928,7 @@ section[data-scroll-band="true"],
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(circle at 50% 50%, #0d1b6e 0%, #050a26 56%, #030614 100%);
+  background: #1a2ffb;
   perspective: 950px;
 }
 
@@ -14559,4 +14559,23 @@ textarea {
   .lu-cursor-aura {
     display: none !important;
   }
+}
+
+
+/* Minimal brand route transition: only the CS mark on a solid Cachiluvia blue field. */
+.cch-cs-tunnel-overlay {
+  background: #1a2ffb !important;
+  perspective: none !important;
+}
+.cch-brand-zoom-mark {
+  display: block;
+  width: min(420px, 76vw);
+  height: auto;
+  overflow: visible;
+  transform-origin: 50% 50%;
+  filter: none;
+  will-change: transform, opacity;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cch-brand-zoom-mark { transform: none !important; }
 }
