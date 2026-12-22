@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useMotionPreference } from "@/components/site/MotionPreference";
 
 declare global {
@@ -95,56 +95,94 @@ function hash01(n: number) {
 export function ScrollThreadStage() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const prefersReducedMotion = useMotionPreference();
+  const [isMobileViewport, setIsMobileViewport] = useState<boolean>(() =>
+    typeof window !== "undefined" ? window.matchMedia("(max-width: 900px)").matches : false,
+  );
 
   useEffect(() => {
     if (typeof window === "undefined") return;
+    const mq = window.matchMedia("(max-width: 900px)");
+    const sync = () => setIsMobileViewport(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
+  // Mobile native Scroll Reveal engine (ZERO scroll-thread line on mobile; clean IntersectionObserver across all pages!)
+  useEffect(() => {
+    if (typeof window === "undefined" || !isMobileViewport) return;
+
+    const MOBILE_REVEAL_SELECTOR = [
+      '[data-thread-reveal="true"]',
+      ".thread-tape-row",
+      ".ed-work-row",
+      ".vortex-reduced-item",
+      ".flow-node-card",
+      ".flow-output-card",
+      ".lusion-featured-card",
+      ".proc-ribbon-card",
+      ".cch-contact-line-field",
+      ".port-lu-chapter",
+      ".svc-lu-faq-item",
+      ".editorial-footer-inner",
+    ].join(", ");
+
+    const revealEl = (el: HTMLElement) => {
+      el.classList.add("is-thread-revealed", "is-mobile-revealed");
+    };
+
+    if (prefersReducedMotion || typeof IntersectionObserver === "undefined") {
+      document.querySelectorAll<HTMLElement>(MOBILE_REVEAL_SELECTOR).forEach(revealEl);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            revealEl(entry.target as HTMLElement);
+            observer.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.06, rootMargin: "0px 0px -28px 0px" },
+    );
+
+    const observeAll = () => {
+      const vh = window.innerHeight || 800;
+      document.querySelectorAll<HTMLElement>(MOBILE_REVEAL_SELECTOR).forEach((el) => {
+        if (el.classList.contains("is-mobile-revealed")) return;
+        el.classList.add("cch-mobile-reveal");
+        const rect = el.getBoundingClientRect();
+        if (rect.top < vh * 0.96) {
+          revealEl(el);
+        } else {
+          observer.observe(el);
+        }
+      });
+    };
+
+    observeAll();
+    const rafId = requestAnimationFrame(observeAll);
+    const mainRoot = document.getElementById("main-content") ?? document.body;
+    const mo = new MutationObserver(() => observeAll());
+    mo.observe(mainRoot, { childList: true, subtree: true });
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      mo.disconnect();
+      observer.disconnect();
+    };
+  }, [isMobileViewport, prefersReducedMotion]);
+
+  useEffect(() => {
+    if (typeof window === "undefined" || isMobileViewport) return;
 
     if (prefersReducedMotion) {
       document.querySelectorAll<HTMLElement>("[data-thread-reveal]").forEach((el) => {
         el.classList.add("is-thread-revealed");
       });
       return;
-    }
-
-    // Mobile uses ordinary viewport-based reveals; the decorative thread is desktop-only.
-    const isMobile = window.matchMedia("(max-width: 768px)").matches;
-    if (isMobile) {
-      const revealTargets = document.querySelectorAll<HTMLElement>("[data-thread-reveal]");
-      const contrastTargets = document.querySelectorAll<HTMLElement>("[data-thread-contrast]");
-      if (!("IntersectionObserver" in window)) {
-        revealTargets.forEach((el) => el.classList.add("is-thread-revealed"));
-        contrastTargets.forEach((el) => el.classList.add("is-on-thread"));
-        return;
-      }
-
-      const revealObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            entry.target.classList.add("is-thread-revealed");
-            revealObserver.unobserve(entry.target);
-          });
-        },
-        { root: null, rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
-      );
-
-      // Elements whose colour previously changed only when the line crossed them
-      // now receive a viewport-based state on mobile.
-      const contrastObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            entry.target.classList.toggle("is-on-thread", entry.isIntersecting);
-          });
-        },
-        { root: null, rootMargin: "-12% 0px -12% 0px", threshold: 0 },
-      );
-
-      revealTargets.forEach((el) => revealObserver.observe(el));
-      contrastTargets.forEach((el) => contrastObserver.observe(el));
-      return () => {
-        revealObserver.disconnect();
-        contrastObserver.disconnect();
-      };
     }
 
     const canvas = canvasRef.current;
@@ -1563,9 +1601,9 @@ export function ScrollThreadStage() {
       window.clearTimeout(settleTimer2);
       window.removeEventListener("resize", scheduleRebuild);
     };
-  }, [prefersReducedMotion]);
+  }, [prefersReducedMotion, isMobileViewport]);
 
-  if (prefersReducedMotion) return null;
+  if (prefersReducedMotion || isMobileViewport) return null;
 
   return (
     <canvas

@@ -36,7 +36,6 @@ export function triggerProjectPortal(
     ) as HTMLElement | null) || card;
   const r = mediaEl.getBoundingClientRect();
 
-  // Always resolve a real visible project image from payload or live DOM fallback (never blank black!)
   const domImg =
     (mediaEl.querySelector("img") as HTMLImageElement | null)?.currentSrc ||
     (mediaEl.querySelector("img") as HTMLImageElement | null)?.getAttribute("src") ||
@@ -75,10 +74,10 @@ export function PageTransitionPortal() {
   const navigate = useNavigate();
   const prefersReducedMotion = useMotionPreference();
   const [projectPortal, setProjectPortal] = useState<
-    (ProjectPortalPayload & { phase: "expand" | "exit" }) | null
+    (ProjectPortalPayload & { phase: "enter" | "exit" }) | null
   >(null);
   const [brandPortal, setBrandPortal] = useState<
-    (BrandPortalPayload & { phase: "enter" | "dive" }) | null
+    (BrandPortalPayload & { phase: "enter" | "zoom" }) | null
   >(null);
 
   useEffect(() => {
@@ -97,15 +96,15 @@ export function PageTransitionPortal() {
         return;
       }
 
-      setProjectPortal({ ...detail, phase: "expand" });
+      setProjectPortal({ ...detail, phase: "enter" });
       t1 = window.setTimeout(() => {
         void navigate({ to: detail.to });
         window.scrollTo({ top: 0, behavior: "auto" });
         setProjectPortal((prev) => (prev ? { ...prev, phase: "exit" } : null));
-      }, 460);
+      }, 260);
       t2 = window.setTimeout(() => {
         setProjectPortal(null);
-      }, 920);
+      }, 600);
     };
 
     const onBrand = (ev: Event) => {
@@ -124,11 +123,11 @@ export function PageTransitionPortal() {
       t1 = window.setTimeout(() => {
         void navigate({ to: detail.to });
         window.scrollTo({ top: 0, behavior: "auto" });
-        setBrandPortal((prev) => (prev ? { ...prev, phase: "dive" } : null));
-      }, 420);
+        setBrandPortal((prev) => (prev ? { ...prev, phase: "zoom" } : null));
+      }, 280);
       t2 = window.setTimeout(() => {
         setBrandPortal(null);
-      }, 1260);
+      }, 740);
     };
 
     window.addEventListener(PROJECT_EVENT, onProject);
@@ -143,110 +142,126 @@ export function PageTransitionPortal() {
 
   return (
     <>
-      {/* 1. PROJECT DIVE-IN PORTAL: The real project image expands full-bleed so you literally enter the project */}
+      {/* 1. SOFT, LIGHTWEIGHT GPU-ONLY PROJECT CROSSFADE TRANSITION */}
       <AnimatePresence>
         {projectPortal && (
           <motion.div
-            key="cch-project-portal"
-            className="cch-project-portal-overlay is-bright-dive"
+            key="cch-project-soft"
+            className="cch-project-soft-overlay"
             aria-hidden="true"
-            initial={{
-              left: projectPortal.rect.left,
-              top: projectPortal.rect.top,
-              width: projectPortal.rect.width,
-              height: projectPortal.rect.height,
-              borderRadius: 18,
-              opacity: 0.9,
-              scale: 0.985,
-            }}
-            animate={
-              projectPortal.phase === "expand"
-                ? {
-                    left: 0,
-                    top: 0,
-                    width: "100vw",
-                    height: "100vh",
-                    borderRadius: 0,
-                    opacity: 0.94,
-                    scale: 1,
-                  }
-                : {
-                    left: 0,
-                    top: 0,
-                    width: "100vw",
-                    height: "100vh",
-                    borderRadius: 0,
-                    opacity: 0,
-                    scale: 1.08,
-                  }
-            }
+            initial={{ opacity: 0 }}
+            animate={{ opacity: projectPortal.phase === "enter" ? 1 : 0 }}
             exit={{ opacity: 0 }}
             transition={{
-              duration: projectPortal.phase === "expand" ? 0.48 : 0.42,
+              duration: projectPortal.phase === "enter" ? 0.24 : 0.32,
               ease: [0.22, 1, 0.36, 1],
             }}
           >
             <motion.img
               src={projectPortal.image || "/og-cover.jpg"}
               alt=""
-              className="cch-project-portal-img"
-              initial={{ scale: 1 }}
-              animate={{ scale: projectPortal.phase === "expand" ? 1.035 : 1.12, opacity: projectPortal.phase === "expand" ? 0.96 : 0.82 }}
-              transition={{ duration: 0.58, ease: [0.22, 1, 0.36, 1] }}
+              className="cch-project-soft-img"
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={
+                projectPortal.phase === "enter"
+                  ? { opacity: 0.42, scale: 1.015 }
+                  : { opacity: 0, scale: 1.05 }
+              }
+              transition={{
+                duration: projectPortal.phase === "enter" ? 0.26 : 0.32,
+                ease: [0.22, 1, 0.36, 1],
+              }}
             />
             {projectPortal.title && (
-              <motion.div
-                className="cch-project-portal-caption"
-                initial={{ opacity: 0, y: 16 }}
-                animate={{
-                  opacity: projectPortal.phase === "expand" ? 1 : 0,
-                  y: projectPortal.phase === "expand" ? 0 : -12,
-                }}
-                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              <motion.span
+                className="cch-project-soft-title"
+                initial={{ opacity: 0, y: 10 }}
+                animate={
+                  projectPortal.phase === "enter"
+                    ? { opacity: 0.96, y: 0 }
+                    : { opacity: 0, y: -8 }
+                }
+                transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
               >
-                <span>{projectPortal.title}</span>
-              </motion.div>
+                {projectPortal.title}
+              </motion.span>
             )}
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* 2. MINIMAL BRAND PORTAL: the CS mark is the only element, zooming through its central negative space. */}
+      {/* 2. PURE ROYAL-BLUE PAGE TRANSITION: ONLY THE CS LINE-LOGO ZOOMING IN THROUGH ITS LINES */}
       <AnimatePresence>
         {brandPortal && (
           <motion.div
-            key="cch-brand-portal"
-            className="cch-cs-tunnel-overlay"
+            key="cch-brand-blue-zoom"
+            className="cch-blue-logo-overlay"
             aria-hidden="true"
             initial={{ opacity: 0 }}
             animate={{ opacity: brandPortal.phase === "enter" ? 1 : 0 }}
             exit={{ opacity: 0 }}
             transition={{
-              duration: brandPortal.phase === "enter" ? 0.32 : 0.56,
+              duration: brandPortal.phase === "enter" ? 0.22 : 0.42,
               ease: [0.22, 1, 0.36, 1],
             }}
           >
             <motion.svg
-              className="cch-brand-zoom-mark"
-              viewBox="0 0 420 260"
+              className="cch-blue-logo-svg"
+              viewBox="0 0 260 160"
               fill="none"
-              initial={{ scale: 0.72, opacity: 0.92 }}
+              xmlns="http://www.w3.org/2000/svg"
+              initial={{ scale: 0.78, opacity: 0 }}
               animate={
                 brandPortal.phase === "enter"
-                  ? { scale: 1, opacity: 1 }
-                  : { scale: 8.5, opacity: 0 }
+                  ? { scale: 1.0, opacity: 1 }
+                  : { scale: 22, opacity: 0 }
               }
               transition={{
-                duration: brandPortal.phase === "enter" ? 0.38 : 0.78,
-                ease: [0.65, 0, 0.35, 1],
+                duration: brandPortal.phase === "enter" ? 0.28 : 0.46,
+                ease: brandPortal.phase === "enter" ? [0.22, 1, 0.36, 1] : [0.68, 0, 0.24, 1],
               }}
             >
-              <g strokeLinecap="round" strokeLinejoin="round">
-                <path d="M 194 44 L 112 44 L 58 98 L 58 162 L 112 216 L 194 216" stroke="#ffffff" strokeWidth="8" />
-                <path d="M 180 66 L 122 66 L 80 108 L 80 152 L 122 194 L 180 194" stroke="#b9d7ff" strokeWidth="4.5" />
-                <path d="M 226 44 L 308 44 L 362 98 L 362 122 L 330 130 L 270 130 L 238 146 L 238 162 L 292 216 L 374 216" stroke="#ffffff" strokeWidth="8" />
-                <path d="M 240 66 L 298 66 L 340 108 L 340 116 L 318 116 L 278 116 L 252 150 L 252 156 L 298 194 L 360 194" stroke="#b9d7ff" strokeWidth="4.5" />
-              </g>
+              {/* Geometric Parallel-Line Cachiluvia "C" */}
+              <path
+                d="M116 34 H64 L32 66 V94 L64 126 H116"
+                stroke="#ffffff"
+                strokeWidth="4.5"
+                strokeLinecap="square"
+                strokeLinejoin="miter"
+              />
+              <path
+                d="M116 48 H70 L46 72 V88 L70 112 H116"
+                stroke="#ffffff"
+                strokeWidth="3.5"
+                strokeLinecap="square"
+                strokeLinejoin="miter"
+                opacity="0.92"
+              />
+              <path
+                d="M116 62 H76 L60 78 V82 L76 98 H116"
+                stroke="#ffffff"
+                strokeWidth="2.8"
+                strokeLinecap="square"
+                strokeLinejoin="miter"
+                opacity="0.84"
+              />
+
+              {/* Geometric Parallel-Line Cachiluvia "S" */}
+              <path
+                d="M228 34 H158 L142 50 V66 L158 80 H212 L228 96 V110 L212 126 H142"
+                stroke="#ffffff"
+                strokeWidth="4.5"
+                strokeLinecap="square"
+                strokeLinejoin="miter"
+              />
+              <path
+                d="M220 48 H164 L156 56 V62 L164 68 H206 L214 76 V104 L206 112 H148"
+                stroke="#ffffff"
+                strokeWidth="3.2"
+                strokeLinecap="square"
+                strokeLinejoin="miter"
+                opacity="0.9"
+              />
             </motion.svg>
           </motion.div>
         )}

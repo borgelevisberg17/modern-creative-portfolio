@@ -13928,7 +13928,7 @@ section[data-scroll-band="true"],
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: #1a2ffb;
+  background: radial-gradient(circle at 50% 50%, #0d1b6e 0%, #050a26 56%, #030614 100%);
   perspective: 950px;
 }
 
@@ -14562,44 +14562,537 @@ textarea {
 }
 
 
-/* Minimal brand route transition: only the CS mark on a solid Cachiluvia blue field. */
-.cch-cs-tunnel-overlay {
-  background: #1a2ffb !important;
-  perspective: none !important;
-}
-.cch-brand-zoom-mark {
-  display: block;
-  width: min(420px, 76vw);
-  height: auto;
-  overflow: visible;
-  transform-origin: 50% 50%;
-  filter: none;
-  will-change: transform, opacity;
-}
-@media (prefers-reduced-motion: reduce) {
-  .cch-brand-zoom-mark { transform: none !important; }
-}
+/* ==========================================================================
+   48. MOBILE-FIRST LINE-FREE UI & NATIVE SCROLL REVEAL (HOME + ALL PAGES)
+   ========================================================================== */
 
-
-/* Mobile: reveal content from viewport scroll, without the decorative thread line. */
-@media (max-width: 768px) {
+@media (max-width: 900px) {
+  /* 1. Completely remove desktop scroll-thread canvas & line hooks on mobile */
   .cch-scroll-thread-canvas,
-  .has-scroll-thread > .cch-scroll-thread-canvas,
-  .has-scroll-thread canvas[data-scroll-thread],
-  .has-scroll-thread .cch-thread-canvas {
+  .thread-tape-grommet,
+  .thread-tape-stitch,
+  .flow-node-port,
+  .flow-exit-anchor,
+  .proc-step-hook-arm {
     display: none !important;
   }
 
+  /* 2. Smooth native IntersectionObserver Scroll Reveal across all pages */
+  .cch-mobile-reveal,
   [data-thread-reveal="true"] {
     opacity: 0;
-    transform: translate3d(0, 24px, 0);
-    transition: opacity 0.62s var(--lu-ease), transform 0.68s var(--lu-ease);
+    transform: translate3d(0, 22px, 0);
+    transition:
+      opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.58s cubic-bezier(0.22, 1, 0.36, 1) !important;
     will-change: opacity, transform;
   }
 
-  [data-thread-reveal="true"].is-thread-revealed {
+  .cch-mobile-reveal.is-mobile-revealed,
+  [data-thread-reveal="true"].is-thread-revealed,
+  [data-thread-reveal="true"].is-mobile-revealed {
     opacity: 1 !important;
+    transform: translate3d(0, 0, 0) !important;
+  }
+
+  /* Global container breathing room & zero horizontal overflow */
+  .lusion-home,
+  .svc-lusion-page,
+  .port-lusion-page,
+  .about-3d-page,
+  .contacto-pure-page {
+    overflow-x: clip;
+  }
+
+  .lusion-container {
+    width: 100%;
+    padding-inline: 20px !important;
+    box-sizing: border-box;
+  }
+
+  /* 3. HOME HERO (VenomOrbHero) */
+  .venom-hero-stage,
+  #hero-stage {
+    min-height: 100svh;
+  }
+
+  .venom-hero-content {
+    padding: 96px 20px 48px !important;
+    gap: 16px !important;
+  }
+
+  .venom-hero-title {
+    font-size: clamp(2.1rem, 9.2vw, 3.2rem) !important;
+    line-height: 1.04 !important;
+    letter-spacing: -0.035em !important;
+  }
+
+  .venom-hero-sub {
+    font-size: 0.96rem !important;
+    line-height: 1.55 !important;
+    max-width: 34ch !important;
+  }
+
+  /* 4. HOME DISCIPLINAS (LiquidMarquee -> clean stacked mobile editorial cards, no tilted thread ribbons) */
+  .thread-ribbons-section {
+    padding: 56px 0 !important;
+  }
+
+  .thread-ribbons-head {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 6px !important;
+    margin-bottom: 24px !important;
+    font-size: 0.72rem !important;
+  }
+
+  .thread-tapes-stack {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+  }
+
+  .thread-tape-row,
+  .thread-tape-row.is-left,
+  .thread-tape-row.is-right {
+    justify-content: stretch !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+  }
+
+  .thread-tape-band {
+    width: 100% !important;
+    max-width: 100% !important;
     transform: none !important;
-    will-change: auto !important;
+    border-radius: 18px !important;
+    padding: 18px 20px !important;
+    box-shadow: 0 10px 28px rgba(8, 12, 32, 0.08) !important;
+  }
+
+  .thread-tape-inner {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 6px !important;
+    white-space: normal !important;
+  }
+
+  .thread-tape-sep {
+    display: none !important;
+  }
+
+  .thread-tape-label {
+    font-size: 1.05rem !important;
+    line-height: 1.2 !important;
+  }
+
+  .thread-tape-sub {
+    font-size: 0.82rem !important;
+    line-height: 1.45 !important;
+    opacity: 0.78;
+  }
+
+  /* 5. HOME COMO TRABALHAMOS (HowWeWorkSection) */
+  .ed-work-section {
+    padding: 68px 0 !important;
+  }
+
+  .ed-work-centered-head {
+    margin-bottom: 36px !important;
+    text-align: left !important;
+  }
+
+  .ed-work-manifesto.is-centered,
+  .ed-work-manifesto.is-wide {
+    text-align: left !important;
+    font-size: clamp(1.75rem, 7.2vw, 2.45rem) !important;
+    line-height: 1.14 !important;
+    max-width: 100% !important;
+  }
+
+  .ed-work-grid {
+    grid-template-columns: 1fr !important;
+    gap: 32px !important;
+  }
+
+  .ed-work-row {
+    padding: 16px 0 !important;
+  }
+
+  /* 6. HOME DIAGNÓSTICO (Clean Scroll-Revealed Dark Editorial Q&A) */
+  .vortex-diag-reduced {
+    padding: 72px 0 !important;
+  }
+
+  .vortex-reduced-title {
+    font-size: clamp(1.75rem, 7.2vw, 2.4rem) !important;
+    line-height: 1.12 !important;
+    margin-bottom: 28px !important;
+  }
+
+  .vortex-reduced-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .vortex-reduced-item {
+    padding: 18px 20px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .vortex-reduced-item.is-question p {
+    margin: 0;
+    font-size: 1.04rem;
+    font-weight: 600;
+    line-height: 1.42;
+    color: #ffffff;
+  }
+
+  .vortex-reduced-item.is-answer {
+    background: rgba(26, 47, 251, 0.14);
+    border-color: rgba(74, 118, 255, 0.34);
+  }
+
+  .vortex-reduced-item.is-answer p {
+    margin: 0;
+    font-size: 0.94rem;
+    line-height: 1.55;
+    color: rgba(235, 240, 255, 0.88);
+  }
+
+  /* 7. HOME CAPACIDADES (CapabilitiesSection) */
+  .flow-cap-section {
+    padding: 68px 0 !important;
+  }
+
+  .flow-cap-head {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+    margin-bottom: 28px !important;
+  }
+
+  .flow-nodes-grid {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+  }
+
+  .flow-output-card {
+    margin-top: 18px !important;
+    padding: 22px 20px !important;
+    border-radius: 20px !important;
+  }
+
+  /* 8. HOME STACK GRAVITY */
+  .stack-gravity-stage.is-cinema {
+    min-height: 440px !important;
+    height: 62svh !important;
+  }
+
+  /* 9. HOME & PORTFOLIO PROJECTOS */
+  .lusion-featured-section,
+  .port-lu-gallery {
+    padding: 68px 0 !important;
+  }
+
+  .lusion-featured-head,
+  .port-lu-gallery-head {
+    grid-template-columns: 1fr !important;
+    gap: 18px !important;
+    margin-bottom: 28px !important;
+  }
+
+  .lusion-featured-title {
+    font-size: clamp(2rem, 8.5vw, 2.9rem) !important;
+  }
+
+  .lusion-featured-filters,
+  .svc-lu-filter-bar {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    gap: 8px !important;
+    padding-bottom: 6px;
+    scrollbar-width: none;
+  }
+
+  .lusion-featured-filters::-webkit-scrollbar,
+  .svc-lu-filter-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .lusion-featured-filter {
+    flex: 0 0 auto;
+    min-height: 40px;
+    padding: 8px 16px !important;
+  }
+
+  .lusion-featured-grid,
+  .port-lu-grid {
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+  }
+
+  .lusion-featured-media {
+    aspect-ratio: 16 / 10 !important;
+    border-radius: 18px !important;
+  }
+
+  /* 10. ALL INTERNAL PAGE HEROES (Light Heroes: Serviços, Projectos, Processos, Sobre, Preços, Detalhes) */
+  .svc-bench-hero,
+  .proc-lu-hero,
+  .port-lu-approach,
+  .port-lu-detail-hero,
+  .svc-lu-detail-hero {
+    padding: 108px 0 48px !important;
+  }
+
+  .svc-bench-grid,
+  .proc-lu-hero-grid,
+  .port-lu-approach-grid,
+  .port-lu-detail-hero-grid,
+  .svc-lu-detail-hero-grid,
+  .about-studio-grid {
+    grid-template-columns: 1fr !important;
+    gap: 28px !important;
+  }
+
+  .svc-bench-title {
+    font-size: clamp(2rem, 8.5vw, 2.85rem) !important;
+    line-height: 1.06 !important;
+  }
+
+  .svc-bench-lead {
+    font-size: 0.96rem !important;
+    line-height: 1.55 !important;
+  }
+
+  /* 11. PROCESSOS PAGE (Remove desktop thread stagger -> clean full-width mobile cards) */
+  .proc-lu-ribbons {
+    padding: 64px 0 !important;
+  }
+
+  .proc-lu-ribbons-head {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+    margin-bottom: 32px !important;
+  }
+
+  .proc-ribbon-track {
+    gap: 20px !important;
+  }
+
+  .proc-ribbon-row,
+  .proc-ribbon-row.is-left,
+  .proc-ribbon-row.is-right {
+    justify-content: stretch !important;
+  }
+
+  .proc-ribbon-card {
+    width: 100% !important;
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+    padding: 16px !important;
+    border-radius: 20px !important;
+  }
+
+  .proc-ribbon-thumb {
+    aspect-ratio: 16 / 9 !important;
+    width: 100% !important;
+  }
+
+  /* 12. DETAIL PAGES (Projectos / Processos / Serviços) */
+  .port-lu-context-grid,
+  .port-lu-benefits-grid,
+  .port-lu-chapter,
+  .svc-lu-faq-grid {
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+  }
+
+  /* 13. CONTACTO SECTION & PAGE (Clean line-free mobile form) */
+  .cch-contact-section {
+    padding: 68px 0 !important;
+  }
+
+  .cch-contact-grid,
+  .cch-contact-open-form.is-flowchart-form {
+    grid-template-columns: 1fr !important;
+    gap: 28px !important;
+  }
+
+  .cch-contact-line-field::before,
+  .cch-contact-line-field::after {
+    display: none !important;
+  }
+
+  .cch-contact-line-field input,
+  .cch-contact-line-field textarea {
+    min-height: 48px;
+    font-size: 16px !important; /* Prevents iOS Safari auto-zoom on focus */
+  }
+
+  /* 14. FOOTER (Clean vertical mobile rhythm & safe-area bottom) */
+  .editorial-footer.lusion-footer {
+    padding: 56px 0 max(36px, env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  .editorial-footer-inner.is-minimal-lusion {
+    gap: 28px !important;
+  }
+
+  .editorial-footer-colophon {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+  }
+}
+
+
+/* ==========================================================================
+   49. PURE BLUE LOGO-ZOOM TRANSITION, SOFT PROJECT FADE & FULL MOBILE FIT
+   ========================================================================== */
+
+.cch-blue-logo-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9996;
+  display: grid;
+  place-items: center;
+  background: #1a2ffb;
+  pointer-events: none;
+  overflow: hidden;
+  will-change: opacity;
+}
+
+.cch-blue-logo-svg {
+  width: clamp(138px, 24vw, 230px);
+  height: auto;
+  display: block;
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+}
+
+.cch-project-soft-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9994;
+  display: grid;
+  place-items: center;
+  background: rgba(8, 9, 14, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  pointer-events: none;
+  overflow: hidden;
+  will-change: opacity;
+}
+
+.cch-project-soft-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  will-change: transform, opacity;
+}
+
+.cch-project-soft-title {
+  position: relative;
+  z-index: 2;
+  padding: 0 24px;
+  text-align: center;
+  font-family: "DM Sans", system-ui, sans-serif;
+  font-size: clamp(1.5rem, 4.2vw, 3.1rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  text-shadow: 0 10px 30px rgba(4, 6, 14, 0.45);
+}
+
+@media (max-width: 900px) {
+  /* Header ergonomic spacing on phones */
+  .lusion-header,
+  .site-header {
+    padding-inline: 16px !important;
+  }
+
+  .lusion-header-actions {
+    gap: 8px !important;
+  }
+
+  /* Lanyard Pass & About 3D Studio clean mobile fit */
+  .ed-work-pass-col,
+  .ed-work-pass-card,
+  .about-pass-col {
+    width: 100% !important;
+    max-width: 330px !important;
+    margin-inline: auto !important;
+  }
+
+  .about-studio-sticky-viewport {
+    position: relative !important;
+    top: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 96px 0 56px !important;
+  }
+
+  .about-chapters-stack {
+    gap: 24px !important;
+  }
+
+  /* Processos Orbit Hero scaled cleanly inside mobile width without horizontal clipping */
+  .proc-orbit-wrap,
+  .proc-orbit-stage {
+    width: 100% !important;
+    max-width: 340px !important;
+    margin-inline: auto !important;
+    overflow: hidden;
+  }
+
+  /* Serviços Benchmark Chart responsive fit */
+  .svc-bench-chart {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 18px 14px !important;
+    overflow-x: auto;
+  }
+
+  /* Preços & generic multi-column grids cleanly stacked on mobile */
+  .pricing-grid,
+  .precos-grid,
+  .cch-pricing-grid,
+  .svc-lu-detail-grid,
+  .port-lu-meta-grid,
+  .port-lu-detail-meta-strip {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+
+  /* Ensure all images & media planes stay fluid inside phone viewports */
+  img,
+  video,
+  canvas {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .lusion-container {
+    padding-inline: 16px !important;
+  }
+
+  .lusion-header-cta {
+    padding-inline: 12px !important;
+    font-size: 0.7rem !important;
+  }
+
+  .cch-contact-hero-headline {
+    font-size: clamp(1.85rem, 8.8vw, 2.4rem) !important;
+    line-height: 1.08 !important;
   }
 }

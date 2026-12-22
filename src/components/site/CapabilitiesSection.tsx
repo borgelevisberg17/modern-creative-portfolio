@@ -70,10 +70,7 @@ export function CapabilitiesSection({
         const rect = el.getBoundingClientRect();
         const docTop = rect.top + window.scrollY;
         const height = Math.max(rect.height, 440);
-        const isMobile = window.matchMedia("(max-width: 768px)").matches;
-        const threadY = isMobile
-          ? window.scrollY + window.innerHeight * 0.64
-          : window.__cchThreadY ?? window.scrollY + window.innerHeight * 0.64;
+        const threadY = window.__cchThreadY ?? window.scrollY + window.innerHeight * 0.64;
 
         const p = clamp01((threadY - (docTop - 10)) / (height * 0.78));
 

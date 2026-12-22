@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useMotionPreference } from "@/components/site/MotionPreference";
 
 interface VortexBeat {
@@ -76,6 +76,18 @@ export function DiagnosticSection(_props: DiagnosticSectionProps) {
   const beatRefs = useRef<Array<HTMLDivElement | null>>([]);
   const hudFillRef = useRef<HTMLDivElement | null>(null);
   const prefersReducedMotion = useMotionPreference();
+  const [isMobileViewport, setIsMobileViewport] = useState<boolean>(() =>
+    typeof window !== "undefined" ? window.matchMedia("(max-width: 900px)").matches : false,
+  );
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const mq = window.matchMedia("(max-width: 900px)");
+    const sync = () => setIsMobileViewport(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
 
   useEffect(() => {
     if (prefersReducedMotion || typeof window === "undefined") return;
@@ -694,9 +706,9 @@ export function DiagnosticSection(_props: DiagnosticSectionProps) {
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("scroll", onScroll);
     };
-  }, [prefersReducedMotion]);
+  }, [prefersReducedMotion, isMobileViewport]);
 
-  if (prefersReducedMotion) {
+  if (prefersReducedMotion || isMobileViewport) {
     return (
       <section
         className="vortex-diag-reduced is-dark-band"
@@ -705,10 +717,10 @@ export function DiagnosticSection(_props: DiagnosticSectionProps) {
         data-theme="dark"
       >
         <div className="lusion-container">
-          <h2 className="vortex-reduced-title">Quais destas perguntas nunca te fizeste?</h2>
+          <h2 className="vortex-reduced-title" data-thread-reveal="true">Quais destas perguntas nunca te fizeste?</h2>
           <div className="vortex-reduced-list">
             {VORTEX_BEATS.filter((b) => b.kind === "question" || b.kind === "answer").map((b, i) => (
-              <div key={i} className={`vortex-reduced-item is-${b.kind}`}>
+              <div key={i} className={`vortex-reduced-item is-${b.kind}`} data-thread-reveal="true">
                 <p>{b.text}</p>
               </div>
             ))}
