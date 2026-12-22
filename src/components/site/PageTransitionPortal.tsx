@@ -156,7 +156,8 @@ export function PageTransitionPortal() {
               width: projectPortal.rect.width,
               height: projectPortal.rect.height,
               borderRadius: 18,
-              opacity: 1,
+              opacity: 0.9,
+              scale: 0.985,
             }}
             animate={
               projectPortal.phase === "expand"
@@ -166,7 +167,8 @@ export function PageTransitionPortal() {
                     width: "100vw",
                     height: "100vh",
                     borderRadius: 0,
-                    opacity: 1,
+                    opacity: 0.94,
+                    scale: 1,
                   }
                 : {
                     left: 0,
@@ -175,7 +177,7 @@ export function PageTransitionPortal() {
                     height: "100vh",
                     borderRadius: 0,
                     opacity: 0,
-                    scale: 1.09,
+                    scale: 1.08,
                   }
             }
             exit={{ opacity: 0 }}
@@ -189,8 +191,8 @@ export function PageTransitionPortal() {
               alt=""
               className="cch-project-portal-img"
               initial={{ scale: 1 }}
-              animate={{ scale: projectPortal.phase === "expand" ? 1.05 : 1.14 }}
-              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+              animate={{ scale: projectPortal.phase === "expand" ? 1.035 : 1.12, opacity: projectPortal.phase === "expand" ? 0.96 : 0.82 }}
+              transition={{ duration: 0.58, ease: [0.22, 1, 0.36, 1] }}
             />
             {projectPortal.title && (
               <motion.div
@@ -209,8 +211,7 @@ export function PageTransitionPortal() {
         )}
       </AnimatePresence>
 
-      {/* 2. CACHILUVIA CS CIRCUIT-LINES DIVE-THROUGH PORTAL:
-             Camera literally flies straight BETWEEN the glowing C and S circuit lines into the next page! */}
+      {/* 2. MINIMAL BRAND PORTAL: the CS mark is the only element, zooming through its central negative space. */}
       <AnimatePresence>
         {brandPortal && (
           <motion.div
@@ -221,136 +222,32 @@ export function PageTransitionPortal() {
             animate={{ opacity: brandPortal.phase === "enter" ? 1 : 0 }}
             exit={{ opacity: 0 }}
             transition={{
-              duration: brandPortal.phase === "enter" ? 0.24 : 0.48,
+              duration: brandPortal.phase === "enter" ? 0.32 : 0.56,
               ease: [0.22, 1, 0.36, 1],
             }}
           >
-            {/* Depth Echo Ring Tunnel rushing past peripheral vision */}
-            <motion.div
-              className="cch-cs-depth-echo"
-              initial={{ scale: 0.38, opacity: 0 }}
+            <motion.svg
+              className="cch-brand-zoom-mark"
+              viewBox="0 0 420 260"
+              fill="none"
+              initial={{ scale: 0.72, opacity: 0.92 }}
               animate={
                 brandPortal.phase === "enter"
-                  ? { scale: 1, opacity: 0.5 }
-                  : { scale: 5.6, opacity: 0 }
+                  ? { scale: 1, opacity: 1 }
+                  : { scale: 8.5, opacity: 0 }
               }
               transition={{
-                duration: brandPortal.phase === "enter" ? 0.36 : 0.52,
+                duration: brandPortal.phase === "enter" ? 0.38 : 0.78,
                 ease: [0.65, 0, 0.35, 1],
               }}
-            />
-
-            {/* Split 3D Vector CS Circuit Assembly: C sweeps LEFT, S sweeps RIGHT as camera enters between them */}
-            <div className="cch-cs-tunnel-stage">
-              {/* LEFT CIRCUIT CLUSTER: Geometric Multi-Track "C" */}
-              <motion.svg
-                className="cch-cs-half is-c"
-                viewBox="0 0 200 260"
-                fill="none"
-                initial={{ x: -24, scale: 0.74, opacity: 0 }}
-                animate={
-                  brandPortal.phase === "enter"
-                    ? { x: 0, scale: 1.04, opacity: 1 }
-                    : { x: "-58vw", scale: 4.8, opacity: 0 }
-                }
-                transition={{
-                  duration: brandPortal.phase === "enter" ? 0.36 : 0.54,
-                  ease: [0.72, 0, 0.28, 1],
-                }}
-              >
-                {/* Outer C Circuit Trace */}
-                <path
-                  d="M 178 44 L 88 44 L 36 96 L 36 164 L 88 216 L 178 216"
-                  stroke="#1a2ffb"
-                  strokeWidth="7"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                {/* Mid C Circuit Trace */}
-                <path
-                  d="M 164 66 L 98 66 L 58 106 L 58 154 L 98 194 L 164 194"
-                  stroke="#4d73ff"
-                  strokeWidth="4.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                {/* Inner C Circuit Trace */}
-                <path
-                  d="M 150 88 L 108 88 L 80 116 L 80 144 L 108 172 L 150 172"
-                  stroke="#7ce2ff"
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                {/* Glowing Circuit Terminal Nodes */}
-                <circle cx="178" cy="44" r="6" fill="#7ce2ff" />
-                <circle cx="178" cy="216" r="6" fill="#7ce2ff" />
-                <circle cx="164" cy="66" r="4.5" fill="#ffffff" />
-                <circle cx="164" cy="194" r="4.5" fill="#ffffff" />
-                <circle cx="36" cy="130" r="5" fill="#00b4e8" />
-              </motion.svg>
-
-              {/* RIGHT CIRCUIT CLUSTER: Geometric Multi-Track "S" */}
-              <motion.svg
-                className="cch-cs-half is-s"
-                viewBox="0 0 200 260"
-                fill="none"
-                initial={{ x: 24, scale: 0.74, opacity: 0 }}
-                animate={
-                  brandPortal.phase === "enter"
-                    ? { x: 0, scale: 1.04, opacity: 1 }
-                    : { x: "58vw", scale: 4.8, opacity: 0 }
-                }
-                transition={{
-                  duration: brandPortal.phase === "enter" ? 0.36 : 0.54,
-                  ease: [0.72, 0, 0.28, 1],
-                }}
-              >
-                {/* Outer S Circuit Trace */}
-                <path
-                  d="M 166 44 L 74 44 L 34 84 L 34 114 L 66 130 L 134 130 L 166 146 L 166 176 L 126 216 L 26 216"
-                  stroke="#00b4e8"
-                  strokeWidth="7"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                {/* Mid S Circuit Trace */}
-                <path
-                  d="M 152 66 L 84 66 L 56 94 L 56 106 L 76 116 L 136 116 L 146 156 L 146 168 L 118 194 L 40 194"
-                  stroke="#7ce2ff"
-                  strokeWidth="4.2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                {/* Inner S Highlight Trace */}
-                <path
-                  d="M 136 86 L 92 86 L 76 102 L 124 146 L 110 172 L 56 172"
-                  stroke="#ffffff"
-                  strokeWidth="2.4"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  opacity="0.85"
-                />
-                {/* Glowing Circuit Terminal Nodes */}
-                <circle cx="166" cy="44" r="6" fill="#ffffff" />
-                <circle cx="26" cy="216" r="6" fill="#7ce2ff" />
-                <circle cx="152" cy="66" r="4.5" fill="#7ce2ff" />
-                <circle cx="40" cy="194" r="4.5" fill="#ffffff" />
-                <circle cx="166" cy="160" r="5" fill="#1a2ffb" />
-              </motion.svg>
-            </div>
-
-            {brandPortal.label && brandPortal.phase === "enter" && (
-              <motion.span
-                className="cch-cs-tunnel-label"
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 0.9, y: 0 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.22 }}
-              >
-                {brandPortal.label}
-              </motion.span>
-            )}
+            >
+              <g strokeLinecap="round" strokeLinejoin="round">
+                <path d="M 194 44 L 112 44 L 58 98 L 58 162 L 112 216 L 194 216" stroke="#ffffff" strokeWidth="8" />
+                <path d="M 180 66 L 122 66 L 80 108 L 80 152 L 122 194 L 180 194" stroke="#b9d7ff" strokeWidth="4.5" />
+                <path d="M 226 44 L 308 44 L 362 98 L 362 122 L 330 130 L 270 130 L 238 146 L 238 162 L 292 216 L 374 216" stroke="#ffffff" strokeWidth="8" />
+                <path d="M 240 66 L 298 66 L 340 108 L 340 116 L 318 116 L 278 116 L 252 150 L 252 156 L 298 194 L 360 194" stroke="#b9d7ff" strokeWidth="4.5" />
+              </g>
+            </motion.svg>
           </motion.div>
         )}
       </AnimatePresence>
