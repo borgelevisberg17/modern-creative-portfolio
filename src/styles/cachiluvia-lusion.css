@@ -14579,3 +14579,26 @@ textarea {
 @media (prefers-reduced-motion: reduce) {
   .cch-brand-zoom-mark { transform: none !important; }
 }
+
+
+/* Mobile: reveal content from viewport scroll, without the decorative thread line. */
+@media (max-width: 768px) {
+  .has-scroll-thread > .cch-scroll-thread-canvas,
+  .has-scroll-thread canvas[data-scroll-thread],
+  .has-scroll-thread .cch-thread-canvas {
+    display: none !important;
+  }
+
+  [data-thread-reveal="true"] {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+    transition: opacity 0.62s var(--lu-ease), transform 0.68s var(--lu-ease);
+    will-change: opacity, transform;
+  }
+
+  [data-thread-reveal="true"].is-thread-revealed {
+    opacity: 1 !important;
+    transform: none !important;
+    will-change: auto !important;
+  }
+}
