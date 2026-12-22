@@ -110,24 +110,41 @@ export function ScrollThreadStage() {
     const isMobile = window.matchMedia("(max-width: 768px)").matches;
     if (isMobile) {
       const revealTargets = document.querySelectorAll<HTMLElement>("[data-thread-reveal]");
+      const contrastTargets = document.querySelectorAll<HTMLElement>("[data-thread-contrast]");
       if (!("IntersectionObserver" in window)) {
         revealTargets.forEach((el) => el.classList.add("is-thread-revealed"));
+        contrastTargets.forEach((el) => el.classList.add("is-on-thread"));
         return;
       }
 
-      const observer = new IntersectionObserver(
+      const revealObserver = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
             if (!entry.isIntersecting) return;
             entry.target.classList.add("is-thread-revealed");
-            observer.unobserve(entry.target);
+            revealObserver.unobserve(entry.target);
           });
         },
         { root: null, rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
       );
 
-      revealTargets.forEach((el) => observer.observe(el));
-      return () => observer.disconnect();
+      // Elements whose colour previously changed only when the line crossed them
+      // now receive a viewport-based state on mobile.
+      const contrastObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            entry.target.classList.toggle("is-on-thread", entry.isIntersecting);
+          });
+        },
+        { root: null, rootMargin: "-12% 0px -12% 0px", threshold: 0 },
+      );
+
+      revealTargets.forEach((el) => revealObserver.observe(el));
+      contrastTargets.forEach((el) => contrastObserver.observe(el));
+      return () => {
+        revealObserver.disconnect();
+        contrastObserver.disconnect();
+      };
     }
 
     const canvas = canvasRef.current;
