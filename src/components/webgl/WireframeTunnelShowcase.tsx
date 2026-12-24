@@ -1600,16 +1600,18 @@ export function WireframeTunnelShowcase({ projects }: WireframeTunnelShowcasePro
       if (christmasActive && treeReady) {
         const treeH = isMobile ? 2.15 : 2.55;
         const treeW = treeH * treeAspect;
-        const treeZList: number[] = [];
+        const treeItems: Array<{ z: number; idx: number }> = [];
         const stride = 11.2;
         const startWorldZ = -6.0;
         const endWorldZ = -(Math.max(1, n - 1) * Z_SPACING + 4.5);
+        let treeIdx = 0;
         for (let wz = startWorldZ; wz > endWorldZ; wz -= stride) {
           const z = wz + smoothZRef.current;
-          if (z > -56.0 && z < -2.2) treeZList.push(z);
+          if (z > -56.0 && z < -2.2) treeItems.push({ z, idx: treeIdx });
+          treeIdx++;
         }
-        // Sort back-to-front for crisp alpha layering
-        treeZList.sort((a, b) => a - b);
+        // Sort back-to-front for crisp alpha layering while keeping each tree's permanent idx/side
+        treeItems.sort((a, b) => a.z - b.z);
 
         gl.enable(gl.BLEND);
         gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
@@ -1625,8 +1627,9 @@ export function WireframeTunnelShowcase({ projects }: WireframeTunnelShowcasePro
         gl.bindTexture(gl.TEXTURE_2D, treeTex);
         gl.uniform1i(treeLoc.uTex, 0);
 
-        for (let t = 0; t < treeZList.length; t++) {
-          const tz = treeZList[t]!;
+        for (let t = 0; t < treeItems.length; t++) {
+          const item = treeItems[t]!;
+          const tz = item.z;
           const dist = Math.max(0, -tz);
           const fog = Math.exp(-dist * 0.036);
           const alpha = (1 - openEase * 0.94) * Math.min(0.96, fog * 1.18);
@@ -1634,7 +1637,7 @@ export function WireframeTunnelShowcase({ projects }: WireframeTunnelShowcasePro
 
           const xOff = halfW - (isMobile ? 0.65 : 0.88);
           const yPos = -halfH + treeH * 0.495;
-          const sides = isMobile ? [t % 2 === 0 ? -1 : 1] : [-1, 1];
+          const sides = isMobile ? [item.idx % 2 === 0 ? -1 : 1] : [-1, 1];
           for (const side of sides) {
             const tm = mat4CardModel(side * xOff, yPos, tz, 0, 0, treeW, treeH);
             gl.uniformMatrix4fv(treeLoc.uModel, false, tm);
