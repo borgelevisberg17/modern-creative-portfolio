@@ -554,6 +554,29 @@ export const projects: Project[] = [
     liveUrl: "https://nandadezincourt.netlify.app",
     demoHref: wa("Olá, gostaria de um website de marca pessoal."),
   },
+  {
+    slug: "ps-smart-solutions",
+    name: "P & S Smart Solutions",
+    tag: "Catálogo 3D · E-commerce",
+    client: "P & S Smart Solutions",
+    year: "2026",
+    img: projectImage("pssoluction.png"),
+    imageSourceUrl: "https://pssoluction.netlify.app/",
+    imageAlt: "Captura do catálogo 3D interativo da P & S Smart Solutions.",
+    brand: { bg: "#0d1b3e", fg: "#ffffff", accent: "#2563eb" },
+    desc: "Catálogo 3D interactivo com física em tempo real para apresentação de consumíveis de escritório e ponto de venda em Angola, com navegação directa entre produtos e contacto imediato.",
+    stack: ["React", "WebGL 3D", "Física 3D", "Netlify"],
+    services: ["Catálogo 3D", "UX/UI", "Desenvolvimento"],
+    problem: "Apresentar produtos físicos de consumo empresarial de forma memorável e interactiva, com preços em Kwanzas e contacto comercial directo.",
+    benefits: [
+      "Visualizador 3D com física interactiva em tempo real",
+      "Navegação rápida entre Papel A4, Rolos de Fatura, TPA e Fita Cola",
+      "Preços transparentes em Kwanzas e detalhes técnicos por produto",
+      "Contacto directo por telefone e email corporativo",
+    ],
+    liveUrl: "https://pssoluction.netlify.app/",
+    demoHref: wa("Olá, gostaria de um catálogo 3D interactivo como o da P & S Smart Solutions."),
+  },
 ];
 
 export const steps = [
@@ -954,6 +977,54 @@ export const projectStories: Record<string, ProjectStory> = {
       {
         title: "Agendamento ligado",
         detail: "A página encaminha para o Calendly indicado pelo profissional.",
+      },
+    ],
+  },
+  "ps-smart-solutions": {
+    promise: "Produtos físicos apresentados com física 3D interactiva no navegador.",
+    audience: "Empresas, escritórios e estabelecimentos comerciais em Angola que adquirem consumíveis.",
+    approach: "Em vez de uma lista estática de artigos, o catálogo coloca cada produto em 3D interactivo no centro do ecrã, permitindo rodar, testar a física e consultar especificações e preços em Kwanzas.",
+    chapters: [
+      {
+        label: "Catálogo 3D",
+        title: "Interacção directa com cada produto.",
+        body: "Cada artigo — como Papel A4, Rolo de Fatura, Rolo de TPA e Fita Cola — é apresentado num palco 3D limpo com física interactiva.",
+        points: [
+          "Manipulação directa com o cursor ou toque",
+          "Alternância rápida entre produtos na barra lateral",
+          "Preços indicados em Kwanzas desde a entrada",
+        ],
+      },
+      {
+        label: "Contacto",
+        title: "Caminho curto para encomenda.",
+        body: "Os contactos telefónicos e o email comercial permanecem acessíveis no topo para acelerar pedidos de orçamento e fornecimento.",
+        points: [
+          "Links directos para telefone e email",
+          "Detalhes técnicos organizados por produto",
+          "Interface leve e responsiva",
+        ],
+      },
+    ],
+    flowTitle: "Da exploração 3D ao pedido comercial.",
+    flow: [
+      { title: "Explorar", detail: "O utilizador selecciona o artigo no catálogo lateral." },
+      { title: "Interagir", detail: "Roda e manipula o modelo 3D em tempo real." },
+      { title: "Consultar", detail: "Verifica gramagem, dimensões e preço em Kwanzas." },
+      { title: "Contactar", detail: "Liga ou envia email directamente a partir da barra superior." },
+    ],
+    outcomes: [
+      {
+        title: "Apresentação diferenciada",
+        detail: "Catálogo interactivo que destaca a qualidade dos consumíveis.",
+      },
+      {
+        title: "Navegação objectiva",
+        detail: "Quatro linhas de produto acessíveis num único ecrã.",
+      },
+      {
+        title: "Contacto imediato",
+        detail: "Telefone e email visíveis em permanência.",
       },
     ],
   },

@@ -14481,11 +14481,24 @@ section[data-scroll-band="true"],
   animation: cch-404-pill-signal 1.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
-/* Global instant-tap ergonomics across touch devices */
+/* Global instant-tap ergonomics & hidden visible scrollbars */
 html,
 body {
   overscroll-behavior-y: none;
   -webkit-tap-highlight-color: transparent;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.cch-scroll-rail {
+  display: none !important;
 }
 
 a,
@@ -15199,8 +15212,8 @@ textarea {
 .ns-tunnel-runway {
   position: relative;
   z-index: 40;
-  height: 300svh;
-  background: #000000;
+  min-height: 260svh;
+  background: #030f2b;
   color: #ffffff;
 }
 
@@ -15211,7 +15224,7 @@ textarea {
   height: 100svh;
   width: 100%;
   overflow: hidden;
-  background: #000000;
+  background: #030f2b;
 }
 
 .ns-tunnel-canvas {
@@ -15220,64 +15233,107 @@ textarea {
   width: 100%;
   height: 100%;
   display: block;
-  pointer-events: none;
+  cursor: crosshair;
+  touch-action: pan-y;
 }
 
-.ns-tunnel-cards-stage {
+.ns-tunnel-canvas.is-hovering {
+  cursor: pointer;
+}
+
+/* Cinema Atmospheric Vignette & HUD Legibility Scrim */
+.ns-tunnel-vignette {
   position: absolute;
   inset: 0;
-  perspective: 960px;
-  perspective-origin: 50% 50%;
-  transform-style: preserve-3d;
+  z-index: 18;
   pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(3, 15, 43, 0) 52%, rgba(2, 11, 34, 0.48) 100%),
+    linear-gradient(to top, rgba(2, 12, 38, 0.64) 0%, rgba(2, 12, 38, 0) 26%),
+    linear-gradient(to bottom, rgba(2, 12, 38, 0.44) 0%, rgba(2, 12, 38, 0) 18%);
 }
 
-.ns-tunnel-card {
+/* Floating Cursor Pill ("● ABRIR  NOME") */
+.ns-tunnel-cursor-pill {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  width: clamp(320px, 34vw, 520px);
-  aspect-ratio: 16 / 10;
-  padding: 0;
-  margin: 0;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: #050507;
-  overflow: hidden;
-  cursor: pointer;
-  transform-style: preserve-3d;
-  backface-visibility: visible;
+  top: 0;
+  left: 0;
+  z-index: 130;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #09090b;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  transition: opacity 0.16s ease;
   will-change: transform, opacity;
-  transition: border-color 0.25s ease;
+  white-space: nowrap;
 }
 
-.ns-tunnel-card:hover,
-.ns-tunnel-card.is-focused {
-  border-color: rgba(255, 255, 255, 0.65);
+.ns-tunnel-cursor-pill.is-visible {
+  opacity: 1;
 }
 
-.ns-tunnel-card img {
+.ns-tunnel-cursor-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.ns-tunnel-cursor-action {
+  font-weight: 700;
+}
+
+.ns-tunnel-cursor-name {
+  opacity: 0.56;
+}
+
+.ns-tunnel-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 18px;
+  padding: 108px 32px 48px;
+  overflow-y: auto;
+  background: #000000;
+}
+
+.ns-tunnel-fallback-card {
+  border: 0;
+  background: #09090b;
+  color: #ffffff;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.ns-tunnel-fallback-card img {
   width: 100%;
-  height: 100%;
+  aspect-ratio: 16 / 10;
   object-fit: cover;
   display: block;
 }
 
-.ns-tunnel-card-tag {
-  position: absolute;
-  left: 10px;
-  bottom: 8px;
-  padding: 3px 8px;
-  background: rgba(0, 0, 0, 0.78);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 10px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.9);
-  pointer-events: none;
+.ns-tunnel-fallback-card span {
+  display: block;
+  padding: 12px 14px;
+  font-size: 0.95rem;
+  font-weight: 600;
 }
 
-/* Fixed Minimalist Editorial HUD */
+/* Fixed NULL SIGNAL Minimalist HUD */
 .ns-tunnel-hud {
   position: absolute;
   inset: 0;
@@ -15286,7 +15342,7 @@ textarea {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: clamp(78px, 9vh, 96px) clamp(20px, 4vw, 48px) clamp(24px, 4vh, 42px);
+  padding: clamp(74px, 8.5vh, 92px) clamp(20px, 3.6vw, 44px) clamp(24px, 3.8vh, 40px);
 }
 
 .ns-tunnel-hud-top {
@@ -15294,82 +15350,83 @@ textarea {
   align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
-  flex-wrap: wrap;
 }
 
 .ns-tunnel-wordmark {
   display: flex;
-  align-items: center;
-  gap: 14px;
+  flex-direction: column;
+  gap: 3px;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 11px;
-  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
 .ns-tunnel-brand {
   color: #ffffff;
-  font-weight: 600;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
 }
 
-.ns-tunnel-counter {
-  color: rgba(255, 255, 255, 0.56);
+.ns-tunnel-subbrand {
+  color: rgba(255, 255, 255, 0.38);
+  font-size: 8.5px;
+  letter-spacing: 0.15em;
 }
 
 .ns-tunnel-controls {
   pointer-events: auto;
   display: flex;
   align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-  max-width: 100%;
+  gap: 12px;
 }
 
+/* Ultra-clean borderless editorial filters matching NULL SIGNAL top-right */
 .ns-tunnel-filters {
   display: flex;
   align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
+  gap: 14px;
 }
 
 .ns-tunnel-filter-btn {
-  padding: 4px 8px;
+  position: relative;
+  padding: 4px 2px;
   border: 0;
-  border-bottom: 1px solid transparent;
   background: transparent;
-  color: rgba(255, 255, 255, 0.52);
+  color: rgba(255, 255, 255, 0.44);
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 11px;
-  letter-spacing: 0.12em;
+  font-size: 9.5px;
+  letter-spacing: 0.13em;
   text-transform: uppercase;
   cursor: pointer;
   white-space: nowrap;
-  transition: color 0.2s ease, border-color 0.2s ease;
+  transition: color 0.2s ease;
 }
 
 .ns-tunnel-filter-btn:hover {
-  color: #ffffff;
+  color: rgba(255, 255, 255, 0.85);
 }
 
 .ns-tunnel-filter-btn.is-active {
-  background: transparent;
   color: #ffffff;
-  border-bottom-color: #ffffff;
-  font-weight: 600;
 }
 
-.ns-tunnel-arrows {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+.ns-tunnel-filter-btn.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.72);
 }
 
-.ns-tunnel-step-btn {
-  width: 30px;
-  height: 30px;
+.ns-tunnel-close-circle {
+  pointer-events: auto;
+  width: 34px;
+  height: 34px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  background: rgba(0, 0, 0, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(0, 0, 0, 0.5);
   color: #ffffff;
   display: inline-flex;
   align-items: center;
@@ -15378,27 +15435,82 @@ textarea {
   transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
-.ns-tunnel-step-btn:hover {
+.ns-tunnel-close-circle:hover {
   background: #ffffff;
   color: #000000;
   border-color: #ffffff;
 }
 
-.ns-tunnel-hud-bottom {
+/* Right-Edge Minimalist Vertical Tick Rail */
+.ns-tunnel-tick-rail {
+  position: absolute;
+  right: clamp(16px, 2.6vw, 34px);
+  top: 50%;
+  transform: translateY(-50%);
   pointer-events: auto;
-  max-width: min(640px, 82vw);
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: flex-end;
   gap: 10px;
 }
 
-.ns-tunnel-active-meta {
+.ns-tunnel-tick-item {
+  border: 0;
+  background: transparent;
+  padding: 3px 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.ns-tunnel-tick-label {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 11px;
-  letter-spacing: 0.12em;
+  font-size: 8.5px;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(255, 255, 255, 0.78);
+  white-space: nowrap;
+}
+
+.ns-tunnel-tick-line {
+  display: block;
+  width: 8px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.28);
+  transition: width 0.22s ease, background 0.22s ease;
+}
+
+.ns-tunnel-tick-item:hover .ns-tunnel-tick-line {
+  width: 14px;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.ns-tunnel-tick-item.is-active .ns-tunnel-tick-line {
+  width: 18px;
+  background: #ffffff;
+}
+
+/* Bottom-Left Title + Counter + Metadata */
+.ns-tunnel-hud-bottom {
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  max-width: min(700px, 78vw);
+}
+
+.ns-tunnel-bottom-counter {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.ns-tunnel-title-mask {
+  overflow: hidden;
+  padding: 2px 0;
 }
 
 .ns-tunnel-active-title-btn {
@@ -15408,12 +15520,13 @@ textarea {
   background: transparent;
   text-align: left;
   cursor: pointer;
-  font-family: "DM Sans", "Inter", sans-serif;
-  font-size: clamp(2.2rem, 5.2vw, 4.2rem);
-  font-weight: 700;
-  line-height: 0.98;
+  font-family: "DM Sans", "Inter", system-ui, sans-serif;
+  font-size: clamp(2.1rem, 4.5vw, 3.9rem);
+  font-weight: 600;
+  line-height: 1.02;
   letter-spacing: -0.03em;
   color: #ffffff !important;
+  display: block;
   transition: opacity 0.2s ease;
 }
 
@@ -15421,201 +15534,146 @@ textarea {
   opacity: 0.84;
 }
 
-.ns-tunnel-inspect-btn {
+.ns-tunnel-bottom-meta {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 9px 16px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.34);
-  background: rgba(0, 0, 0, 0.62);
-  color: #ffffff;
+  gap: 7px;
+  flex-wrap: wrap;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 11px;
-  letter-spacing: 0.12em;
+  font-size: 9px;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  color: rgba(255, 255, 255, 0.48);
 }
 
-.ns-tunnel-inspect-btn:hover {
-  background: #ffffff;
-  color: #000000;
-  border-color: #ffffff;
+.ns-tunnel-meta-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  flex-shrink: 0;
 }
 
-/* Expanded Project Detail Modal inside the Tunnel */
-.ns-tunnel-expanded-backdrop {
+/* Floating Split Editorial Detail Overlay */
+.ns-tunnel-expanded-layer {
   position: absolute;
   inset: 0;
-  z-index: 120;
-  background: rgba(0, 0, 0, 0.56);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: clamp(76px, 9vh, 100px) clamp(20px, 4vw, 56px) clamp(28px, 4vh, 48px);
-}
-
-.ns-tunnel-expanded-shell {
-  width: 100%;
-  max-width: 1240px;
+  z-index: 105;
   display: grid;
-  grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.88fr);
-  gap: clamp(24px, 4vw, 52px);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   align-items: center;
+  gap: clamp(24px, 4vw, 60px);
+  padding: clamp(82px, 10vh, 108px) clamp(24px, 5vw, 72px) clamp(32px, 5vh, 52px);
+  pointer-events: auto;
+  background: linear-gradient(90deg, rgba(3, 15, 43, 0) 44%, rgba(3, 15, 43, 0.42) 74%, rgba(3, 15, 43, 0.64) 100%);
 }
 
-.ns-tunnel-expanded-media {
+.ns-tunnel-hud-top.is-close-only {
+  justify-content: flex-end;
   width: 100%;
-  aspect-ratio: 16 / 10;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  background: #060608;
-  overflow: hidden;
-  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.85);
 }
 
-.ns-tunnel-expanded-media img {
+.ns-tunnel-expanded-media-spacer {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  display: block;
+  cursor: pointer;
 }
 
-.ns-tunnel-expanded-panel {
-  background: rgba(8, 8, 10, 0.92);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  padding: clamp(20px, 3vw, 32px);
+.ns-tunnel-expanded-editorial {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-}
-
-.ns-tunnel-panel-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
   gap: 12px;
-}
-
-.ns-tunnel-panel-index {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.6);
-}
-
-.ns-tunnel-close-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  background: transparent;
-  color: #ffffff;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 10.5px;
-  letter-spacing: 0.12em;
-  cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease;
-}
-
-.ns-tunnel-close-btn:hover {
-  background: #ffffff;
-  color: #000000;
+  max-width: 440px;
 }
 
 .ns-tunnel-panel-title {
   margin: 0;
-  font-family: "DM Sans", "Inter", sans-serif;
-  font-size: clamp(1.6rem, 2.8vw, 2.3rem);
-  font-weight: 700;
+  font-family: "DM Sans", "Inter", system-ui, sans-serif;
+  font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+  font-weight: 600;
   letter-spacing: -0.03em;
   color: #ffffff;
   line-height: 1.05;
 }
 
+.ns-tunnel-panel-client {
+  margin: 0;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.72);
+}
+
 .ns-tunnel-panel-desc {
-  margin: 0;
-  font-size: 0.92rem;
-  line-height: 1.55;
-  color: rgba(255, 255, 255, 0.74);
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.ns-tunnel-meta-table {
   margin: 4px 0 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.92rem;
+  line-height: 1.62;
+  color: rgba(255, 255, 255, 0.84);
 }
 
-.ns-tunnel-meta-table > div {
-  display: grid;
-  grid-template-columns: 108px 1fr;
-  gap: 12px;
-  padding: 9px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-  align-items: baseline;
-}
-
-.ns-tunnel-meta-table dt {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 10.5px;
-  letter-spacing: 0.12em;
-  color: rgba(255, 255, 255, 0.5);
-}
-
-.ns-tunnel-meta-table dd {
-  margin: 0;
-  font-size: 0.85rem;
-  color: rgba(255, 255, 255, 0.92);
+.ns-tunnel-panel-services {
+  margin: 2px 0 0;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.62);
 }
 
 .ns-tunnel-panel-actions {
-  padding-top: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 12px;
 }
 
 .ns-tunnel-cta-pill {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 12px 22px;
+  padding: 10px 18px;
   border-radius: 999px;
   background: #ffffff;
   color: #000000;
   text-decoration: none;
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 0.78rem;
+  font-weight: 600;
   transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
 .ns-tunnel-cta-pill:hover {
   transform: translateY(-1px);
-  opacity: 0.92;
+  opacity: 0.9;
 }
 
-@media (max-width: 768px) {
-  .ns-tunnel-runway {
-    height: 240svh;
-  }
+.ns-tunnel-next-link {
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.65);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 10px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
 
-  .ns-tunnel-card {
-    width: min(74vw, 270px);
-  }
+.ns-tunnel-next-link:hover {
+  color: #ffffff;
+}
 
+@media (max-width: 860px) {
   .ns-tunnel-hud {
-    padding: 72px 16px 24px;
+    padding: 68px 16px 22px;
+  }
+
+  .ns-tunnel-tick-rail,
+  .ns-tunnel-cursor-pill {
+    display: none;
   }
 
   .ns-tunnel-filters {
     flex-wrap: nowrap;
     overflow-x: auto;
-    max-width: calc(100vw - 32px);
+    max-width: calc(100vw - 140px);
     scrollbar-width: none;
   }
 
@@ -15623,29 +15681,17 @@ textarea {
     display: none;
   }
 
-  .ns-tunnel-hud-bottom {
-    max-width: 100%;
-    padding-right: 54px;
-  }
-
-  .ns-tunnel-expanded-backdrop {
-    padding: 68px 16px 20px;
-    overflow-y: auto;
-    align-items: flex-start;
-  }
-
-  .ns-tunnel-expanded-shell {
+  .ns-tunnel-expanded-layer {
     grid-template-columns: 1fr;
+    grid-template-rows: minmax(38svh, 44svh) auto;
+    align-items: start;
     gap: 16px;
+    padding: 72px 20px 32px;
+    overflow-y: auto;
+    background: linear-gradient(180deg, rgba(3, 15, 43, 0) 38%, rgba(3, 15, 43, 0.84) 62%);
   }
 
-  .ns-tunnel-expanded-panel {
-    padding: 18px 16px;
-    gap: 12px;
-  }
-
-  .ns-tunnel-meta-table > div {
-    grid-template-columns: 92px 1fr;
-    padding: 7px 0;
+  .ns-tunnel-expanded-editorial {
+    max-width: 100%;
   }
 }
