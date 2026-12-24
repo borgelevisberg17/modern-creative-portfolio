@@ -49,7 +49,7 @@ export function Header() {
   // Detect whether the header is floating over a light (#f0f1fa) or dark band (cached bounds, zero layout thrash)
   useEffect(() => {
     let cachedBands: Array<{ top: number; bottom: number; light: boolean }> = [];
-    let lastLight = false;
+    let lastLight: boolean | null = null;
     let measureTimer = 0;
 
     const measureBands = () => {
@@ -72,10 +72,10 @@ export function Header() {
 
     const checkTheme = () => {
       const probeY = window.scrollY + 48;
-      let light = false;
+      let light = cachedBands[0]?.light ?? false;
       for (let i = 0; i < cachedBands.length; i++) {
-        if (probeY >= cachedBands[i].top && probeY <= cachedBands[i].bottom) {
-          light = cachedBands[i].light;
+        if (probeY >= cachedBands[i]!.top && probeY <= cachedBands[i]!.bottom) {
+          light = cachedBands[i]!.light;
           break;
         }
       }
@@ -518,6 +518,10 @@ export function Footer() {
     let rafId = 0;
     let lastWheelAt = 0;
 
+    const ensureDecayLoop = () => {
+      if (!rafId) rafId = requestAnimationFrame(tick);
+    };
+
     const onWheel = (e: WheelEvent) => {
       if (triggeredRef.current) return;
       const docBottom = document.documentElement.scrollHeight - window.innerHeight;
@@ -526,15 +530,18 @@ export function Footer() {
       if (atBottom && e.deltaY > 0) {
         lastWheelAt = performance.now();
         overscrollRef.current = Math.min(1, overscrollRef.current + Math.min(e.deltaY, 120) / 540);
+        ensureDecayLoop();
         if (overscrollRef.current >= 0.99) {
           triggerNextRoute();
         }
       } else if (e.deltaY < 0 && overscrollRef.current > 0) {
         overscrollRef.current = Math.max(0, overscrollRef.current - 0.16);
+        ensureDecayLoop();
       }
     };
 
     const tick = (now: number) => {
+      rafId = 0;
       if (!triggeredRef.current && overscrollRef.current > 0 && now - lastWheelAt > 140) {
         overscrollRef.current = Math.max(0, overscrollRef.current * 0.90 - 0.008);
       }
@@ -542,11 +549,12 @@ export function Footer() {
       setOverscroll((prev) =>
         Math.abs(prev - overscrollRef.current) > 0.015 ? overscrollRef.current : prev,
       );
-      rafId = requestAnimationFrame(tick);
+      if (overscrollRef.current > 0 || triggeredRef.current) {
+        rafId = requestAnimationFrame(tick);
+      }
     };
 
     window.addEventListener("wheel", onWheel, { passive: true });
-    rafId = requestAnimationFrame(tick);
 
     return () => {
       if (rafId) cancelAnimationFrame(rafId);

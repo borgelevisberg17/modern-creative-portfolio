@@ -2,12 +2,15 @@ import { useRef, useState, type PointerEvent as ReactPointerEvent } from "react"
 import {
   AnimatePresence,
   motion,
-  useReducedMotion,
+  useMotionTemplate,
+  useMotionValue,
   useScroll,
+  useSpring,
   useTransform,
   type MotionValue,
 } from "framer-motion";
 import { CeoCredentialFrontBody } from "@/components/webgl/CeoLanyardPass3D";
+import { useMotionPreference } from "@/components/site/MotionPreference";
 
 const MANIFESTO_WORDS = [
   { text: "Entendemos" },
@@ -77,9 +80,20 @@ function EditorialWord({
 export function HowWeWorkSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const headRef = useRef<HTMLDivElement | null>(null);
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useMotionPreference();
   const [activeIdx, setActiveIdx] = useState(0);
-  const [tilt, setTilt] = useState({ rx: 4, ry: -6, glareX: 34, glareY: 22 });
+
+  const tiltSpring = { stiffness: 220, damping: 24, mass: 0.5 };
+  const rawRx = useMotionValue(4);
+  const rawRy = useMotionValue(-6);
+  const rawGlareX = useMotionValue(34);
+  const rawGlareY = useMotionValue(22);
+  const rx = useSpring(rawRx, tiltSpring);
+  const ry = useSpring(rawRy, tiltSpring);
+  const glareX = useSpring(rawGlareX, tiltSpring);
+  const glareY = useSpring(rawGlareY, tiltSpring);
+  const passTransform = useMotionTemplate`perspective(1200px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+  const glareBg = useMotionTemplate`radial-gradient(360px circle at ${glareX}% ${glareY}%, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.04) 40%, transparent 68%)`;
 
   const { scrollYProgress: headProgress } = useScroll({
     target: headRef,
@@ -91,16 +105,17 @@ export function HowWeWorkSection() {
     const rect = e.currentTarget.getBoundingClientRect();
     const nx = (e.clientX - rect.left) / Math.max(rect.width, 1);
     const ny = (e.clientY - rect.top) / Math.max(rect.height, 1);
-    setTilt({
-      rx: (0.5 - ny) * 20,
-      ry: (nx - 0.5) * 24,
-      glareX: nx * 100,
-      glareY: ny * 100,
-    });
+    rawRx.set((0.5 - ny) * 20);
+    rawRy.set((nx - 0.5) * 24);
+    rawGlareX.set(nx * 100);
+    rawGlareY.set(ny * 100);
   };
 
   const handlePassLeave = () => {
-    setTilt({ rx: 4, ry: -6, glareX: 34, glareY: 22 });
+    rawRx.set(4);
+    rawRy.set(-6);
+    rawGlareX.set(34);
+    rawGlareY.set(22);
   };
 
   return (
@@ -177,7 +192,7 @@ export function HowWeWorkSection() {
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: "auto", opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+                        transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                       >
                         <p>{item.detail}</p>
                       </motion.div>
@@ -308,26 +323,25 @@ export function HowWeWorkSection() {
                 </svg>
 
                 {/* Unified Swiss-Editorial Executive Credential Card (z:7 — ALWAYS in front of Home's z:3 blue scroll line!) */}
-                <div
+                <motion.div
                   className="cch-exec-pass is-wilson-card cch-id-card is-home-credential"
                   style={
                     reduceMotion
                       ? undefined
                       : {
-                          transform: `perspective(1200px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
-                          boxShadow: `${-tilt.ry * 1.4}px ${32 + tilt.rx * 1.1}px 68px rgba(11, 12, 16, 0.38), ${-tilt.ry * 0.35}px 8px 20px rgba(11, 12, 16, 0.2)`,
+                          transform: passTransform,
                         }
                   }
                 >
-                  <div
+                  <motion.div
                     className="cch-pass-glare"
                     aria-hidden="true"
                     style={{
-                      background: `radial-gradient(360px circle at ${tilt.glareX}% ${tilt.glareY}%, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.04) 40%, transparent 68%)`,
+                      background: glareBg,
                     }}
                   />
                   <CeoCredentialFrontBody holeBg="#eef1f8" />
-                </div>
+                </motion.div>
               </motion.div>
             </figure>
           </div>

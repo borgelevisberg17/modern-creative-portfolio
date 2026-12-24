@@ -217,11 +217,17 @@ export function CursorFollower() {
         }}
         animate={{
           opacity: visible ? 1 : 0,
-          width: hasLabel ? 116 : isGrabbed ? Math.max(26, 46 - venomState.strength * 12) : isHovering ? 46 : 30,
-          height: hasLabel ? 36 : isGrabbed ? Math.max(26, 46 - venomState.strength * 12) : isHovering ? 46 : 30,
-          scale: isPressed ? 0.86 : 1,
+          width: hasLabel ? 116 : 30,
+          height: hasLabel ? 36 : 30,
+          scale: isPressed
+            ? 0.86
+            : isGrabbed
+              ? Math.max(0.86, 1.53 - venomState.strength * 0.4)
+              : isHovering && !hasLabel
+                ? 1.53
+                : 1,
         }}
-        transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+        transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
       >
         {hasLabel ? (
           <span className="lu-cursor-pill-text">

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowDown } from "lucide-react";
 import type { Project } from "@/lib/site-data";
 import { triggerProjectPortal } from "@/components/site/PageTransitionPortal";
+import { useMotionPreference } from "@/components/site/MotionPreference";
 
 interface ProjectHeroScanner3DProps {
   projects: Project[];
@@ -12,6 +13,7 @@ export function ProjectHeroScanner3D({ projects }: ProjectHeroScanner3DProps) {
   const cardRefs = useRef<Array<HTMLAnchorElement | null>>([]);
   const colorRefs = useRef<Array<HTMLDivElement | null>>([]);
   const pausedRef = useRef(false);
+  const prefersReducedMotion = useMotionPreference();
   const [hoveredName, setHoveredName] = useState<string | null>(null);
 
   const loopItems = projects.length >= 6 ? projects.slice(0, 8) : [...projects, ...projects];
@@ -19,11 +21,14 @@ export function ProjectHeroScanner3D({ projects }: ProjectHeroScanner3DProps) {
   useEffect(() => {
     if (typeof window === "undefined") return;
     let rafId = 0;
+    let isVisible = true;
     let lastNow = performance.now();
     let offset = 0;
     let smoothSpeed = 58;
 
     const step = (now: number) => {
+      rafId = 0;
+      if (!isVisible && !prefersReducedMotion) return;
       const dt = Math.min(0.05, Math.max(0.004, (now - lastNow) * 0.001));
       lastNow = now;
 
@@ -83,12 +88,41 @@ export function ProjectHeroScanner3D({ projects }: ProjectHeroScanner3DProps) {
         }
       }
 
-      rafId = requestAnimationFrame(step);
+      if (!prefersReducedMotion) {
+        rafId = requestAnimationFrame(step);
+      }
     };
 
+    if (prefersReducedMotion) {
+      step(performance.now());
+      return;
+    }
+
+    const stage = stageRef.current;
+    const io =
+      stage && typeof IntersectionObserver !== "undefined"
+        ? new IntersectionObserver(
+            (entries) => {
+              isVisible = Boolean(entries[0]?.isIntersecting);
+              if (isVisible && !rafId) {
+                lastNow = performance.now();
+                rafId = requestAnimationFrame(step);
+              } else if (!isVisible && rafId) {
+                cancelAnimationFrame(rafId);
+                rafId = 0;
+              }
+            },
+            { rootMargin: "120px 0px" },
+          )
+        : null;
+    if (stage && io) io.observe(stage);
+
     rafId = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(rafId);
-  }, [loopItems.length]);
+    return () => {
+      io?.disconnect();
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, [loopItems.length, prefersReducedMotion]);
 
   return (
     <section

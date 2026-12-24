@@ -236,10 +236,11 @@ export function StackGravitySection() {
 
     let stageW = stage.clientWidth;
     let stageH = stage.clientHeight;
-    const scaleFactor = stageW < 768 ? 0.62 : stageW < 1100 ? 0.78 : 0.92;
+    const isNarrow = stageW < 768;
+    const scaleFactor = stageW < 480 ? 0.66 : stageW < 768 ? 0.72 : stageW < 1100 ? 0.8 : 0.92;
 
-    const FLOOR_PAD = 32;
-    const WALL_PAD = 22;
+    const FLOOR_PAD = isNarrow ? 18 : 32;
+    const WALL_PAD = isNarrow ? 12 : 22;
     const MAX_ANGLE = 0.26; // ~15 deg so cards stay legible & never jut out wildly
 
     const bodies: BodyState[] = STACK_BLOCKS.map((def, i) => {
@@ -317,6 +318,16 @@ export function StackGravitySection() {
     let prevPointerX = -9999;
     let prevPointerY = -9999;
     let isStageVisible = true;
+    let rafId = 0;
+    let lastTime = performance.now();
+    const startTime = lastTime;
+
+    const wakePhysics = () => {
+      if (isStageVisible && !rafId) {
+        lastTime = performance.now();
+        rafId = requestAnimationFrame(step);
+      }
+    };
 
     const onPointerMove = (e: PointerEvent) => {
       if (!isStageVisible) return;
@@ -329,6 +340,7 @@ export function StackGravitySection() {
       const pvx = prevPointerX > -5000 ? (pointerX - prevPointerX) * 12 : 0;
       const pvy = prevPointerY > -5000 ? (pointerY - prevPointerY) * 12 : 0;
 
+      let disturbed = false;
       for (let i = 0; i < bodies.length; i++) {
         const b = bodies[i];
         if (!b.released) continue;
@@ -339,23 +351,24 @@ export function StackGravitySection() {
           b.vx += pvx * 0.18 + (dx / dist) * 36;
           b.vy += pvy * 0.18 - 42;
           b.va += (dx > 0 ? 1 : -1) * 0.32;
+          b.landed = false;
+          disturbed = true;
         }
       }
+      if (disturbed) wakePhysics();
     };
 
     const onResize = () => {
       stageW = stage.clientWidth;
       stageH = stage.clientHeight;
+      wakePhysics();
     };
 
     stage.addEventListener("pointermove", onPointerMove, { passive: true });
     window.addEventListener("resize", onResize, { passive: true });
 
-    let rafId = 0;
-    let lastTime = performance.now();
-    const startTime = lastTime;
     const GRAVITY = 1280;
-    const CARD_GAP = 8;
+    const CARD_GAP = isNarrow ? 6 : 8;
 
     const step = (now: number) => {
       rafId = 0;
@@ -454,15 +467,21 @@ export function StackGravitySection() {
         }
       }
 
+      let allSettled = true;
       for (let i = 0; i < bodies.length; i++) {
         const b = bodies[i];
         const node = blockRefs.current[i];
+        if (!b.released || Math.abs(b.vx) > 0.35 || Math.abs(b.vy) > 0.35 || Math.abs(b.va) > 0.008) {
+          allSettled = false;
+        }
         if (!node) continue;
         node.style.opacity = b.released ? "1" : "0";
         node.style.transform = `translate3d(${b.x - b.w * 0.5}px, ${b.y - b.h * 0.5}px, 0) rotate(${b.angle}rad)`;
       }
 
-      rafId = requestAnimationFrame(step);
+      if (!allSettled) {
+        rafId = requestAnimationFrame(step);
+      }
     };
 
     const visObserver = new IntersectionObserver(

@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import { useMotionPreference } from "@/components/site/MotionPreference";
 import { landingServices, services } from "@/lib/site-data";
 
 const PILLARS = landingServices.map((group, index) => ({
@@ -40,7 +41,7 @@ export function CapabilitiesSection({
 }: CapabilitiesSectionProps) {
   const safeIndex = openIndex >= 0 && openIndex < PILLARS.length ? openIndex : 0;
   const activePillar = PILLARS[safeIndex];
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useMotionPreference();
 
   const diagramRef = useRef<HTMLDivElement | null>(null);
   const [flowState, setFlowState] = useState({
@@ -62,50 +63,80 @@ export function CapabilitiesSection({
     }
 
     let rafId = 0;
+    let isVisible = false;
     const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 
-    const tick = () => {
+    const updateFlow = () => {
+      rafId = 0;
       const el = diagramRef.current;
-      if (el) {
-        const rect = el.getBoundingClientRect();
-        const docTop = rect.top + window.scrollY;
-        const height = Math.max(rect.height, 440);
-        const threadY = window.__cchThreadY ?? window.scrollY + window.innerHeight * 0.64;
+      if (!el || !isVisible) return;
 
-        const p = clamp01((threadY - (docTop - 10)) / (height * 0.78));
+      const rect = el.getBoundingClientRect();
+      const docTop = rect.top + window.scrollY;
+      const height = Math.max(rect.height, 440);
+      const threadY = window.__cchThreadY ?? window.scrollY + window.innerHeight * 0.64;
 
-        const rootLit = p >= 0.04;
-        const b0 = clamp01((p - 0.08) / 0.34);
-        const b1 = clamp01((p - 0.06) / 0.28);
-        const b2 = clamp01((p - 0.06) / 0.28);
-        const b3 = clamp01((p - 0.08) / 0.34);
-        const botProgress = clamp01((p - 0.44) / 0.32);
-        const outputLit = botProgress >= 0.96;
+      const p = clamp01((threadY - (docTop - 10)) / (height * 0.78));
 
-        setFlowState((prev) => {
-          if (
-            prev.rootLit === rootLit &&
-            prev.outputLit === outputLit &&
-            Math.abs(prev.branches[0] - b0) < 0.012 &&
-            Math.abs(prev.branches[1] - b1) < 0.012 &&
-            Math.abs(prev.botProgress - botProgress) < 0.012
-          ) {
-            return prev;
-          }
-          return {
-            rootLit,
-            branches: [b0, b1, b2, b3],
-            botProgress,
-            outputLit,
-          };
-        });
-      }
-      rafId = requestAnimationFrame(tick);
+      const rootLit = p >= 0.04;
+      const b0 = clamp01((p - 0.08) / 0.34);
+      const b1 = clamp01((p - 0.06) / 0.28);
+      const b2 = clamp01((p - 0.06) / 0.28);
+      const b3 = clamp01((p - 0.08) / 0.34);
+      const botProgress = clamp01((p - 0.44) / 0.32);
+      const outputLit = botProgress >= 0.96;
+
+      setFlowState((prev) => {
+        if (
+          prev.rootLit === rootLit &&
+          prev.outputLit === outputLit &&
+          Math.abs(prev.branches[0] - b0) < 0.012 &&
+          Math.abs(prev.branches[1] - b1) < 0.012 &&
+          Math.abs(prev.botProgress - botProgress) < 0.012
+        ) {
+          return prev;
+        }
+        return {
+          rootLit,
+          branches: [b0, b1, b2, b3],
+          botProgress,
+          outputLit,
+        };
+      });
     };
 
-    rafId = requestAnimationFrame(tick);
+    const scheduleUpdate = () => {
+      if (!isVisible || rafId) return;
+      rafId = requestAnimationFrame(updateFlow);
+    };
+
+    const el = diagramRef.current;
+    const io =
+      el && typeof IntersectionObserver !== "undefined"
+        ? new IntersectionObserver(
+            (entries) => {
+              isVisible = Boolean(entries[0]?.isIntersecting);
+              if (isVisible) scheduleUpdate();
+            },
+            { rootMargin: "140px 0px" },
+          )
+        : null;
+
+    if (el && io) {
+      io.observe(el);
+    } else {
+      isVisible = true;
+      scheduleUpdate();
+    }
+
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate, { passive: true });
+
     return () => {
+      io?.disconnect();
       if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
     };
   }, [reduceMotion]);
 

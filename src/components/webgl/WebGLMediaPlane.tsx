@@ -174,13 +174,16 @@ export function WebGLMediaPlane({ src, alt, className = "" }: WebGLMediaPlanePro
 
     const resize = () => {
       const rect = container.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       const w = Math.max(1, Math.floor(rect.width * dpr));
       const h = Math.max(1, Math.floor(rect.height * dpr));
       if (canvas.width !== w || canvas.height !== h) {
         canvas.width = w;
         canvas.height = h;
         gl.viewport(0, 0, w, h);
+      }
+      if (textureLoaded && isVisible && !rafId) {
+        rafId = requestAnimationFrame(render);
       }
     };
 
@@ -213,29 +216,42 @@ export function WebGLMediaPlane({ src, alt, className = "" }: WebGLMediaPlanePro
     );
     io.observe(container);
 
+    const wake = () => {
+      if (!disposed && textureLoaded && isVisible && !rafId) {
+        rafId = requestAnimationFrame(render);
+      }
+    };
+
     const onEnter = () => {
       targetHover = 1;
+      wake();
     };
     const onLeave = () => {
       targetHover = 0;
+      wake();
     };
     const onMove = (e: PointerEvent) => {
       const rect = container.getBoundingClientRect();
       targetMouse.x = (e.clientX - rect.left) / Math.max(rect.width, 1);
       targetMouse.y = (e.clientY - rect.top) / Math.max(rect.height, 1);
+      wake();
+    };
+    const onScroll = () => {
+      if (isVisible) wake();
     };
 
     container.addEventListener("pointerenter", onEnter);
     container.addEventListener("pointerleave", onLeave);
     container.addEventListener("pointermove", onMove, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
 
     const render = (now: number) => {
       rafId = 0;
       if (disposed || !textureLoaded || !isVisible) return;
 
-      currentHover += (targetHover - currentHover) * 0.1;
-      currentMouse.x += (targetMouse.x - currentMouse.x) * 0.12;
-      currentMouse.y += (targetMouse.y - currentMouse.y) * 0.12;
+      currentHover += (targetHover - currentHover) * 0.14;
+      currentMouse.x += (targetMouse.x - currentMouse.x) * 0.16;
+      currentMouse.y += (targetMouse.y - currentMouse.y) * 0.16;
 
       const scrollVel = window.__cchScrollVelocity ?? 0;
 
@@ -247,7 +263,16 @@ export function WebGLMediaPlane({ src, alt, className = "" }: WebGLMediaPlanePro
       gl.uniform1f(uScrollVel, scrollVel);
 
       gl.drawArrays(gl.TRIANGLES, 0, 6);
-      rafId = requestAnimationFrame(render);
+
+      const isSettled =
+        targetHover === 0 &&
+        currentHover < 0.004 &&
+        Math.abs(scrollVel) < 0.15;
+      if (!isSettled) {
+        rafId = requestAnimationFrame(render);
+      } else if (currentHover !== 0) {
+        currentHover = 0;
+      }
     };
 
     return () => {
@@ -258,6 +283,7 @@ export function WebGLMediaPlane({ src, alt, className = "" }: WebGLMediaPlanePro
       container.removeEventListener("pointerenter", onEnter);
       container.removeEventListener("pointerleave", onLeave);
       container.removeEventListener("pointermove", onMove);
+      window.removeEventListener("scroll", onScroll);
       gl.deleteTexture(texture);
       gl.deleteBuffer(buffer);
       gl.deleteProgram(program);

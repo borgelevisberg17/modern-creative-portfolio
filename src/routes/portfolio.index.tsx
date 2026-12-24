@@ -1,11 +1,12 @@
 import { useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { motion } from "framer-motion";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { projects } from "@/lib/site-data";
-import { WebGLMediaPlane } from "@/components/webgl/WebGLMediaPlane";
 import { ProjectHeroScanner3D } from "@/components/webgl/ProjectHeroScanner3D";
-import { triggerProjectPortal } from "@/components/site/PageTransitionPortal";
+import {
+  WireframeTunnelShowcase,
+  type TunnelFilter,
+} from "@/components/webgl/WireframeTunnelShowcase";
 import { ContactSection } from "@/components/site/ContactSection";
 
 export const Route = createFileRoute("/portfolio/")({
@@ -68,114 +69,13 @@ function Portfolio() {
       {/* 1. 3D ANIMATED PROJECT PREVIEW SCANNER HERO (Blueprint Halftone -> Full Color Reality) */}
       <ProjectHeroScanner3D projects={projects} />
 
-      {/* 2. DARK WEBGL GALLERY SHOWCASE (Unified with Home WebGLMediaPlane cards) */}
-      <section
-        className="port-lu-gallery is-dark-band"
-        id="galeria-projectos"
-        data-scroll-band="true"
-        data-theme="dark"
-      >
-        <div className="lusion-container">
-          <div className="port-lu-gallery-head">
-            <div>
-              <h2>O que construímos.</h2>
-            </div>
-            <div className="port-lu-gallery-right">
-              <p>
-                Cada estudo documenta o contexto real, a arquitectura escolhida e os elementos
-                entregues em produção.
-              </p>
-              <div className="svc-lu-filter-bar" role="tablist" aria-label="Filtrar projectos">
-                {FILTER_TABS.map((tab) => {
-                  const isActive = activeFilter === tab.id;
-                  return (
-                    <button
-                      key={tab.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      className={`svc-lu-filter-pill ${isActive ? "is-active" : ""}`}
-                      onClick={() => setActiveFilter(tab.id)}
-                    >
-                      {isActive && (
-                        <motion.span
-                          layoutId="port-filter-bg"
-                          className="svc-lu-filter-bg"
-                          transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                        />
-                      )}
-                      <span>{tab.label}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-
-          <div className="lusion-featured-grid port-lu-grid">
-            {visibleProjects.map((project) => (
-              <article className="lusion-featured-card is-dark-card" key={project.slug}>
-                <Link
-                  to="/portfolio/$slug"
-                  params={{ slug: project.slug }}
-                  className="lusion-featured-media"
-                  aria-label={`Abrir estudo de ${project.name}`}
-                  data-cursor-label="VER CASO"
-                  onClick={(e) =>
-                    triggerProjectPortal(e, {
-                      to: `/portfolio/${project.slug}`,
-                      image: project.img,
-                      title: project.name,
-                    })
-                  }
-                >
-                  <WebGLMediaPlane
-                    src={project.img ?? "/og-cover.jpg"}
-                    alt={project.imageAlt ?? project.name}
-                  />
-                </Link>
-                <div className="lusion-featured-meta">
-                  <div>
-                    <span className="lusion-featured-sector">
-                      {project.tag} · {project.year}
-                    </span>
-                    <h3>
-                      <Link
-                        to="/portfolio/$slug"
-                        params={{ slug: project.slug }}
-                        onClick={(e) =>
-                          triggerProjectPortal(e, {
-                            to: `/portfolio/${project.slug}`,
-                            image: project.img,
-                            title: project.name,
-                          })
-                        }
-                      >
-                        {project.name}
-                      </Link>
-                    </h3>
-                  </div>
-                  <Link
-                    to="/portfolio/$slug"
-                    params={{ slug: project.slug }}
-                    className="lusion-featured-arrow"
-                    aria-label={`Ver ${project.name}`}
-                    onClick={(e) =>
-                      triggerProjectPortal(e, {
-                        to: `/portfolio/${project.slug}`,
-                        image: project.img,
-                        title: project.name,
-                      })
-                    }
-                  >
-                    <ArrowUpRight size={18} />
-                  </Link>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* 2. NULL SIGNAL-INSPIRED 3D WIREFRAME TUNNEL SHOWCASE */}
+      <WireframeTunnelShowcase
+        projects={visibleProjects}
+        activeFilter={activeFilter}
+        onFilterChange={setActiveFilter}
+        filterTabs={FILTER_TABS}
+      />
 
       {/* 3. LIGHT EDITORIAL APPROACH BAND */}
       <section

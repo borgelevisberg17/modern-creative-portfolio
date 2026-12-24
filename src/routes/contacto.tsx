@@ -31,7 +31,7 @@ function ContactPage() {
   return (
     <div className="svc-lusion-page contacto-pure-page">
       {/* Global Full-Bleed Blue-to-White Brand Contact Section (Footer renders right below via __root.tsx) */}
-      <ContactSection topic={topic} onTopicChange={setTopic} />
+      <ContactSection topic={topic} onTopicChange={setTopic} asHeroHeading />
     </div>
   );
 }

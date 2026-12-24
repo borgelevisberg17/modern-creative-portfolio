@@ -318,15 +318,9 @@ export function VenomOrbHero({ onUnlockScroll }: VenomOrbHeroProps) {
       return;
     }
 
-    if (window.scrollY < 20 && isFinePointer) {
-      window.__cchHeroLocked = true;
-      stateRef.current.locked = true;
-      setPhase("idle");
-    } else {
-      window.__cchHeroLocked = false;
-      stateRef.current.locked = false;
-      setPhase("unlocked");
-    }
+    window.__cchHeroLocked = false;
+    stateRef.current.locked = false;
+    setPhase("idle");
 
     let hintTimer = 0;
     const onScrollAttempt = () => {

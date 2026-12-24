@@ -142,7 +142,7 @@ function Home() {
                     className="lusion-featured-media"
                     aria-label={"Abrir estudo de " + item.name}
                     data-cursor-label="VER CASO"
-                   onClick={(e) => triggerProjectPortal(e, { to: `/portfolio/${item.slug}`, image: item.img, title: item.name })}>
+                   onClick={(e) => triggerProjectPortal(e, { to: `/portfolio/${item.slug}`, image: project?.img, title: item.name })}>
                     <WebGLMediaPlane
                       src={project?.img ?? "/og-cover.jpg"}
                       alt={project?.imageAlt ?? item.imageAlt}
@@ -152,7 +152,7 @@ function Home() {
                     <div>
                       <span className="lusion-featured-sector">{item.sector}</span>
                       <h3>
-                        <Link to="/portfolio/$slug" params={{ slug: item.slug }} onClick={(e) => triggerProjectPortal(e, { to: `/portfolio/${item.slug}`, image: item.img, title: item.name })}>
+                        <Link to="/portfolio/$slug" params={{ slug: item.slug }} onClick={(e) => triggerProjectPortal(e, { to: `/portfolio/${item.slug}`, image: project?.img, title: item.name })}>
                           {item.name}
                         </Link>
                       </h3>
@@ -162,7 +162,7 @@ function Home() {
                       params={{ slug: item.slug }}
                       className="lusion-featured-arrow"
                       aria-label={"Ver " + item.name}
-                     onClick={(e) => triggerProjectPortal(e, { to: `/portfolio/${item.slug}`, image: item.img, title: item.name })}>
+                     onClick={(e) => triggerProjectPortal(e, { to: `/portfolio/${item.slug}`, image: project?.img, title: item.name })}>
                       <ArrowUpRight size={18} />
                     </Link>
                   </div>

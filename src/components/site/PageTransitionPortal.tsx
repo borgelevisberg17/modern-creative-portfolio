@@ -97,14 +97,14 @@ export function PageTransitionPortal() {
       }
 
       setProjectPortal({ ...detail, phase: "enter" });
-      t1 = window.setTimeout(() => {
-        void navigate({ to: detail.to });
+      t1 = window.setTimeout(async () => {
+        await navigate({ to: detail.to });
         window.scrollTo({ top: 0, behavior: "auto" });
         setProjectPortal((prev) => (prev ? { ...prev, phase: "exit" } : null));
-      }, 260);
+      }, 220);
       t2 = window.setTimeout(() => {
         setProjectPortal(null);
-      }, 600);
+      }, 520);
     };
 
     const onBrand = (ev: Event) => {
@@ -114,20 +114,21 @@ export function PageTransitionPortal() {
       window.clearTimeout(t2);
 
       if (prefersReducedMotion) {
-        void navigate({ to: detail.to });
-        window.scrollTo({ top: 0, behavior: "auto" });
+        void navigate({ to: detail.to }).then(() => {
+          window.scrollTo({ top: 0, behavior: "auto" });
+        });
         return;
       }
 
       setBrandPortal({ ...detail, phase: "enter" });
-      t1 = window.setTimeout(() => {
-        void navigate({ to: detail.to });
+      t1 = window.setTimeout(async () => {
+        await navigate({ to: detail.to });
         window.scrollTo({ top: 0, behavior: "auto" });
         setBrandPortal((prev) => (prev ? { ...prev, phase: "zoom" } : null));
-      }, 280);
+      }, 190);
       t2 = window.setTimeout(() => {
         setBrandPortal(null);
-      }, 740);
+      }, 460);
     };
 
     window.addEventListener(PROJECT_EVENT, onProject);
@@ -190,79 +191,35 @@ export function PageTransitionPortal() {
         )}
       </AnimatePresence>
 
-      {/* 2. PURE ROYAL-BLUE PAGE TRANSITION: ONLY THE CS LINE-LOGO ZOOMING IN THROUGH ITS LINES */}
+      {/* 2. CLEAN, FAST EDITORIAL CROSSFADE PAGE TRANSITION */}
       <AnimatePresence>
         {brandPortal && (
           <motion.div
-            key="cch-brand-blue-zoom"
-            className="cch-blue-logo-overlay"
+            key="cch-route-fade"
+            className="cch-route-fade-overlay"
             aria-hidden="true"
             initial={{ opacity: 0 }}
             animate={{ opacity: brandPortal.phase === "enter" ? 1 : 0 }}
             exit={{ opacity: 0 }}
             transition={{
-              duration: brandPortal.phase === "enter" ? 0.22 : 0.42,
+              duration: brandPortal.phase === "enter" ? 0.18 : 0.24,
               ease: [0.22, 1, 0.36, 1],
             }}
           >
-            <motion.svg
-              className="cch-blue-logo-svg"
-              viewBox="0 0 260 160"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              initial={{ scale: 0.78, opacity: 0 }}
-              animate={
-                brandPortal.phase === "enter"
-                  ? { scale: 1.0, opacity: 1 }
-                  : { scale: 22, opacity: 0 }
-              }
-              transition={{
-                duration: brandPortal.phase === "enter" ? 0.28 : 0.46,
-                ease: brandPortal.phase === "enter" ? [0.22, 1, 0.36, 1] : [0.68, 0, 0.24, 1],
-              }}
-            >
-              {/* Geometric Parallel-Line Cachiluvia "C" */}
-              <path
-                d="M116 34 H64 L32 66 V94 L64 126 H116"
-                stroke="#ffffff"
-                strokeWidth="4.5"
-                strokeLinecap="square"
-                strokeLinejoin="miter"
-              />
-              <path
-                d="M116 48 H70 L46 72 V88 L70 112 H116"
-                stroke="#ffffff"
-                strokeWidth="3.5"
-                strokeLinecap="square"
-                strokeLinejoin="miter"
-                opacity="0.92"
-              />
-              <path
-                d="M116 62 H76 L60 78 V82 L76 98 H116"
-                stroke="#ffffff"
-                strokeWidth="2.8"
-                strokeLinecap="square"
-                strokeLinejoin="miter"
-                opacity="0.84"
-              />
-
-              {/* Geometric Parallel-Line Cachiluvia "S" */}
-              <path
-                d="M228 34 H158 L142 50 V66 L158 80 H212 L228 96 V110 L212 126 H142"
-                stroke="#ffffff"
-                strokeWidth="4.5"
-                strokeLinecap="square"
-                strokeLinejoin="miter"
-              />
-              <path
-                d="M220 48 H164 L156 56 V62 L164 68 H206 L214 76 V104 L206 112 H148"
-                stroke="#ffffff"
-                strokeWidth="3.2"
-                strokeLinecap="square"
-                strokeLinejoin="miter"
-                opacity="0.9"
-              />
-            </motion.svg>
+            {brandPortal.label && (
+              <motion.span
+                className="cch-route-fade-label"
+                initial={{ opacity: 0, y: 8 }}
+                animate={
+                  brandPortal.phase === "enter"
+                    ? { opacity: 0.92, y: 0 }
+                    : { opacity: 0, y: -6 }
+                }
+                transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+              >
+                {brandPortal.label}
+              </motion.span>
+            )}
           </motion.div>
         )}
       </AnimatePresence>

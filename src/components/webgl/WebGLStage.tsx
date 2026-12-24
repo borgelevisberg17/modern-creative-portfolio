@@ -32,6 +32,7 @@ const FRAGMENT_SHADER = `
   uniform vec2 u_mouseVel;
   uniform float u_scroll;
   uniform float u_scrollVel;
+  uniform float u_isMobile;
 
   mat2 rot2(float a) {
     float c = cos(a);
@@ -148,6 +149,7 @@ const FRAGMENT_SHADER = `
     vec3 hitPos = vec3(0.0);
 
     for (int i = 0; i < 48; i++) {
+      if (u_isMobile > 0.5 && i >= 28) break;
       vec3 pos = ro + rd * dist;
       float d = mapScene(pos, t, m, scroll);
       minDist = min(minDist, d);
@@ -260,6 +262,7 @@ export function WebGLStage() {
     let uMouseVel: WebGLUniformLocation | null = null;
     let uScroll: WebGLUniformLocation | null = null;
     let uScrollVel: WebGLUniformLocation | null = null;
+    let uIsMobile: WebGLUniformLocation | null = null;
 
     const initGL = () => {
       const vs = compileShader(gl, gl.VERTEX_SHADER, VERTEX_SHADER);
@@ -302,6 +305,7 @@ export function WebGLStage() {
       uMouseVel = gl.getUniformLocation(program, "u_mouseVel");
       uScroll = gl.getUniformLocation(program, "u_scroll");
       uScrollVel = gl.getUniformLocation(program, "u_scrollVel");
+      uIsMobile = gl.getUniformLocation(program, "u_isMobile");
       return true;
     };
 
@@ -313,7 +317,7 @@ export function WebGLStage() {
     const resize = () => {
       isMobile = window.innerWidth < 768 || window.matchMedia("(pointer: coarse)").matches;
       cachedMaxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
-      const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 0.65 : 1.35);
+      const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.0 : 1.35);
       const width = Math.max(1, Math.floor(window.innerWidth * dpr));
       const height = Math.max(1, Math.floor(window.innerHeight * dpr));
       if (canvas.width !== width || canvas.height !== height) {
@@ -364,15 +368,9 @@ export function WebGLStage() {
       }
     };
 
-    let lastDrawNow = 0;
     const render = (now: number) => {
       rafId = 0;
       if (paused) return;
-      if (isMobile && now - lastDrawNow < 32) {
-        rafId = requestAnimationFrame(render);
-        return;
-      }
-      lastDrawNow = now;
 
       const elapsed = (now - startTime) * 0.001;
       currentMouse.x += (targetMouse.x - currentMouse.x) * 0.06;
@@ -393,6 +391,7 @@ export function WebGLStage() {
       gl.uniform2f(uMouseVel, mouseVel.x, mouseVel.y);
       gl.uniform1f(uScroll, smoothScroll);
       gl.uniform1f(uScrollVel, scrollVel);
+      gl.uniform1f(uIsMobile, isMobile ? 1.0 : 0.0);
 
       gl.drawArrays(gl.TRIANGLES, 0, 6);
       rafId = requestAnimationFrame(render);

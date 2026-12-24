@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowDown } from "lucide-react";
 import type { ProcessStep } from "@/lib/site-data";
+import { useMotionPreference } from "@/components/site/MotionPreference";
 
 interface ProcessSolarHeroProps {
   steps: ProcessStep[];
@@ -12,11 +13,13 @@ export function ProcessSolarHero({ steps }: ProcessSolarHeroProps) {
   const tetherRefs = useRef<Array<SVGPathElement | null>>([]);
   const pulseRefs = useRef<Array<SVGCircleElement | null>>([]);
   const pausedRef = useRef(false);
+  const prefersReducedMotion = useMotionPreference();
   const [activeStep, setActiveStep] = useState<ProcessStep | null>(null);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
     let rafId = 0;
+    let isVisible = true;
     let lastNow = performance.now();
     let simTime = 0;
     let speedFactor = 1;
@@ -34,6 +37,8 @@ export function ProcessSolarHero({ steps }: ProcessSolarHeroProps) {
     });
 
     const step = (now: number) => {
+      rafId = 0;
+      if (!isVisible && !prefersReducedMotion) return;
       const dt = Math.min(0.05, Math.max(0.004, (now - lastNow) * 0.001));
       lastNow = now;
 
@@ -58,7 +63,8 @@ export function ProcessSolarHero({ steps }: ProcessSolarHeroProps) {
           const ox = Math.cos(angle) * (w * cfg.rxRatio);
           const oy = Math.sin(angle) * (h * cfg.ryRatio);
 
-          const px = cx + ox;
+          const halfPlanetW = el ? Math.max(46, el.offsetWidth * 0.5) : 58;
+          const px = Math.max(halfPlanetW + 6, Math.min(w - halfPlanetW - 6, cx + ox));
           const py = cy + oy;
 
           // Smooth 3D orbital foreshortening: foreground planets slightly larger & crisper
@@ -98,12 +104,41 @@ export function ProcessSolarHero({ steps }: ProcessSolarHeroProps) {
         }
       }
 
-      rafId = requestAnimationFrame(step);
+      if (!prefersReducedMotion) {
+        rafId = requestAnimationFrame(step);
+      }
     };
 
+    if (prefersReducedMotion) {
+      step(performance.now());
+      return;
+    }
+
+    const stage = stageRef.current;
+    const io =
+      stage && typeof IntersectionObserver !== "undefined"
+        ? new IntersectionObserver(
+            (entries) => {
+              isVisible = Boolean(entries[0]?.isIntersecting);
+              if (isVisible && !rafId) {
+                lastNow = performance.now();
+                rafId = requestAnimationFrame(step);
+              } else if (!isVisible && rafId) {
+                cancelAnimationFrame(rafId);
+                rafId = 0;
+              }
+            },
+            { rootMargin: "120px 0px" },
+          )
+        : null;
+    if (stage && io) io.observe(stage);
+
     rafId = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(rafId);
-  }, [steps]);
+    return () => {
+      io?.disconnect();
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, [steps, prefersReducedMotion]);
 
   return (
     <section

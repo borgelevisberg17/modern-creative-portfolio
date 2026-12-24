@@ -16,9 +16,10 @@ const SERVICE_CHIPS = [
 interface ContactSectionProps {
   topic: string;
   onTopicChange: (next: string) => void;
+  asHeroHeading?: boolean;
 }
 
-export function ContactSection({ topic, onTopicChange }: ContactSectionProps) {
+export function ContactSection({ topic, onTopicChange, asHeroHeading = false }: ContactSectionProps) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -97,10 +98,17 @@ export function ContactSection({ topic, onTopicChange }: ContactSectionProps) {
           </div>
 
           <div className="cch-contact-left-bottom">
-            <h2 id="contact-split-title" className="cch-contact-hero-headline">
-              <span className="is-strong">Todo projecto</span>
-              <span className="is-muted">começa com um plano.</span>
-            </h2>
+            {asHeroHeading ? (
+              <h1 id="contact-split-title" className="cch-contact-hero-headline">
+                <span className="is-strong">Todo projecto</span>
+                <span className="is-muted">começa com um plano.</span>
+              </h1>
+            ) : (
+              <h2 id="contact-split-title" className="cch-contact-hero-headline">
+                <span className="is-strong">Todo projecto</span>
+                <span className="is-muted">começa com um plano.</span>
+              </h2>
+            )}
 
             <div className="cch-contact-social-row" aria-label="Redes sociais Cachiluvia">
               <a

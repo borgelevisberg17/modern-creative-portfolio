@@ -73,7 +73,6 @@ export function SmoothScroll() {
       }
 
       event.preventDefault();
-      updateMaxScroll();
 
       let delta = event.deltaY;
       if (event.deltaMode === 1) delta *= 32;
@@ -123,17 +122,17 @@ export function SmoothScroll() {
 
       if (wheelActive && !prefersReducedMotion && isFinePointer && !window.__cchHeroLocked) {
         const diff = targetY - currentY;
-        // Frame-rate independent exponential damping (silky Lusion inertia across 60Hz–240Hz)
-        const alpha = 1 - Math.exp(-10.5 * dt);
+        // Frame-rate independent exponential damping (responsive across 60Hz–240Hz)
+        const alpha = 1 - Math.exp(-14.5 * dt);
         const step = diff * alpha;
         currentY += step;
-        velocity = velocity * 0.78 + step * 0.22;
+        velocity = velocity * 0.72 + step * 0.28;
 
         window.scrollTo(0, currentY);
         window.__cchScrollVelocity = velocity;
         paintProgress(currentY);
 
-        if (Math.abs(diff) < 0.25) {
+        if (Math.abs(diff) < 0.4) {
           currentY = targetY;
           window.scrollTo(0, targetY);
           velocity = 0;
