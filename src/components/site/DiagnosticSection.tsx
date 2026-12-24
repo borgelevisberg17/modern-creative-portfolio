@@ -59,10 +59,330 @@ const VORTEX_BEATS: VortexBeat[] = [
   },
 ];
 
-// Deterministic hash for stable 3D circuit topology & lightning arc geometry
-function hash01(n: number) {
-  const s = Math.sin(n * 127.1 + 311.7) * 43758.5453123;
-  return s - Math.floor(s);
+// --- Minimal Zero-Dependency 4x4 Column-Major Matrix Math (matching Projects 3D Corridor) ---
+
+function mat4Perspective(fovRad: number, aspect: number, near: number, far: number): Float32Array {
+  const f = 1.0 / Math.tan(fovRad * 0.5);
+  const nf = 1.0 / (near - far);
+  const m = new Float32Array(16);
+  m[0] = f / aspect;
+  m[5] = f;
+  m[10] = (far + near) * nf;
+  m[11] = -1;
+  m[14] = 2 * far * near * nf;
+  return m;
+}
+
+function mat4LookAt(
+  eyeX: number,
+  eyeY: number,
+  eyeZ: number,
+  targetX: number,
+  targetY: number,
+  targetZ: number,
+): Float32Array {
+  let zx = eyeX - targetX;
+  let zy = eyeY - targetY;
+  let zz = eyeZ - targetZ;
+  let len = Math.hypot(zx, zy, zz) || 1;
+  zx /= len;
+  zy /= len;
+  zz /= len;
+
+  let xx = zz;
+  let xy = 0;
+  let xz = -zx;
+  len = Math.hypot(xx, xy, xz) || 1;
+  xx /= len;
+  xy /= len;
+  xz /= len;
+
+  const yx = zy * xz - zz * xy;
+  const yy = zz * xx - zx * xz;
+  const yz = zx * xy - zy * xx;
+
+  const m = new Float32Array(16);
+  m[0] = xx;
+  m[1] = yx;
+  m[2] = zx;
+  m[4] = xy;
+  m[5] = yy;
+  m[6] = zy;
+  m[8] = xz;
+  m[9] = yz;
+  m[10] = zz;
+  m[12] = -(xx * eyeX + xy * eyeY + xz * eyeZ);
+  m[13] = -(yx * eyeX + yy * eyeY + yz * eyeZ);
+  m[14] = -(zx * eyeX + zy * eyeY + zz * eyeZ);
+  m[15] = 1;
+  return m;
+}
+
+function mat4Multiply(a: Float32Array, b: Float32Array): Float32Array {
+  const out = new Float32Array(16);
+  for (let col = 0; col < 4; col++) {
+    const b0 = b[col * 4]!;
+    const b1 = b[col * 4 + 1]!;
+    const b2 = b[col * 4 + 2]!;
+    const b3 = b[col * 4 + 3]!;
+    out[col * 4] = a[0]! * b0 + a[4]! * b1 + a[8]! * b2 + a[12]! * b3;
+    out[col * 4 + 1] = a[1]! * b0 + a[5]! * b1 + a[9]! * b2 + a[13]! * b3;
+    out[col * 4 + 2] = a[2]! * b0 + a[6]! * b1 + a[10]! * b2 + a[14]! * b3;
+    out[col * 4 + 3] = a[3]! * b0 + a[7]! * b1 + a[11]! * b2 + a[15]! * b3;
+  }
+  return out;
+}
+
+function buildCorridorGeometry(
+  halfW: number,
+  halfH: number,
+  zNear: number,
+  zFar: number,
+): Float32Array {
+  const verts: number[] = [];
+  const zSegs = 56;
+  const hw = halfW;
+  const hh = halfH;
+
+  const pushTri = (
+    x0: number, y0: number, z0: number,
+    x1: number, y1: number, z1: number,
+    x2: number, y2: number, z2: number,
+    surf: number,
+  ) => {
+    verts.push(x0, y0, z0, surf, x1, y1, z1, surf, x2, y2, z2, surf);
+  };
+
+  for (let s = 0; s < zSegs; s++) {
+    const z0 = zNear + (zFar - zNear) * (s / zSegs);
+    const z1 = zNear + (zFar - zNear) * ((s + 1) / zSegs);
+    // Floor (surf = 0)
+    pushTri(-hw, -hh, z0, hw, -hh, z0, hw, -hh, z1, 0);
+    pushTri(-hw, -hh, z0, hw, -hh, z1, -hw, -hh, z1, 0);
+    // Ceiling (surf = 1)
+    pushTri(-hw, hh, z0, hw, hh, z1, hw, hh, z0, 1);
+    pushTri(-hw, hh, z0, -hw, hh, z1, hw, hh, z1, 1);
+    // Left wall (surf = 2)
+    pushTri(-hw, -hh, z0, -hw, -hh, z1, -hw, hh, z1, 2);
+    pushTri(-hw, -hh, z0, -hw, hh, z1, -hw, hh, z0, 2);
+    // Right wall (surf = 3)
+    pushTri(hw, -hh, z0, hw, hh, z1, hw, -hh, z1, 3);
+    pushTri(hw, -hh, z0, hw, hh, z0, hw, hh, z1, 3);
+  }
+  return new Float32Array(verts);
+}
+
+const GLSL_PREC = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+`;
+
+const GALAXY_VERT = `${GLSL_PREC}
+  attribute vec3 aPos;
+  attribute float aSurf;
+  uniform mat4 uVP;
+  uniform float uTravelZ;
+  varying vec3 vWorldPos;
+  varying vec3 vLocalPos;
+  varying float vSurf;
+
+  vec2 calcBend(float z, float tr) {
+    float d = max(0.0, -z);
+    float ramp = min(1.0, (d * d) / 620.0);
+    float bx = (sin(tr * 0.045 + d * 0.028) - sin(tr * 0.045)) * 1.65 * ramp;
+    float by = (cos(tr * 0.036 + d * 0.022) - cos(tr * 0.036)) * 0.44 * ramp;
+    return vec2(bx, by);
+  }
+
+  void main() {
+    vec2 bend = calcBend(aPos.z, uTravelZ);
+    vec3 world = vec3(aPos.x + bend.x, aPos.y + bend.y, aPos.z);
+    vWorldPos = world;
+    vLocalPos = aPos;
+    vSurf = aSurf;
+    gl_Position = uVP * vec4(world, 1.0);
+  }
+`;
+
+// Realistic 3D Galactic Nebula + Starfield + Branching Electric Lightning Corridor
+const GALAXY_FRAG = `${GLSL_PREC}
+  varying vec3 vWorldPos;
+  varying vec3 vLocalPos;
+  varying float vSurf;
+  uniform float uTime;
+  uniform float uTravelZ;
+  uniform float uHalfW;
+  uniform float uHalfH;
+
+  float hash12(vec2 p) {
+    vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+    p3 += dot(p3, p3.yzx + 33.33);
+    return fract((p3.x + p3.y) * p3.z);
+  }
+
+  float noise(vec2 p) {
+    vec2 i = floor(p);
+    vec2 f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    float a = hash12(i);
+    float b = hash12(i + vec2(1.0, 0.0));
+    float c = hash12(i + vec2(0.0, 1.0));
+    float d = hash12(i + vec2(1.0, 1.0));
+    return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+  }
+
+  float fbm(vec2 p) {
+    float v = 0.0;
+    float a = 0.5;
+    mat2 rot = mat2(0.8, 0.6, -0.6, 0.8);
+    for (int i = 0; i < 4; i++) {
+      v += a * noise(p);
+      p = rot * p * 2.04 + vec2(1.7, 3.1);
+      a *= 0.5;
+    }
+    return v;
+  }
+
+  void main() {
+    float dist = max(0.0, -vWorldPos.z);
+    float fog = exp(-dist * 0.036);
+
+    float nx = clamp(vLocalPos.x / max(0.1, uHalfW), -1.0, 1.0);
+    float ny = clamp(vLocalPos.y / max(0.1, uHalfH), -1.0, 1.0);
+
+    // Seamless wall-space coordinates traveling with the corridor
+    float worldZ = vLocalPos.z - uTravelZ;
+    float u = (vSurf < 1.5) ? nx : ny;
+    vec2 wallUv = vec2(u * 2.1, worldZ * 0.16);
+    float surfSeed = vSurf * 7.31;
+
+    // 1. Galactic Nebula Clouds (Domain-warped cosmic dust in Obsidian, Royal Cobalt & Cerulean)
+    vec2 warp = vec2(
+      fbm(wallUv * 0.9 + vec2(surfSeed, uTime * 0.035)),
+      fbm(wallUv * 0.9 + vec2(-uTime * 0.028, surfSeed + 4.2))
+    );
+    float neb1 = fbm(wallUv * 1.15 + warp * 1.65);
+    float neb2 = fbm(wallUv * 2.35 - warp * 1.2 + vec2(0.0, uTime * 0.04));
+
+    vec3 cVoid   = vec3(0.012, 0.018, 0.048); // Deep space obsidian
+    vec3 cCobalt = vec3(0.06, 0.16, 0.62);    // Cachiluvia royal cobalt nebula
+    vec3 cIndigo = vec3(0.18, 0.12, 0.48);    // Deep cosmic violet-indigo
+    vec3 cCyan   = vec3(0.04, 0.56, 0.88);    // Electric cerulean gas
+
+    vec3 col = cVoid;
+    col += cCobalt * smoothstep(0.28, 0.88, neb1) * 0.85;
+    col += cIndigo * smoothstep(0.42, 0.92, neb2) * 0.52;
+    col += cCyan * smoothstep(0.54, 0.95, neb1 * neb2 * 1.65) * 0.62;
+
+    // 2. Crisp Procedural Galactic Starfield on All 4 Walls
+    vec2 starGrid = vec2(u * 14.0, worldZ * 1.15) + vec2(surfSeed * 3.1, 0.0);
+    vec2 sc = floor(starGrid);
+    vec2 sf = fract(starGrid) - 0.5;
+    float sr = hash12(sc);
+    if (sr > 0.78) {
+      vec2 off = (vec2(hash12(sc + 11.3), hash12(sc + 27.7)) - 0.5) * 0.68;
+      float d = length(sf - off);
+      float twinkle = 0.62 + 0.38 * sin(uTime * 2.4 + sr * 40.0);
+      vec3 starCol = mix(vec3(0.76, 0.88, 1.0), vec3(1.0, 0.96, 0.92), hash12(sc + 5.9));
+      col += starCol * smoothstep(0.065, 0.008, d) * twinkle * 1.05;
+    }
+
+    // Secondary micro stardust layer
+    vec2 dustGrid = vec2(u * 28.0, worldZ * 2.3) + vec2(surfSeed * 5.7, 9.1);
+    vec2 dc = floor(dustGrid);
+    vec2 df = fract(dustGrid) - 0.5;
+    float dr = hash12(dc);
+    if (dr > 0.86) {
+      float dd = length(df);
+      col += vec3(0.52, 0.78, 1.0) * smoothstep(0.09, 0.015, dd) * 0.45;
+    }
+
+    // 3. Cachiluvia CS-Logo Inspired Circuit Electric Signals (Triple Parallel Traces + 45° Chamfered Traveling Pulses)
+    float segLen = 5.5;
+    float localZ = mod(worldZ + surfSeed * 1.4, segLen) / segLen;
+    // 45° chamfered zig-zag shift matching the CS geometric logo traces
+    float chamfer = smoothstep(0.18, 0.34, localZ) - smoothstep(0.66, 0.82, localZ);
+    float baseLane = (chamfer - 0.5) * 0.62;
+
+    float dLane0 = abs(u - baseLane);
+    float dLane1 = abs(u - (baseLane + 0.16));
+    float dLane2 = abs(u - (baseLane - 0.16));
+
+    // Faint continuous PCB silicon tracks
+    float trace = (exp(-dLane0 * 44.0) + exp(-dLane1 * 52.0) * 0.7 + exp(-dLane2 * 52.0) * 0.7) * 0.36;
+
+    // Traveling electric signal pulses surging forward along each parallel track
+    float pulseHead0 = pow(max(0.0, 1.0 - abs(fract(worldZ * 0.11 - uTime * 0.52 + surfSeed * 0.13) - 0.5) * 5.2), 2.2);
+    float pulseHead1 = pow(max(0.0, 1.0 - abs(fract(worldZ * 0.11 - uTime * 0.44 + surfSeed * 0.29 + 0.33) - 0.5) * 5.8), 2.2);
+    float pulseHead2 = pow(max(0.0, 1.0 - abs(fract(worldZ * 0.11 - uTime * 0.48 + surfSeed * 0.41 + 0.66) - 0.5) * 5.8), 2.2);
+
+    float signalCore =
+      exp(-dLane0 * 52.0) * pulseHead0 * 1.25 +
+      exp(-dLane1 * 60.0) * pulseHead1 * 0.95 +
+      exp(-dLane2 * 60.0) * pulseHead2 * 0.95;
+    float signalGlow =
+      exp(-dLane0 * 12.0) * pulseHead0 * 0.42 +
+      exp(-dLane1 * 14.0) * pulseHead1 * 0.30 +
+      exp(-dLane2 * 14.0) * pulseHead2 * 0.30;
+
+    // Hollow circular circuit vias at bend joints
+    float viaDist = length(vec2(u - baseLane, (localZ - 0.26) * 2.4));
+    float viaRing = smoothstep(0.095, 0.068, viaDist) * smoothstep(0.032, 0.052, viaDist);
+    float viaGlow = viaRing * (0.28 + pulseHead0 * 0.85);
+
+    // Subtle corner guide signal rails where walls meet floor/ceiling
+    float cornerEdge = abs(u);
+    float cornerPulse = 0.22 + 0.78 * pow(0.5 + 0.5 * sin(worldZ * 0.28 - uTime * 2.4 + vSurf), 3.0);
+    float cornerRail = exp(-abs(cornerEdge - 0.94) * 42.0) * cornerPulse * 0.68;
+
+    // Color-coded Cachiluvia DNA: Left/Ceiling Cobalt-Blue (#1a2ffb), Right/Floor Electric Cerulean (#00b4e8)
+    vec3 arcColor = (vSurf < 1.5) ? vec3(0.14, 0.42, 1.0) : (vSurf < 2.5 ? vec3(0.18, 0.32, 1.0) : vec3(0.05, 0.78, 1.0));
+    col += arcColor * (trace + signalGlow + viaGlow * 0.6 + cornerRail * 0.55);
+    col += mix(arcColor, vec3(0.92, 0.97, 1.0), 0.82) * (signalCore + viaGlow * 0.5 + cornerRail * 0.45);
+
+    // Gentle realistic architectural cove shading at junctions (soft, never pitch black)
+    float coveAO = 1.0 - smoothstep(0.76, 1.0, abs(u)) * 0.16;
+    col *= coveAO;
+
+    // Deep cosmic horizon vanishing fog
+    vec3 colFog = vec3(0.008, 0.016, 0.048);
+    vec3 finalCol = mix(colFog, col, fog);
+
+    gl_FragColor = vec4(finalCol, 1.0);
+  }
+`;
+
+function compileShader(gl: WebGLRenderingContext, type: number, src: string): WebGLShader | null {
+  const s = gl.createShader(type);
+  if (!s) return null;
+  gl.shaderSource(s, src);
+  gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+    gl.deleteShader(s);
+    return null;
+  }
+  return s;
+}
+
+function createProgram(gl: WebGLRenderingContext, vsSrc: string, fsSrc: string): WebGLProgram | null {
+  const vs = compileShader(gl, gl.VERTEX_SHADER, vsSrc);
+  const fs = compileShader(gl, gl.FRAGMENT_SHADER, fsSrc);
+  if (!vs || !fs) return null;
+  const prog = gl.createProgram();
+  if (!prog) return null;
+  gl.attachShader(prog, vs);
+  gl.attachShader(prog, fs);
+  gl.linkProgram(prog);
+  gl.deleteShader(vs);
+  gl.deleteShader(fs);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+    gl.deleteProgram(prog);
+    return null;
+  }
+  return prog;
 }
 
 interface DiagnosticSectionProps {
@@ -76,34 +396,63 @@ export function DiagnosticSection(_props: DiagnosticSectionProps) {
   const beatRefs = useRef<Array<HTMLDivElement | null>>([]);
   const hudFillRef = useRef<HTMLDivElement | null>(null);
   const prefersReducedMotion = useMotionPreference();
-  const [isMobileViewport, setIsMobileViewport] = useState<boolean>(() =>
-    typeof window !== "undefined" ? window.matchMedia("(max-width: 900px)").matches : false,
-  );
-
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    const mq = window.matchMedia("(max-width: 900px)");
-    const sync = () => setIsMobileViewport(mq.matches);
-    sync();
-    mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
-  }, []);
+  const [webglFailed, setWebglFailed] = useState(false);
 
   useEffect(() => {
     if (prefersReducedMotion || typeof window === "undefined") return;
     const track = trackRef.current;
     const canvas = canvasRef.current;
     if (!track || !canvas) return;
-    const ctx = canvas.getContext("2d", { alpha: false });
-    if (!ctx) return;
+
+    const gl = canvas.getContext("webgl", {
+      alpha: false,
+      antialias: true,
+      powerPreference: "high-performance",
+    });
+    if (!gl) {
+      setWebglFailed(true);
+      return;
+    }
+
+    const prog = createProgram(gl, GALAXY_VERT, GALAXY_FRAG);
+    if (!prog) {
+      setWebglFailed(true);
+      return;
+    }
+
+    const loc = {
+      aPos: gl.getAttribLocation(prog, "aPos"),
+      aSurf: gl.getAttribLocation(prog, "aSurf"),
+      uVP: gl.getUniformLocation(prog, "uVP"),
+      uTime: gl.getUniformLocation(prog, "uTime"),
+      uTravelZ: gl.getUniformLocation(prog, "uTravelZ"),
+      uHalfW: gl.getUniformLocation(prog, "uHalfW"),
+      uHalfH: gl.getUniformLocation(prog, "uHalfH"),
+    };
+
+    const shellBuf = gl.createBuffer();
+    let shellCount = 0;
+    const Z_NEAR = 2.0;
+    const Z_FAR = -62.0;
+    let halfW = 3.5;
+    let halfH = 2.55;
+    let lastAspectBucket = -1;
+
+    const rebuildCorridor = (aspect: number) => {
+      const mobile = aspect < 0.88;
+      halfW = mobile ? 2.55 : 3.55;
+      halfH = mobile ? 3.1 : 2.55;
+      const verts = buildCorridorGeometry(halfW, halfH, Z_NEAR, Z_FAR);
+      shellCount = verts.length / 4;
+      gl.bindBuffer(gl.ARRAY_BUFFER, shellBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, verts, gl.STATIC_DRAW);
+    };
 
     let vw = window.innerWidth;
     let vh = window.innerHeight;
-    let dpr = Math.min(window.devicePixelRatio || 1, 1.25);
     let trackTop = 0;
-    let trackHeight = vh * 5;
+    let trackHeight = vh * 4.5;
     let isVisible = false;
-    let needsDraw = true;
     let resizeTimer = 0;
 
     const measureTrack = () => {
@@ -115,27 +464,34 @@ export function DiagnosticSection(_props: DiagnosticSectionProps) {
     const resize = () => {
       vw = window.innerWidth;
       vh = window.innerHeight;
-      dpr = Math.min(window.devicePixelRatio || 1, 1.25);
-      canvas.width = Math.floor(vw * dpr);
-      canvas.height = Math.floor(vh * dpr);
-      canvas.style.width = `${vw}px`;
-      canvas.style.height = `${vh}px`;
+      const dpr = Math.min(window.devicePixelRatio || 1, vw < 768 ? 1.25 : 1.75);
+      const w = Math.max(1, Math.floor(vw * dpr));
+      const h = Math.max(1, Math.floor(vh * dpr));
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+      }
+      gl.viewport(0, 0, w, h);
+      const aspect = vw / Math.max(1, vh);
+      const bucket = aspect < 0.88 ? 0 : 1;
+      if (bucket !== lastAspectBucket) {
+        lastAspectBucket = bucket;
+        rebuildCorridor(aspect);
+      }
       measureTrack();
-      needsDraw = true;
     };
     resize();
 
     let mouseNX = 0;
     let mouseNY = 0;
+    let smoothMX = 0;
+    let smoothMY = 0;
+    let smoothProgress = 0;
+
     const onPointerMove = (e: PointerEvent) => {
-      if (!isVisible) return;
+      if (!isVisible || e.pointerType === "touch") return;
       mouseNX = (e.clientX / Math.max(1, vw) - 0.5) * 2;
       mouseNY = (e.clientY / Math.max(1, vh) - 0.5) * 2;
-      needsDraw = true;
-    };
-
-    const onScroll = () => {
-      if (isVisible) needsDraw = true;
     };
 
     const scheduleMeasure = () => {
@@ -147,160 +503,9 @@ export function DiagnosticSection(_props: DiagnosticSectionProps) {
       typeof ResizeObserver !== "undefined" ? new ResizeObserver(scheduleMeasure) : null;
     resizeObs?.observe(document.body);
 
-    window.addEventListener("resize", resize, { passive: true });
-    window.addEventListener("pointermove", onPointerMove, { passive: true });
-    window.addEventListener("scroll", onScroll, { passive: true });
-
-    // =========================================================================
-    // CACHILUVIA 3D CIRCUIT VORTEX (Exact Brand PCB DNA from cachiluvia-logo.png)
-    // - Left Hemisphere ("C"): Royal Cobalt (#081B8C / #1A2FFB / #6E94FF)
-    // - Right Hemisphere ("S"): Electric Cerulean (#007BB8 / #00B4E8 / #8CE8FF)
-    // - 8-Sided 45°-Chamfered Silicon Conduit + Triple Parallel Traces + Hollow Vias
-    // - Live Scroll-Driven Current Pulses & Branching Electric Arcs Between Nodes!
-    // =========================================================================
-    const RX = 1.66;
-    const RY = 1.02;
-    const CHAMFER = 0.56;
-    const DEPTH_CELLS = 14;
-    const CELL_DEPTH = 0.96;
-    const MAX_Z = DEPTH_CELLS * CELL_DEPTH;
-    const SCROLL_TRAVEL_Z = 32;
-
-    // 8-vertex chamfered octagon matching the exact 45° corners of the CS circuit logo
-    const OCT_VERTS: Array<[number, number]> = [
-      [-RX * CHAMFER, -RY], // 0: top-left
-      [RX * CHAMFER, -RY], // 1: top-right
-      [RX, -RY * CHAMFER], // 2: right-upper
-      [RX, RY * CHAMFER], // 3: right-lower
-      [RX * CHAMFER, RY], // 4: bottom-right
-      [-RX * CHAMFER, RY], // 5: bottom-left
-      [-RX, RY * CHAMFER], // 6: left-lower
-      [-RX, -RY * CHAMFER], // 7: left-upper
-    ];
-
-    // Map wall index (0..7) + lane position (u in 0..1) -> 3D point on the octagonal silicon conduit
-    const wallPoint = (wall: number, u: number): [number, number] => {
-      const a = OCT_VERTS[wall % 8];
-      const b = OCT_VERTS[(wall + 1) % 8];
-      return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u];
-    };
-
-    // Cachiluvia Logo Dual-Hemisphere Brand Colors:
-    // Walls 1,2,3,4 (right side = "S" Cerulean Cyan) | Walls 5,6,7,0 (left side = "C" Royal Cobalt)
-    const getWallPalette = (wall: number) => {
-      const isCyanSide = wall === 1 || wall === 2 || wall === 3 || wall === 4;
-      if (isCyanSide) {
-        return {
-          baseTrace: "rgba(0, 152, 214, ",
-          litTrace: "#00b8f0",
-          hotCore: "#ccf6ff",
-          glow: "rgba(0, 184, 240, ",
-          hex: "#00b4e8",
-        };
-      }
-      return {
-        baseTrace: "rgba(26, 56, 235, ",
-        litTrace: "#2a4bff",
-        hotCore: "#dbe6ff",
-        glow: "rgba(38, 76, 255, ",
-        hex: "#1a2ffb",
-      };
-    };
-
-    // 180 micro-charge sparks flowing strictly with scroll along the circuit channels
-    // Pre-baked offscreen glow sprites (eliminates ~50 per-frame createRadialGradient allocations!)
-    const makeGlowSprite = (rgb: string) => {
-      const c = document.createElement("canvas");
-      c.width = 64;
-      c.height = 64;
-      const g = c.getContext("2d");
-      if (g) {
-        const rg = g.createRadialGradient(32, 32, 2, 32, 32, 32);
-        rg.addColorStop(0, `rgba(${rgb}, 0.85)`);
-        rg.addColorStop(0.45, `rgba(${rgb}, 0.28)`);
-        rg.addColorStop(1, `rgba(${rgb}, 0)`);
-        g.fillStyle = rg;
-        g.fillRect(0, 0, 64, 64);
-      }
-      return c;
-    };
-    const blueGlowSprite = makeGlowSprite("38, 76, 255");
-    const cyanGlowSprite = makeGlowSprite("0, 184, 240");
-
-    const CHARGE_PARTICLES = Array.from({ length: 110 }, (_, i) => {
-      const wall = i % 8;
-      const laneU = 0.2 + ((i * 0.6180339) % 0.6);
-      const [wx, wy] = wallPoint(wall, laneU);
-      const inward = 0.84 + (i % 5) * 0.035;
-      const isCyan = wall === 1 || wall === 2 || wall === 3 || wall === 4;
-      return {
-        x: wx * inward,
-        y: wy * inward,
-        z: 0.4 + (i / 110) * (MAX_Z - 0.6),
-        speed: 0.85 + (i % 4) * 0.28,
-        phase: i * 0.67,
-        size: i % 7 === 0 ? 2.8 : i % 3 === 0 ? 1.7 : 1.1,
-        color: i % 10 === 0 ? "#ffffff" : isCyan ? "#00c6f0" : "#3a5bff",
-      };
-    });
-
     let rafId = 0;
     let lastNow = performance.now();
-    let smoothP = 0;
-    let prevP = 0;
-    let smoothVel = 0;
-    let camMouseX = 0;
-    let camMouseY = 0;
-
-    // Pure GPU-composited beat updates directly on DOM refs (ZERO React re-renders!)
-    const updateBeatsDOM = (p: number) => {
-      for (let idx = 0; idx < VORTEX_BEATS.length; idx++) {
-        const el = beatRefs.current[idx];
-        if (!el) continue;
-        const beat = VORTEX_BEATS[idx];
-        const span = beat.end - beat.start;
-        const local = (p - beat.start) / span;
-
-        if (local < 0 || local > 1) {
-          if (el.style.opacity !== "0") {
-            el.style.opacity = "0";
-            el.style.visibility = "hidden";
-          }
-          continue;
-        }
-
-        let opacity = 0;
-        let scale = 0.86;
-        let translateY = 18;
-
-        if (local < 0.24) {
-          const u = local / 0.24;
-          const ease = 1 - Math.pow(1 - u, 3);
-          opacity = ease;
-          scale = 0.86 + ease * 0.14;
-          translateY = (1 - ease) * 18;
-        } else if (local <= 0.76) {
-          const hold = (local - 0.24) / 0.52;
-          opacity = 1;
-          scale = 1 + hold * 0.032;
-          translateY = 0;
-        } else {
-          const u = (local - 0.76) / 0.24;
-          const ease = u * u;
-          opacity = 1 - ease;
-          scale = 1.032 + ease * 0.16;
-          translateY = -ease * 14;
-        }
-
-        el.style.visibility = opacity > 0.01 ? "visible" : "hidden";
-        el.style.opacity = opacity.toFixed(3);
-        el.style.transform = `translate3d(0, ${translateY.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
-      }
-
-      if (hudFillRef.current) {
-        hudFillRef.current.style.transform = `scaleX(${Math.min(1, p / 0.94).toFixed(4)})`;
-      }
-    };
+    const startTime = lastNow;
 
     const render = (now: number) => {
       rafId = 0;
@@ -308,394 +513,92 @@ export function DiagnosticSection(_props: DiagnosticSectionProps) {
 
       const dt = Math.min(0.05, Math.max(0.001, (now - lastNow) * 0.001));
       lastNow = now;
+      const elapsed = (now - startTime) * 0.001;
 
       const maxScroll = Math.max(1, trackHeight - vh);
-      const rawP = Math.max(0, Math.min(1, (window.scrollY - trackTop) / maxScroll));
+      const targetProgress = Math.max(0, Math.min(1, (window.scrollY - trackTop) / maxScroll));
+      smoothProgress += (targetProgress - smoothProgress) * (1 - Math.exp(-9.0 * dt));
 
-      const diff = rawP - smoothP;
-      const damp = 1 - Math.exp(-11.5 * dt);
-      if (Math.abs(diff) < 0.00008) {
-        smoothP = rawP;
-      } else {
-        smoothP += diff * damp;
-        needsDraw = true;
+      const isMobile = vw / Math.max(1, vh) < 0.88;
+      smoothMX += ((isMobile ? 0 : mouseNX * 0.34) - smoothMX) * (1 - Math.exp(-5.0 * dt));
+      smoothMY += ((isMobile ? 0 : -mouseNY * 0.22) - smoothMY) * (1 - Math.exp(-5.0 * dt));
+
+      // Travel smoothly down the galactic corridor with subtle ambient forward drift
+      const travelZ = smoothProgress * 64.0 + elapsed * 1.45;
+
+      const fovDeg = isMobile ? 64 : 54;
+      const proj = mat4Perspective((fovDeg * Math.PI) / 180, vw / Math.max(1, vh), 0.1, 100);
+      const view = mat4LookAt(smoothMX, smoothMY, 0, smoothMX * 0.24, smoothMY * 0.24, -18);
+      const vp = mat4Multiply(proj, view);
+
+      gl.clearColor(0.008, 0.016, 0.048, 1.0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.useProgram(prog);
+      gl.uniformMatrix4fv(loc.uVP, false, vp);
+      gl.uniform1f(loc.uTime, elapsed);
+      gl.uniform1f(loc.uTravelZ, travelZ);
+      gl.uniform1f(loc.uHalfW, halfW);
+      gl.uniform1f(loc.uHalfH, halfH);
+
+      gl.bindBuffer(gl.ARRAY_BUFFER, shellBuf);
+      gl.enableVertexAttribArray(loc.aPos);
+      gl.vertexAttribPointer(loc.aPos, 3, gl.FLOAT, false, 16, 0);
+      gl.enableVertexAttribArray(loc.aSurf);
+      gl.vertexAttribPointer(loc.aSurf, 1, gl.FLOAT, false, 16, 12);
+      gl.drawArrays(gl.TRIANGLES, 0, shellCount);
+
+      // Update HUD progress bar
+      if (hudFillRef.current) {
+        hudFillRef.current.style.transform = `scaleX(${smoothProgress.toFixed(4)})`;
       }
 
-      const instVel = (Math.abs(smoothP - prevP) / Math.max(0.008, dt)) * 0.016;
-      smoothVel += (instVel - smoothVel) * (1 - Math.exp(-14 * dt));
-      if (smoothVel < 0.00005) smoothVel = 0;
-      else needsDraw = true;
-      prevP = smoothP;
+      // Synchronize VORTEX_BEATS smoothly along the corridor travel
+      for (let i = 0; i < VORTEX_BEATS.length; i++) {
+        const beat = VORTEX_BEATS[i]!;
+        const el = beatRefs.current[i];
+        if (!el) continue;
 
-      const mouseDamp = 1 - Math.exp(-5.5 * dt);
-      const mdx = mouseNX - camMouseX;
-      const mdy = mouseNY - camMouseY;
-      if (Math.abs(mdx) > 0.0008 || Math.abs(mdy) > 0.0008) {
-        camMouseX += mdx * mouseDamp;
-        camMouseY += mdy * mouseDamp;
-        needsDraw = true;
+        const span = Math.max(0.01, beat.end - beat.start);
+        const u = (smoothProgress - beat.start) / span;
+
+        if (u <= -0.15 || u >= 1.15) {
+          el.style.opacity = "0";
+          el.style.visibility = "hidden";
+          continue;
+        }
+
+        const fadeIn = Math.max(0, Math.min(1, (u + 0.05) / 0.25));
+        const fadeOut = Math.max(0, Math.min(1, (1.05 - u) / 0.25));
+        const alpha = Math.min(fadeIn, fadeOut);
+        const scale = 0.86 + Math.max(0, Math.min(1.15, u)) * 0.22;
+        const yOff = (0.5 - u) * 26;
+
+        el.style.visibility = alpha > 0.01 ? "visible" : "hidden";
+        el.style.opacity = alpha.toFixed(3);
+        el.style.transform = `translate3d(0, ${yOff.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
       }
 
-      if (!needsDraw) {
-        rafId = requestAnimationFrame(render);
-        return;
-      }
-      needsDraw = false;
-
-      updateBeatsDOM(smoothP);
-
-      const entryDive = Math.max(0, Math.min(1, smoothP / 0.08));
-      const entryEase = entryDive * entryDive * (3 - 2 * entryDive);
-      const converge = Math.max(0, Math.min(1, (smoothP - 0.90) / 0.10));
-      const tunnelAlpha = Math.max(0, (0.24 + entryEase * 0.76) * (1 - converge * 1.12));
-      const activeMotion = 1 - converge;
-
-      // 100% STRICT SCROLL-DRIVEN DEPTH
-      const camZ = smoothP * SCROLL_TRAVEL_Z;
-      const warp = Math.min(1, smoothVel * 170);
-
-      const focal = Math.min(vw, vh) * (0.64 + entryEase * 0.24 - warp * 0.07);
-      const camX = camMouseX * 0.15 * activeMotion;
-      const camY = camMouseY * 0.11 * activeMotion;
-      const cx = vw * 0.5;
-      const cy = vh * 0.5;
-
-      const project = (wx: number, wy: number, wz: number): [number, number] => {
-        const invZ = focal / Math.max(0.14, wz);
-        return [cx + (wx - camX) * invZ, cy + (wy - camY) * invZ];
-      };
-
-      // Draw a realistic multi-segment jagged electric current arc between two 3D points
-      const drawElectricArc = (
-        ax: number,
-        ay: number,
-        az: number,
-        bx: number,
-        by: number,
-        bz: number,
-        seed: number,
-        intensity: number,
-        colorOuter: string,
-      ) => {
-        const steps = 9;
-        const pts: Array<[number, number]> = [];
-        for (let s = 0; s <= steps; s++) {
-          const t = s / steps;
-          const midBell = Math.sin(t * Math.PI);
-          // Jitter tied strictly to scroll camZ + seed so arcs crackle alive while scrolling!
-          const jitterPhase = Math.floor(camZ * 6.5) * 13.7 + seed + s * 19.3;
-          const jx = (hash01(jitterPhase) - 0.5) * 0.24 * midBell * (0.6 + warp * 0.8);
-          const jy = (hash01(jitterPhase + 5.1) - 0.5) * 0.24 * midBell * (0.6 + warp * 0.8);
-          const wx = ax + (bx - ax) * t + jx;
-          const wy = ay + (by - ay) * t + jy;
-          const wz = az + (bz - az) * t;
-          pts.push(project(wx, wy, wz));
-        }
-
-        // Outer ionized plasma halo
-        ctx.strokeStyle = colorOuter;
-        ctx.lineWidth = 4.2 * intensity;
-        ctx.lineCap = "round";
-        ctx.lineJoin = "round";
-        ctx.globalAlpha = 0.32 * intensity * tunnelAlpha;
-        ctx.beginPath();
-        ctx.moveTo(pts[0][0], pts[0][1]);
-        for (let s = 1; s <= steps; s++) ctx.lineTo(pts[s][0], pts[s][1]);
-        ctx.stroke();
-
-        // Crisp electric filament core
-        ctx.strokeStyle = "#e6f7ff";
-        ctx.lineWidth = 1.45 * intensity;
-        ctx.globalAlpha = 0.88 * intensity * tunnelAlpha;
-        ctx.beginPath();
-        ctx.moveTo(pts[0][0], pts[0][1]);
-        for (let s = 1; s <= steps; s++) ctx.lineTo(pts[s][0], pts[s][1]);
-        ctx.stroke();
-        ctx.globalAlpha = 1;
-      };
-
-      ctx.save();
-      ctx.scale(dpr, dpr);
-
-      // Deep anodized silicon substrate (#02040a)
-      ctx.fillStyle = "#02040a";
-      ctx.fillRect(0, 0, vw, vh);
-
-      if (tunnelAlpha > 0.01) {
-        const baseRing = Math.floor(camZ / CELL_DEPTH);
-        const fracZ = camZ - baseRing * CELL_DEPTH;
-
-        // Collect energized solder-pad vias in mid-depth to connect with electric current arcs!
-        const activeNodes: Array<{
-          wx: number;
-          wy: number;
-          wz: number;
-          wall: number;
-          ringIdx: number;
-          fog: number;
-        }> = [];
-
-        // 1. Back-to-front Octagonal Silicon Ribs + Chamfered PCB Circuit Traces + Hollow Vias
-        for (let d = DEPTH_CELLS - 1; d >= 0; d--) {
-          const zFar = (d + 1) * CELL_DEPTH - fracZ;
-          const zNear = Math.max(0.16, d * CELL_DEPTH - fracZ);
-          if (zFar <= 0.2) continue;
-
-          const fog = Math.exp(-zNear * 0.21);
-          const ringIdx = baseRing + d;
-
-          // Subtle octagonal silicon rib frame
-          ctx.strokeStyle = `rgba(92, 148, 255, ${(0.015 + fog * 0.14) * tunnelAlpha})`;
-          ctx.lineWidth = 0.75 + fog * 0.85;
-          ctx.beginPath();
-          for (let v = 0; v < 8; v++) {
-            const [px, py] = project(OCT_VERTS[v][0], OCT_VERTS[v][1], zNear);
-            if (v === 0) ctx.moveTo(px, py);
-            else ctx.lineTo(px, py);
-          }
-          ctx.closePath();
-          ctx.stroke();
-
-          // 2. Triple-Lane Parallel PCB Traces with 45° Chamfered Jogs & Hollow Circular Vias on all 8 walls
-          for (let wall = 0; wall < 8; wall++) {
-            const pal = getWallPalette(wall);
-            const wallSeed = wall * 47.3 + ringIdx * 19.7;
-
-            // 3 parallel tracks echoing the exact triple-line CS monogram in cachiluvia-logo.png
-            for (let lane = 0; lane < 3; lane++) {
-              const laneHash = hash01(wallSeed + lane * 11.3);
-              if (laneHash < 0.24) continue;
-
-              const uStart = 0.22 + lane * 0.28;
-              // 45° chamfered PCB jog into adjacent lane on ~45% of segments
-              const jogDir = laneHash > 0.72 ? 1 : laneHash < 0.42 ? -1 : 0;
-              const uEnd = Math.max(0.12, Math.min(0.88, uStart + jogDir * 0.22));
-              const zMid1 = zNear + (zFar - zNear) * 0.36;
-              const zMid2 = zNear + (zFar - zNear) * 0.64;
-
-              const [x0, y0] = wallPoint(wall, uStart);
-              const [x1, y1] = wallPoint(wall, uEnd);
-
-              const p0 = project(x0, y0, zFar);
-              const p1 = project(x0, y0, zMid2);
-              const p2 = project(x1, y1, zMid1);
-              const p3 = project(x1, y1, zNear);
-
-              // Base etched copper/silicon PCB trace
-              ctx.strokeStyle = `${pal.baseTrace}${(0.08 + fog * 0.48) * tunnelAlpha})`;
-              ctx.lineWidth = (0.9 + fog * 1.9);
-              ctx.lineCap = "round";
-              ctx.lineJoin = "round";
-              ctx.beginPath();
-              ctx.moveTo(p0[0], p0[1]);
-              ctx.lineTo(p1[0], p1[1]);
-              ctx.lineTo(p2[0], p2[1]);
-              ctx.lineTo(p3[0], p3[1]);
-              ctx.stroke();
-
-              // Live Electric Current Pulse racing along the trace (strictly tied to scroll camZ!)
-              const pulsePhase = (camZ * 1.65 + wall * 0.9 + lane * 0.53 + ringIdx * 0.31) % 3.6;
-              if (pulsePhase < 1.0) {
-                // Highlight energized trace with crisp luminous current wave
-                const pulseStrength = Math.sin(pulsePhase * Math.PI) * (0.62 + warp * 0.55);
-                ctx.save();
-                ctx.globalCompositeOperation = "screen";
-
-                // Outer bloom
-                ctx.strokeStyle = `${pal.glow}${Math.min(0.85, fog * 0.72 * pulseStrength) * tunnelAlpha})`;
-                ctx.lineWidth = (3.4 + fog * 5.2) * (0.7 + warp * 0.4);
-                ctx.beginPath();
-                ctx.moveTo(p0[0], p0[1]);
-                ctx.lineTo(p1[0], p1[1]);
-                ctx.lineTo(p2[0], p2[1]);
-                ctx.lineTo(p3[0], p3[1]);
-                ctx.stroke();
-
-                // Hot white-blue current filament
-                ctx.strokeStyle = pal.hotCore;
-                ctx.globalAlpha = Math.min(0.95, fog * 0.92 * pulseStrength) * tunnelAlpha;
-                ctx.lineWidth = 1.1 + fog * 1.4;
-                ctx.beginPath();
-                ctx.moveTo(p0[0], p0[1]);
-                ctx.lineTo(p1[0], p1[1]);
-                ctx.lineTo(p2[0], p2[1]);
-                ctx.lineTo(p3[0], p3[1]);
-                ctx.stroke();
-                ctx.restore();
-              }
-
-              // Iconic Hollow Circular Solder Pad / Via ("o") from the Cachiluvia Logo
-              if (laneHash > 0.56) {
-                const viaR = Math.max(1.4, (focal / Math.max(0.3, zMid1)) * 0.026);
-                const isEnergized = pulsePhase < 1.0;
-
-                if (isEnergized && zMid1 > 1.2 && zMid1 < 8.5) {
-                  activeNodes.push({
-                    wx: x1,
-                    wy: y1,
-                    wz: zMid1,
-                    wall,
-                    ringIdx,
-                    fog,
-                  });
-                }
-
-                // Soft via bloom via pre-baked GPU sprite (zero per-frame gradient allocation)
-                if (isEnergized && fog > 0.14) {
-                  const glowR = viaR * (3.6 + warp * 2.0);
-                  const sprite = wall >= 1 && wall <= 4 ? cyanGlowSprite : blueGlowSprite;
-                  ctx.globalAlpha = Math.min(0.85, fog * tunnelAlpha * 0.82);
-                  ctx.drawImage(sprite, p2[0] - glowR, p2[1] - glowR, glowR * 2, glowR * 2);
-                  ctx.globalAlpha = 1;
-                }
-
-                // Dark hollow core + crisp metallic/luminous ring (exact CS logo terminal pad!)
-                ctx.fillStyle = "#02040a";
-                ctx.beginPath();
-                ctx.arc(p2[0], p2[1], viaR, 0, Math.PI * 2);
-                ctx.fill();
-
-                ctx.strokeStyle = isEnergized ? pal.hotCore : pal.litTrace;
-                ctx.globalAlpha = Math.min(0.96, (0.25 + fog * 0.75) * tunnelAlpha);
-                ctx.lineWidth = Math.max(1.0, viaR * 0.44);
-                ctx.beginPath();
-                ctx.arc(p2[0], p2[1], viaR, 0, Math.PI * 2);
-                ctx.stroke();
-                ctx.globalAlpha = 1;
-              }
-            }
-          }
-        }
-
-        // 3. Longitudinal Octagonal Corner Spine Rails converging to the vanishing point
-        const zStart = 0.22;
-        const zEnd = MAX_Z * 0.94;
-        ctx.lineWidth = 1.0;
-        for (let v = 0; v < 8; v++) {
-          const pal = getWallPalette(v);
-          const a = project(OCT_VERTS[v][0], OCT_VERTS[v][1], zStart);
-          const b = project(OCT_VERTS[v][0], OCT_VERTS[v][1], zEnd);
-          ctx.strokeStyle = `${pal.baseTrace}${0.22 * tunnelAlpha})`;
-          ctx.beginPath();
-          ctx.moveTo(a[0], a[1]);
-          ctx.lineTo(b[0], b[1]);
-          ctx.stroke();
-        }
-
-        // 4. REALISTIC CONNECTING ELECTRIC ARCS ("Raios de Corrente") jumping between energized vias!
-        ctx.save();
-        ctx.globalCompositeOperation = "screen";
-        const maxArcs = Math.min(7, activeNodes.length - 1);
-        for (let i = 0; i < maxArcs; i++) {
-          const nA = activeNodes[i];
-          const nB = activeNodes[(i + 2) % activeNodes.length];
-          if (!nA || !nB || nA === nB) continue;
-          const dist3D = Math.hypot(nA.wx - nB.wx, nA.wy - nB.wy, nA.wz - nB.wz);
-          if (dist3D < 0.35 || dist3D > 3.6) continue;
-          const isCyanArc = nA.wall >= 1 && nA.wall <= 4;
-          const arcIntensity = Math.min(1, (0.45 + warp * 0.75) * Math.max(nA.fog, nB.fog));
-          drawElectricArc(
-            nA.wx,
-            nA.wy,
-            nA.wz,
-            nB.wx,
-            nB.wy,
-            nB.wz,
-            nA.ringIdx * 17 + i * 31,
-            arcIntensity,
-            isCyanArc ? "#00c6f0" : "#2a4bff",
-          );
-        }
-        ctx.restore();
-      }
-
-      // 5. Pitch-black infinity void at the vanishing point (preserves razor-sharp center readability for beats)
-      const [vanX, vanY] = project(0, 0, MAX_Z * 0.95);
-      const voidDepth = ctx.createRadialGradient(
-        vanX,
-        vanY,
-        12,
-        vanX,
-        vanY,
-        Math.min(vw, vh) * 0.45,
-      );
-      voidDepth.addColorStop(0, "rgba(2, 4, 10, 0.99)");
-      voidDepth.addColorStop(0.55, "rgba(2, 4, 10, 0.78)");
-      voidDepth.addColorStop(1, "rgba(2, 4, 10, 0)");
-      ctx.fillStyle = voidDepth;
-      ctx.fillRect(0, 0, vw, vh);
-
-      // 6. 180 Scroll-Scrubbed Electric Charge Particles streaming along the circuit walls -> converge at exit!
-      ctx.save();
-      ctx.globalCompositeOperation = "screen";
-      for (let i = 0; i < CHARGE_PARTICLES.length; i++) {
-        const p = CHARGE_PARTICLES[i];
-        const rawZ = (((p.z - camZ * p.speed) % MAX_Z) + MAX_Z) % MAX_Z;
-        const wz = Math.max(0.24, rawZ);
-        const fog = Math.exp(-wz * 0.17);
-
-        const driftX = Math.sin(camZ * 1.1 + p.phase) * (0.03 + warp * 0.045) * activeMotion;
-        const driftY = Math.cos(camZ * 0.9 + p.phase) * (0.03 + warp * 0.04) * activeMotion;
-        const [sx, sy] = project(p.x + driftX, p.y + driftY, wz);
-
-        const convEase = converge * converge;
-        const swirlAngle = p.phase + converge * 5.0;
-        const swirlRad = (1 - convEase) * 20 * converge;
-        const targetX = cx + Math.cos(swirlAngle) * swirlRad;
-        const targetY = vh - 10;
-
-        const fx = sx + (targetX - sx) * convEase;
-        const fy = sy + (targetY - sy) * convEase;
-
-        const col = converge > 0.42 ? "#1a2ffb" : p.color;
-        ctx.globalAlpha = Math.min(0.95, (0.14 + fog * 0.84) * (0.85 + warp * 0.25));
-
-        if (warp > 0.04 && converge < 0.45) {
-          const tailZ = wz + warp * 2.2;
-          const [pxPrev, pyPrev] = project(p.x + driftX, p.y + driftY, tailZ);
-          ctx.strokeStyle = col;
-          ctx.lineWidth = p.size * (0.45 + fog * 0.65);
-          ctx.lineCap = "round";
-          ctx.beginPath();
-          ctx.moveTo(fx, fy);
-          ctx.lineTo(pxPrev, pyPrev);
-          ctx.stroke();
-        } else {
-          ctx.fillStyle = col;
-          ctx.beginPath();
-          ctx.arc(fx, fy, p.size * (0.48 + fog * 0.78), 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
-      ctx.restore();
-
-      ctx.restore();
       rafId = requestAnimationFrame(render);
-    };
-
-    const startLoop = () => {
-      if (!rafId && isVisible) {
-        lastNow = performance.now();
-        needsDraw = true;
-        rafId = requestAnimationFrame(render);
-      }
     };
 
     const io = new IntersectionObserver(
       (entries) => {
-        const nextVisible = Boolean(entries[0]?.isIntersecting);
-        isVisible = nextVisible;
-        if (isVisible) {
+        isVisible = Boolean(entries[0]?.isIntersecting);
+        if (isVisible && !rafId) {
           measureTrack();
-          startLoop();
-        } else if (rafId) {
+          lastNow = performance.now();
+          rafId = requestAnimationFrame(render);
+        } else if (!isVisible && rafId) {
           cancelAnimationFrame(rafId);
           rafId = 0;
         }
       },
-      { rootMargin: "200px 0px" },
+      { rootMargin: "140px 0px" },
     );
     io.observe(track);
+
+    window.addEventListener("resize", resize, { passive: true });
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
 
     return () => {
       io.disconnect();
@@ -704,11 +607,12 @@ export function DiagnosticSection(_props: DiagnosticSectionProps) {
       if (rafId) cancelAnimationFrame(rafId);
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", onPointerMove);
-      window.removeEventListener("scroll", onScroll);
+      gl.deleteBuffer(shellBuf);
+      gl.deleteProgram(prog);
     };
-  }, [prefersReducedMotion, isMobileViewport]);
+  }, [prefersReducedMotion]);
 
-  if (prefersReducedMotion || isMobileViewport) {
+  if (prefersReducedMotion || webglFailed) {
     return (
       <section
         className="vortex-diag-reduced is-dark-band"
@@ -717,7 +621,9 @@ export function DiagnosticSection(_props: DiagnosticSectionProps) {
         data-theme="dark"
       >
         <div className="lusion-container">
-          <h2 className="vortex-reduced-title" data-thread-reveal="true">Quais destas perguntas nunca te fizeste?</h2>
+          <h2 className="vortex-reduced-title" data-thread-reveal="true">
+            Quais destas perguntas nunca te fizeste?
+          </h2>
           <div className="vortex-reduced-list">
             {VORTEX_BEATS.filter((b) => b.kind === "question" || b.kind === "answer").map((b, i) => (
               <div key={i} className={`vortex-reduced-item is-${b.kind}`} data-thread-reveal="true">

@@ -232,6 +232,18 @@ export function ShaderWordmark() {
       glCanvas.getContext("webgl", { alpha: false, antialias: false, powerPreference: "high-performance" }) ||
       (glCanvas.getContext("experimental-webgl") as WebGLRenderingContext | null);
 
+    let glLost = false;
+    let glHasDrawn = false;
+    const onGlLost = (e: Event) => {
+      e.preventDefault();
+      glLost = true;
+    };
+    const onGlRestored = () => {
+      glLost = false;
+    };
+    glCanvas.addEventListener("webglcontextlost", onGlLost);
+    glCanvas.addEventListener("webglcontextrestored", onGlRestored);
+
     let prog: WebGLProgram | null = null;
     let buf: WebGLBuffer | null = null;
     let uTime: WebGLUniformLocation | null = null;
@@ -325,11 +337,14 @@ export function ShaderWordmark() {
       const targetActive = sel !== null ? 1 : 0;
       smoothActive += (targetActive - smoothActive) * 0.1;
 
-      if (gl && prog) {
+      if (gl && prog && !glLost && !gl.isContextLost()) {
         gl.uniform1f(uTime, (now - start) * 0.001);
         gl.uniform2f(uMouse, mouseRef.current.x, mouseRef.current.y);
         gl.uniform1f(uActive, smoothActive);
         gl.drawArrays(gl.TRIANGLES, 0, 6);
+        glHasDrawn = true;
+      } else {
+        glHasDrawn = false;
       }
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -381,7 +396,7 @@ export function ShaderWordmark() {
         ctx.restore();
       }
 
-      if (gl && prog) {
+      if (gl && prog && glHasDrawn && !glLost && !gl.isContextLost()) {
         ctx.globalCompositeOperation = "source-in";
         ctx.drawImage(glCanvas, 0, 0, cssW, cssH);
         ctx.globalCompositeOperation = "source-over";
@@ -396,6 +411,8 @@ export function ShaderWordmark() {
       if (rafId) cancelAnimationFrame(rafId);
       io.disconnect();
       ro.disconnect();
+      glCanvas.removeEventListener("webglcontextlost", onGlLost);
+      glCanvas.removeEventListener("webglcontextrestored", onGlRestored);
       if (gl) {
         if (buf) gl.deleteBuffer(buf);
         if (prog) gl.deleteProgram(prog);

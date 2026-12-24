@@ -1129,7 +1129,7 @@ export function WireframeTunnelShowcase({ projects }: WireframeTunnelShowcasePro
       lastNow = now;
 
       const prevZ = smoothZRef.current;
-      const zLambda = prefersReducedMotion ? 24 : 8.2;
+      const zLambda = prefersReducedMotion ? 24 : 5.4;
       smoothZRef.current += (scrollTargetZRef.current - smoothZRef.current) * (1 - Math.exp(-zLambda * dt));
       const instantVel = (smoothZRef.current - prevZ) / dt;
       velocityRef.current += (instantVel - velocityRef.current) * (1 - Math.exp(-10 * dt));
@@ -1141,8 +1141,8 @@ export function WireframeTunnelShowcase({ projects }: WireframeTunnelShowcasePro
         cursorPillRef.current.style.transform = `translate3d(${ptr.spx.toFixed(1)}px, ${ptr.spy.toFixed(1)}px, 0)`;
       }
 
-      // Identical choreographed speed for opening and returning to the wall
-      const openSpeed = 1.45;
+      // Identical calm choreographed speed for opening and returning to the wall
+      const openSpeed = 0.78;
       if (prefersReducedMotion) {
         openProgressRef.current = openTargetRef.current;
       } else {

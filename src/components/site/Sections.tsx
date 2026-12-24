@@ -63,7 +63,7 @@ export function SectionHead({
         <div className="mt-4 flex justify-center">
           <Link
             to={link.to}
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 transition-colors hover:text-blue-800 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-900 transition-opacity hover:opacity-65 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-900"
           >
             {link.label}
             <ArrowUpRight className="h-4 w-4" />

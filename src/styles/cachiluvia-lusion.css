@@ -11671,7 +11671,7 @@ html.cch-immersive-dark .editorial-footer.lusion-footer.is-white-footer,
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #00b4e8;
+  color: #1a2ffb;
 }
 
 .proc-ribbon-dur {
@@ -11699,7 +11699,7 @@ html.cch-immersive-dark .editorial-footer.lusion-footer.is-white-footer,
   gap: 6px;
   font-size: 0.84rem;
   font-weight: 600;
-  color: #7ce2ff;
+  color: #1a2ffb;
 }
 
 /* Process Detail Specifics */
@@ -11736,7 +11736,7 @@ html.cch-immersive-dark .editorial-footer.lusion-footer.is-white-footer,
 
 .proc-lu-step-pill.is-active strong,
 .proc-lu-step-pill:hover strong {
-  color: #7ce2ff;
+  color: #ffffff;
 }
 
 .proc-lu-roles-col {
@@ -11756,7 +11756,7 @@ html.cch-immersive-dark .editorial-footer.lusion-footer.is-white-footer,
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #00b4e8;
+  color: #1a2ffb;
   margin-bottom: 8px;
 }
 
@@ -14176,7 +14176,7 @@ section[data-scroll-band="true"],
 .proc-ribbon-card.is-silk-ribbon .proc-ribbon-badge {
   background: transparent !important;
   padding: 0 !important;
-  color: #7ce2ff !important;
+  color: #1a2ffb !important;
   letter-spacing: 0.14em !important;
   font-size: 0.68rem !important;
 }
@@ -15694,4 +15694,236 @@ textarea {
   .ns-tunnel-expanded-editorial {
     max-width: 100%;
   }
+}
+
+
+/* ==========================================================================
+   51. EDITORIAL RESTRAINT: REMOVE REMAINING EYEBROWS, BORDER-T & LINK-BLUE HOVERS
+   ========================================================================== */
+
+.lusion-drawer-eyebrow,
+.diag-conv-eyebrow,
+.cch-contact-eyebrow,
+.svc-lu-detail-code {
+  display: none !important;
+}
+
+.svc-lu-detail-meta-strip,
+.port-lu-detail-meta-strip,
+.svc-lu-faq-item,
+.svc-lu-other-row,
+.port-lu-benefit-card,
+.proc-lu-step-strip {
+  border-top: 0 !important;
+}
+
+.svc-lu-inline-link,
+.svc-lu-ghost-link,
+.svc-lu-back-link,
+.proc-ribbon-link,
+.lusion-featured-meta h3 a {
+  transition: opacity 0.22s ease, transform 0.22s ease !important;
+}
+
+.svc-lu-inline-link:hover,
+.svc-lu-ghost-link:hover,
+.svc-lu-back-link:hover,
+.proc-ribbon-link:hover,
+.lusion-featured-meta h3 a:hover,
+.ed-work-row-btn:hover .ed-work-row-label,
+.flow-output-list a:hover {
+  color: inherit !important;
+  opacity: 0.68 !important;
+  text-decoration: none !important;
+}
+
+/* Mobile sizing for Home Galactic 3D Corridor beats */
+@media (max-width: 768px) {
+  .vortex-diag-track,
+  .vortex-diag-track.is-cinema-vortex {
+    height: 440svh !important;
+  }
+
+  .vortex-beats-stage {
+    padding-inline: 20px !important;
+  }
+
+  .vortex-beat-text {
+    font-size: clamp(1.38rem, 6.2vw, 1.95rem) !important;
+    line-height: 1.18 !important;
+    max-width: 24ch !important;
+  }
+
+  .vortex-beat-item.is-answer .vortex-beat-text {
+    font-size: clamp(1.12rem, 4.9vw, 1.48rem) !important;
+    line-height: 1.32 !important;
+    max-width: 28ch !important;
+  }
+}
+
+
+/* ==========================================================================
+   52. PROCESSO, PROCESSO DETAIL & PORTFOLIO DETAIL — CLEAN EDITORIAL UI
+   ========================================================================== */
+
+/* Remove decorative pill dots & uppercase monospace badge/eyebrow noise */
+.lusion-pill-dot,
+.proc-ribbon-badge,
+.svc-lu-method-num,
+.port-lu-audience small,
+.port-lu-challenge-col small,
+.proc-lu-role-box small,
+.proc-lu-page-link small {
+  display: none !important;
+}
+
+/* Remove repetitive border-top / border-bottom horizontal divider lines & boxed AI cards */
+.proc-lu-role-box,
+.proc-lu-faq-item,
+.proc-lu-pagination,
+.proc-lu-step-strip,
+.proc-lu-step-pill,
+.svc-lu-practice-col,
+.port-lu-context-grid,
+.port-lu-audience,
+.port-lu-challenge-col,
+.port-lu-chapter,
+.port-lu-flow-block,
+.port-lu-tech-row,
+.port-lu-quote,
+.svc-lu-method-step {
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Calm neutral spacing instead of boxed pills & borders */
+.proc-lu-role-box {
+  padding: 0 !important;
+}
+
+.proc-lu-roles-col {
+  gap: 28px !important;
+}
+
+.svc-lu-practice-col span {
+  color: rgba(255, 255, 255, 0.56) !important;
+  font-family: inherit !important;
+  letter-spacing: 0.01em !important;
+  text-transform: none !important;
+}
+
+.port-lu-tech-pills span,
+.port-lu-tech-pills span.is-service {
+  border: 0 !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: rgba(255, 255, 255, 0.86) !important;
+  padding: 7px 14px !important;
+  border-radius: 999px !important;
+  font-family: inherit !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+
+.proc-ribbon-dur,
+.proc-ribbon-num,
+.lusion-featured-sector {
+  color: rgba(255, 255, 255, 0.58) !important;
+  font-family: inherit !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+.is-light-band .lusion-featured-sector {
+  color: rgba(11, 12, 16, 0.56) !important;
+}
+
+.proc-lu-page-link,
+.proc-lu-faq-trigger,
+.proc-lu-step-pill {
+  transition: opacity 0.22s ease !important;
+}
+
+.proc-lu-page-link:hover,
+.proc-lu-page-link:hover strong,
+.proc-lu-faq-trigger:hover,
+.proc-lu-step-pill:hover {
+  color: inherit !important;
+  opacity: 0.68 !important;
+}
+
+.proc-lu-step-pill.is-active {
+  background: #0b0c10 !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+}
+
+/* Standardize /processo & /processo/$id accents to CS Blue (#1a2ffb) */
+.proc-lu-ribbons .proc-ribbon-link,
+.proc-lu-ribbons .proc-ribbon-num,
+.proc-lu-role-box strong,
+.proc-lu-faq-trigger strong,
+.proc-lu-step-pill strong,
+.proc-solar-focus-num,
+.proc-planet-num {
+  color: #1a2ffb !important;
+}
+
+.proc-solar-focus-num,
+.proc-planet-num {
+  background: #1a2ffb !important;
+  color: #ffffff !important;
+}
+
+
+/* ==========================================================================
+   53. TUNNEL CURTAIN OVERLAP, MOBILE #SOLUCOES CLARITY & HIDDEN DETAIL SCROLL
+   ========================================================================== */
+
+/* Smooth curtain overlap from Home Galactic Tunnel (#problema) into #solucoes */
+#problema.vortex-diag-track,
+#problema.vortex-diag-track.is-cinema-vortex {
+  height: 590svh !important;
+}
+
+#solucoes.flow-cap-section {
+  position: relative !important;
+  z-index: 16 !important;
+  margin-top: -72svh !important;
+  border-radius: 32px 32px 0 0;
+  box-shadow: 0 -24px 72px rgba(4, 10, 32, 0.48);
+}
+
+/* Keep all 4 capability cards & output crisp and legible on mobile */
+@media (max-width: 900px) {
+  #problema.vortex-diag-track,
+  #problema.vortex-diag-track.is-cinema-vortex {
+    height: 510svh !important;
+  }
+
+  #solucoes.flow-cap-section {
+    margin-top: -58svh !important;
+    border-radius: 26px 26px 0 0;
+  }
+
+  .flow-root-node,
+  .flow-pillar-node,
+  .flow-output-stage {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+  }
+}
+
+/* Hide visible scrollbars inside the portfolio tunnel expanded detail overlay */
+.ns-tunnel-expanded-layer {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.ns-tunnel-expanded-layer::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
