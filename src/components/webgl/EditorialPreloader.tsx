@@ -1,8 +1,6 @@
 import { useEffect, useState } from "react";
 import { useMotionPreference } from "@/components/site/MotionPreference";
 
-const PRELOADER_SESSION_KEY = "cachiluvia-webgl-preloader-seen";
-
 export function EditorialPreloader() {
   const prefersReducedMotion = useMotionPreference();
   const [phase, setPhase] = useState<"idle" | "loading" | "exiting" | "done">("idle");
@@ -13,16 +11,6 @@ export function EditorialPreloader() {
     if (prefersReducedMotion) {
       setPhase("done");
       return;
-    }
-
-    try {
-      if (window.sessionStorage.getItem(PRELOADER_SESSION_KEY) === "1") {
-        setPhase("done");
-        return;
-      }
-      window.sessionStorage.setItem(PRELOADER_SESSION_KEY, "1");
-    } catch {
-      // Ignore storage errors in private browsing
     }
 
     setPhase("loading");

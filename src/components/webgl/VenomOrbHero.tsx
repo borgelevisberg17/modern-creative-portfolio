@@ -629,9 +629,9 @@ export function VenomOrbHero({ onUnlockScroll }: VenomOrbHeroProps) {
       <div className="venom-hero-content">
         <motion.h1
           className="venom-hero-title"
-          initial={{ opacity: 0, y: 22 }}
+          initial={{ opacity: 1, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
         >
           Engenharia{" "}
           <span className="cch-gift-word">
@@ -643,9 +643,9 @@ export function VenomOrbHero({ onUnlockScroll }: VenomOrbHeroProps) {
 
         <motion.p
           className="venom-hero-sub"
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 1, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.85, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.75, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
         >
           Software, inteligência artificial e identidade digital desenhados para permanecer.
         </motion.p>
