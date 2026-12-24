@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
+import { useChristmasSeason } from "@/lib/holiday-theme";
 import {
   createFullBraids,
   renderSculptedAvatar3D,
@@ -435,6 +436,7 @@ function drawSpeechBubble(
 }
 
 export function NotFound3DGame() {
+  const isChristmas = useChristmasSeason();
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [homeSignalPulse, setHomeSignalPulse] = useState(false);
 
@@ -1806,6 +1808,16 @@ export function NotFound3DGame() {
       aria-label="Página 404 interactiva em 3D"
     >
       <canvas ref={canvasRef} className="cch-404-canvas" />
+
+      {isChristmas && (
+        <img
+          src="/christmas-tree.png"
+          alt=""
+          aria-hidden="true"
+          className="cch-room-tree is-404-tree"
+          decoding="async"
+        />
+      )}
 
       <div className="cch-404-overlay-top" aria-live="polite">
         <h1 className="cch-404-oops">OOPS!</h1>

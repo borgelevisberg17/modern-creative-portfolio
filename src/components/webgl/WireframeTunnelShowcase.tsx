@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight, X } from "lucide-react";
 import type { Project } from "@/lib/site-data";
 import { useMotionPreference } from "@/components/site/MotionPreference";
 import { triggerProjectPortal } from "@/components/site/PageTransitionPortal";
+import { isChristmasSeason } from "@/lib/holiday-theme";
 
 interface WireframeTunnelShowcaseProps {
   projects: Project[];
@@ -260,6 +261,7 @@ const SHELL_FRAG = `${GLSL_PREC}
   uniform float uTravelZ;
   uniform float uHalfW;
   uniform float uHalfH;
+  uniform float uChristmas;
   uniform vec3 uGlowPos0;
   uniform vec3 uGlowCol0;
   uniform vec3 uGlowPos1;
@@ -346,6 +348,20 @@ const SHELL_FRAG = `${GLSL_PREC}
 
     vec3 surface = (baseCol + vec3(0.42, 0.66, 0.96) * softbox + vec3(grain)) * coveAO;
 
+    // Seasonal Christmas snow drifts & sparkling frost across the gallery corridor floor (Dec 1–30)
+    if (uChristmas > 0.5 && vSurf < 0.5) {
+      float zDrift = sin(worldZ * 0.42 + nx * 1.9) * 0.5 + 0.5;
+      float fineDrift = hash12(floor(vec2(vLocalPos.x * 16.0, worldZ * 12.0)));
+      // Deep soft snow banks along left & right floor edges + scattered frosted center patches
+      float sideBank = smoothstep(0.32, 0.94, abs(nx) + zDrift * 0.16);
+      float midPatch = smoothstep(0.62, 0.92, zDrift * 0.68 + fineDrift * 0.32) * (1.0 - smoothstep(0.0, 0.42, abs(nx))) * 0.55;
+      float snowAmt = clamp(sideBank * 0.88 + midPatch, 0.0, 0.92);
+      // Subtle icy sparkle glints on snow
+      float sparkle = smoothstep(0.965, 0.999, hash12(floor(vec2(vLocalPos.x * 46.0, worldZ * 38.0)))) * snowAmt;
+      vec3 snowCol = vec3(0.84, 0.91, 0.99) + vec3(0.18, 0.22, 0.26) * sparkle;
+      surface = mix(surface, snowCol, snowAmt * 0.82);
+    }
+
     // Live bounce light & satin floor reflections from the nearest 3 artworks
     vec3 bounce = vec3(0.0);
     bounce += galleryLight(vWorldPos, vSurf, uGlowPos0, uGlowCol0, 1.0);
@@ -410,6 +426,23 @@ const LOGO_FRAG = `${GLSL_PREC}
     // Boost luminous CS mark brightness with subtle neon cyan-cobalt tint
     vec3 glowTint = mix(tex.rgb, vec3(0.42, 0.78, 1.0), 0.28) * 1.28;
     vec3 col = mix(vec3(0.012, 0.058, 0.168), glowTint, uFog);
+    gl_FragColor = vec4(col, tex.a * uAlpha);
+  }
+`;
+
+// Dedicated crisp photorealistic shader for Christmas trees (zero cyan wash / zero blowout)
+const TREE_FRAG = `${GLSL_PREC}
+  varying vec2 vUv;
+  uniform sampler2D uTex;
+  uniform float uAlpha;
+  uniform float uFog;
+
+  void main() {
+    vec4 tex = texture2D(uTex, vUv);
+    if (tex.a < 0.08) discard;
+    vec3 fogCol = vec3(0.012, 0.058, 0.168);
+    float fogMix = smoothstep(0.0, 0.82, uFog);
+    vec3 col = mix(fogCol, tex.rgb, fogMix);
     gl_FragColor = vec4(col, tex.a * uAlpha);
   }
 `;
@@ -827,7 +860,8 @@ export function WireframeTunnelShowcase({ projects }: WireframeTunnelShowcasePro
     const glowProg = createProgram(gl, GLOW_VERT, GLOW_FRAG);
     const cardProg = createProgram(gl, CARD_VERT, CARD_FRAG);
     const logoProg = createProgram(gl, GLOW_VERT, LOGO_FRAG);
-    if (!shellProg || !glowProg || !cardProg || !logoProg) {
+    const treeProg = createProgram(gl, GLOW_VERT, TREE_FRAG);
+    if (!shellProg || !glowProg || !cardProg || !logoProg || !treeProg) {
       setWebglReady(false);
       return;
     }
@@ -840,6 +874,7 @@ export function WireframeTunnelShowcase({ projects }: WireframeTunnelShowcasePro
       uTunnelAlpha: gl.getUniformLocation(shellProg, "uTunnelAlpha"),
       uHalfW: gl.getUniformLocation(shellProg, "uHalfW"),
       uHalfH: gl.getUniformLocation(shellProg, "uHalfH"),
+      uChristmas: gl.getUniformLocation(shellProg, "uChristmas"),
       uGlowPos0: gl.getUniformLocation(shellProg, "uGlowPos0"),
       uGlowCol0: gl.getUniformLocation(shellProg, "uGlowCol0"),
       uGlowPos1: gl.getUniformLocation(shellProg, "uGlowPos1"),
@@ -868,6 +903,17 @@ export function WireframeTunnelShowcase({ projects }: WireframeTunnelShowcasePro
       uTex: gl.getUniformLocation(logoProg, "uTex"),
       uAlpha: gl.getUniformLocation(logoProg, "uAlpha"),
       uFog: gl.getUniformLocation(logoProg, "uFog"),
+    };
+
+    const treeLoc = {
+      aPos: gl.getAttribLocation(treeProg, "aPos"),
+      aUv: gl.getAttribLocation(treeProg, "aUv"),
+      uModel: gl.getUniformLocation(treeProg, "uModel"),
+      uVP: gl.getUniformLocation(treeProg, "uVP"),
+      uTravelZ: gl.getUniformLocation(treeProg, "uTravelZ"),
+      uTex: gl.getUniformLocation(treeProg, "uTex"),
+      uAlpha: gl.getUniformLocation(treeProg, "uAlpha"),
+      uFog: gl.getUniformLocation(treeProg, "uFog"),
     };
 
     const cardLoc = {
@@ -926,6 +972,53 @@ export function WireframeTunnelShowcase({ projects }: WireframeTunnelShowcasePro
       gl.bindBuffer(gl.ARRAY_BUFFER, shellBuf);
       gl.bufferData(gl.ARRAY_BUFFER, shellVerts, gl.STATIC_DRAW);
     };
+
+    const christmasActive = isChristmasSeason();
+
+    // Photorealistic transparent Christmas tree with snow, warm lights, star & wrapped gifts (Dec 1–30)
+    const treeTex = gl.createTexture()!;
+    let treeReady = false;
+    let treeAspect = 0.621;
+    if (christmasActive) {
+      gl.bindTexture(gl.TEXTURE_2D, treeTex);
+      gl.texImage2D(
+        gl.TEXTURE_2D,
+        0,
+        gl.RGBA,
+        1,
+        1,
+        0,
+        gl.RGBA,
+        gl.UNSIGNED_BYTE,
+        new Uint8Array([0, 0, 0, 0]),
+      );
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+
+      const treeImg = new Image();
+      treeImg.crossOrigin = "anonymous";
+      treeImg.decoding = "async";
+      treeImg.onload = () => {
+        if (disposed) return;
+        treeAspect = treeImg.naturalWidth / Math.max(1, treeImg.naturalHeight);
+        gl.bindTexture(gl.TEXTURE_2D, treeTex);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, treeImg);
+        // Enable mipmaps for crisp pine needles & fairy lights at every depth in the corridor
+        const isPOT =
+          (treeImg.naturalWidth & (treeImg.naturalWidth - 1)) === 0 &&
+          (treeImg.naturalHeight & (treeImg.naturalHeight - 1)) === 0;
+        if (isPOT) {
+          gl.generateMipmap(gl.TEXTURE_2D);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+        } else {
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        }
+        treeReady = true;
+      };
+      treeImg.src = "/christmas-tree.png";
+    }
 
     // Load Cachiluvia CS icon texture for the neon-lit back wall at the end of the corridor
     const logoTex = gl.createTexture()!;
@@ -1318,6 +1411,7 @@ export function WireframeTunnelShowcase({ projects }: WireframeTunnelShowcasePro
       gl.uniform1f(shellLoc.uTunnelAlpha, tunnelAlpha);
       gl.uniform1f(shellLoc.uHalfW, halfW);
       gl.uniform1f(shellLoc.uHalfH, halfH);
+      gl.uniform1f(shellLoc.uChristmas, christmasActive ? 1.0 : 0.0);
       gl.uniform3fv(shellLoc.uGlowPos0, g0.pos);
       gl.uniform3fv(shellLoc.uGlowCol0, g0.col);
       gl.uniform3fv(shellLoc.uGlowPos1, g1.pos);
@@ -1502,6 +1596,57 @@ export function WireframeTunnelShowcase({ projects }: WireframeTunnelShowcasePro
 
       cardModelsRef.current = models;
 
+      // Render festive Christmas trees with wrapped gifts lining the corridor floor (Dec 1–30)
+      if (christmasActive && treeReady) {
+        const treeH = isMobile ? 2.15 : 2.55;
+        const treeW = treeH * treeAspect;
+        const treeZList: number[] = [];
+        const stride = 11.2;
+        const startWorldZ = -6.0;
+        const endWorldZ = -(Math.max(1, n - 1) * Z_SPACING + 4.5);
+        for (let wz = startWorldZ; wz > endWorldZ; wz -= stride) {
+          const z = wz + smoothZRef.current;
+          if (z > -56.0 && z < -2.2) treeZList.push(z);
+        }
+        // Sort back-to-front for crisp alpha layering
+        treeZList.sort((a, b) => a - b);
+
+        gl.enable(gl.BLEND);
+        gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+        gl.useProgram(treeProg);
+        gl.bindBuffer(gl.ARRAY_BUFFER, quadPosBuf);
+        gl.enableVertexAttribArray(treeLoc.aPos);
+        gl.vertexAttribPointer(treeLoc.aPos, 3, gl.FLOAT, false, 0, 0);
+        gl.bindBuffer(gl.ARRAY_BUFFER, quadUvBuf);
+        gl.enableVertexAttribArray(treeLoc.aUv);
+        gl.vertexAttribPointer(treeLoc.aUv, 2, gl.FLOAT, false, 0, 0);
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, quadIdxBuf);
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, treeTex);
+        gl.uniform1i(treeLoc.uTex, 0);
+
+        for (let t = 0; t < treeZList.length; t++) {
+          const tz = treeZList[t]!;
+          const dist = Math.max(0, -tz);
+          const fog = Math.exp(-dist * 0.036);
+          const alpha = (1 - openEase * 0.94) * Math.min(0.96, fog * 1.18);
+          if (alpha <= 0.03) continue;
+
+          const xOff = halfW - (isMobile ? 0.65 : 0.88);
+          const yPos = -halfH + treeH * 0.495;
+          const sides = isMobile ? [t % 2 === 0 ? -1 : 1] : [-1, 1];
+          for (const side of sides) {
+            const tm = mat4CardModel(side * xOff, yPos, tz, 0, 0, treeW, treeH);
+            gl.uniformMatrix4fv(treeLoc.uModel, false, tm);
+            gl.uniformMatrix4fv(treeLoc.uVP, false, vp);
+            gl.uniform1f(treeLoc.uTravelZ, smoothZRef.current);
+            gl.uniform1f(treeLoc.uAlpha, alpha);
+            gl.uniform1f(treeLoc.uFog, fog);
+            gl.drawElements(gl.TRIANGLES, quad.indices.length, gl.UNSIGNED_SHORT, 0);
+          }
+        }
+      }
+
       // Render Cachiluvia CS mark with neon studio glow on the end-of-corridor back wall
       if (logoLoaded && endWallZ > -62 && endWallZ < -0.6) {
         const logoH = isMobile ? 1.55 : 1.95;
@@ -1595,6 +1740,7 @@ export function WireframeTunnelShowcase({ projects }: WireframeTunnelShowcasePro
       canvas.removeEventListener("pointerleave", onPointerLeave);
       canvas.removeEventListener("click", onClick);
       for (const t of textures) gl.deleteTexture(t.tex);
+      gl.deleteTexture(treeTex);
       gl.deleteTexture(logoTex);
       gl.deleteBuffer(quadPosBuf);
       gl.deleteBuffer(quadUvBuf);
@@ -1605,6 +1751,7 @@ export function WireframeTunnelShowcase({ projects }: WireframeTunnelShowcasePro
       gl.deleteProgram(glowProg);
       gl.deleteProgram(cardProg);
       gl.deleteProgram(logoProg);
+      gl.deleteProgram(treeProg);
     };
   }, [projects, prefersReducedMotion, openProject]);
 

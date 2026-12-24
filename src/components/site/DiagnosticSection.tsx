@@ -464,7 +464,7 @@ export function DiagnosticSection(_props: DiagnosticSectionProps) {
     const resize = () => {
       vw = window.innerWidth;
       vh = window.innerHeight;
-      const dpr = Math.min(window.devicePixelRatio || 1, vw < 768 ? 1.25 : 1.75);
+      const dpr = Math.min(window.devicePixelRatio || 1, vw < 768 ? 1.15 : 1.5);
       const w = Math.max(1, Math.floor(vw * dpr));
       const h = Math.max(1, Math.floor(vh * dpr));
       if (canvas.width !== w || canvas.height !== h) {
@@ -505,6 +505,11 @@ export function DiagnosticSection(_props: DiagnosticSectionProps) {
 
     let rafId = 0;
     let lastNow = performance.now();
+    let beatStateInit = false;
+    const beatVis: boolean[] = [];
+    const beatAlpha: number[] = [];
+    const beatY: number[] = [];
+    const beatScale: number[] = [];
     const startTime = lastNow;
 
     const render = (now: number) => {
@@ -552,6 +557,17 @@ export function DiagnosticSection(_props: DiagnosticSectionProps) {
         hudFillRef.current.style.transform = `scaleX(${smoothProgress.toFixed(4)})`;
       }
 
+      // Cache beat DOM state to eliminate redundant style writes and layout/paint stutter during text swaps
+      if (!beatStateInit) {
+        beatStateInit = true;
+        for (let i = 0; i < VORTEX_BEATS.length; i++) {
+          beatVis[i] = false;
+          beatAlpha[i] = -1;
+          beatY[i] = 9999;
+          beatScale[i] = -1;
+        }
+      }
+
       // Synchronize VORTEX_BEATS smoothly along the corridor travel
       for (let i = 0; i < VORTEX_BEATS.length; i++) {
         const beat = VORTEX_BEATS[i]!;
@@ -562,20 +578,38 @@ export function DiagnosticSection(_props: DiagnosticSectionProps) {
         const u = (smoothProgress - beat.start) / span;
 
         if (u <= -0.15 || u >= 1.15) {
-          el.style.opacity = "0";
-          el.style.visibility = "hidden";
+          if (beatVis[i]) {
+            beatVis[i] = false;
+            beatAlpha[i] = 0;
+            el.style.opacity = "0";
+            el.style.visibility = "hidden";
+          }
           continue;
         }
 
         const fadeIn = Math.max(0, Math.min(1, (u + 0.05) / 0.25));
         const fadeOut = Math.max(0, Math.min(1, (1.05 - u) / 0.25));
         const alpha = Math.min(fadeIn, fadeOut);
-        const scale = 0.86 + Math.max(0, Math.min(1.15, u)) * 0.22;
-        const yOff = (0.5 - u) * 26;
+        const vis = alpha > 0.01;
+        const scale = 0.88 + Math.max(0, Math.min(1.15, u)) * 0.2;
+        const yOff = (0.5 - u) * 24;
 
-        el.style.visibility = alpha > 0.01 ? "visible" : "hidden";
-        el.style.opacity = alpha.toFixed(3);
-        el.style.transform = `translate3d(0, ${yOff.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+        if (beatVis[i] !== vis) {
+          beatVis[i] = vis;
+          el.style.visibility = vis ? "visible" : "hidden";
+        }
+        if (Math.abs(alpha - (beatAlpha[i] ?? -1)) > 0.005) {
+          beatAlpha[i] = alpha;
+          el.style.opacity = alpha.toFixed(3);
+        }
+        if (
+          Math.abs(yOff - (beatY[i] ?? 9999)) > 0.25 ||
+          Math.abs(scale - (beatScale[i] ?? -1)) > 0.002
+        ) {
+          beatY[i] = yOff;
+          beatScale[i] = scale;
+          el.style.transform = `translate3d(0, ${yOff.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+        }
       }
 
       rafId = requestAnimationFrame(render);

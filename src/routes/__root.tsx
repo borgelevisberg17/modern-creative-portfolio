@@ -14,6 +14,9 @@ import { motion } from "framer-motion";
 import { Header, Footer } from "@/components/site/Layout";
 import { CursorFollower } from "@/components/site/CursorFollower";
 import { MotionPreferenceProvider, useMotionPreference } from "@/components/site/MotionPreference";
+import { ChristmasSnowOverlay } from "@/components/site/ChristmasSnowOverlay";
+import { useChristmasSeason } from "@/lib/holiday-theme";
+import "@/styles/christmas-theme.css";
 import { WebGLStage } from "@/components/webgl/WebGLStage";
 import { ScrollThreadStage } from "@/components/webgl/ScrollThreadStage";
 import { PageTransitionPortal } from "@/components/site/PageTransitionPortal";
@@ -132,6 +135,7 @@ function RootContent() {
   const isOpaqueRoute = isHomeRoute || pathname.startsWith("/servicos") || pathname.startsWith("/portfolio") || pathname.startsWith("/processo") || pathname.startsWith("/sobre") ||
     pathname.startsWith("/contacto");
   const prefersReducedMotion = useMotionPreference();
+  const isChristmas = useChristmasSeason();
   // Remount after the saved/system preference resolves to avoid stale SSR motion styles.
   const mainRef = useRef<HTMLElement>(null);
   const previousPathname = useRef(pathname);
@@ -151,6 +155,7 @@ function RootContent() {
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       {!isReviewRoute && <CursorFollower />}
       {!isReviewRoute && <ScrollThreadStage key={pathname} />}
+      {!isReviewRoute && isChristmas && <ChristmasSnowOverlay />}
       {!isReviewRoute && <Header />}
       <main
         ref={mainRef}

@@ -15927,3 +15927,112 @@ textarea {
   width: 0;
   height: 0;
 }
+
+
+/* ==========================================================================
+   54. /SOBRE FLAGSHIP MOBILE PRESENTATION (LIGHT, BALANCED, EDITORIAL)
+   ========================================================================== */
+
+@media (max-width: 900px) {
+  .about-studio-runway {
+    padding: 0 0 64px !important;
+    background: linear-gradient(180deg, #0b2478 0%, #0d2a8c 45%, #1236b8 100%) !important;
+  }
+
+  .about-studio-grid {
+    gap: 28px !important;
+    padding-top: 76px !important;
+  }
+
+  .about-studio-pass-col {
+    order: -1;
+    min-height: 62svh;
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 12px;
+  }
+
+  .about-studio-pass-col .ceo-pass-3d-viewport {
+    width: min(74vw, 268px) !important;
+    height: auto !important;
+    aspect-ratio: 268 / 404;
+  }
+
+  .about-chapters-stack {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 18px !important;
+  }
+
+  .about-vortex-chapter,
+  .about-vortex-chapter.is-past,
+  .about-vortex-chapter.is-active,
+  .about-vortex-chapter.is-next {
+    position: relative !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    pointer-events: auto !important;
+    padding: 24px 20px !important;
+    border-radius: 22px !important;
+    background: rgba(5, 16, 62, 0.42) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+  }
+
+  .about-vortex-chapter h1 {
+    font-size: clamp(1.85rem, 7.6vw, 2.4rem) !important;
+    line-height: 1.08 !important;
+    margin-bottom: 14px !important;
+  }
+
+  .about-vortex-chapter h2 {
+    font-size: clamp(1.45rem, 6.2vw, 1.9rem) !important;
+    line-height: 1.14 !important;
+    margin-bottom: 12px !important;
+  }
+
+  .about-vortex-chapter p {
+    font-size: 0.94rem !important;
+    line-height: 1.6 !important;
+    color: rgba(240, 244, 255, 0.88) !important;
+  }
+
+  .about-flow-bus-svg {
+    display: none !important;
+  }
+
+  .about-flow-branches {
+    display: block !important;
+    padding-left: 0 !important;
+    margin-top: 14px !important;
+  }
+
+  .about-flow-nodes {
+    gap: 12px !important;
+  }
+
+  .about-flow-node {
+    padding: 12px 14px !important;
+    border-radius: 14px !important;
+    background: rgba(255, 255, 255, 0.06) !important;
+    border-bottom: 0 !important;
+    gap: 12px !important;
+  }
+
+  .about-flow-node-num {
+    font-size: 0.72rem !important;
+    opacity: 0.72;
+  }
+
+  .about-flow-node-body strong {
+    font-size: 0.96rem !important;
+  }
+
+  .about-flow-node-body span {
+    font-size: 0.82rem !important;
+    line-height: 1.42 !important;
+  }
+}

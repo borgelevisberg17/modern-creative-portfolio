@@ -156,10 +156,13 @@ export function CeoLanyardPass3D({
 
   useEffect(() => {
     let rafId = 0;
+    let isVisible = true;
     let lastNow = performance.now();
     const L = 142; // Lanyard length in SVG coordinates
 
     const step = (now: number) => {
+      rafId = 0;
+      if (!isVisible) return;
       const dt = Math.min(0.024, Math.max(0.004, (now - lastNow) * 0.001));
       lastNow = now;
       const t = now * 0.001;
@@ -251,11 +254,15 @@ export function CeoLanyardPass3D({
       }
 
       // Dynamic studio softbox specular sheen reacting smoothly to 3D orientation
-      const normY = ((p.rotY % 360) + 360) % 360;
-      const sheenPos = 50 + Math.sin((normY * Math.PI) / 180) * 46 + p.rotX * 0.9;
-      const sheenBg = `linear-gradient(${(116 - p.cardZ * 1.2).toFixed(1)}deg, transparent ${(sheenPos - 26).toFixed(1)}%, rgba(255,255,255,0.24) ${sheenPos.toFixed(1)}%, rgba(124,226,255,0.12) ${(sheenPos + 8).toFixed(1)}%, transparent ${(sheenPos + 26).toFixed(1)}%)`;
-      if (sheenFrontRef.current) sheenFrontRef.current.style.background = sheenBg;
-      if (sheenBackRef.current) sheenBackRef.current.style.background = sheenBg;
+      const isMoving =
+        p.dragging || Math.abs(p.vRotY) > 0.3 || Math.abs(p.vCardZ) > 0.25 || Math.abs(p.vRotX) > 0.25;
+      if (isMoving) {
+        const normY = ((p.rotY % 360) + 360) % 360;
+        const sheenPos = 50 + Math.sin((normY * Math.PI) / 180) * 46 + p.rotX * 0.9;
+        const sheenBg = `linear-gradient(${(116 - p.cardZ * 1.2).toFixed(1)}deg, transparent ${(sheenPos - 26).toFixed(1)}%, rgba(255,255,255,0.24) ${sheenPos.toFixed(1)}%, rgba(124,226,255,0.12) ${(sheenPos + 8).toFixed(1)}%, transparent ${(sheenPos + 26).toFixed(1)}%)`;
+        if (sheenFrontRef.current) sheenFrontRef.current.style.background = sheenBg;
+        if (sheenBackRef.current) sheenBackRef.current.style.background = sheenBg;
+      }
 
       // Update double-layer woven black ribbed lanyard strap with natural fabric bow
       const tipX = 180 + tipOffsetX;
@@ -280,8 +287,30 @@ export function CeoLanyardPass3D({
       rafId = requestAnimationFrame(step);
     };
 
+    const targetEl = cardRef.current;
+    const io =
+      targetEl && typeof IntersectionObserver !== "undefined"
+        ? new IntersectionObserver(
+            (entries) => {
+              isVisible = Boolean(entries[0]?.isIntersecting);
+              if (isVisible && !rafId) {
+                lastNow = performance.now();
+                rafId = requestAnimationFrame(step);
+              } else if (!isVisible && rafId) {
+                cancelAnimationFrame(rafId);
+                rafId = 0;
+              }
+            },
+            { rootMargin: "140px 0px" },
+          )
+        : null;
+    if (targetEl && io) io.observe(targetEl);
+
     rafId = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(rafId);
+    return () => {
+      io?.disconnect();
+      if (rafId) cancelAnimationFrame(rafId);
+    };
   }, [scrollProgressRef, passSwayRef]);
 
   /**

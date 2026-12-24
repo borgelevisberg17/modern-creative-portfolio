@@ -6,6 +6,7 @@ import { ArrowRight, ArrowUpRight, Facebook, Instagram, Linkedin } from "lucide-
 import { company } from "@/lib/site-data";
 import { ShaderWordmark } from "@/components/webgl/ShaderWordmark";
 import { triggerBrandLogoTransition } from "@/components/site/PageTransitionPortal";
+import { useChristmasSeason } from "@/lib/holiday-theme";
 import "@/styles/cachiluvia-editorial.css";
 import "@/styles/cachiluvia-masthead.css";
 import "@/styles/cachiluvia-lusion.css";
@@ -28,14 +29,27 @@ function getNextRoute(pathname: string): { href: string; label: string } {
   return { href: "/", label: "Início" };
 }
 
-export function Logo({ className = "" }: { className?: string }) {
+export function Logo({
+  className = "",
+  natal = false,
+  onLight = false,
+}: {
+  className?: string;
+  natal?: boolean;
+  onLight?: boolean;
+}) {
+  const src = natal
+    ? onLight
+      ? "/cachiluvia-logo-natal-light.png"
+      : "/cachiluvia-logo-natal-dark.png"
+    : "/cachiluvia-logo.png";
   return (
     <img
-      src="/cachiluvia-logo.png"
+      src={src}
       alt="Cachiluvia Soluções, Gestão e Serviços, Lda."
-      className={className}
-      width={1833}
-      height={559}
+      className={`${className} ${natal ? "is-natal-logo" : ""}`.trim()}
+      width={natal ? 1933 : 1833}
+      height={natal ? 799 : 559}
     />
   );
 }
@@ -45,6 +59,7 @@ export function Header() {
   const isHome = pathname === "/";
   const [open, setOpen] = useState(false);
   const [onLight, setOnLight] = useState(false);
+  const isChristmas = useChristmasSeason();
 
   // Detect whether the header is floating over a light (#f0f1fa) or dark band (cached bounds, zero layout thrash)
   useEffect(() => {
@@ -210,7 +225,7 @@ export function Header() {
             className="lu-brand-bare"
             onClick={closeMenu}
           >
-            <Logo className="lu-brand-logo" />
+            <Logo className="lu-brand-logo" natal={isChristmas} onLight={onLight} />
           </Link>
 
           <div className="lu-nav-actions">

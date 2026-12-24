@@ -13,6 +13,7 @@ import { BlueRoom3DStage } from "@/components/webgl/BlueRoom3DStage";
 import type { PassSwayState } from "@/components/webgl/BlueRoom3DStage";
 import { CeoLanyardPass3D } from "@/components/webgl/CeoLanyardPass3D";
 import { ContactSection } from "@/components/site/ContactSection";
+import { useChristmasSeason } from "@/lib/holiday-theme";
 
 export const Route = createFileRoute("/sobre")({
   head: () => ({
@@ -84,6 +85,7 @@ function Sobre() {
   const passSwayRef = useRef<PassSwayState>({ x: 0, y: 0, rotY: 0, rotZ: 0 });
   const [activeChapter, setActiveChapter] = useState(0);
   const [contactTopic, setContactTopic] = useState("Consultoria");
+  const isChristmas = useChristmasSeason();
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -139,6 +141,16 @@ function Sobre() {
             scrollProgressRef={scrollProgressRef}
             passSwayRef={passSwayRef}
           />
+
+          {isChristmas && (
+            <img
+              src="/christmas-tree.png"
+              alt=""
+              aria-hidden="true"
+              className="cch-room-tree is-about-tree"
+              decoding="async"
+            />
+          )}
 
           <div className="lusion-container about-studio-grid">
             {/* LEFT COLUMN: VORTEX-STYLE CROSSFADING STORYTELLING CHAPTERS (NO CTAS) */}

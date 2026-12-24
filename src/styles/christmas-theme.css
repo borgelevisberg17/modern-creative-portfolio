@@ -1,0 +1,495 @@
+/* ==========================================================================
+   CACHILUVIA — TEMA NATALINO REALISTA (1 a 30 de Dezembro)
+   - Logo real com gorro de veludo vermelho assentado no topo do CS
+   - Neve apenas em zonas escuras/pretas e azuis (clipada via canvas 2D)
+   - Neve/geada dentro das letras (incluindo vãos abertos V/U) e na base
+   - Marcas d'água de neve e símbolos natalinos no menu (branco e preto)
+   - Botões congelados e sinais de neve/gelo em cards e páginas de detalhes
+   - Trenó dourado fotorrealista (PNG transparente) em órbita 3D no globo
+   ========================================================================== */
+
+/* 1. Canvas de neve restrito a zonas escuras (clipado via JS no canvas) */
+.cch-snow-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 42;
+}
+
+/* 2. Preservar as cores reais do gorro de veludo vermelho no logotipo natalino */
+html.holiday-christmas .lu-brand-logo.is-natal-logo {
+  filter: none !important;
+  height: 62px !important;
+  width: auto !important;
+  margin-top: -14px;
+}
+
+@media (max-width: 640px) {
+  html.holiday-christmas .lu-brand-logo.is-natal-logo {
+    height: 46px !important;
+    margin-top: -9px;
+  }
+}
+
+/* 3. Menu flutuante: marcas d'água delicadas de neve e símbolos natalinos
+   Apenas em algumas zonas/cantos (não em cada item), mantendo leitura limpa. */
+html.holiday-christmas .lu-menu-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(182, 214, 248, 0.72) !important;
+  box-shadow:
+    inset 0 2px 10px rgba(255, 255, 255, 0.95),
+    inset 0 -10px 24px rgba(190, 222, 255, 0.24),
+    0 22px 60px rgba(4, 14, 42, 0.28) !important;
+  background-color: #f9fcff !important;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120' fill='none' stroke='%2399bce6' stroke-width='2.1' stroke-linecap='round'%3E%3Cg opacity='0.24'%3E%3Cpath d='M60 12v96M18 36l84 48M102 36L18 84'/%3E%3Cpath d='M60 28l-10-8m10 8l10-8M60 92l-10 8m10-8l10 8M32 44l-2-13m2 13l12-4M88 76l2 13m-2-13l-12 4M88 44l12-4m-12 4l2-13M32 76l-12 4m12-4l-2 13'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='76' viewBox='0 0 76 76' fill='none'%3E%3Cg opacity='0.18'%3E%3Cpath d='M38 10L41 31L62 34L41 37L38 58L35 37L14 34L35 31Z' fill='%2388aee0'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(ellipse 90% 42% at 50% 0%, rgba(212, 232, 255, 0.32), transparent 72%) !important;
+  background-repeat: no-repeat, no-repeat, no-repeat !important;
+  background-position: right -26px top -20px, left -14px bottom 18px, center top !important;
+  background-size: 118px 118px, 68px 68px, 100% 100% !important;
+}
+
+html.holiday-christmas .lu-menu-dark-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(190, 224, 255, 0.34) !important;
+  box-shadow:
+    inset 0 2px 8px rgba(255, 255, 255, 0.16),
+    inset 0 -8px 20px rgba(120, 178, 255, 0.12),
+    0 18px 46px rgba(0, 0, 0, 0.45) !important;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='112' viewBox='0 0 112 112' fill='none' stroke='%23d8ebff' stroke-width='1.8' stroke-linecap='round'%3E%3Cg opacity='0.16'%3E%3Cpath d='M56 10v92M16 33l80 46M96 33L16 79'/%3E%3Cpath d='M56 26l-9-7m9 7l9-7M56 86l-9 7m9-7l9 7M30 41l-2-11m2 11l11-3M82 71l2 11m-2-11l-11 3'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48' fill='none'%3E%3Cpath d='M24 6L26 20L40 22L26 24L24 38L22 24L8 22L22 20Z' fill='%23ffe6a8' opacity='0.16'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, rgba(16, 28, 62, 0.96) 0%, rgba(8, 13, 30, 0.98) 100%) !important;
+  background-repeat: no-repeat, no-repeat, no-repeat !important;
+  background-position: right -24px bottom -26px, left 18px top 8px, center !important;
+  background-size: 108px 108px, 38px 38px, 100% 100% !important;
+}
+
+/* 4. Botões congelados em TODO o site (header + CTAs + detalhes + contacto) */
+html.holiday-christmas .lu-btn-talk,
+html.holiday-christmas .lu-btn-menu,
+html.holiday-christmas .svc-bench-pill-cta,
+html.holiday-christmas .lusion-pill-link,
+html.holiday-christmas .ns-tunnel-cta-pill,
+html.holiday-christmas .flow-output-cta,
+html.holiday-christmas .cch-contact-dark-pill,
+html.holiday-christmas .venom-skip-btn,
+html.holiday-christmas .svc-cf-arrow-btn,
+html.holiday-christmas .cch-contact-submit-btn {
+  position: relative;
+  overflow: visible !important;
+  border-color: rgba(188, 222, 255, 0.62) !important;
+  box-shadow:
+    inset 0 2px 5px rgba(255, 255, 255, 0.44),
+    inset 0 -3px 7px rgba(138, 194, 255, 0.24),
+    0 0 14px rgba(160, 210, 255, 0.16),
+    0 6px 16px rgba(0, 0, 0, 0.22) !important;
+}
+
+html.holiday-christmas .lu-btn-talk,
+html.holiday-christmas .cch-contact-dark-pill {
+  background: linear-gradient(
+    180deg,
+    rgba(225, 240, 255, 0.28) 0%,
+    rgba(20, 32, 62, 0.78) 30%,
+    rgba(10, 18, 40, 0.9) 100%
+  ) !important;
+  backdrop-filter: blur(10px) saturate(1.18);
+  -webkit-backdrop-filter: blur(10px) saturate(1.18);
+}
+
+html.holiday-christmas .lu-btn-menu {
+  background: linear-gradient(180deg, #f8fcff 0%, #e6f2ff 45%, #f3f8ff 100%) !important;
+}
+
+/* Camada fina de neve moldada na curva superior dos botões */
+html.holiday-christmas .lu-btn-talk::before,
+html.holiday-christmas .lu-btn-menu::before,
+html.holiday-christmas .svc-bench-pill-cta::before,
+html.holiday-christmas .lusion-pill-link::before,
+html.holiday-christmas .ns-tunnel-cta-pill::before,
+html.holiday-christmas .flow-output-cta::before,
+html.holiday-christmas .cch-contact-dark-pill::before {
+  content: "";
+  position: absolute;
+  top: -3.5px;
+  left: 10px;
+  right: 10px;
+  height: 7.5px;
+  pointer-events: none;
+  z-index: 4;
+  border-radius: 999px 999px 6px 6px;
+  background:
+    radial-gradient(ellipse 18% 95% at 15% 82%, #ffffff 0%, #e4f1ff 68%, transparent 100%),
+    radial-gradient(ellipse 26% 100% at 45% 86%, #ffffff 0%, #dcedff 70%, transparent 100%),
+    radial-gradient(ellipse 20% 92% at 74% 84%, #ffffff 0%, #e4f1ff 68%, transparent 100%),
+    radial-gradient(ellipse 14% 88% at 90% 84%, #ffffff 0%, #dcebff 66%, transparent 100%);
+  filter: drop-shadow(0 1px 1.5px rgba(10, 32, 78, 0.2));
+}
+
+/* Sincelos delicados nos botões do header e CTAs principais */
+html.holiday-christmas .lu-btn-talk::after,
+html.holiday-christmas .lu-btn-menu::after,
+html.holiday-christmas .svc-bench-pill-cta::after,
+html.holiday-christmas .ns-tunnel-cta-pill::after,
+html.holiday-christmas .flow-output-cta::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 14px;
+  right: 14px;
+  height: 9px;
+  pointer-events: none;
+  z-index: 4;
+  opacity: 0.85;
+  background:
+    linear-gradient(180deg, rgba(235, 246, 255, 0.96) 0%, rgba(160, 208, 255, 0.55) 62%, transparent 100%) 8% 0 / 2.1px 7.5px no-repeat,
+    linear-gradient(180deg, rgba(240, 248, 255, 0.95) 0%, rgba(155, 205, 255, 0.45) 60%, transparent 100%) 25% 0 / 1.7px 5px no-repeat,
+    linear-gradient(180deg, rgba(238, 247, 255, 0.98) 0%, rgba(165, 214, 255, 0.58) 65%, transparent 100%) 48% 0 / 2.3px 8.5px no-repeat,
+    linear-gradient(180deg, rgba(236, 246, 255, 0.94) 0%, rgba(158, 208, 255, 0.42) 60%, transparent 100%) 72% 0 / 1.7px 5.5px no-repeat,
+    linear-gradient(180deg, rgba(235, 246, 255, 0.96) 0%, rgba(162, 210, 255, 0.5) 62%, transparent 100%) 89% 0 / 2px 6.5px no-repeat;
+}
+
+html.holiday-christmas .lu-nav-bar.is-on-light .lu-btn-talk::after,
+html.holiday-christmas .lu-nav-bar.is-on-light .lu-btn-menu::after {
+  opacity: 0.45;
+}
+
+/* 5. Cards com sinais sutis de neve/gelo (Suporte & Equipamento, #solucoes,
+   /servicos planos, páginas de detalhes de processos/projectos e /sobre) */
+html.holiday-christmas .flow-pillar-node,
+html.holiday-christmas .flow-output-card,
+html.holiday-christmas .lusion-featured-card,
+html.holiday-christmas .svc-plan-phys,
+html.holiday-christmas .port-lu-chapter,
+html.holiday-christmas .svc-lu-method-step,
+html.holiday-christmas .proc-lu-role-box,
+html.holiday-christmas .about-vortex-chapter,
+html.holiday-christmas .proc-lu-step-strip a,
+html.holiday-christmas .port-lu-tech-pills span,
+html.holiday-christmas .svc-lu-detail-pill {
+  position: relative;
+  border-top-color: rgba(212, 234, 255, 0.85) !important;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.72),
+    inset 0 6px 14px rgba(196, 224, 255, 0.16);
+}
+
+html.holiday-christmas .flow-pillar-node::before,
+html.holiday-christmas .flow-output-card::before,
+html.holiday-christmas .svc-plan-phys::before,
+html.holiday-christmas .port-lu-chapter::before,
+html.holiday-christmas .proc-lu-role-box::before,
+html.holiday-christmas .about-vortex-chapter::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 14px;
+  right: 14px;
+  height: 7px;
+  pointer-events: none;
+  z-index: 3;
+  background:
+    radial-gradient(ellipse 14% 95% at 10% 82%, rgba(255, 255, 255, 0.96) 0%, rgba(226, 240, 255, 0.78) 68%, transparent 100%),
+    radial-gradient(ellipse 20% 100% at 34% 88%, rgba(255, 255, 255, 0.98) 0%, rgba(224, 239, 255, 0.8) 70%, transparent 100%),
+    radial-gradient(ellipse 16% 90% at 62% 84%, rgba(255, 255, 255, 0.94) 0%, rgba(222, 238, 255, 0.72) 68%, transparent 100%),
+    radial-gradient(ellipse 18% 95% at 86% 86%, rgba(255, 255, 255, 0.96) 0%, rgba(226, 240, 255, 0.76) 68%, transparent 100%);
+  filter: drop-shadow(0 1px 2px rgba(12, 34, 78, 0.14));
+}
+
+/* Planos de serviço em /servicos: marca d'água sutil + botão congelado */
+html.holiday-christmas .svc-plan-phys:not(.is-featured) {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88' fill='none' stroke='%239bc0e8' stroke-width='1.7' stroke-linecap='round'%3E%3Cg opacity='0.22'%3E%3Cpath d='M44 8v72M12 26l64 36M76 26L12 62'/%3E%3Cpath d='M44 20l-7-5m7 5l7-5M44 68l-7 5m7-5l7 5'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right -14px top -10px;
+  background-size: 86px 86px;
+}
+
+html.holiday-christmas .svc-plan-phys.is-featured {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96' fill='none' stroke='%23d8ecff' stroke-width='1.8' stroke-linecap='round'%3E%3Cg opacity='0.18'%3E%3Cpath d='M48 8v80M13 28l70 40M83 28L13 68'/%3E%3Cpath d='M48 22l-8-6m8 6l8-6M48 74l-8 6m8-6l8 6'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(165deg, rgba(16, 28, 68, 0.98) 0%, rgba(8, 13, 30, 0.99) 100%);
+  background-repeat: no-repeat, no-repeat;
+  background-position: right -16px top -12px, center;
+  background-size: 94px 94px, 100% 100%;
+}
+
+html.holiday-christmas .svc-plan-phys-cta {
+  position: relative;
+  overflow: visible !important;
+  border-color: rgba(188, 222, 255, 0.62) !important;
+  box-shadow:
+    inset 0 2px 5px rgba(255, 255, 255, 0.42),
+    inset 0 -2px 6px rgba(138, 194, 255, 0.22),
+    0 6px 14px rgba(0, 0, 0, 0.16) !important;
+}
+
+html.holiday-christmas .svc-plan-phys-cta::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 10px;
+  right: 10px;
+  height: 6.5px;
+  pointer-events: none;
+  z-index: 4;
+  background:
+    radial-gradient(ellipse 20% 95% at 18% 82%, #ffffff 0%, #e4f1ff 68%, transparent 100%),
+    radial-gradient(ellipse 26% 100% at 50% 86%, #ffffff 0%, #dcedff 70%, transparent 100%),
+    radial-gradient(ellipse 20% 92% at 82% 84%, #ffffff 0%, #e4f1ff 68%, transparent 100%);
+}
+
+/* Card escuro de saída em #solucoes (Suporte e equipamento, Formação, etc.)
+   PRESERVA o fundo escuro azul-noite com texto branco 100% nítido + floco sutil! */
+html.holiday-christmas .flow-output-card {
+  background-color: #0b132b !important;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96' fill='none' stroke='%23d4e8ff' stroke-width='1.8' stroke-linecap='round'%3E%3Cg opacity='0.14'%3E%3Cpath d='M48 8v80M13 28l70 40M83 28L13 68'/%3E%3Cpath d='M48 22l-8-6m8 6l8-6M48 74l-8 6m8-6l8 6M26 36l-2-10m2 10l10-3M70 60l2 10m-2-10l-10 3'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(155deg, rgba(16, 28, 68, 0.96) 0%, rgba(8, 13, 30, 0.98) 100%) !important;
+  background-repeat: no-repeat, no-repeat !important;
+  background-position: right -14px top -12px, center !important;
+  background-size: 96px 96px, 100% 100% !important;
+  border: 1px solid rgba(188, 222, 255, 0.28) !important;
+  color: #f4f7ff !important;
+}
+
+/* Cards claros (projectos em destaque em fundo branco) com leve toque glacial */
+html.holiday-christmas .lusion-featured-card {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64' fill='none' stroke='%23a6c8ee' stroke-width='1.5' stroke-linecap='round'%3E%3Cg opacity='0.22'%3E%3Cpath d='M32 6v52M10 19l44 26M54 19L10 45'/%3E%3Cpath d='M32 16l-5-4m5 4l5-4M32 48l-5 4m5-4l5 4'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(180deg, rgba(244, 249, 255, 0.94) 0%, rgba(255, 255, 255, 0.96) 100%);
+  background-repeat: no-repeat, no-repeat;
+  background-position: right -10px top -10px, center;
+  background-size: 62px 62px, 100% 100%;
+}
+
+/* 6. Neve e geada REAL dentro dos textos (topo + interior de vãos V/U/C/O + base nevada)
+   Mantém 100% da nitidez das letras em fundos pretos e azuis. */
+html.holiday-christmas .venom-hero-title,
+html.holiday-christmas .venom-hero-title span,
+html.holiday-christmas .vortex-diag-title,
+html.holiday-christmas .stack-grav-title,
+html.holiday-christmas .contact-section-title,
+html.holiday-christmas .cch-contact-hero-headline,
+html.holiday-christmas .about-vortex-chapter h1,
+html.holiday-christmas .about-vortex-chapter h2,
+html.holiday-christmas .ns-tunnel-active-title-btn,
+html.holiday-christmas .ns-tunnel-panel-title,
+html.holiday-christmas [data-theme="dark"] h1,
+html.holiday-christmas [data-theme="dark"] h2,
+html.holiday-christmas .is-dark-band h1,
+html.holiday-christmas .is-dark-band h2 {
+  position: relative;
+  background-image:
+    /* Camada superior: neve assentada no topo dos glifos */
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.99) 0px,
+      rgba(220, 238, 255, 0.96) 11px,
+      rgba(255, 255, 255, 1) 24px,
+      rgba(196, 224, 255, 0.92) 37px,
+      rgba(255, 255, 255, 0.99) 52px
+    ),
+    /* Camada média/inferior: neve preenchida nos vãos abertos (V, U, C, O) até meio + base */
+    linear-gradient(
+      180deg,
+      #ffffff 0%,
+      #f0f7ff 16%,
+      #cfe5ff 28%,
+      #f4f8ff 40%,
+      #ffffff 50%,
+      #dcebff 64%,
+      #f2f8ff 78%,
+      #ffffff 90%,
+      #ffffff 100%
+    );
+  background-size: 100% 34%, 100% 100%;
+  background-repeat: no-repeat;
+  background-position: 0 0, 0 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 -1px 0 rgba(255, 255, 255, 0.72)) drop-shadow(0 2px 10px rgba(4, 12, 34, 0.36));
+}
+
+/* Protege títulos brancos dentro de .flow-output-card (mantém leitura máxima) */
+html.holiday-christmas .flow-output-card h3,
+html.holiday-christmas .flow-output-card h4,
+html.holiday-christmas .flow-output-card p,
+html.holiday-christmas .flow-output-card li,
+html.holiday-christmas .flow-output-card a,
+html.holiday-christmas .flow-output-card span {
+  -webkit-text-fill-color: initial;
+}
+
+/* Acumulação sutil de neve na borda inferior (baseline) do título principal e destaques */
+html.holiday-christmas .venom-hero-title::after,
+html.holiday-christmas .vortex-diag-title::after,
+html.holiday-christmas .stack-grav-title::after,
+html.holiday-christmas .cch-contact-hero-headline::after {
+  content: "";
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: -0.06em;
+  height: 0.12em;
+  min-height: 4px;
+  max-height: 8px;
+  pointer-events: none;
+  opacity: 0.72;
+  border-radius: 999px;
+  background:
+    radial-gradient(ellipse 10% 100% at 8% 85%, rgba(255, 255, 255, 0.96) 0%, rgba(212, 232, 255, 0.65) 65%, transparent 100%),
+    radial-gradient(ellipse 14% 95% at 24% 88%, rgba(255, 255, 255, 0.92) 0%, rgba(208, 229, 255, 0.58) 65%, transparent 100%),
+    radial-gradient(ellipse 12% 100% at 44% 86%, rgba(255, 255, 255, 0.95) 0%, rgba(212, 232, 255, 0.62) 65%, transparent 100%),
+    radial-gradient(ellipse 16% 95% at 66% 88%, rgba(255, 255, 255, 0.94) 0%, rgba(208, 229, 255, 0.6) 65%, transparent 100%),
+    radial-gradient(ellipse 11% 92% at 86% 85%, rgba(255, 255, 255, 0.92) 0%, rgba(210, 230, 255, 0.58) 65%, transparent 100%);
+  filter: drop-shadow(0 1px 3px rgba(6, 18, 52, 0.45));
+}
+
+/* Mantém parágrafos escuros com nitidez total e leve toque glacial */
+html.holiday-christmas .venom-hero-sub {
+  color: #f4f8ff;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55);
+}
+
+/* 7. Presente natalino ancorado à palavra "com" (nunca quebra linha sozinho) */
+.cch-gift-word {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.cch-hero-gift {
+  position: absolute;
+  top: -0.22em;
+  right: -0.7em;
+  width: 0.56em;
+  height: 0.56em;
+  transform: rotate(11deg);
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.52));
+  pointer-events: none;
+  -webkit-text-fill-color: initial;
+}
+
+/* 8. Trenó dourado fotorrealista (PNG transparente, zero fundo preto!)
+   A voar em órbita 3D realista em volta do globo azul */
+.cch-hero-sleigh-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  perspective: 1100px;
+}
+
+.cch-sleigh-orbit-stage {
+  position: relative;
+  width: min(86vw, 1120px);
+  height: 58vh;
+  transform-style: preserve-3d;
+}
+
+.cch-hero-sleigh-img {
+  position: absolute;
+  left: 50%;
+  bottom: 16vh;
+  width: min(26vw, 310px);
+  height: auto;
+  transform-origin: center center;
+  filter: drop-shadow(0 0 18px rgba(255, 214, 120, 0.34));
+  will-change: transform, opacity;
+  animation: cch-sleigh-globe-orbit 14s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+@keyframes cch-sleigh-globe-orbit {
+  0% {
+    transform: translate3d(-175%, -10vh, -160px) scale(0.46) rotate(-18deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.78;
+  }
+  26% {
+    transform: translate3d(-112%, -26vh, 40px) scale(0.84) rotate(-11deg);
+    opacity: 1;
+  }
+  50% {
+    transform: translate3d(-50%, -31vh, 140px) scale(1.04) rotate(-2deg);
+    opacity: 1;
+  }
+  74% {
+    transform: translate3d(18%, -22vh, 30px) scale(0.8) rotate(11deg);
+    opacity: 0.95;
+  }
+  92% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translate3d(78%, -4vh, -220px) scale(0.38) rotate(22deg);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .cch-hero-sleigh-img {
+    width: min(48vw, 210px);
+    bottom: 22vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cch-hero-sleigh-img {
+    animation: none;
+    transform: translate3d(-92%, -26vh, 0) scale(0.88) rotate(-10deg);
+    opacity: 0.95;
+  }
+}
+
+/* 9. Árvore de Natal fotorrealista com presentes nas salas de /sobre e 404
+   Enquadramento limpo, nítido e discreto para não roubar atenção ao conteúdo principal. */
+.cch-room-tree {
+  position: absolute;
+  bottom: clamp(0.4rem, 1.4vh, 1.25rem);
+  width: auto;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 12px 24px rgba(0, 6, 24, 0.48));
+}
+
+.cch-room-tree.is-about-tree {
+  right: clamp(0.75rem, 2.8vw, 2.6rem);
+  height: clamp(235px, 39vh, 360px);
+  z-index: 2;
+  opacity: 0.94;
+}
+
+.cch-room-tree.is-404-tree {
+  left: clamp(0.75rem, 2.6vw, 2.4rem);
+  height: clamp(210px, 35vh, 320px);
+  z-index: 2;
+  opacity: 0.94;
+}
+
+@media (max-width: 768px) {
+  .cch-room-tree.is-about-tree {
+    right: 6px;
+    height: 162px;
+    opacity: 0.8;
+  }
+  .cch-room-tree.is-404-tree {
+    left: 6px;
+    height: 148px;
+    opacity: 0.84;
+  }
+}

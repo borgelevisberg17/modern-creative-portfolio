@@ -24,11 +24,14 @@ export function BlueRoom3DStage({
     if (typeof window === "undefined") return;
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext("2d");
+    const rootEl = cameraRef.current?.parentElement?.parentElement ?? canvas;
 
     let rafId = 0;
+    let isVisible = true;
     let width = window.innerWidth;
     let height = window.innerHeight;
-    let dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+    let isDesktop = width > 980;
+    let dpr = Math.min(window.devicePixelRatio || 1, isDesktop ? 1.5 : 1.0);
 
     let targetPtrX = 0;
     let targetPtrY = 0;
@@ -39,7 +42,8 @@ export function BlueRoom3DStage({
     const resize = () => {
       width = window.innerWidth;
       height = window.innerHeight;
-      dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+      isDesktop = width > 980;
+      dpr = Math.min(window.devicePixelRatio || 1, isDesktop ? 1.5 : 1.0);
       if (canvas) {
         canvas.width = Math.round(width * dpr);
         canvas.height = Math.round(height * dpr);
@@ -47,6 +51,7 @@ export function BlueRoom3DStage({
     };
 
     const onPointerMove = (e: PointerEvent) => {
+      if (e.pointerType === "touch" || !isDesktop) return;
       targetPtrX = (e.clientX / Math.max(1, width) - 0.5) * 2;
       targetPtrY = (e.clientY / Math.max(1, height) - 0.5) * 2;
     };
@@ -57,11 +62,13 @@ export function BlueRoom3DStage({
     };
 
     resize();
-    window.addEventListener("resize", resize);
+    window.addEventListener("resize", resize, { passive: true });
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     window.addEventListener("pointerleave", onPointerLeave);
 
     const frame = (now: number) => {
+      rafId = 0;
+      if (!isVisible) return;
       const t = now * 0.001;
 
       curPtrX += (targetPtrX - curPtrX) * 0.055;
@@ -69,22 +76,26 @@ export function BlueRoom3DStage({
       curScroll += (scrollProgressRef.current - curScroll) * 0.08;
 
       if (cameraRef.current) {
-        // Gentle studio camera parallax & subtle scroll dolly across the blue cyclorama cove
-        const dollyScale = 1.07 + curScroll * 0.09;
-        const tx = -curPtrX * 1.8;
-        const ty = 0.6 - curScroll * 1.4 - curPtrY * 1.1;
-        const rotY = curPtrX * 1.9;
-        const rotX = -curPtrY * 1.2;
-        cameraRef.current.style.transform =
-          `perspective(1400px) translate3d(${tx.toFixed(2)}%, ${ty.toFixed(2)}%, 0px) ` +
-          `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale(${dollyScale.toFixed(4)})`;
+        if (isDesktop) {
+          // Gentle studio camera parallax & subtle scroll dolly across the blue cyclorama cove
+          const dollyScale = 1.07 + curScroll * 0.09;
+          const tx = -curPtrX * 1.8;
+          const ty = 0.6 - curScroll * 1.4 - curPtrY * 1.1;
+          const rotY = curPtrX * 1.9;
+          const rotX = -curPtrY * 1.2;
+          cameraRef.current.style.transform =
+            `perspective(1400px) translate3d(${tx.toFixed(2)}%, ${ty.toFixed(2)}%, 0px) ` +
+            `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale(${dollyScale.toFixed(4)})`;
+        } else {
+          // Ultra-light GPU-only scale on mobile (zero 3D perspective thrash)
+          cameraRef.current.style.transform = `translate3d(0, 0, 0) scale(${(1.03 + curScroll * 0.04).toFixed(3)})`;
+        }
       }
 
       if (canvas && ctx) {
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctx.clearRect(0, 0, width, height);
 
-        const isDesktop = width > 980;
         const sway = passSwayRef.current;
 
         // 1. Overhead studio softbox keylight spill onto the right-side cyclorama subject area
@@ -142,10 +153,28 @@ export function BlueRoom3DStage({
       rafId = requestAnimationFrame(frame);
     };
 
+    const io =
+      rootEl && typeof IntersectionObserver !== "undefined"
+        ? new IntersectionObserver(
+            (entries) => {
+              isVisible = Boolean(entries[0]?.isIntersecting);
+              if (isVisible && !rafId) {
+                rafId = requestAnimationFrame(frame);
+              } else if (!isVisible && rafId) {
+                cancelAnimationFrame(rafId);
+                rafId = 0;
+              }
+            },
+            { rootMargin: "140px 0px" },
+          )
+        : null;
+    if (rootEl && io) io.observe(rootEl);
+
     rafId = requestAnimationFrame(frame);
 
     return () => {
-      cancelAnimationFrame(rafId);
+      io?.disconnect();
+      if (rafId) cancelAnimationFrame(rafId);
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerleave", onPointerLeave);

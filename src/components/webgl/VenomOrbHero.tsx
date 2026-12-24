@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { useMotionPreference } from "@/components/site/MotionPreference";
+import { ChristmasHeroGift, ChristmasHeroSleigh } from "@/components/site/ChristmasSnowOverlay";
+import { useChristmasSeason } from "@/lib/holiday-theme";
 
 declare global {
   interface Window {
@@ -259,6 +261,7 @@ export function VenomOrbHero({ onUnlockScroll }: VenomOrbHeroProps) {
   const sectionRef = useRef<HTMLElement | null>(null);
   const glCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const prefersReducedMotion = useMotionPreference();
+  const isChristmas = useChristmasSeason();
   const [phase, setPhase] = useState<HeroPhase>("idle");
   const [scrollBlockedHint, setScrollBlockedHint] = useState(false);
 
@@ -621,6 +624,8 @@ export function VenomOrbHero({ onUnlockScroll }: VenomOrbHeroProps) {
     >
       <canvas ref={glCanvasRef} className="venom-hero-canvas" aria-hidden="true" />
 
+      {isChristmas && <ChristmasHeroSleigh />}
+
       <div className="venom-hero-content">
         <motion.h1
           className="venom-hero-title"
@@ -628,7 +633,10 @@ export function VenomOrbHero({ onUnlockScroll }: VenomOrbHeroProps) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
         >
-          Engenharia com
+          Engenharia{" "}
+          <span className="cch-gift-word">
+            com{isChristmas && <ChristmasHeroGift />}
+          </span>
           <br />
           <span>gravidade própria.</span>
         </motion.h1>
