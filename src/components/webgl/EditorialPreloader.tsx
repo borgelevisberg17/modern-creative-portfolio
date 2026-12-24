@@ -3,7 +3,8 @@ import { useMotionPreference } from "@/components/site/MotionPreference";
 
 export function EditorialPreloader() {
   const prefersReducedMotion = useMotionPreference();
-  const [phase, setPhase] = useState<"idle" | "loading" | "exiting" | "done">("idle");
+  // Start in "loading" on SSR & first paint so there is ZERO flash of unrendered content before hydration.
+  const [phase, setPhase] = useState<"loading" | "exiting" | "done">("loading");
   const [elapsedSec, setElapsedSec] = useState(0);
 
   useEffect(() => {
@@ -12,8 +13,6 @@ export function EditorialPreloader() {
       setPhase("done");
       return;
     }
-
-    setPhase("loading");
     let rafId = 0;
     let exitTimer = 0;
     let isDisposed = false;
@@ -69,7 +68,7 @@ export function EditorialPreloader() {
     };
   }, [prefersReducedMotion]);
 
-  if (phase === "idle" || phase === "done") return null;
+  if (phase === "done") return null;
 
   return (
     <div
