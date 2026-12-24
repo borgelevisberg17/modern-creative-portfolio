@@ -14513,11 +14513,13 @@ textarea {
 @media (max-width: 768px) {
   .cch-404-stage {
     height: 100dvh;
-    min-height: 540px;
+    min-height: 100svh;
+    padding-top: max(76px, calc(env(safe-area-inset-top, 0px) + 72px));
+    box-sizing: border-box;
   }
 
   .cch-404-overlay-top {
-    top: max(76px, calc(env(safe-area-inset-top, 0px) + 12vh));
+    top: max(88px, calc(env(safe-area-inset-top, 0px) + 84px));
     width: min(92vw, 340px);
     gap: 6px;
   }
@@ -15225,6 +15227,24 @@ textarea {
   width: 100%;
   overflow: hidden;
   background: #030f2b;
+}
+
+@media (max-width: 768px) {
+  .ns-tunnel-sticky {
+    height: 100dvh;
+    min-height: 100svh;
+    padding-top: max(76px, calc(env(safe-area-inset-top, 0px) + 72px));
+    box-sizing: border-box;
+  }
+
+  .ns-tunnel-hud {
+    padding-top: max(84px, calc(env(safe-area-inset-top, 0px) + 78px)) !important;
+  }
+
+  .ns-tunnel-expanded-layer {
+    padding-top: max(88px, calc(env(safe-area-inset-top, 0px) + 82px)) !important;
+    padding-bottom: max(22px, env(safe-area-inset-bottom, 0px)) !important;
+  }
 }
 
 .ns-tunnel-canvas {
