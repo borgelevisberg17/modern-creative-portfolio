@@ -31,23 +31,27 @@ export function BlueRoom3DStage({
     let width = window.innerWidth;
     let height = window.innerHeight;
     let isDesktop = width > 980;
-    let dpr = Math.min(window.devicePixelRatio || 1, isDesktop ? 1.5 : 1.0);
+    // Soft ambient studio light & floor shadow look identical at DPR 1.0 with ~56% less fill-rate
+    let dpr = 1;
 
     let targetPtrX = 0;
     let targetPtrY = 0;
     let curPtrX = 0;
     let curPtrY = 0;
     let curScroll = scrollProgressRef.current;
+    let lastCamTransform = "";
+    let lastCanvasDraw = 0;
 
     const resize = () => {
       width = window.innerWidth;
       height = window.innerHeight;
       isDesktop = width > 980;
-      dpr = Math.min(window.devicePixelRatio || 1, isDesktop ? 1.5 : 1.0);
+      dpr = 1;
       if (canvas) {
         canvas.width = Math.round(width * dpr);
         canvas.height = Math.round(height * dpr);
       }
+      lastCanvasDraw = 0;
     };
 
     const onPointerMove = (e: PointerEvent) => {
@@ -76,6 +80,7 @@ export function BlueRoom3DStage({
       curScroll += (scrollProgressRef.current - curScroll) * 0.08;
 
       if (cameraRef.current) {
+        let nextTransform = "";
         if (isDesktop) {
           // Gentle studio camera parallax & subtle scroll dolly across the blue cyclorama cove
           const dollyScale = 1.07 + curScroll * 0.09;
@@ -83,16 +88,21 @@ export function BlueRoom3DStage({
           const ty = 0.6 - curScroll * 1.4 - curPtrY * 1.1;
           const rotY = curPtrX * 1.9;
           const rotX = -curPtrY * 1.2;
-          cameraRef.current.style.transform =
+          nextTransform =
             `perspective(1400px) translate3d(${tx.toFixed(2)}%, ${ty.toFixed(2)}%, 0px) ` +
             `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale(${dollyScale.toFixed(4)})`;
         } else {
           // Ultra-light GPU-only scale on mobile (zero 3D perspective thrash)
-          cameraRef.current.style.transform = `translate3d(0, 0, 0) scale(${(1.03 + curScroll * 0.04).toFixed(3)})`;
+          nextTransform = `translate3d(0, 0, 0) scale(${(1.03 + curScroll * 0.04).toFixed(3)})`;
+        }
+        if (nextTransform !== lastCamTransform) {
+          lastCamTransform = nextTransform;
+          cameraRef.current.style.transform = nextTransform;
         }
       }
 
-      if (canvas && ctx) {
+      if (canvas && ctx && now - lastCanvasDraw >= 32) {
+        lastCanvasDraw = now;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctx.clearRect(0, 0, width, height);
 

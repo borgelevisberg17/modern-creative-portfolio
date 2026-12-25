@@ -49,26 +49,45 @@ export function ChristmasSnowOverlay() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    let vw = window.innerWidth;
+  let vw = window.innerWidth;
     let vh = window.innerHeight;
-    let dpr = Math.min(window.devicePixelRatio || 1, vw < 768 ? 1.25 : 1.5);
+    // Cap DPR at 1.0: snowflakes are soft ambient particles and 1× cuts GPU fill-rate by ~56% on desktop.
+    const dpr = 1;
+
+    // Pre-render crystal flake sprites once (zero save/rotate/beginPath/stroke thrashing per frame)
+    const makeCrystalSprite = (stroke: string) => {
+      const c = document.createElement("canvas");
+      c.width = 24;
+      c.height = 24;
+      const g = c.getContext("2d");
+      if (g) {
+        g.translate(12, 12);
+        g.strokeStyle = stroke;
+        g.lineWidth = 1.1;
+        g.lineCap = "round";
+        drawCrystalFlake(g, 8.5);
+      }
+      return c;
+    };
+    const whiteCrystal = makeCrystalSprite("rgba(235, 245, 255, 0.92)");
+    const lightCrystal = makeCrystalSprite("rgba(116, 162, 214, 0.78)");
 
     const makeFlakes = (): Flake[] => {
-      const count = vw < 768 ? 44 : 84;
+      const count = vw < 768 ? 36 : 64;
       return Array.from({ length: count }, (_, i) => {
         const crystal = i % 9 === 0;
         return {
           x: Math.random() * vw,
           y: Math.random() * vh,
-          r: crystal ? 3.8 + Math.random() * 2.8 : 0.9 + Math.random() * 2.2,
-          speedY: crystal ? 16 + Math.random() * 14 : 20 + Math.random() * 34,
-          driftAmp: 10 + Math.random() * 20,
-          driftFreq: 0.45 + Math.random() * 0.7,
+          r: crystal ? 5 + Math.random() * 2.5 : 1 + Math.random() * 2,
+          speedY: crystal ? 16 + Math.random() * 14 : 20 + Math.random() * 32,
+          driftAmp: 10 + Math.random() * 18,
+          driftFreq: 0.45 + Math.random() * 0.65,
           phase: Math.random() * Math.PI * 2,
-          alpha: crystal ? 0.34 + Math.random() * 0.22 : 0.28 + Math.random() * 0.5,
+          alpha: crystal ? 0.42 + Math.random() * 0.2 : 0.3 + Math.random() * 0.45,
           crystal,
           rot: Math.random() * Math.PI * 2,
-          rotSpeed: (Math.random() - 0.5) * 0.55,
+          rotSpeed: (Math.random() - 0.5) * 0.5,
         };
       });
     };
@@ -78,52 +97,30 @@ export function ChristmasSnowOverlay() {
     const resize = () => {
       vw = window.innerWidth;
       vh = window.innerHeight;
-      dpr = Math.min(window.devicePixelRatio || 1, vw < 768 ? 1.25 : 1.5);
       canvas.width = Math.max(1, Math.floor(vw * dpr));
       canvas.height = Math.max(1, Math.floor(vh * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       flakes = makeFlakes();
+      clipsDirty = true;
     };
     resize();
 
-    // Cache dark band elements and update list on route/DOM size changes
+    // Cache dark band elements and rects (avoid forced getBoundingClientRect() layout thrash every frame)
     let bandEls: HTMLElement[] = [];
+    let darkClips: Array<{ x: number; y: number; w: number; h: number }> = [];
+    let clipsDirty = true;
+    const markClipsDirty = () => {
+      clipsDirty = true;
+    };
     const queryBands = () => {
       bandEls = Array.from(document.querySelectorAll<HTMLElement>(DARK_BAND_SELECTOR));
+      clipsDirty = true;
     };
     queryBands();
-    const rescanTimer = window.setInterval(queryBands, 1200);
+    const rescanTimer = window.setInterval(queryBands, 1600);
 
-    let rafId = 0;
-    let lastNow = performance.now();
-    const t0 = lastNow;
-    let disposed = false;
-
-    const renderFrame = (now: number) => {
-      rafId = 0;
-      if (disposed) return;
-
-      const dt = Math.min(0.05, Math.max(0.001, (now - lastNow) * 0.001));
-      lastNow = now;
-      const elapsed = (now - t0) * 0.001;
-
-      ctx.clearRect(0, 0, vw, vh);
-
-      // Update positions once per frame
-      for (let i = 0; i < flakes.length; i++) {
-        const f = flakes[i]!;
-        if (!prefersReducedMotion) {
-          f.y += f.speedY * dt;
-          f.rot += f.rotSpeed * dt;
-          if (f.y - f.r > vh) {
-            f.y = -f.r - 4;
-            f.x = Math.random() * vw;
-          }
-        }
-      }
-
-      // Compute visible dark-band vertical rectangles
-      const darkClips: Array<{ x: number; y: number; w: number; h: number }> = [];
+    const updateDarkClips = () => {
+      const next: Array<{ x: number; y: number; w: number; h: number }> = [];
       for (let i = 0; i < bandEls.length; i++) {
         const el = bandEls[i]!;
         if (!el.isConnected) continue;
@@ -134,36 +131,68 @@ export function ChristmasSnowOverlay() {
         const left = Math.max(0, r.left);
         const right = Math.min(vw, r.right);
         if (bottom - top > 8 && right - left > 8) {
-          darkClips.push({ x: left, y: top, w: right - left, h: bottom - top });
+          next.push({ x: left, y: top, w: right - left, h: bottom - top });
+        }
+      }
+      darkClips = next;
+      clipsDirty = false;
+    };
+
+    let rafId = 0;
+    let lastNow = performance.now();
+    let lastDraw = 0;
+    const t0 = lastNow;
+    let disposed = false;
+
+    const renderFrame = (now: number) => {
+      rafId = 0;
+      if (disposed) return;
+
+      // Throttle ambient snow to ~30fps on desktop/mobile (still silky smooth, halves GPU/CPU cost)
+      if (!prefersReducedMotion && now - lastDraw < 32 && !clipsDirty) {
+        rafId = requestAnimationFrame(renderFrame);
+        return;
+      }
+      lastDraw = now;
+
+      const dt = Math.min(0.08, Math.max(0.001, (now - lastNow) * 0.001));
+      lastNow = now;
+      const elapsed = (now - t0) * 0.001;
+
+      if (clipsDirty) updateDarkClips();
+
+      ctx.clearRect(0, 0, vw, vh);
+
+      // Update positions once per rendered tick
+      for (let i = 0; i < flakes.length; i++) {
+        const f = flakes[i]!;
+        if (!prefersReducedMotion) {
+          f.y += f.speedY * dt;
+          if (f.y - f.r > vh) {
+            f.y = -f.r - 4;
+            f.x = Math.random() * vw;
+          }
         }
       }
 
-      // 1) Delicate ice-blue snow across ALL light/white zones so the whole site feels festive
-      ctx.save();
-      ctx.strokeStyle = "rgba(116, 162, 214, 0.72)";
-      ctx.lineWidth = 0.8;
-      ctx.lineCap = "round";
-      for (let i = 0; i < flakes.length; i++) {
-        if (i % 2 === 1) continue; // calmer density on white backgrounds
+      // 1) Delicate ice-blue snow across light/white zones
+      ctx.fillStyle = "#8ab4e4";
+      for (let i = 0; i < flakes.length; i += 2) {
         const f = flakes[i]!;
         const x =
           f.x +
           (prefersReducedMotion ? 0 : Math.sin(elapsed * f.driftFreq + f.phase) * f.driftAmp);
-        ctx.globalAlpha = f.crystal ? 0.28 : 0.2;
         if (f.crystal) {
-          ctx.save();
-          ctx.translate(x, f.y);
-          ctx.rotate(f.rot);
-          drawCrystalFlake(ctx, f.r);
-          ctx.restore();
+          ctx.globalAlpha = 0.28;
+          const s = f.r * 2.1;
+          ctx.drawImage(lightCrystal, x - s * 0.5, f.y - s * 0.5, s, s);
         } else {
-          ctx.fillStyle = "#8ab4e4";
+          ctx.globalAlpha = 0.2;
           ctx.beginPath();
           ctx.arc(x, f.y, f.r * 0.95, 0, Math.PI * 2);
           ctx.fill();
         }
       }
-      ctx.restore();
 
       // 2) Crisp bright white snow clipped over all dark/black and blue zones
       if (darkClips.length > 0) {
@@ -175,25 +204,17 @@ export function ChristmasSnowOverlay() {
         }
         ctx.clip();
 
-        ctx.strokeStyle = "rgba(235, 245, 255, 0.92)";
-        ctx.lineWidth = 0.85;
-        ctx.lineCap = "round";
-
+        ctx.fillStyle = "#f2f7ff";
         for (let i = 0; i < flakes.length; i++) {
           const f = flakes[i]!;
           const x =
             f.x +
             (prefersReducedMotion ? 0 : Math.sin(elapsed * f.driftFreq + f.phase) * f.driftAmp);
-
           ctx.globalAlpha = f.alpha;
           if (f.crystal) {
-            ctx.save();
-            ctx.translate(x, f.y);
-            ctx.rotate(f.rot);
-            drawCrystalFlake(ctx, f.r);
-            ctx.restore();
+            const s = f.r * 2.2;
+            ctx.drawImage(whiteCrystal, x - s * 0.5, f.y - s * 0.5, s, s);
           } else {
-            ctx.fillStyle = "#f2f7ff";
             ctx.beginPath();
             ctx.arc(x, f.y, f.r, 0, Math.PI * 2);
             ctx.fill();
@@ -211,10 +232,15 @@ export function ChristmasSnowOverlay() {
 
     let onReducedScroll: (() => void) | null = null;
     if (prefersReducedMotion) {
+      updateDarkClips();
       renderFrame(performance.now());
-      onReducedScroll = () => renderFrame(performance.now());
+      onReducedScroll = () => {
+        clipsDirty = true;
+        renderFrame(performance.now());
+      };
       window.addEventListener("scroll", onReducedScroll, { passive: true });
     } else {
+      window.addEventListener("scroll", markClipsDirty, { passive: true });
       rafId = requestAnimationFrame(renderFrame);
     }
 
@@ -225,6 +251,7 @@ export function ChristmasSnowOverlay() {
       window.clearInterval(rescanTimer);
       if (rafId) cancelAnimationFrame(rafId);
       if (onReducedScroll) window.removeEventListener("scroll", onReducedScroll);
+      window.removeEventListener("scroll", markClipsDirty);
       window.removeEventListener("resize", resize);
     };
   }, [prefersReducedMotion]);
