@@ -149,7 +149,15 @@ export function CeoLanyardPass3D({
     let rafId = 0;
     let isVisible = true;
     let lastNow = performance.now();
+    const isMobile = window.matchMedia("(max-width: 768px), (pointer: coarse)").matches;
     const L = 142; // Lanyard length in SVG coordinates
+
+    // Mobile uses a lighter physical profile and sleeps completely when the pass settles.
+    const wakeOnScroll = () => {
+      if (!isMobile || !isVisible || rafId) return;
+      lastNow = performance.now();
+      rafId = requestAnimationFrame(step);
+    };
 
     const step = (now: number) => {
       rafId = 0;
@@ -165,20 +173,21 @@ export function CeoLanyardPass3D({
         const delta = curScroll - p.lastScroll;
         p.lastScroll = curScroll;
         if (Math.abs(delta) > 0.0003 && !p.dragging) {
-          p.omega += Math.max(-1.6, Math.min(1.6, delta * 14));
-          p.vCardZ -= Math.max(-24, Math.min(24, delta * 180));
-          p.vRotX += Math.max(-16, Math.min(16, delta * 95));
+          const scrollGain = isMobile ? 0.42 : 1;
+          p.omega += Math.max(-1.6, Math.min(1.6, delta * 14 * scrollGain));
+          p.vCardZ -= Math.max(-24, Math.min(24, delta * 180 * scrollGain));
+          p.vRotX += Math.max(-16, Math.min(16, delta * 95 * scrollGain));
         }
       }
 
-      // 4 substeps per frame for crisp, stable high-energy snap-back without artificial speed caps
-      const substeps = 4;
+      // Desktop keeps four physics substeps; mobile runs one stable step per frame.
+      const substeps = isMobile ? 1 : 4;
       const subDt = dt / substeps;
       for (let s = 0; s < substeps; s++) {
         if (!p.dragging) {
           // Gentle studio air current
-          const airTorque = Math.sin(t * 0.78) * 0.08 + Math.cos(t * 1.31) * 0.04;
-          const airSpin = Math.sin(t * 0.54) * 1.8;
+          const airTorque = isMobile ? 0 : Math.sin(t * 0.78) * 0.08 + Math.cos(t * 1.31) * 0.04;
+          const airSpin = isMobile ? 0 : Math.sin(t * 0.54) * 1.8;
 
           // 1. Real Gravity + Progressive Tension Pendulum:
           // Larger displacement stores much higher restoring torque -> visibly faster swing speed!
@@ -247,7 +256,7 @@ export function CeoLanyardPass3D({
       // Dynamic studio softbox specular sheen reacting smoothly to 3D orientation
       const isMoving =
         p.dragging || Math.abs(p.vRotY) > 0.3 || Math.abs(p.vCardZ) > 0.25 || Math.abs(p.vRotX) > 0.25;
-      if (isMoving) {
+      if (isMoving && !isMobile) {
         const normY = ((p.rotY % 360) + 360) % 360;
         const sheenPos = 50 + Math.sin((normY * Math.PI) / 180) * 46 + p.rotX * 0.9;
         const sheenBg = `linear-gradient(${(116 - p.cardZ * 1.2).toFixed(1)}deg, transparent ${(sheenPos - 26).toFixed(1)}%, rgba(255,255,255,0.24) ${sheenPos.toFixed(1)}%, rgba(124,226,255,0.12) ${(sheenPos + 8).toFixed(1)}%, transparent ${(sheenPos + 26).toFixed(1)}%)`;
@@ -275,7 +284,23 @@ export function CeoLanyardPass3D({
         );
       }
 
-      rafId = requestAnimationFrame(step);
+      const hasResidualMotion =
+        Math.abs(p.theta) > 0.002 ||
+        Math.abs(p.omega) > 0.012 ||
+        Math.abs(p.stretch) > 0.08 ||
+        Math.abs(p.vStretch) > 0.12 ||
+        Math.abs(p.cardZ) > 0.025 ||
+        Math.abs(p.vCardZ) > 0.12 ||
+        Math.abs(p.rotX) > 0.025 ||
+        Math.abs(p.vRotX) > 0.12 ||
+        Math.abs(p.rotY - p.targetRotY) > 0.04 ||
+        Math.abs(p.vRotY) > 0.2 ||
+        Math.abs(p.midBowX) > 0.08 ||
+        Math.abs(p.vMidBowX) > 0.12;
+
+      if (!isMobile || p.dragging || hasResidualMotion) {
+        rafId = requestAnimationFrame(step);
+      }
     };
 
     const targetEl = cardRef.current;
@@ -297,9 +322,11 @@ export function CeoLanyardPass3D({
         : null;
     if (targetEl && io) io.observe(targetEl);
 
+    if (isMobile) window.addEventListener("scroll", wakeOnScroll, { passive: true });
     rafId = requestAnimationFrame(step);
     return () => {
       io?.disconnect();
+      if (isMobile) window.removeEventListener("scroll", wakeOnScroll);
       if (rafId) cancelAnimationFrame(rafId);
     };
   }, [scrollProgressRef, passSwayRef]);
@@ -376,14 +403,18 @@ export function CeoLanyardPass3D({
 
     // Wide, expressive physical pull with progressive elastic tension:
     // Pulling further stores dramatically more potential energy -> much faster snap-back!
-    p.theta = Math.max(-1.12, Math.min(1.12, p.theta + dx * 0.0062));
-    p.stretch = Math.max(-36, Math.min(126, p.stretch + dy * 0.72));
-    p.cardZ = (p.theta * 180) / Math.PI * 1.24 + dx * 0.16;
+    const isMobile = window.matchMedia("(max-width: 768px), (pointer: coarse)").matches;
+    const pullGain = isMobile ? 0.0042 : 0.0062;
+    const stretchGain = isMobile ? 0.48 : 0.72;
+    p.theta = Math.max(-1.12, Math.min(1.12, p.theta + dx * pullGain));
+    p.stretch = Math.max(-36, Math.min(126, p.stretch + dy * stretchGain));
+    p.cardZ = (p.theta * 180) / Math.PI * 1.24 + dx * (isMobile ? 0.11 : 0.16);
 
-    // Only twist yaw strongly when dragging horizontally or grabbing off-center
-    const yawFactor = 0.55 + Math.abs(p.grabOffsetX) * 0.65;
+    // Mobile keeps the same 3D interaction with a calmer, less expensive response.
+    const yawFactor = (isMobile ? 0.36 : 0.55) + Math.abs(p.grabOffsetX) * (isMobile ? 0.42 : 0.65);
     p.rotY += dx * yawFactor;
-    p.rotX = Math.max(-38, Math.min(38, p.rotX - dy * 0.34));
+    const pitchLimit = isMobile ? 30 : 38;
+    p.rotX = Math.max(-pitchLimit, Math.min(pitchLimit, p.rotX - dy * (isMobile ? 0.24 : 0.34)));
   };
 
   const handlePointerUp = () => {
