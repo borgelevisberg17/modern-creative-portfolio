@@ -5488,7 +5488,24 @@ html.cch-immersive-dark .editorial-footer.lusion-footer .lusion-container {
   flex-direction: column;
   align-items: center;
   gap: 18px;
-  will-change: transform, opacity, filter;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, 14px, 0);
+  transition:
+    opacity 360ms ease,
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 360ms;
+  will-change: opacity, transform;
+}
+
+.vortex-beat-item.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 360ms ease,
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s;
 }
 
 .vortex-beat-kicker {
