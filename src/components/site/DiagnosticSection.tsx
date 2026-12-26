@@ -587,12 +587,17 @@ export function DiagnosticSection(_props: DiagnosticSectionProps) {
           continue;
         }
 
-        const fadeIn = Math.max(0, Math.min(1, (u + 0.05) / 0.25));
-        const fadeOut = Math.max(0, Math.min(1, (1.05 - u) / 0.25));
-        const alpha = Math.min(fadeIn, fadeOut);
+        // Mobile keeps the same scroll-linked animation, with a calmer crossfade
+        // and less travel to prevent long lines from feeling abrupt on narrow screens.
+        const fadeRange = isMobile ? 0.32 : 0.25;
+        const fadeInT = Math.max(0, Math.min(1, (u + (isMobile ? 0.08 : 0.05)) / fadeRange));
+        const fadeOutT = Math.max(0, Math.min(1, ((isMobile ? 1.08 : 1.05) - u) / fadeRange));
+        const smoothStep = (t: number) => t * t * (3 - 2 * t);
+        const alpha = Math.min(smoothStep(fadeInT), smoothStep(fadeOutT));
         const vis = alpha > 0.01;
-        const scale = 0.88 + Math.max(0, Math.min(1.15, u)) * 0.2;
-        const yOff = (0.5 - u) * 24;
+        const progress = Math.max(0, Math.min(1.15, u));
+        const scale = isMobile ? 0.96 + progress * 0.08 : 0.88 + progress * 0.2;
+        const yOff = (0.5 - u) * (isMobile ? 12 : 24);
 
         if (beatVis[i] !== vis) {
           beatVis[i] = vis;
