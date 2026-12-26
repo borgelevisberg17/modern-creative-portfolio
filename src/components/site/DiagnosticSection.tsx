@@ -464,7 +464,8 @@ export function DiagnosticSection(_props: DiagnosticSectionProps) {
     const resize = () => {
       vw = window.innerWidth;
       vh = window.innerHeight;
-      const dpr = Math.min(window.devicePixelRatio || 1, vw < 768 ? 1.15 : 1.5);
+      // Keep the mobile corridor GPU workload bounded; text motion remains full-rate.
+      const dpr = Math.min(window.devicePixelRatio || 1, vw < 768 ? 0.9 : 1.5);
       const w = Math.max(1, Math.floor(vw * dpr));
       const h = Math.max(1, Math.floor(vh * dpr));
       if (canvas.width !== w || canvas.height !== h) {
@@ -504,6 +505,7 @@ export function DiagnosticSection(_props: DiagnosticSectionProps) {
     resizeObs?.observe(document.body);
 
     let rafId = 0;
+    let lastCanvasFrame = 0;
     let lastNow = performance.now();
     let beatStateInit = false;
     const beatVis: boolean[] = [];
@@ -528,29 +530,33 @@ export function DiagnosticSection(_props: DiagnosticSectionProps) {
       smoothMX += ((isMobile ? 0 : mouseNX * 0.34) - smoothMX) * (1 - Math.exp(-5.0 * dt));
       smoothMY += ((isMobile ? 0 : -mouseNY * 0.22) - smoothMY) * (1 - Math.exp(-5.0 * dt));
 
-      // Travel smoothly down the galactic corridor with subtle ambient forward drift
-      const travelZ = smoothProgress * 64.0 + elapsed * 1.45;
+      // The corridor shader is intentionally heavier than the typography.
+      // On phones render it at 30fps while keeping scroll-linked text at display refresh.
+      const shouldRenderCanvas = !isMobile || now - lastCanvasFrame >= 1000 / 30;
+      if (shouldRenderCanvas) {
+        lastCanvasFrame = now;
+        const travelZ = smoothProgress * 64.0 + elapsed * 1.45;
+        const fovDeg = isMobile ? 64 : 54;
+        const proj = mat4Perspective((fovDeg * Math.PI) / 180, vw / Math.max(1, vh), 0.1, 100);
+        const view = mat4LookAt(smoothMX, smoothMY, 0, smoothMX * 0.24, smoothMY * 0.24, -18);
+        const vp = mat4Multiply(proj, view);
 
-      const fovDeg = isMobile ? 64 : 54;
-      const proj = mat4Perspective((fovDeg * Math.PI) / 180, vw / Math.max(1, vh), 0.1, 100);
-      const view = mat4LookAt(smoothMX, smoothMY, 0, smoothMX * 0.24, smoothMY * 0.24, -18);
-      const vp = mat4Multiply(proj, view);
+        gl.clearColor(0.008, 0.016, 0.048, 1.0);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.useProgram(prog);
+        gl.uniformMatrix4fv(loc.uVP, false, vp);
+        gl.uniform1f(loc.uTime, elapsed);
+        gl.uniform1f(loc.uTravelZ, travelZ);
+        gl.uniform1f(loc.uHalfW, halfW);
+        gl.uniform1f(loc.uHalfH, halfH);
 
-      gl.clearColor(0.008, 0.016, 0.048, 1.0);
-      gl.clear(gl.COLOR_BUFFER_BIT);
-      gl.useProgram(prog);
-      gl.uniformMatrix4fv(loc.uVP, false, vp);
-      gl.uniform1f(loc.uTime, elapsed);
-      gl.uniform1f(loc.uTravelZ, travelZ);
-      gl.uniform1f(loc.uHalfW, halfW);
-      gl.uniform1f(loc.uHalfH, halfH);
-
-      gl.bindBuffer(gl.ARRAY_BUFFER, shellBuf);
-      gl.enableVertexAttribArray(loc.aPos);
-      gl.vertexAttribPointer(loc.aPos, 3, gl.FLOAT, false, 16, 0);
-      gl.enableVertexAttribArray(loc.aSurf);
-      gl.vertexAttribPointer(loc.aSurf, 1, gl.FLOAT, false, 16, 12);
-      gl.drawArrays(gl.TRIANGLES, 0, shellCount);
+        gl.bindBuffer(gl.ARRAY_BUFFER, shellBuf);
+        gl.enableVertexAttribArray(loc.aPos);
+        gl.vertexAttribPointer(loc.aPos, 3, gl.FLOAT, false, 16, 0);
+        gl.enableVertexAttribArray(loc.aSurf);
+        gl.vertexAttribPointer(loc.aSurf, 1, gl.FLOAT, false, 16, 12);
+        gl.drawArrays(gl.TRIANGLES, 0, shellCount);
+      }
 
       // Update HUD progress bar
       if (hudFillRef.current) {
