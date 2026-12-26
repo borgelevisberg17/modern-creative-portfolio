@@ -1,13 +1,11 @@
-import { useEffect, useRef, useState } from "react";
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useRef, useState } from "react";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { AnimatePresence, motion, useMotionValue, useSpring } from "framer-motion";
 import {
   ArrowDownRight,
   ArrowUpRight,
   BarChart3,
   Check,
-  ChevronLeft,
-  ChevronRight,
   Cloud,
   Code2,
   Cpu,
@@ -32,7 +30,6 @@ import {
   services,
 } from "@/lib/site-data";
 import { ContactSection } from "@/components/site/ContactSection";
-import { LiquidServiceCard } from "@/components/webgl/LiquidServiceCard";
 
 export const Route = createFileRoute("/servicos/")({
   head: () => ({
@@ -76,26 +73,6 @@ const serviceIconMap: Record<string, React.ElementType> = {
   comercio: ShoppingCart,
 };
 
-// Verified real background photo per active service (local studio assets + Pexels photography)
-const SERVICE_BG_IMAGES: Record<string, string> = {
-  software: "/service-bg-software.jpg",
-  saas: "/process-images/04-execucao-cicd-github.jpg",
-  web: "https://images.pexels.com/photos/36571389/pexels-photo-36571389/free-photo-of-html-code-on-computer-screen-in-dark-mode.jpeg",
-  design: "/process-images/02-planeamento-prototipo-figma.jpg",
-  ia: "/service-bg-ia.jpg",
-  vibe: "/process-images/04-execucao-sprint-agile-board.jpg",
-  cloud: "/process-images/02-planeamento-arquitetura.jpg",
-  seguranca: "/service-bg-seguranca.jpg",
-  infra: "/process-images/01-levantamento-processo-asis.jpg",
-  consultoria: "/service-bg-consultoria.jpg",
-  gestao: "/process-images/consultoria-negocios.jpg",
-  financas: "https://images.pexels.com/photos/36733323/pexels-photo-36733323.jpeg?cs=srgb&dl=pexels-silverkblack-36733323.jpg&fm=jpg",
-  formacao: "https://images.pexels.com/photos/18999469/pexels-photo-18999469/free-photo-of-business-training-course.jpeg?auto=compress&w=1260&h=750&dpr=1",
-  marketing: "https://images.pexels.com/videos/34129037/analyzing-artificial-intelligence-background-black-background-design-34129037.jpeg?auto=compress&cs=tinysrgb&h=627&fit=crop&w=1200",
-  assistencia: "/process-images/06-acompanhamento-whatsapp-suporte.jpg",
-  comercio: "https://images.pexels.com/photos/30824313/pexels-photo-30824313/free-photo-of-modern-warehouse-operations-with-employees-and-forklift.jpeg?cs=tinysrgb&dpr=1&w=500",
-};
-
 const FAQS = [
   {
     q: "Como é definido o orçamento de cada serviço?",
@@ -114,18 +91,6 @@ const FAQS = [
     a: "Sim. Todos os planos garantem acompanhamento contínuo, actualizações de segurança, relatórios e canal directo com a equipa técnica.",
   },
 ] as const;
-
-function mapServiceToContactTopic(serviceId: string): string {
-  if (serviceId === "software" || serviceId === "saas") return "Software & SaaS";
-  if (serviceId === "web" || serviceId === "design" || serviceId === "marketing") {
-    return "Websites & Marca";
-  }
-  if (serviceId === "ia" || serviceId === "vibe") return "IA & Automação";
-  if (serviceId === "consultoria" || serviceId === "gestao" || serviceId === "financas") {
-    return "Consultoria";
-  }
-  return "Outro";
-}
 
 interface PhysicsPlanCardProps {
   plan: (typeof plans)[number];
@@ -242,19 +207,9 @@ function PhysicsPlanCard({ plan, index, isMiddle }: PhysicsPlanCardProps) {
 }
 
 function Servicos() {
-  const navigate = useNavigate();
   const [activeFrontIdx, setActiveFrontIdx] = useState<number>(-1);
-  const [activeCardIdx, setActiveCardIdx] = useState<number>(0);
   const [openFaq, setOpenFaq] = useState<number>(0);
   const [contactTopic, setContactTopic] = useState<string>("Software & SaaS");
-  const [centerTilt, setCenterTilt] = useState<{ rx: number; ry: number; px: number; py: number }>({
-    rx: 0,
-    ry: 0,
-    px: 0.5,
-    py: 0.5,
-  });
-  const dragStartX = useRef<number | null>(null);
-  const draggedRef = useRef<boolean>(false);
 
   const visibleServices =
     activeFrontIdx === -1
@@ -263,26 +218,14 @@ function Servicos() {
           .map((id) => services.find((s) => s.id === id))
           .filter((s): s is (typeof services)[number] => Boolean(s));
 
-  const safeIdx = Math.min(activeCardIdx, Math.max(0, visibleServices.length - 1));
-  const currentService = visibleServices[safeIdx] ?? services[0];
-  const activeBgImage = SERVICE_BG_IMAGES[currentService.id] ?? "/service-bg-software.jpg";
+  const visibleServices =
+    activeFrontIdx === -1
+      ? services
+      : landingServices[activeFrontIdx].ids
+          .map((id) => services.find((s) => s.id === id))
+          .filter((s): s is (typeof services)[number] => Boolean(s));
 
-  const stepCarousel = (dir: -1 | 1) => {
-    const len = visibleServices.length;
-    if (len === 0) return;
-    const next = (safeIdx + dir + len) % len;
-    setActiveCardIdx(next);
-    setContactTopic(mapServiceToContactTopic(visibleServices[next].id));
-  };
-
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
-      if (e.key === "ArrowLeft") stepCarousel(-1);
-      if (e.key === "ArrowRight") stepCarousel(1);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+  return () => window.removeEventListener("keydown", onKeyDown);
   });
 
   const splitPoint = Math.ceil(visibleServices.length / 2);
@@ -401,30 +344,13 @@ function Servicos() {
         </div>
       </section>
 
-      {/* 2. BORDERLESS LIQUID 3D COVERFLOW WITH DYNAMIC FULL-SECTION SERVICE BACKGROUND PHOTO */}
+      {/* 2. STATIC SERVICE GRID — no carousel, image swapping or per-card physics */}
       <section
-        className="svc-coverflow-band is-dark-band"
+        className="svc-coverflow-band svc-grid-band is-dark-band"
         id="catalogo-servicos"
         data-scroll-band="true"
         data-theme="dark"
       >
-        {/* Dynamic ambient background photo synced to active service + editorial dark scrim for legibility */}
-        <div className="svc-cf-bg-stage" aria-hidden="true">
-          <AnimatePresence mode="sync">
-            <motion.img
-              key={currentService.id}
-              src={activeBgImage}
-              alt=""
-              className="svc-cf-bg-photo"
-              initial={{ opacity: 0, scale: 1.08 }}
-              animate={{ opacity: 0.42, scale: 1.02 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.72, ease: [0.16, 1, 0.3, 1] }}
-            />
-          </AnimatePresence>
-          <div className="svc-cf-bg-scrim" />
-        </div>
-
         <div className="lusion-container">
           <div className="svc-cf-header">
             <h2 className="svc-cf-title">
@@ -435,22 +361,13 @@ function Servicos() {
 
             <div className="svc-cf-meta">
               <p>
-                Cada solução combina engenharia sólida, design intencional e execução acompanhada
-                do diagnóstico à produção.
+                Soluções integradas de tecnologia, gestão e presença digital, do diagnóstico
+                à implementação.
               </p>
               <div className="svc-cf-stats">
-                <div>
-                  <strong>{services.length}</strong>
-                  <span>Serviços</span>
-                </div>
-                <div>
-                  <strong>4</strong>
-                  <span>Frentes</span>
-                </div>
-                <div>
-                  <strong>31</strong>
-                  <span>Clientes</span>
-                </div>
+                <div><strong>{services.length}</strong><span>Serviços</span></div>
+                <div><strong>4</strong><span>Frentes</span></div>
+                <div><strong>31</strong><span>Clientes</span></div>
               </div>
             </div>
           </div>
@@ -461,21 +378,10 @@ function Servicos() {
               role="tab"
               aria-selected={activeFrontIdx === -1}
               className={`svc-lu-filter-pill ${activeFrontIdx === -1 ? "is-active" : ""}`}
-              onClick={() => {
-                setActiveFrontIdx(-1);
-                setActiveCardIdx(0);
-              }}
+              onClick={() => setActiveFrontIdx(-1)}
             >
-              {activeFrontIdx === -1 && (
-                <motion.span
-                  layoutId="svc-cf-filter-bg"
-                  className="svc-lu-filter-bg"
-                  transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                />
-              )}
               <span>Todos ({services.length})</span>
             </button>
-
             {landingServices.map((front, idx) => {
               const isActive = activeFrontIdx === idx;
               return (
@@ -485,220 +391,37 @@ function Servicos() {
                   role="tab"
                   aria-selected={isActive}
                   className={`svc-lu-filter-pill ${isActive ? "is-active" : ""}`}
-                  onClick={() => {
-                    setActiveFrontIdx(idx);
-                    setActiveCardIdx(0);
-                  }}
+                  onClick={() => setActiveFrontIdx(idx)}
                 >
-                  {isActive && (
-                    <motion.span
-                      layoutId="svc-cf-filter-bg"
-                      className="svc-lu-filter-bg"
-                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                    />
-                  )}
                   <span>{front.title}</span>
                 </button>
               );
             })}
           </div>
 
-          <div className="svc-cf-stage-wrap">
-            <div
-              className="svc-cf-stage"
-              role="region"
-              aria-label="Galeria interactiva de serviços"
-              onPointerDown={(e) => {
-                dragStartX.current = e.clientX;
-                draggedRef.current = false;
-              }}
-              onPointerMove={(e) => {
-                if (dragStartX.current === null) return;
-                if (Math.abs(e.clientX - dragStartX.current) > 12) {
-                  draggedRef.current = true;
-                }
-              }}
-              onPointerUp={(e) => {
-                if (dragStartX.current === null) return;
-                const delta = e.clientX - dragStartX.current;
-                dragStartX.current = null;
-                if (delta < -42) stepCarousel(1);
-                else if (delta > 42) stepCarousel(-1);
-              }}
-              onPointerCancel={() => {
-                dragStartX.current = null;
-              }}
-            >
-              {visibleServices.map((s, idx) => {
-                const len = visibleServices.length;
-                let diff = idx - safeIdx;
-                if (diff > len / 2) diff -= len;
-                if (diff < -len / 2) diff += len;
-
-                const absDiff = Math.abs(diff);
-                if (absDiff > 3) return null;
-
-                const isCenter = diff === 0;
-                const Icon = serviceIconMap[s.id] ?? Code2;
-
-                const stepOffsets = [0, 152, 248, 322];
-                const translateX = Math.sign(diff) * (stepOffsets[absDiff] ?? 322);
-                const translateY = absDiff === 0 ? 0 : absDiff * 8;
-                const scale = isCenter ? 1 : [1, 0.85, 0.74, 0.64][absDiff] ?? 0.64;
-                const rotateZ = diff * 4.2;
-                const rotateY = isCenter ? centerTilt.ry : diff * -18;
-                const rotateX = isCenter ? centerTilt.rx : 0;
-                const opacity = isCenter ? 1 : [1, 0.88, 0.68, 0.44][absDiff] ?? 0.44;
-                const zIndex = 30 - absDiff * 6;
-
-                return (
-                  <motion.article
-                    key={s.id}
-                    className={`svc-cf-card ${isCenter ? "is-center" : ""}`}
-                    style={{ zIndex }}
-                    animate={{
-                      x: translateX,
-                      y: translateY,
-                      scale,
-                      rotateZ,
-                      rotateY,
-                      rotateX,
-                      opacity,
-                    }}
-                    transition={{ type: "spring", stiffness: 250, damping: 27, mass: 0.9 }}
-                    onMouseMove={(e) => {
-                      if (!isCenter) return;
-                      const rect = e.currentTarget.getBoundingClientRect();
-                      const nx = (e.clientX - rect.left) / rect.width;
-                      const ny = (e.clientY - rect.top) / rect.height;
-                      setCenterTilt({
-                        rx: (0.5 - ny) * 10,
-                        ry: (nx - 0.5) * 12,
-                        px: nx,
-                        py: ny,
-                      });
-                    }}
-                    onMouseLeave={() => {
-                      if (isCenter) setCenterTilt({ rx: 0, ry: 0, px: 0.5, py: 0.5 });
-                    }}
-                    onClick={() => {
-                      if (draggedRef.current) return;
-                      if (!isCenter) {
-                        setActiveCardIdx(idx);
-                        setContactTopic(mapServiceToContactTopic(s.id));
-                      } else {
-                        navigate({ to: "/servicos/$id", params: { id: s.id } });
-                      }
-                    }}
-                  >
-                    <LiquidServiceCard
-                      active={isCenter}
-                      seed={idx + 1}
-                      pointerX={centerTilt.px}
-                      pointerY={centerTilt.py}
-                    />
-
-                    <div className="svc-cf-center-icon" aria-hidden="true">
-                      <Icon size={isCenter ? 62 : 44} strokeWidth={1.35} />
-                    </div>
-
-                    {isCenter && (
-                      <>
-                        <div className="svc-cf-poster-top">
-                          <span>{s.n}</span>
-                        </div>
-                        <div className="svc-cf-poster-hover-pill">
-                          <span>Ver detalhes</span>
-                          <ArrowUpRight size={14} />
-                        </div>
-                      </>
-                    )}
-                  </motion.article>
-                );
-              })}
-            </div>
-
-            <div className="svc-cf-footer">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={currentService.id}
-                  className="svc-cf-active-caption"
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: 0.22 }}
-                >
-                  <strong>{currentService.title}</strong>
-                  <span>{currentService.short}</span>
-                </motion.div>
-              </AnimatePresence>
-
-              <div className="svc-cf-controls">
-                <button
-                  type="button"
-                  className="svc-cf-arrow-btn"
-                  onClick={() => stepCarousel(-1)}
-                  aria-label="Serviço anterior"
-                >
-                  <ChevronLeft size={16} />
-                </button>
-
-                <div className="svc-cf-dots" role="tablist" aria-label="Seleccionar serviço">
-                  {leftDots.map((s, idx) => (
-                    <button
-                      key={s.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={idx === safeIdx}
-                      aria-label={s.title}
-                      className={`svc-cf-dot ${idx === safeIdx ? "is-active" : ""}`}
-                      onClick={() => {
-                        setActiveCardIdx(idx);
-                        setContactTopic(mapServiceToContactTopic(s.id));
-                      }}
-                    />
-                  ))}
-                </div>
-
+          <div className="svc-services-grid" aria-live="polite">
+            {visibleServices.map((service) => {
+              const Icon = serviceIconMap[service.id] ?? Code2;
+              return (
                 <Link
+                  key={service.id}
                   to="/servicos/$id"
-                  params={{ id: currentService.id }}
-                  className="svc-cf-center-action"
-                  aria-label={`Abrir ${currentService.title}`}
+                  params={{ id: service.id }}
+                  className="svc-service-grid-card"
+                  aria-label={`Ver detalhes de ${service.title}`}
                 >
-                  <ArrowUpRight size={16} />
+                  <div className="svc-service-grid-top">
+                    <span className="svc-service-grid-number">{service.n}</span>
+                    <Icon size={21} strokeWidth={1.55} aria-hidden="true" />
+                  </div>
+                  <h3>{service.title}</h3>
+                  <p>{service.short}</p>
+                  <span className="svc-service-grid-link">
+                    Explorar serviço <ArrowUpRight size={15} />
+                  </span>
                 </Link>
-
-                <div className="svc-cf-dots" role="tablist" aria-label="Mais serviços">
-                  {rightDots.map((s, offset) => {
-                    const idx = splitPoint + offset;
-                    return (
-                      <button
-                        key={s.id}
-                        type="button"
-                        role="tab"
-                        aria-selected={idx === safeIdx}
-                        aria-label={s.title}
-                        className={`svc-cf-dot ${idx === safeIdx ? "is-active" : ""}`}
-                        onClick={() => {
-                          setActiveCardIdx(idx);
-                          setContactTopic(mapServiceToContactTopic(s.id));
-                        }}
-                      />
-                    );
-                  })}
-                </div>
-
-                <button
-                  type="button"
-                  className="svc-cf-arrow-btn"
-                  onClick={() => stepCarousel(1)}
-                  aria-label="Próximo serviço"
-                >
-                  <ChevronRight size={16} />
-                </button>
-              </div>
-            </div>
+              );
+            })}
           </div>
         </div>
       </section>
