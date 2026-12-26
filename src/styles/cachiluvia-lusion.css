@@ -16081,3 +16081,14 @@ textarea {
     line-height: 1.42 !important;
   }
 }
+
+/* /SOBRE mobile scroll performance: avoid repainting backdrop blur on stacked chapters. */
+@media (max-width: 900px) {
+  .about-vortex-chapter,
+  .about-vortex-chapter.is-past,
+  .about-vortex-chapter.is-active,
+  .about-vortex-chapter.is-next {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
