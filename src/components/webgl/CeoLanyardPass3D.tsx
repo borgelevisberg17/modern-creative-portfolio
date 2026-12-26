@@ -112,6 +112,7 @@ export function CeoLanyardPass3D({
   const strapLeftRef = useRef<SVGPathElement | null>(null);
   const strapRightRef = useRef<SVGPathElement | null>(null);
   const hardwareGroupRef = useRef<SVGGElement | null>(null);
+  const wakeAnimationRef = useRef<() => void>(() => {});
   const [isBack, setIsBack] = useState(false);
 
   // True Rigid-Body Double-Pendulum + Nonlinear Elastic Lanyard + Directional Impact Torque
@@ -303,6 +304,12 @@ export function CeoLanyardPass3D({
       }
     };
 
+    wakeAnimationRef.current = () => {
+      if (!isVisible || rafId) return;
+      lastNow = performance.now();
+      rafId = requestAnimationFrame(step);
+    };
+
     const targetEl = cardRef.current;
     const io =
       targetEl && typeof IntersectionObserver !== "undefined"
@@ -327,6 +334,7 @@ export function CeoLanyardPass3D({
     return () => {
       io?.disconnect();
       if (isMobile) window.removeEventListener("scroll", wakeOnScroll);
+      wakeAnimationRef.current = () => {};
       if (rafId) cancelAnimationFrame(rafId);
     };
   }, [scrollProgressRef, passSwayRef]);
@@ -369,6 +377,7 @@ export function CeoLanyardPass3D({
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if ((e.target as HTMLElement).closest("a, button")) return;
+    wakeAnimationRef.current();
     e.currentTarget.setPointerCapture(e.pointerId);
     const rect = e.currentTarget.getBoundingClientRect();
     const p = phys.current;
@@ -386,6 +395,7 @@ export function CeoLanyardPass3D({
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     const p = phys.current;
     if (!p.dragging) return;
+    wakeAnimationRef.current();
     const now = performance.now();
     const dtPtr = Math.max(0.004, (now - p.lastPtrTime) * 0.001);
     const dx = e.clientX - p.lastPtrX;
