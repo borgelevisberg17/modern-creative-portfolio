@@ -81,16 +81,7 @@ export function CeoCredentialFrontBody({ holeBg = "#1436a6" }: { holeBg?: string
       </div>
 
       <div className="cch-id-spec-zone">
-        <div className="cch-id-title-row">
-          <h3>Direcção Executiva</h3>
-          <span>CEO</span>
-        </div>
-
-        <div className="cch-id-meta-grid">
-          <div className="cch-id-meta-cell">
-            <small>FUNÇÃO</small>
-            <strong>Fundadora &amp; Gestão</strong>
-          </div>
+        <div className="cch-id-meta-grid cch-id-meta-grid-single">
           <div className="cch-id-meta-cell">
             <small>SEDE</small>
             <strong>Camacupa, Bié</strong>
@@ -518,7 +509,7 @@ export function CeoLanyardPass3D({
           onPointerCancel={handlePointerUp}
           role="button"
           tabIndex={0}
-          aria-label="Passe de Serviço 3D da CEO da Cachiluvia. Toque nas laterais ou arraste para girar e ver o verso com QR Code e redes sociais."
+          aria-label="Passe de serviço 3D da Cachiluvia. Toque nas laterais ou arraste para girar e ver o verso com QR Code e redes sociais."
           onKeyDown={(e) => {
             if (e.key === "Enter" || e.key === " ") {
               e.preventDefault();
