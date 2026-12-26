@@ -100,7 +100,7 @@ export function BlueRoom3DStage({
         }
       }
 
-      if (canvas && ctx && now - lastCanvasDraw >= 32) {
+      if (isDesktop && canvas && ctx && now - lastCanvasDraw >= 32) {
         lastCanvasDraw = now;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctx.clearRect(0, 0, width, height);
