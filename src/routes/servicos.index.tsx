@@ -218,20 +218,6 @@ function Servicos() {
           .map((id) => services.find((s) => s.id === id))
           .filter((s): s is (typeof services)[number] => Boolean(s));
 
-  const visibleServices =
-    activeFrontIdx === -1
-      ? services
-      : landingServices[activeFrontIdx].ids
-          .map((id) => services.find((s) => s.id === id))
-          .filter((s): s is (typeof services)[number] => Boolean(s));
-
-  return () => window.removeEventListener("keydown", onKeyDown);
-  });
-
-  const splitPoint = Math.ceil(visibleServices.length / 2);
-  const leftDots = visibleServices.slice(0, splitPoint);
-  const rightDots = visibleServices.slice(splitPoint);
-
   return (
     <main className="svc-lusion-page">
       {/* 1. LIGHT HERO WITH CINEMATIC BENCHMARK CHART */}
