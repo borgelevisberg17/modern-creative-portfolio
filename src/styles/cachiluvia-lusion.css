@@ -12542,6 +12542,23 @@ section[data-scroll-band="true"],
   cursor: grabbing;
 }
 
+/* Mobile: retain the double-sided 3D card, but remove costly animated sheen and deep shadows. */
+@media (max-width: 768px), (pointer: coarse) {
+  .ceo-pass-face {
+    box-shadow:
+      0 14px 30px rgba(3, 10, 42, 0.34),
+      0 0 0 1px rgba(255, 255, 255, 0.12);
+  }
+
+  .ceo-pass-sheen {
+    display: none;
+  }
+
+  .ceo-pass-3d-body {
+    will-change: auto;
+  }
+}
+
 .ceo-pass-face {
   position: absolute;
   inset: 0;
