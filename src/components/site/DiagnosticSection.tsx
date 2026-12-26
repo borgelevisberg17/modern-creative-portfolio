@@ -527,8 +527,15 @@ export function DiagnosticSection(_props: DiagnosticSectionProps) {
       smoothMX += ((isMobile ? 0 : mouseNX * 0.34) - smoothMX) * (1 - Math.exp(-5.0 * dt));
       smoothMY += ((isMobile ? 0 : -mouseNY * 0.22) - smoothMY) * (1 - Math.exp(-5.0 * dt));
 
-      // Travel smoothly down the galactic corridor with subtle ambient forward drift
-      const travelZ = smoothProgress * 64.0 + elapsed * 1.45;
+      // Ease the tunnel into view during the opening stretch instead of revealing it abruptly.
+      const sceneEntry = Math.min(1, smoothProgress / 0.085);
+      const sceneReveal = sceneEntry * sceneEntry * (3 - 2 * sceneEntry);
+      const revealOpacity = sceneReveal.toFixed(3);
+      if (canvas.style.opacity !== revealOpacity) canvas.style.opacity = revealOpacity;
+
+      // Travel smoothly down the galactic corridor with subtle ambient forward drift.
+      // The eased entry avoids a sudden camera jump as the section becomes active.
+      const travelZ = sceneReveal * smoothProgress * 64.0 + elapsed * 1.45;
 
       const fovDeg = isMobile ? 64 : 54;
       const proj = mat4Perspective((fovDeg * Math.PI) / 180, vw / Math.max(1, vh), 0.1, 100);
@@ -643,7 +650,12 @@ export function DiagnosticSection(_props: DiagnosticSectionProps) {
       aria-label="Diagnóstico interactivo"
     >
       <div className="vortex-diag-sticky">
-        <canvas ref={canvasRef} className="vortex-diag-canvas" aria-hidden="true" />
+        <canvas
+          ref={canvasRef}
+          className="vortex-diag-canvas"
+          aria-hidden="true"
+          style={{ opacity: 0 }}
+        />
 
         <div className="vortex-beats-stage">
           {VORTEX_BEATS.map((beat, idx) => (
