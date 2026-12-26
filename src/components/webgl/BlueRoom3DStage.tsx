@@ -66,7 +66,6 @@ export function BlueRoom3DStage({
     };
 
     resize();
-    window.addEventListener("resize", resize, { passive: true });
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     window.addEventListener("pointerleave", onPointerLeave);
 
@@ -165,6 +164,12 @@ export function BlueRoom3DStage({
       if (isDesktop) rafId = requestAnimationFrame(frame);
     };
 
+    const handleResize = () => {
+      resize();
+      if (isVisible && !rafId) rafId = requestAnimationFrame(frame);
+    };
+    window.addEventListener("resize", handleResize, { passive: true });
+
     const io =
       rootEl && typeof IntersectionObserver !== "undefined"
         ? new IntersectionObserver(
@@ -187,7 +192,7 @@ export function BlueRoom3DStage({
     return () => {
       io?.disconnect();
       if (rafId) cancelAnimationFrame(rafId);
-      window.removeEventListener("resize", resize);
+      window.removeEventListener("resize", handleResize);
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerleave", onPointerLeave);
     };
