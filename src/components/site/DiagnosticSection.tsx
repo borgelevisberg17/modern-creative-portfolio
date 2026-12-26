@@ -567,10 +567,17 @@ export function DiagnosticSection(_props: DiagnosticSectionProps) {
       }
       if (nextBeatIndex !== activeBeatIndex) {
         if (activeBeatIndex >= 0) {
-          beatRefs.current[activeBeatIndex]?.classList.remove("is-active");
+          const previousBeat = beatRefs.current[activeBeatIndex];
+          previousBeat?.classList.remove("is-active");
+          if (previousBeat) previousBeat.style.display = "none";
         }
         if (nextBeatIndex >= 0) {
-          beatRefs.current[nextBeatIndex]?.classList.add("is-active");
+          const nextBeat = beatRefs.current[nextBeatIndex];
+          if (nextBeat) {
+            nextBeat.style.display = "flex";
+            void nextBeat.offsetWidth;
+            nextBeat.classList.add("is-active");
+          }
         }
         activeBeatIndex = nextBeatIndex;
       }
@@ -653,6 +660,7 @@ export function DiagnosticSection(_props: DiagnosticSectionProps) {
                 beatRefs.current[idx] = el;
               }}
               className={`vortex-beat-item is-${beat.kind}`}
+              style={{ display: "none" }}
             >
               <p className="vortex-beat-text">{beat.text}</p>
             </div>
