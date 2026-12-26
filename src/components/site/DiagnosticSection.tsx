@@ -216,7 +216,6 @@ const GALAXY_FRAG = `${GLSL_PREC}
   uniform float uTravelZ;
   uniform float uHalfW;
   uniform float uHalfH;
-  uniform float uMobileQuality;
 
   float hash12(vec2 p) {
     vec3 p3 = fract(vec3(p.xyx) * 0.1031);
@@ -259,32 +258,6 @@ const GALAXY_FRAG = `${GLSL_PREC}
     float u = (vSurf < 1.5) ? nx : ny;
     vec2 wallUv = vec2(u * 2.1, worldZ * 0.16);
     float surfSeed = vSurf * 7.31;
-
-    // Mobile path: preserve the moving nebula, stars and electric traces while
-    // avoiding the multi-octave domain-warped FBM that saturates mobile GPUs.
-    if (uMobileQuality > 0.5) {
-      float cloudA = noise(wallUv * 1.05 + vec2(surfSeed, uTime * 0.035));
-      float cloudB = noise(wallUv * 2.0 + vec2(-uTime * 0.025, surfSeed + 4.2));
-      vec3 mobileCol = vec3(0.012, 0.018, 0.048);
-      mobileCol += vec3(0.06, 0.16, 0.62) * smoothstep(0.28, 0.82, cloudA) * 0.9;
-      mobileCol += vec3(0.04, 0.56, 0.88) * smoothstep(0.48, 0.9, cloudB) * 0.42;
-
-      vec2 starCell = floor(vec2(u * 17.0, worldZ * 1.25) + vec2(surfSeed * 3.1, 0.0));
-      float star = hash12(starCell);
-      float starDot = smoothstep(0.045, 0.0, length(fract(vec2(u * 17.0, worldZ * 1.25) + vec2(surfSeed * 3.1, 0.0)) - 0.5));
-      mobileCol += vec3(0.78, 0.9, 1.0) * starDot * step(0.965, star) * (0.7 + 0.3 * sin(uTime * 2.0 + star * 30.0));
-
-      float lanePhase = mod(worldZ + surfSeed * 1.4, 5.5) / 5.5;
-      float laneShift = (smoothstep(0.18, 0.34, lanePhase) - smoothstep(0.66, 0.82, lanePhase) - 0.5) * 0.62;
-      float laneDist = abs(u - laneShift);
-      float pulse = pow(max(0.0, 1.0 - abs(fract(worldZ * 0.11 - uTime * 0.48 + surfSeed * 0.13) - 0.5) * 5.2), 2.0);
-      float trace = exp(-laneDist * 42.0) * (0.22 + pulse * 1.15);
-      vec3 electric = (vSurf < 1.5) ? vec3(0.14, 0.42, 1.0) : vec3(0.05, 0.78, 1.0);
-      mobileCol += electric * trace;
-      mobileCol *= 1.0 - smoothstep(0.76, 1.0, abs(u)) * 0.12;
-      gl_FragColor = vec4(mix(vec3(0.008, 0.016, 0.048), mobileCol, fog), 1.0);
-      return;
-    }
 
     // 1. Galactic Nebula Clouds (Domain-warped cosmic dust in Obsidian, Royal Cobalt & Cerulean)
     vec2 warp = vec2(
@@ -455,7 +428,6 @@ export function DiagnosticSection(_props: DiagnosticSectionProps) {
       uTravelZ: gl.getUniformLocation(prog, "uTravelZ"),
       uHalfW: gl.getUniformLocation(prog, "uHalfW"),
       uHalfH: gl.getUniformLocation(prog, "uHalfH"),
-      uMobileQuality: gl.getUniformLocation(prog, "uMobileQuality"),
     };
 
     const shellBuf = gl.createBuffer();
@@ -533,11 +505,7 @@ export function DiagnosticSection(_props: DiagnosticSectionProps) {
 
     let rafId = 0;
     let lastNow = performance.now();
-    let beatStateInit = false;
-    const beatVis: boolean[] = [];
-    const beatAlpha: number[] = [];
-    const beatY: number[] = [];
-    const beatScale: number[] = [];
+    let activeBeatIndex = -1;
     const startTime = lastNow;
 
     const render = (now: number) => {
@@ -575,7 +543,6 @@ export function DiagnosticSection(_props: DiagnosticSectionProps) {
       gl.uniform1f(loc.uTravelZ, travelZ);
       gl.uniform1f(loc.uHalfW, halfW);
       gl.uniform1f(loc.uHalfH, halfH);
-      gl.uniform1f(loc.uMobileQuality, isMobile ? 1 : 0);
 
       gl.bindBuffer(gl.ARRAY_BUFFER, shellBuf);
       gl.enableVertexAttribArray(loc.aPos);
@@ -589,63 +556,23 @@ export function DiagnosticSection(_props: DiagnosticSectionProps) {
         hudFillRef.current.style.transform = `scaleX(${smoothProgress.toFixed(4)})`;
       }
 
-      // Cache beat DOM state to eliminate redundant style writes and layout/paint stutter during text swaps
-      if (!beatStateInit) {
-        beatStateInit = true;
-        for (let i = 0; i < VORTEX_BEATS.length; i++) {
-          beatVis[i] = false;
-          beatAlpha[i] = -1;
-          beatY[i] = 9999;
-          beatScale[i] = -1;
-        }
-      }
-
-      // Synchronize VORTEX_BEATS smoothly along the corridor travel
+      // Text handoff is discrete: scroll selects one beat; CSS handles a simple entrance/exit.
+      let nextBeatIndex = -1;
       for (let i = 0; i < VORTEX_BEATS.length; i++) {
         const beat = VORTEX_BEATS[i]!;
-        const el = beatRefs.current[i];
-        if (!el) continue;
-
-        const span = Math.max(0.01, beat.end - beat.start);
-        const u = (textProgress - beat.start) / span;
-
-        if (u <= -0.15 || u >= 1.15) {
-          if (beatVis[i]) {
-            beatVis[i] = false;
-            beatAlpha[i] = 0;
-            el.style.opacity = "0";
-            el.style.visibility = "hidden";
-          }
-          continue;
+        if (textProgress >= beat.start && textProgress < beat.end) {
+          nextBeatIndex = i;
+          break;
         }
-
-        // Mobile keeps the same scroll-linked animation, with a calmer crossfade
-        // and less travel to prevent long lines from feeling abrupt on narrow screens.
-        const fadeRange = isMobile ? 0.32 : 0.25;
-        const fadeInT = Math.max(0, Math.min(1, (u + (isMobile ? 0.08 : 0.05)) / fadeRange));
-        const fadeOutT = Math.max(0, Math.min(1, ((isMobile ? 1.08 : 1.05) - u) / fadeRange));
-        const alpha = Math.min(fadeInT * fadeInT * (3 - 2 * fadeInT), fadeOutT * fadeOutT * (3 - 2 * fadeOutT));
-        const vis = alpha > 0.01;
-        const progress = Math.max(0, Math.min(1.15, u));
-        const scale = isMobile ? 0.96 + progress * 0.08 : 0.88 + progress * 0.2;
-        const yOff = (0.5 - u) * (isMobile ? 12 : 24);
-
-        if (beatVis[i] !== vis) {
-          beatVis[i] = vis;
-          el.style.visibility = vis ? "visible" : "hidden";
+      }
+      if (nextBeatIndex !== activeBeatIndex) {
+        if (activeBeatIndex >= 0) {
+          beatRefs.current[activeBeatIndex]?.classList.remove("is-active");
         }
-        if (Math.abs(alpha - (beatAlpha[i] ?? -1)) > 0.005) {
-          beatAlpha[i] = alpha;
-          el.style.opacity = alpha.toFixed(3);
+        if (nextBeatIndex >= 0) {
+          beatRefs.current[nextBeatIndex]?.classList.add("is-active");
         }
-        if (
-          Math.abs(yOff - (beatY[i] ?? 9999)) > 0.25 ||
-          Math.abs(scale - (beatScale[i] ?? -1)) > 0.002
-        ) {
-          beatY[i] = yOff;
-          beatScale[i] = scale;
-          el.style.transform = `translate3d(0, ${yOff.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
-        }
+        activeBeatIndex = nextBeatIndex;
       }
 
       rafId = requestAnimationFrame(render);
@@ -726,11 +653,6 @@ export function DiagnosticSection(_props: DiagnosticSectionProps) {
                 beatRefs.current[idx] = el;
               }}
               className={`vortex-beat-item is-${beat.kind}`}
-              style={{
-                opacity: 0,
-                visibility: "hidden",
-                willChange: "transform, opacity",
-              }}
             >
               <p className="vortex-beat-text">{beat.text}</p>
             </div>
