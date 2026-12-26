@@ -16108,3 +16108,176 @@ textarea {
     opacity: 0.72;
   }
 }
+
+
+/* /SERVICOS — static, responsive service catalogue (no carousel or image crossfades). */
+.svc-grid-band {
+  background: #08090e;
+}
+
+.svc-grid-band .svc-cf-header {
+  margin-bottom: 30px;
+}
+
+.svc-services-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  align-items: stretch;
+}
+
+.svc-service-grid-card {
+  min-width: 0;
+  min-height: 218px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 22px 21px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.105);
+  border-radius: 17px;
+  background: rgba(255, 255, 255, 0.035);
+  color: #fff;
+  text-decoration: none;
+  transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.svc-service-grid-card:hover {
+  background: rgba(255, 255, 255, 0.065);
+  border-color: rgba(255, 255, 255, 0.22);
+  transform: translateY(-3px);
+}
+
+.svc-service-grid-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 23px;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.svc-service-grid-number {
+  color: rgba(255, 255, 255, 0.42);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+}
+
+.svc-service-grid-card h3 {
+  margin: 0 0 9px;
+  max-width: 25ch;
+  color: #fff;
+  font-size: clamp(1rem, 1.2vw, 1.16rem);
+  font-weight: 560;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+}
+
+.svc-service-grid-card p {
+  margin: 0;
+  color: rgba(245, 245, 247, 0.58);
+  font-size: 0.84rem;
+  line-height: 1.52;
+}
+
+.svc-service-grid-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: auto;
+  padding-top: 19px;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 0.78rem;
+  font-weight: 550;
+}
+
+@media (max-width: 1100px) {
+  .svc-services-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .svc-grid-band {
+    padding-block: 58px 76px;
+  }
+
+  .svc-grid-band .svc-cf-header {
+    gap: 18px;
+    margin-bottom: 25px;
+  }
+
+  .svc-grid-band .svc-cf-meta p {
+    margin-bottom: 16px;
+  }
+
+  .svc-grid-band .svc-cf-stats {
+    gap: 25px;
+  }
+
+  .svc-lu-filter-bar.is-centered {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    padding-bottom: 3px;
+    margin: 0 -2px 24px;
+  }
+
+  .svc-lu-filter-bar.is-centered::-webkit-scrollbar {
+    display: none;
+  }
+
+  .svc-services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .svc-service-grid-card {
+    min-height: 205px;
+    padding: 16px 14px 15px;
+    border-radius: 14px;
+  }
+
+  .svc-service-grid-top {
+    margin-bottom: 19px;
+  }
+
+  .svc-service-grid-top svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .svc-service-grid-card h3 {
+    font-size: 0.94rem;
+    line-height: 1.2;
+  }
+
+  .svc-service-grid-card p {
+    font-size: 0.78rem;
+    line-height: 1.45;
+  }
+
+  .svc-service-grid-link {
+    gap: 5px;
+    padding-top: 15px;
+    font-size: 0.72rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .svc-services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .svc-service-grid-card {
+    min-height: 174px;
+  }
+}
+
+@media (hover: none) {
+  .svc-service-grid-card:hover {
+    transform: none;
+  }
+}
