@@ -168,8 +168,9 @@ export function CeoLanyardPass3D({
       const t = now * 0.001;
       const p = phys.current;
 
-      // Subtle scroll air draft as chapters crossfade
-      if (scrollProgressRef) {
+      // Scroll must not wake or drive the card physics on mobile.
+      // The card remains fully interactive through direct pointer/touch input.
+      if (scrollProgressRef && !isMobile) {
         const curScroll = scrollProgressRef.current;
         const delta = curScroll - p.lastScroll;
         p.lastScroll = curScroll;
@@ -329,11 +330,13 @@ export function CeoLanyardPass3D({
         : null;
     if (targetEl && io) io.observe(targetEl);
 
-    if (isMobile) window.addEventListener("scroll", wakeOnScroll, { passive: true });
+    // Mobile scroll is deliberately decoupled from the physical simulation.
+    // Touch/drag still wakes the simulation through wakeAnimationRef.
+    if (!isMobile) window.addEventListener("scroll", wakeOnScroll, { passive: true });
     rafId = requestAnimationFrame(step);
     return () => {
       io?.disconnect();
-      if (isMobile) window.removeEventListener("scroll", wakeOnScroll);
+      if (!isMobile) window.removeEventListener("scroll", wakeOnScroll);
       wakeAnimationRef.current = () => {};
       if (rafId) cancelAnimationFrame(rafId);
     };
