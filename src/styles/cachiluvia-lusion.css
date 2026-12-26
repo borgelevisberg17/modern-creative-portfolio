@@ -16092,3 +16092,19 @@ textarea {
     backdrop-filter: none !important;
   }
 }
+
+/* /SOBRE mobile: keep the studio backdrop static and avoid full-viewport GPU filters. */
+@media (max-width: 900px), (pointer: coarse) {
+  .about-room-atmosphere-canvas {
+    display: none !important;
+  }
+
+  .about-room-photo {
+    filter: none !important;
+  }
+
+  .about-room-cobalt-grade {
+    mix-blend-mode: normal !important;
+    opacity: 0.72;
+  }
+}
