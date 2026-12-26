@@ -522,7 +522,10 @@ export function DiagnosticSection(_props: DiagnosticSectionProps) {
 
       const maxScroll = Math.max(1, trackHeight - vh);
       const targetProgress = Math.max(0, Math.min(1, (window.scrollY - trackTop) / maxScroll));
+      // On touch devices, drive typography directly from scroll position.
+      // The extra exponential smoothing adds perceptible lag at every text handoff.
       smoothProgress += (targetProgress - smoothProgress) * (1 - Math.exp(-9.0 * dt));
+      const textProgress = vw / Math.max(1, vh) < 0.88 ? targetProgress : smoothProgress;
 
       const isMobile = vw / Math.max(1, vh) < 0.88;
       smoothMX += ((isMobile ? 0 : mouseNX * 0.34) - smoothMX) * (1 - Math.exp(-5.0 * dt));
@@ -575,7 +578,7 @@ export function DiagnosticSection(_props: DiagnosticSectionProps) {
         if (!el) continue;
 
         const span = Math.max(0.01, beat.end - beat.start);
-        const u = (smoothProgress - beat.start) / span;
+        const u = (textProgress - beat.start) / span;
 
         if (u <= -0.15 || u >= 1.15) {
           if (beatVis[i]) {
@@ -592,8 +595,7 @@ export function DiagnosticSection(_props: DiagnosticSectionProps) {
         const fadeRange = isMobile ? 0.32 : 0.25;
         const fadeInT = Math.max(0, Math.min(1, (u + (isMobile ? 0.08 : 0.05)) / fadeRange));
         const fadeOutT = Math.max(0, Math.min(1, ((isMobile ? 1.08 : 1.05) - u) / fadeRange));
-        const smoothStep = (t: number) => t * t * (3 - 2 * t);
-        const alpha = Math.min(smoothStep(fadeInT), smoothStep(fadeOutT));
+        const alpha = Math.min(fadeInT * fadeInT * (3 - 2 * fadeInT), fadeOutT * fadeOutT * (3 - 2 * fadeOutT));
         const vis = alpha > 0.01;
         const progress = Math.max(0, Math.min(1.15, u));
         const scale = isMobile ? 0.96 + progress * 0.08 : 0.88 + progress * 0.2;
