@@ -160,7 +160,9 @@ export function BlueRoom3DStage({
         }
       }
 
-      rafId = requestAnimationFrame(frame);
+      // Mobile atmosphere is intentionally rendered once: no perpetual RAF,
+      // no per-frame canvas gradients, and no scroll-linked camera work.
+      if (isDesktop) rafId = requestAnimationFrame(frame);
     };
 
     const io =
