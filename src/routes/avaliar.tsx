@@ -8,6 +8,7 @@ export const Route = createFileRoute("/avaliar")({
   head: () => ({ meta: [
     { title: "A sua opinião importa — Cachiluvia Soluções" },
     { name: "description", content: "Avalie a sua experiência com a Cachiluvia Soluções." },
+    { name: "robots", content: "noindex, follow" },
   ] }),
   component: ReviewPage,
 });

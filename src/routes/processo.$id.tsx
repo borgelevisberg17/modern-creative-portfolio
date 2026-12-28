@@ -4,6 +4,8 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { projects, processSteps } from "@/lib/site-data";
 import { WebGLMediaPlane } from "@/components/webgl/WebGLMediaPlane";
 import { ContactSection } from "@/components/site/ContactSection";
+import { JsonLd } from "@/components/site/JsonLd";
+import { buildBreadcrumbSchema, buildFaqSchema } from "@/lib/seo";
 import { triggerProjectPortal } from "@/components/site/PageTransitionPortal";
 
 export const Route = createFileRoute("/processo/$id")({
@@ -45,6 +47,16 @@ function ProcessDetailPage() {
 
   return (
     <div className="svc-lusion-page has-scroll-thread">
+      <JsonLd
+        data={[
+          buildBreadcrumbSchema([
+            { name: "Início", path: "/" },
+            { name: "Processo", path: "/processo" },
+            { name: step.title, path: `/processo/${step.id}` },
+          ]),
+          ...(step.faqs.length > 0 ? [buildFaqSchema(step.faqs)] : []),
+        ]}
+      />
       {/* 1. LIGHT LUSION CASE-DETAIL HERO */}
       <section
         className="port-lu-detail-hero"

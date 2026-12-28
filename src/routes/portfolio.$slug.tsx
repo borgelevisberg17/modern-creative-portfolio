@@ -11,6 +11,8 @@ import { projects, projectStories, company } from "@/lib/site-data";
 import { WebGLMediaPlane } from "@/components/webgl/WebGLMediaPlane";
 import { triggerProjectPortal } from "@/components/site/PageTransitionPortal";
 import { ContactSection } from "@/components/site/ContactSection";
+import { JsonLd } from "@/components/site/JsonLd";
+import { buildBreadcrumbSchema, buildProjectSchema } from "@/lib/seo";
 
 export const Route = createFileRoute("/portfolio/$slug")({
   loader: ({ params }) => {
@@ -76,6 +78,16 @@ function ProjectDetail() {
 
   return (
     <main className="svc-lusion-page port-lusion-detail">
+      <JsonLd
+        data={[
+          buildProjectSchema(project),
+          buildBreadcrumbSchema([
+            { name: "Início", path: "/" },
+            { name: "Projectos", path: "/portfolio" },
+            { name: project.name, path: `/portfolio/${project.slug}` },
+          ]),
+        ]}
+      />
       {/* 1. LIGHT LUSION CASE STUDY HERO */}
       <section
         className="port-lu-detail-hero is-light-band"

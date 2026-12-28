@@ -27,6 +27,12 @@ import { motionEase } from "@/lib/motion";
 import { Toaster } from "sonner";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { JsonLd } from "@/components/site/JsonLd";
+import {
+  DEFAULT_OG_IMAGE,
+  buildOrganizationSchema,
+  buildWebsiteSchema,
+} from "@/lib/seo";
 
 function NotFoundComponent() {
   return <NotFound3DGame />;
@@ -75,13 +81,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "theme-color", content: "#06080E" },
       { title: "Cachiluvia Soluções | Tecnologia, Gestão e Serviços" },
-      {
-        name: "description",
-        content: "Software, IA, cloud, consultoria e gestão empresarial em Angola.",
-      },
+      { name: "description", content: "Software, IA, cloud, consultoria e gestão empresarial em Angola." },
+      { name: "robots", content: "index, follow" },
       { property: "og:site_name", content: "Cachiluvia Soluções" },
       { property: "og:type", content: "website" },
+      { property: "og:locale", content: "pt_AO" },
+      { property: "og:image", content: DEFAULT_OG_IMAGE },
+      { property: "og:image:alt", content: "Cachiluvia Soluções — Tecnologia, Gestão e Serviços em Angola" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: DEFAULT_OG_IMAGE },
     ],
     links: [
       {
@@ -105,9 +113,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="pt" className="dark cch-immersive-dark">
+    <html lang="pt-AO" className="dark cch-immersive-dark">
       <head>
         <HeadContent />
+        <JsonLd data={[buildOrganizationSchema(), buildWebsiteSchema()]} />
         <script
           async
           src="https://www.googletagmanager.com/gtm.js?id=GTM-NG3435ZX"
@@ -121,6 +130,15 @@ gtag('js', new Date());`,
         />
       </head>
       <body className="cch-immersive-body">
+        <noscript>
+          <iframe
+            src="https://www.googletagmanager.com/ns.html?id=GTM-NG3435ZX"
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+            title="Google Tag Manager"
+          />
+        </noscript>
         {children}
         <Scripts />
       </body>
@@ -150,6 +168,42 @@ function RootContent() {
   // Remount after the saved/system preference resolves to avoid stale SSR motion styles.
   const mainRef = useRef<HTMLElement>(null);
   const previousPathname = useRef(pathname);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const dl = ((window as unknown as { dataLayer?: Array<Record<string, unknown>> }).dataLayer ||= []);
+    dl.push({
+      event: "page_view",
+      page_path: pathname,
+      page_title: document.title,
+      page_location: window.location.href,
+    });
+  }, [pathname]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const onContactClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      const anchor = target?.closest("a");
+      if (!anchor) return;
+      const href = anchor.getAttribute("href") || "";
+      let channel: string | null = null;
+      if (href.includes("wa.me") || href.includes("whatsapp")) channel = "whatsapp";
+      else if (href.startsWith("mailto:")) channel = "email";
+      else if (href.startsWith("tel:")) channel = "phone";
+      else if (href.includes("calendly.com")) channel = "calendly";
+      if (!channel) return;
+      const dl = ((window as unknown as { dataLayer?: Array<Record<string, unknown>> }).dataLayer ||= []);
+      dl.push({
+        event: "contact_click",
+        contact_channel: channel,
+        link_url: href,
+        page_path: window.location.pathname,
+      });
+    };
+    document.addEventListener("click", onContactClick, { capture: true });
+    return () => document.removeEventListener("click", onContactClick, { capture: true });
+  }, []);
 
   useEffect(() => {
     if (previousPathname.current === pathname) return;

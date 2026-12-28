@@ -18,6 +18,8 @@ import {
   services,
 } from "@/lib/site-data";
 import { ContactSection } from "@/components/site/ContactSection";
+import { JsonLd } from "@/components/site/JsonLd";
+import { buildBreadcrumbSchema, buildFaqSchema, buildServiceSchema } from "@/lib/seo";
 import { WebGLMediaPlane } from "@/components/webgl/WebGLMediaPlane";
 import { triggerProjectPortal } from "@/components/site/PageTransitionPortal";
 
@@ -86,6 +88,19 @@ function ServiceDetail() {
 
   return (
     <main className="svc-lusion-page">
+      <JsonLd
+        data={[
+          buildServiceSchema(s),
+          buildBreadcrumbSchema([
+            { name: "Início", path: "/" },
+            { name: "Serviços", path: "/servicos" },
+            { name: s.title, path: `/servicos/${s.id}` },
+          ]),
+          ...(g.faqs.length > 0
+            ? [buildFaqSchema(g.faqs.map(([q, a]) => ({ q, a })))]
+            : []),
+        ]}
+      />
       {/* 1. CLEAN LUSION DARK HERO (Zero grid background, zero excess glow) */}
       <section
         className="svc-lu-detail-hero is-light-band"

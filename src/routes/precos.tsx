@@ -8,6 +8,7 @@ export const Route = createFileRoute("/precos")({
         name: "description",
         content: "Preços de referência e planos dos serviços da Cachiluvia Soluções.",
       },
+      { name: "robots", content: "noindex, follow" },
       { property: "og:title", content: "Preços · Cachiluvia Soluções" },
       {
         property: "og:description",
