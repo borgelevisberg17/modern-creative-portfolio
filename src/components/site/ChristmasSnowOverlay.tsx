@@ -93,10 +93,7 @@ export function ChristmasSnowOverlay() {
     };
 
     let flakes = makeFlakes();
-
-    // Cache dark band elements and rects (declare BEFORE resize() calls clipsDirty!)
-    let bandEls: HTMLElement[] = [];
-    let darkClips: Array<{ x: number; y: number; w: number; h: number }> = [];
+    // Must be initialized before resize(), which marks the cached clipping rectangles dirty.
     let clipsDirty = true;
 
     const resize = () => {
@@ -109,6 +106,10 @@ export function ChristmasSnowOverlay() {
       clipsDirty = true;
     };
     resize();
+
+    // Cache dark band elements and rects (avoid forced getBoundingClientRect() layout thrash every frame)
+    let bandEls: HTMLElement[] = [];
+    let darkClips: Array<{ x: number; y: number; w: number; h: number }> = [];
     const markClipsDirty = () => {
       clipsDirty = true;
     };

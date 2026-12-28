@@ -505,11 +505,7 @@ export function DiagnosticSection(_props: DiagnosticSectionProps) {
 
     let rafId = 0;
     let lastNow = performance.now();
-    let beatStateInit = false;
-    const beatVis: boolean[] = [];
-    const beatAlpha: number[] = [];
-    const beatY: number[] = [];
-    const beatScale: number[] = [];
+    let activeBeatIndex = -1;
     const startTime = lastNow;
 
     const render = (now: number) => {
@@ -522,14 +518,24 @@ export function DiagnosticSection(_props: DiagnosticSectionProps) {
 
       const maxScroll = Math.max(1, trackHeight - vh);
       const targetProgress = Math.max(0, Math.min(1, (window.scrollY - trackTop) / maxScroll));
+      // On touch devices, drive typography directly from scroll position.
+      // The extra exponential smoothing adds perceptible lag at every text handoff.
       smoothProgress += (targetProgress - smoothProgress) * (1 - Math.exp(-9.0 * dt));
+      const textProgress = vw / Math.max(1, vh) < 0.88 ? targetProgress : smoothProgress;
 
       const isMobile = vw / Math.max(1, vh) < 0.88;
       smoothMX += ((isMobile ? 0 : mouseNX * 0.34) - smoothMX) * (1 - Math.exp(-5.0 * dt));
       smoothMY += ((isMobile ? 0 : -mouseNY * 0.22) - smoothMY) * (1 - Math.exp(-5.0 * dt));
 
-      // Travel smoothly down the galactic corridor with subtle ambient forward drift
-      const travelZ = smoothProgress * 64.0 + elapsed * 1.45;
+      // Ease the tunnel into view during the opening stretch instead of revealing it abruptly.
+      const sceneEntry = Math.min(1, smoothProgress / 0.085);
+      const sceneReveal = sceneEntry * sceneEntry * (3 - 2 * sceneEntry);
+      const revealOpacity = sceneReveal.toFixed(3);
+      if (canvas.style.opacity !== revealOpacity) canvas.style.opacity = revealOpacity;
+
+      // Travel smoothly down the galactic corridor with subtle ambient forward drift.
+      // The eased entry avoids a sudden camera jump as the section becomes active.
+      const travelZ = sceneReveal * smoothProgress * 64.0 + elapsed * 1.45;
 
       const fovDeg = isMobile ? 64 : 54;
       const proj = mat4Perspective((fovDeg * Math.PI) / 180, vw / Math.max(1, vh), 0.1, 100);
@@ -557,59 +563,23 @@ export function DiagnosticSection(_props: DiagnosticSectionProps) {
         hudFillRef.current.style.transform = `scaleX(${smoothProgress.toFixed(4)})`;
       }
 
-      // Cache beat DOM state to eliminate redundant style writes and layout/paint stutter during text swaps
-      if (!beatStateInit) {
-        beatStateInit = true;
-        for (let i = 0; i < VORTEX_BEATS.length; i++) {
-          beatVis[i] = false;
-          beatAlpha[i] = -1;
-          beatY[i] = 9999;
-          beatScale[i] = -1;
-        }
-      }
-
-      // Synchronize VORTEX_BEATS smoothly along the corridor travel
+      // Text handoff is discrete: scroll selects one beat; CSS handles a simple entrance/exit.
+      let nextBeatIndex = -1;
       for (let i = 0; i < VORTEX_BEATS.length; i++) {
         const beat = VORTEX_BEATS[i]!;
-        const el = beatRefs.current[i];
-        if (!el) continue;
-
-        const span = Math.max(0.01, beat.end - beat.start);
-        const u = (smoothProgress - beat.start) / span;
-
-        if (u <= -0.15 || u >= 1.15) {
-          if (beatVis[i]) {
-            beatVis[i] = false;
-            beatAlpha[i] = 0;
-            el.style.opacity = "0";
-            el.style.visibility = "hidden";
-          }
-          continue;
+        if (textProgress >= beat.start && textProgress < beat.end) {
+          nextBeatIndex = i;
+          break;
         }
-
-        const fadeIn = Math.max(0, Math.min(1, (u + 0.05) / 0.25));
-        const fadeOut = Math.max(0, Math.min(1, (1.05 - u) / 0.25));
-        const alpha = Math.min(fadeIn, fadeOut);
-        const vis = alpha > 0.01;
-        const scale = 0.88 + Math.max(0, Math.min(1.15, u)) * 0.2;
-        const yOff = (0.5 - u) * 24;
-
-        if (beatVis[i] !== vis) {
-          beatVis[i] = vis;
-          el.style.visibility = vis ? "visible" : "hidden";
+      }
+      if (nextBeatIndex !== activeBeatIndex) {
+        if (activeBeatIndex >= 0) {
+          beatRefs.current[activeBeatIndex]?.classList.remove("is-active");
         }
-        if (Math.abs(alpha - (beatAlpha[i] ?? -1)) > 0.005) {
-          beatAlpha[i] = alpha;
-          el.style.opacity = alpha.toFixed(3);
+        if (nextBeatIndex >= 0) {
+          beatRefs.current[nextBeatIndex]?.classList.add("is-active");
         }
-        if (
-          Math.abs(yOff - (beatY[i] ?? 9999)) > 0.25 ||
-          Math.abs(scale - (beatScale[i] ?? -1)) > 0.002
-        ) {
-          beatY[i] = yOff;
-          beatScale[i] = scale;
-          el.style.transform = `translate3d(0, ${yOff.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
-        }
+        activeBeatIndex = nextBeatIndex;
       }
 
       rafId = requestAnimationFrame(render);
@@ -680,7 +650,12 @@ export function DiagnosticSection(_props: DiagnosticSectionProps) {
       aria-label="Diagnóstico interactivo"
     >
       <div className="vortex-diag-sticky">
-        <canvas ref={canvasRef} className="vortex-diag-canvas" aria-hidden="true" />
+        <canvas
+          ref={canvasRef}
+          className="vortex-diag-canvas"
+          aria-hidden="true"
+          style={{ opacity: 0 }}
+        />
 
         <div className="vortex-beats-stage">
           {VORTEX_BEATS.map((beat, idx) => (
@@ -690,11 +665,6 @@ export function DiagnosticSection(_props: DiagnosticSectionProps) {
                 beatRefs.current[idx] = el;
               }}
               className={`vortex-beat-item is-${beat.kind}`}
-              style={{
-                opacity: 0,
-                visibility: "hidden",
-                willChange: "transform, opacity",
-              }}
             >
               <p className="vortex-beat-text">{beat.text}</p>
             </div>

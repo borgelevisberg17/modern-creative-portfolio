@@ -66,7 +66,6 @@ export function BlueRoom3DStage({
     };
 
     resize();
-    window.addEventListener("resize", resize, { passive: true });
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     window.addEventListener("pointerleave", onPointerLeave);
 
@@ -101,7 +100,7 @@ export function BlueRoom3DStage({
         }
       }
 
-      if (canvas && ctx && now - lastCanvasDraw >= 32) {
+      if (isDesktop && canvas && ctx && now - lastCanvasDraw >= 32) {
         lastCanvasDraw = now;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctx.clearRect(0, 0, width, height);
@@ -160,8 +159,16 @@ export function BlueRoom3DStage({
         }
       }
 
-      rafId = requestAnimationFrame(frame);
+      // Mobile atmosphere is intentionally rendered once: no perpetual RAF,
+      // no per-frame canvas gradients, and no scroll-linked camera work.
+      if (isDesktop) rafId = requestAnimationFrame(frame);
     };
+
+    const handleResize = () => {
+      resize();
+      if (isVisible && !rafId) rafId = requestAnimationFrame(frame);
+    };
+    window.addEventListener("resize", handleResize, { passive: true });
 
     const io =
       rootEl && typeof IntersectionObserver !== "undefined"
@@ -185,7 +192,7 @@ export function BlueRoom3DStage({
     return () => {
       io?.disconnect();
       if (rafId) cancelAnimationFrame(rafId);
-      window.removeEventListener("resize", resize);
+      window.removeEventListener("resize", handleResize);
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerleave", onPointerLeave);
     };
