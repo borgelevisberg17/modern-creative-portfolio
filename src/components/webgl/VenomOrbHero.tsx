@@ -647,7 +647,7 @@ export function VenomOrbHero({ onUnlockScroll }: VenomOrbHeroProps) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.75, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
         >
-          Software, inteligência artificial e identidade digital desenhados para permanecer.
+          Cachiluvia Soluções · Software, inteligência artificial e identidade digital desenhados para permanecer.
         </motion.p>
       </div>
 

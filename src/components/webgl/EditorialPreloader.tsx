@@ -9,7 +9,11 @@ export function EditorialPreloader() {
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    if (prefersReducedMotion) {
+    const isCrawler =
+      /bot|crawl|spider|googlebot|bingbot|duckduckbot|slurp|yandex|gptbot|oai-searchbot|claudebot|perplexitybot|lighthouse/i.test(
+        navigator.userAgent,
+      );
+    if (prefersReducedMotion || isCrawler) {
       setPhase("done");
       return;
     }
@@ -18,8 +22,8 @@ export function EditorialPreloader() {
     let isDisposed = false;
     let siteReady = document.readyState === "complete";
     let fontsReady = false;
-    const minDurationMs = 1150;
-    const maxDurationMs = 4600;
+    const minDurationMs = 950;
+    const maxDurationMs = 2600;
     const start = performance.now();
 
     const onWindowLoad = () => {

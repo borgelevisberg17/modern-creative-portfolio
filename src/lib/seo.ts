@@ -16,6 +16,7 @@ export function buildOrganizationSchema() {
     "@type": ["Organization", "LocalBusiness"],
     "@id": `${SITE_URL}/#organization`,
     name: company.name,
+    alternateName: ["Cachiluvia", "Cachiluvia Soluções, Gestão e Serviços, Lda.", "Cachiluvia Solucoes"],
     legalName: "Cachiluvia Soluções, Gestão e Serviços, Lda.",
     url: `${SITE_URL}/`,
     logo: `${SITE_URL}/cachiluvia-logo.png`,
@@ -68,6 +69,7 @@ export function buildWebsiteSchema() {
     "@id": `${SITE_URL}/#website`,
     url: `${SITE_URL}/`,
     name: company.name,
+    alternateName: ["Cachiluvia", "Cachiluvia Solucoes"],
     inLanguage: "pt-AO",
     description: "Software, inteligência artificial, cloud, consultoria e gestão empresarial em Angola.",
     publisher: {

@@ -16,9 +16,9 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Cachiluvia Soluções | Engenharia de Software, IA e Marca em Angola" },
-      { name: "description", content: "Desenvolvimento de software, automação com IA e presença digital para empresas e instituições em Angola, com acompanhamento próximo e foco na execução." },
+      { name: "description", content: "Cachiluvia Soluções — Empresa angolana de engenharia de software, plataformas SaaS, automação com IA e identidade digital em Camacupa, Bié e toda Angola." },
       { property: "og:title", content: "Cachiluvia Soluções | Engenharia de Software, IA e Marca em Angola" },
-      { property: "og:description", content: "Software, automação com IA e presença digital em Angola." },
+      { property: "og:description", content: "Cachiluvia Soluções — Engenharia de software, IA e identidade digital em Angola." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://cachiluvia.com/" },
     ],
