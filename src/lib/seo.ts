@@ -52,7 +52,12 @@ export function buildOrganizationSchema() {
         areaServed: "AO",
       },
     ],
-    sameAs: [company.whatsappHref, company.calendlyHref],
+    sameAs: [
+      company.instagramHref,
+      company.facebookHref,
+      company.whatsappHref,
+      company.calendlyHref,
+    ],
   };
 }
 

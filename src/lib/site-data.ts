@@ -616,6 +616,8 @@ export const company = {
   phoneHref: "tel:+244936370703",
   whatsappHref: "https://wa.me/244936370703",
   calendlyHref: "https://calendly.com/borgelevisberg",
+  instagramHref: "https://www.instagram.com/cachiluvia/",
+  facebookHref: "https://www.facebook.com/cachiluvia",
   location: "Camacupa, Bié — Angola",
   address: "Rua Nacional 250, enfrente do CASI, Camacupa",
   hours: "Seg–Sex, 8h30–17h30",
