@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AvaliarRouteImport } from './routes/avaliar'
 import { Route as ContactoRouteImport } from './routes/contacto'
 import { Route as PrecosRouteImport } from './routes/precos'
+import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 import { Route as SobreRouteImport } from './routes/sobre'
 import { Route as PortfolioIndexRouteImport } from './routes/portfolio.index'
 import { Route as PortfolioSlugRouteImport } from './routes/portfolio.$slug'
@@ -39,6 +40,11 @@ const ContactoRoute = ContactoRouteImport.update({
 const PrecosRoute = PrecosRouteImport.update({
   id: '/precos',
   path: '/precos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacidadeRoute = PrivacidadeRouteImport.update({
+  id: '/privacidade',
+  path: '/privacidade',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SobreRoute = SobreRouteImport.update({
@@ -82,6 +88,7 @@ export interface FileRoutesByFullPath {
   '/avaliar': typeof AvaliarRoute
   '/contacto': typeof ContactoRoute
   '/precos': typeof PrecosRoute
+  '/privacidade': typeof PrivacidadeRoute
   '/sobre': typeof SobreRoute
   '/portfolio/$slug': typeof PortfolioSlugRoute
   '/processo/$id': typeof ProcessoIdRoute
@@ -95,6 +102,7 @@ export interface FileRoutesByTo {
   '/avaliar': typeof AvaliarRoute
   '/contacto': typeof ContactoRoute
   '/precos': typeof PrecosRoute
+  '/privacidade': typeof PrivacidadeRoute
   '/sobre': typeof SobreRoute
   '/portfolio/$slug': typeof PortfolioSlugRoute
   '/processo/$id': typeof ProcessoIdRoute
@@ -109,6 +117,7 @@ export interface FileRoutesById {
   '/avaliar': typeof AvaliarRoute
   '/contacto': typeof ContactoRoute
   '/precos': typeof PrecosRoute
+  '/privacidade': typeof PrivacidadeRoute
   '/sobre': typeof SobreRoute
   '/portfolio/$slug': typeof PortfolioSlugRoute
   '/processo/$id': typeof ProcessoIdRoute
@@ -124,6 +133,7 @@ export interface FileRouteTypes {
     | '/avaliar'
     | '/contacto'
     | '/precos'
+    | '/privacidade'
     | '/sobre'
     | '/portfolio/$slug'
     | '/processo/$id'
@@ -137,6 +147,7 @@ export interface FileRouteTypes {
     | '/avaliar'
     | '/contacto'
     | '/precos'
+    | '/privacidade'
     | '/sobre'
     | '/portfolio/$slug'
     | '/processo/$id'
@@ -150,6 +161,7 @@ export interface FileRouteTypes {
     | '/avaliar'
     | '/contacto'
     | '/precos'
+    | '/privacidade'
     | '/sobre'
     | '/portfolio/$slug'
     | '/processo/$id'
@@ -164,6 +176,7 @@ export interface RootRouteChildren {
   AvaliarRoute: typeof AvaliarRoute
   ContactoRoute: typeof ContactoRoute
   PrecosRoute: typeof PrecosRoute
+  PrivacidadeRoute: typeof PrivacidadeRoute
   SobreRoute: typeof SobreRoute
   PortfolioSlugRoute: typeof PortfolioSlugRoute
   ProcessoIdRoute: typeof ProcessoIdRoute
@@ -201,6 +214,13 @@ declare module '@tanstack/react-router' {
       path: '/precos'
       fullPath: '/precos'
       preLoaderRoute: typeof PrecosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacidade': {
+      id: '/privacidade'
+      path: '/privacidade'
+      fullPath: '/privacidade'
+      preLoaderRoute: typeof PrivacidadeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sobre': {
@@ -260,6 +280,7 @@ const rootRouteChildren: RootRouteChildren = {
   AvaliarRoute: AvaliarRoute,
   ContactoRoute: ContactoRoute,
   PrecosRoute: PrecosRoute,
+  PrivacidadeRoute: PrivacidadeRoute,
   SobreRoute: SobreRoute,
   PortfolioSlugRoute: PortfolioSlugRoute,
   ProcessoIdRoute: ProcessoIdRoute,

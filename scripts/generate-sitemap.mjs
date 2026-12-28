@@ -31,6 +31,7 @@ const urls = [
   { path: "/portfolio", priority: "0.9" },
   { path: "/processo", priority: "0.8" },
   { path: "/contacto", priority: "0.8" },
+  { path: "/privacidade", priority: "0.4" },
   ...projectSlugs.map((slug) => ({ path: `/portfolio/${slug}`, priority: "0.7" })),
   ...serviceIds.map((id) => ({ path: `/servicos/${id}`, priority: "0.7" })),
   ...processIds.map((id) => ({ path: `/processo/${id}`, priority: "0.6" })),

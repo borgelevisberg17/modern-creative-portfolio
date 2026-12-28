@@ -644,6 +644,10 @@ export function Footer() {
             </div>
             <p className="editorial-footer-copy">
               © {new Date().getFullYear()} {company.name}, Gestão e Serviços, Lda.
+              <span className="editorial-footer-sep" aria-hidden="true"> · </span>
+              <Link to="/privacidade" style={{ color: "inherit", textDecoration: "underline", textUnderlineOffset: "3px" }}>
+                Privacidade
+              </Link>
             </p>
           </div>
         </div>
