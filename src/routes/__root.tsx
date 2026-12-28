@@ -108,6 +108,17 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="pt" className="dark cch-immersive-dark">
       <head>
         <HeadContent />
+        <script
+          async
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-NG3435ZX"
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`,
+          }}
+        />
       </head>
       <body className="cch-immersive-body">
         {children}
